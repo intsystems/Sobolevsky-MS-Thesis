@@ -1,0 +1,37 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data.": {
+    "State-of-the-art approaches in automatic multi-document summarization (MDS) are still evaluated on small clusters of 10-20 short articles.": {
+      "Most datasets cover only newswire text about a single event or entity.": {},
+      "It's extremely difficult to construct suitable evaluation corpora using human annotators.": {},
+      "Corpora covering only a few narrow queries also lack the general overview of the large variety of facets.": {}
+    },
+    "We propose a novel approach to create summarization corpora for large document collections by structuring the important information hierarchically.": {
+      "We try to focus on controversial topics from the educational domain, such as alternative ADHD treatments.": {
+        "It can be viewed from many different points of view, including ADHD prevalence, risk groups, diagnosis, nutrition treatment, herbal treatment, hypnosis, and music therapy - the data are heterogeneous.": {},
+        "A hierarchical structure of this topic and similarly complex ones therefore covers general information about the topic as well as detailed information on each facet discussed in the document collection.": {}
+      },
+      "The key idea is to first collect the most relevant information independent of the actual use for the summary and then identify redundancy, granularity, and facets by organizing the collected information bottom-up into a hierarchy.": {
+        "Each tree in this hierarchy covers a different facet discussed in the document collection.": {},
+        "More general information resides near the root of the tree, while more specific facts and opinions branch off into deeper tree levels grouped by a topical or argumentative strand.": {}
+      },
+      "Our corpus construction approach consists of several steps.": {
+        "The first step is content selection.": {
+          "As a source, we used the ClueWeb12 dataset with highly heterogeneous documents on educational topics.": {},
+          "Crowdsourcing has been used where complex tasks have been broken into many small microtasks (called HITs - human intelligence tasks).": {},
+          "The gold standard was created by processing the nuggets.": {}
+        },
+        "The second step is expert annotation (hierarchical ordering).": {
+          "A hierarchy is a forest (a directed and acyclic graph with multiple facet trees).": {},
+          "Due to possible quality problems, three expert annotators from the field of computational linguistics were hired.": {},
+          "We have developed a novel open-source hierarchy annotation tool with a graphical user interface.": {},
+          "We compare hierarchies using hierarchy overlap (HO, between 0 and 1) - the weighted sum of taxonomy overlap.": {},
+          "For the three largest topic clusters, the annotators created hierarchies that contain 10 to 30 facet trees with an average depth of five levels.": {},
+          "Structural analysis is needed to compare hierarchies.": {}
+        },
+        "Finally, we create the gold standard.": {
+          "Each gold standard hierarchy HG was created from the three manually annotated hierarchies H1, H2, and H3 using the proposed metric HO.": {}
+        }
+      }
+    }
+  }
+}

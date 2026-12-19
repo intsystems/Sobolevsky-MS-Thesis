@@ -1,0 +1,113 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "Multi-document summarization systems were built for short 10–15 document inputs and do not scale to much larger collections or longer outputs.": {
+      "Existing MDS methods are limited to producing short summaries from only 10–15 documents.": {
+        "The abstract states that existing MDS systems are inadequate for larger document collections, not just short 10–15 document inputs.": {},
+        "Designed for short, unstructured summaries, current multi-document summarization methods cannot scale to much larger collections.": {}
+      },
+      "Scaling multi-document summarization to collections ten times larger can fail outright or yield summaries that are hard to follow.": {
+        "The abstract says that current MDS systems become inadequate once the document collection grows much larger.": {},
+        "Existing multi-document summarization methods are tuned to short outputs from only 10–15 documents.": {}
+      },
+      "The authors note that larger inputs also require proportionately longer outputs, which current systems cannot handle well.": {
+        "Designed for only 10–15 documents, existing multi-document summarization methods are not adequate for the scale of data sets that the paper targets.": {},
+        "On much larger collections, multi-document summarization systems may fail to run at all or may generate summaries that are disorganized and difficult to understand.": {},
+        "Proportionately longer summaries create an additional scaling problem because current systems cannot produce outputs that grow with the input size.": {}
+      },
+      "Multi-document summarization systems were originally built for small, unstructured document sets rather than large collections.": {}
+    },
+    "To address large-scale summarization, the paper introduces hierarchical summarization and the first implemented system, SUMMA.": {
+      "The motivation for hierarchical summarization is the Web-scale explosion of documents, which makes automated organization and summarization necessary for complex topics.": {
+        "Because the input corpus is temporally structured, SUMMA groups sentences by time to build the hierarchy.": {}
+      },
+      "On large document collections, hierarchical summarization aims to produce coherent summaries that organize information rather than flattening it into a single level.": {
+        "Because the input corpus is temporally structured, SUMMA hierarchically clusters all input sentences by time to build the summary tree.": {}
+      },
+      "Mimicking expert instruction, hierarchical summarization presents an overview first and then lets readers move to more detailed summaries.": {},
+      "Future versions of SUMMA may vary the organizing principle across levels, using entities, locations, events, or dates depending on the data.": {
+        "The first implemented SUMMA system currently uses temporal clustering, grouping sentences by time to build the hierarchy.": {},
+        "For some parts of the hierarchy, SUMMA can organize one level by location or a prominent entity and then refine the next level by date.": {},
+        "Each ADG node corresponds to a sentence drawn from the dataset.": {},
+        "In future work, SUMMA may choose the organizing principle dynamically at each level, switching among entity, location, event, or date cues.": {}
+      },
+      "A key design choice in SUMMA is temporal clustering, where the input sentences are grouped by time to build the hierarchy.": {
+        "Because the corpus is temporally structured, SUMMA can use time as the organizing principle for the hierarchy.": {},
+        "Hierarchical clustering in SUMMA groups all input sentences by time before the summary tree is built.": {}
+      }
+    },
+    "Organizing summaries into a hierarchy lets users start with a general overview and drill down for more detail on topics of interest.": {
+      "In an Amazon Mechanical Turk study, SUMMA was preferred ten times more often than flat multi-document summaries and three times more often than timelines.": {}
+    },
+    "Because the input corpus is temporally structured, SUMMA clusters sentences by time and can also organize different parts of the hierarchy by location, entities, or events.": {
+      "SUMMA produces a hierarchy of short summaries so readers can start with a broad overview and then drill down for more detail on topics of interest.": {}
+    },
+    "Choosing the hierarchy requires handling unknown cluster counts, so the system sets cluster bounds from the summary budget and average sentence length.": {
+      "At each split, the clustering procedure aims for a cluster count that matches the structure of the underlying documents.": {
+        "SUMMA balances coherence against coverage, so the hierarchy favors summaries that remain readable while still retaining salient information.": {
+          "The objective function also penalizes redundancy, so candidate hierarchical summaries are scored not only for coherence and salience but for repeated content as well.": {},
+          "Estimating salience, redundancy, and two coherence signals lets SUMMA rank candidate hierarchical summaries with a single combined score.": {},
+          "In the hierarchy, the scoring step measures summary quality by folding multiple estimated properties into one objective rather than optimizing coherence alone.": {}
+        },
+        "Within each summary, the paper requires coherence both among the child summaries and inside each individual summary block.": {
+          "At the abstract level, SUMMA is described as optimizing both coherence and coverage of salient information.": {},
+          "The objective function scores candidate hierarchical summaries by combining salience, redundancy, and two coherence signals into one quality measure.": {},
+          "Because redundancy can hurt readability, the scoring step explicitly penalizes repeated content in candidate hierarchical summaries.": {}
+        },
+        "After salience, redundancy, and coherence are estimated, the system folds them into a single objective function for ranking candidate hierarchical summaries.": {
+          "SUMMA also penalizes repeated content, so the ranking step discourages candidate hierarchical summaries that recycle the same information.": {},
+          "Combining salience with two coherence signals gives the hierarchy a single score for comparing candidate summaries.": {}
+        }
+      },
+      "For hierarchical clustering, the preferred split is the one that looks most natural for the input collection.": {
+        "The abstract emphasizes that SUMMA balances coherence with coverage of salient information, rather than optimizing salience alone.": {
+          "At the abstract level, SUMMA is presented as balancing coherence against coverage of salient information.": {},
+          "The objective function folds salience, redundancy, and two coherence signals into one score for candidate hierarchical summaries.": {}
+        },
+        "SUMMA requires two coherence signals: coherence between each parent summary and its child summaries, and coherence within every individual summary block.": {},
+        "At the objective-function stage, the hierarchy combines salience, redundancy, and both coherence terms into one score for candidate hierarchical summaries.": {
+          "The scoring step explicitly penalizes repeated content, so candidate hierarchical summaries are discouraged from recycling the same information.": {}
+        }
+      },
+      "Because the number of clusters is unknown in advance, the hierarchy must choose split sizes that fit the input data naturally.": {
+        "As an illustration, the paper uses the 1998 embassy bombings news stream to show how article counts vary over time.": {},
+        "The paper notes that the hierarchy cannot fix cluster counts in advance for a topic, so the split must be inferred from the data.": {},
+        "Having estimated salience, redundancy, and coherence, the system combines them into one objective function for scoring candidate hierarchical summaries.": {}
+      },
+      "The paper notes that cluster counts cannot be fixed a priori for a topic, so the hierarchy has to infer them from the data.": {
+        "At each split, the clustering procedure should choose the number of clusters that best matches the natural structure of the input data.": {},
+        "The paper illustrates the temporal clustering idea with the 1998 embassy bombings news stream, where article volume varies by day.": {}
+      }
+    },
+    "In user studies, hierarchical summaries were strongly preferred over flat summaries and timelines, and readers learned just as much from them.": {
+      "Event recall was measured as the percentage of events mentioned in the workers' descriptions.": {
+        "On the preference side, users chose SUMMA ten times more often than flat MDS and three times more often than timelines.": {},
+        "In the user study, event recall served as an informativeness metric by counting what fraction of events appeared in workers' descriptions.": {}
+      },
+      "In the abstract, SUMMA was preferred ten times as often as flat MDS and three times as often as timelines.": {},
+      "The paper reports that users overwhelmingly preferred hierarchical summaries to flat summaries, with 92% choosing the hierarchical version.": {
+        "Using the same three-minute reading task, five AMT workers per topic read a timeline or summary and then wrote a description of what they had learned.": {}
+      },
+      "Using an Amazon Mechanical Turk setup, the study asked workers to read a timeline or summary for three minutes and then write what they had learned.": {
+        "The study also found that hierarchical summaries helped readers learn about a complex topic, matching the learning value of timelines and flat summaries.": {},
+        "Event recall was used as an informativeness measure, defined as the percentage of events mentioned in the workers' descriptions.": {}
+      },
+      "SUMMA's evaluation compared hierarchical summaries against both a timeline system and a flat multi-document summarization system.": {
+        "The user study showed that hierarchical summaries helped readers learn about a complex topic as well as timelines and flat summaries did.": {},
+        "Using the same three-minute reading task, the evaluation asked five AMT workers per topic to write what they had learned from a timeline or summary.": {}
+      }
+    },
+    "Summarization within each cluster aims to preserve salient information while enforcing both within-summary coherence and parent-to-child coherence.": {
+      "For cluster sizing, SUMMA sets upper and lower bounds on the number of clusters from the summary budget and the average sentence length, so the hierarchy stays within length limits.": {
+        "Each non-leaf cluster summary in SUMMA must contain exactly as many sentences as the cluster has child clusters, and every sentence must be drawn from the cluster it represents.": {},
+        "By tying summary length to the cluster structure, SUMMA keeps the hierarchy aligned with the underlying document organization instead of letting cluster sizes drift arbitrarily.": {}
+      },
+      "At the cluster level, each summary is expected to convey the most salient information in that cluster rather than merely provide a generic overview.": {},
+      "Navigating the hierarchical summary depends on parent-to-child coherence, because a parent sentence that bears no relation to its child summary would confuse the reader.": {
+        "The parent sentence must have positive evidence of coherence with the sentences in its child summary.": {},
+        "Estimating parent-to-child coherence means scoring the relation between a parent sentence and each sentence in its child summary.": {}
+      },
+      "The hierarchy also constrains each non-leaf cluster summary to contain as many sentences as the cluster has child clusters, while requiring every sentence to come from the cluster it represents.": {}
+    },
+    "Using an approximate discourse graph as the coherence signal, the objective function combines salience, redundancy, and coherence constraints for candidate hierarchical summaries.": {}
+  }
+}

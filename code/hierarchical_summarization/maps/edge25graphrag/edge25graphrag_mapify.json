@@ -1,0 +1,830 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization.": {
+    "Introduction.": {
+      "Motivation and problem setting.": {
+        "Retrieval-augmented generation is useful when a corpus is too large to fit into an LLM context window.": {
+          "A conventional RAG system retrieves a small subset of records relevant to the query.": {},
+          "The LLM then answers based on the query plus retrieved records.": {}
+        },
+        "Conventional vector RAG works best when the answer is localized in a small number records.": {
+          "It is effective for explicit retrieval tasks.": {},
+          "It is not designed for questions requiring understanding of the whole corpus.": {}
+        },
+        "The paper focuses on global or sensemaking questions over large corpora.": {
+          "Example questions ask for main themes, key trends, or broad patterns across the entire dataset.": {},
+          "These are framed as query-focused summarization tasks rather than simple retrieval tasks.": {}
+        },
+        "The core challenge is that prior query-focused summarization approaches do not scale to the amount of text typically handled by RAG systems.": {
+          "Vector RAG scales to large corpora but lacks global sensemaking capability.": {},
+          "Existing QFS methods address summarization but are not suited to corpora in the million-token range.": {}
+        }
+      },
+      "Main idea of GraphRAG.": {
+        "GraphRAG is proposed as a graph-based approach to question answering over private text corpora.": {
+          "It is intended to scale both with the generality of the user’s question and the amount of source text.": {}
+        },
+        "The method uses an LLM to build a graph index in two stages.": {
+          "First, it derives an entity knowledge graph from the source documents.": {},
+          "Second, it pre-generates summaries for communities of closely related entities.": {}
+        },
+        "At query time, GraphRAG performs a map-reduce style summarization process.": {
+          "Each community summary is used to generate a partial answer.": {},
+          "Partial answers are then summarized into a final answer for the user.": {}
+        },
+        "The paper claims that for global sensemaking questions over corpora around 1 million tokens, GraphRAG substantially improves answer comprehensiveness and diversity over a conventional RAG baseline.": {}
+      },
+      "Contributions claimed by the paper.": {
+        "The main contribution is the GraphRAG method itself.": {
+          "It enables sensemaking over an entire large corpus rather than over only retrieved local passages.": {}
+        },
+        "A second contribution is a novel evaluation setup for global sensemaking questions.": {
+          "It extends LLM-as-a-judge to tasks where no gold-standard answer exists.": {},
+          "One LLM generates a diverse set of corpus-specific sensemaking questions.": {},
+          "A second LLM compares answers from different systems using predefined criteria.": {}
+        },
+        "The method is evaluated on two real-world text datasets.": {
+          "Results show strong performance improvements over vector RAG when using GPT-4.": {}
+        },
+        "The work also provides software availability.": {
+          "GraphRAG is released as open source.": {},
+          "Variants are available through LangChain, LlamaIndex, NebulaGraph, and Neo4J.": {}
+        }
+      }
+    },
+    "Background.": {
+      "RAG approaches and systems.": {
+        "RAG broadly refers to systems that retrieve relevant external information and incorporate it into LLM response generation.": {
+          "The query and retrieved records are inserted into a prompt template.": {},
+          "This is useful when the full data source exceeds the model’s context window.": {}
+        },
+        "Canonical RAG retrieves a fixed number of records semantically similar to the query.": {
+          "The generated answer uses only the retrieved information.": {},
+          "A common implementation relies on text embeddings and nearest-neighbor search in vector space.": {}
+        },
+        "The paper groups these conventional retrieval-based methods under the label vector RAG.": {
+          "This terminology is used even when some systems use alternative retrieval mechanisms.": {}
+        },
+        "GraphRAG is positioned as a contrast to vector RAG.": {
+          "Vector RAG is optimized for local fact retrieval.": {},
+          "GraphRAG is designed for queries that require global understanding of the corpus.": {}
+        }
+      },
+      "Advanced RAG and summarization lineage.": {
+        "GraphRAG builds on prior work using summaries over large parts of the data source as a form of self-memory.": {
+          "These summaries can later support answering user queries.": {}
+        },
+        "Its summarization pipeline resembles prior methods that.": {
+          "Generate summaries in parallel.": {},
+          "Iteratively aggregate them into larger global summaries.": {}
+        },
+        "The paper highlights similarity to hierarchical indexing approaches.": {
+          "These approaches summarize data through structured abstraction.": {}
+        },
+        "The main difference is GraphRAG’s use of a graph-derived index.": {
+          "It creates a graph from source data.": {},
+          "It then applies graph community detection to partition the corpus thematically before summarization.": {}
+        }
+      },
+      "Knowledge graphs with LLMs and RAG.": {
+        "The paper situates itself within a long line of knowledge graph extraction methods from text.": {
+          "Earlier approaches include rule matching, statistical pattern recognition, clustering, and embeddings.": {}
+        },
+        "GraphRAG belongs to more recent work that uses LLMs for knowledge graph extraction.": {
+          "The LLM identifies entities, relationships, and related information from text.": {}
+        },
+        "It also relates to knowledge-graph-based RAG approaches.": {
+          "Some methods place graph elements or subgraphs directly into prompts.": {},
+          "Some use the graph as factual grounding.": {},
+          "Some use graph traversal to enhance retrieval over passages and tables.": {}
+        },
+        "GraphRAG emphasizes a different graph property.": {
+          "It focuses on inherent graph modularity.": {},
+          "It leverages nested communities of closely related nodes.": {},
+          "It recursively summarizes those communities to create increasingly global views of the corpus.": {}
+        }
+      },
+      "Adaptive benchmarking and RAG evaluation.": {
+        "Existing benchmarks such as HotPotQA, MultiHop-RAG, and MT-Bench mainly target vector-RAG-like explicit fact retrieval.": {
+          "They are not designed for corpus-wide global sensemaking.": {}
+        },
+        "The paper proposes adaptive benchmarking for this setting.": {
+          "The benchmark is dynamically generated for a specific domain or use case.": {},
+          "It is meant to be relevant, diverse, and aligned with real application needs.": {}
+        },
+        "The approach uses persona generation.": {
+          "The LLM infers likely users of the RAG system.": {},
+          "It then infers tasks those users would perform.": {},
+          "Finally, it generates corpus-specific sensemaking questions based on each user-task pair.": {}
+        },
+        "The paper also discusses evaluation criteria.": {
+          "Prior criteria such as context relevance, faithfulness, and answer relevance are described as generic to vector RAG and less suited to global sensemaking.": {},
+          "The authors instead define criteria targeting broad thematic question answering and compare systems head-to-head using LLM judgments.": {}
+        }
+      }
+    },
+    "GraphRAG Method.": {
+      "Overall workflow.": {
+        "The GraphRAG pipeline has two broad phases.": {
+          "Indexing time, where source documents are transformed into a graph-based summary index.": {},
+          "Query time, where the indexed summaries are used to answer a question.": {}
+        },
+        "The pipeline begins with raw source documents.": {
+          "Documents are split into text chunks for downstream LLM processing.": {}
+        },
+        "The LLM extracts entities, relationships, and optionally claims from chunks.": {
+          "These extracted elements are combined into a knowledge graph.": {}
+        },
+        "A community detection algorithm partitions the graph into related groups.": {
+          "These communities are organized hierarchically.": {}
+        },
+        "The LLM generates summaries for communities.": {
+          "The summaries can then be used in parallel during query answering.": {}
+        },
+        "At query time, GraphRAG maps over community summaries to generate partial answers and reduces them into a single global answer.": {}
+      },
+      "Source documents to text chunks.": {
+        "The first operational step is chunking the documents in the corpus.": {
+          "Each chunk is later processed by the LLM for extraction.": {}
+        },
+        "Chunk size is a key design choice.": {
+          "Larger chunks reduce the number of LLM calls and therefore lower cost.": {},
+          "Larger chunks can also degrade recall, especially for information appearing early in the chunk.": {}
+        },
+        "The paper notes a recall-precision trade-off associated with chunk size.": {
+          "This design trade-off is discussed further in the appendix.": {}
+        }
+      },
+      "Text chunks to entities and relationships.": {
+        "The LLM is prompted to identify important entities in each chunk.": {
+          "It extracts entity instances and short descriptions.": {}
+        },
+        "The LLM also extracts relationships among identified entities.": {
+          "Relationships are paired with descriptions explaining the connection.": {}
+        },
+        "The paper provides an illustrative example involving NeoChip and Quantum Systems.": {
+          "NeoChip is extracted as a public company specializing in low-power processors for wearables and IoT devices.": {},
+          "Quantum Systems is extracted as the previous owner of NeoChip.": {},
+          "Their relationship is summarized as Quantum Systems owning NeoChip from 2016 until NeoChip became public.": {}
+        },
+        "Prompts can be tailored to the domain.": {
+          "The default prompt targets broad named entities such as people, places, and organizations.": {},
+          "Specialized domains such as science, medicine, or law can benefit from domain-specific few-shot examples.": {}
+        }
+      },
+      "Claim extraction.": {
+        "The system can additionally extract claims about detected entities.": {
+          "Claims are factual statements such as dates, events, and interactions.": {}
+        },
+        "Few-shot examples can also guide claim extraction in domain-specific settings.": {},
+        "In the NeoChip example, extracted claims include.": {
+          "NeoChip’s shares surged in their first week of trading on the NewTech Exchange.": {},
+          "NeoChip debuted as a publicly listed company on the NewTech Exchange.": {},
+          "Quantum Systems acquired NeoChip in 2016 and owned it until NeoChip went public.": {}
+        },
+        "Claims later support grounding, aggregation, and evaluation.": {}
+      },
+      "Entities and relationships to knowledge graph.": {
+        "The extraction step is treated as a form of abstractive summarization.": {
+          "Extracted entities, relationships, and claims may not be explicitly stated in the original wording.": {},
+          "They summarize meaningful concepts and relations found in the text.": {}
+        },
+        "A single real-world element may be detected multiple times across different chunks or documents.": {
+          "This creates multiple extracted instances of the same entity or relationship.": {}
+        },
+        "These instances are aggregated into a knowledge graph.": {
+          "Entities become graph nodes.": {},
+          "Relationships become graph edges.": {},
+          "Claims are aggregated similarly as graph-associated covariates.": {}
+        },
+        "Descriptions are summarized at the node and edge level.": {
+          "Relationship duplicates are counted and used as edge weights.": {}
+        },
+        "The manuscript uses exact string matching for entity reconciliation.": {
+          "This is the method used to determine whether different mentions refer to the same entity.": {},
+          "The authors note that softer matching approaches could be added with minor prompt or code changes.": {}
+        },
+        "The method is described as resilient to duplicate entities.": {
+          "Duplicate nodes are typically clustered together in later summarization steps.": {}
+        }
+      },
+      "Knowledge graph to graph communities.": {
+        "Once the graph is constructed, it is partitioned into communities of strongly connected nodes.": {
+          "A variety of community detection algorithms could be used.": {}
+        },
+        "The implementation uses Leiden community detection.": {
+          "The algorithm is applied hierarchically.": {},
+          "It recursively detects sub-communities within detected communities until leaf communities can no longer be partitioned.": {}
+        },
+        "Each level of the hierarchy provides a full partition of the graph.": {
+          "Communities are mutually exclusive.": {},
+          "Together they are collectively exhaustive over graph nodes.": {}
+        },
+        "This hierarchy enables divide-and-conquer global summarization.": {
+          "Different levels support different balances between broad scope and fine detail.": {}
+        }
+      },
+      "Graph communities to community summaries.": {
+        "For each community in the hierarchy, GraphRAG creates a report-like summary.": {
+          "These summaries are useful not only for question answering but also for direct corpus exploration.": {}
+        },
+        "Community summaries can be browsed without a query.": {
+          "A user might inspect high-level summaries to identify themes.": {},
+          "The user could then follow links to lower-level summaries for more detail.": {}
+        },
+        "The system composes summaries from element-level information.": {
+          "Inputs include node summaries, edge summaries, and related claims.": {}
+        },
+        "Leaf-level communities are summarized by prioritized packing into the context window.": {
+          "Community edges are considered in decreasing order of combined source and target degree.": {},
+          "For each prioritized edge, the system adds the source node description, target node description, edge description, and related claims.": {},
+          "This continues until the token limit is reached.": {}
+        },
+        "Higher-level communities use recursive substitution when needed.": {
+          "If all element summaries fit, they are summarized directly as with leaf communities.": {},
+          "If not, sub-communities are ranked by token count.": {},
+          "Larger collections of lower-level element summaries are replaced by shorter sub-community summaries until the content fits the context window.": {}
+        },
+        "This produces scalable summarization over very large datasets.": {
+          "Higher-level summaries recursively incorporate lower-level summaries.": {}
+        }
+      },
+      "Community summaries to community answers and a global answer.": {
+        "Query answering uses community summaries produced during indexing.": {
+          "The paper studies whether different hierarchy levels are better suited for global questions.": {}
+        },
+        "For a chosen community level, query answering has three steps.": {
+          "Prepare community summaries.": {},
+          "Map community answers.": {},
+          "Reduce to a final global answer.": {}
+        },
+        "In preparation, community summaries are randomly shuffled and chunked.": {
+          "Chunks use a pre-specified token size.": {},
+          "Random shuffling is intended to distribute relevant information across chunks so that it is less likely to be concentrated and lost in one context window.": {}
+        },
+        "In the map step, intermediate answers are generated independently and in parallel.": {
+          "The LLM also assigns each answer a helpfulness score from 0 to 100.": {},
+          "Answers receiving score 0 are discarded.": {}
+        },
+        "In the reduce step, intermediate answers are sorted by helpfulness.": {
+          "The most helpful answers are iteratively added to a new context window until the token limit is reached.": {},
+          "The LLM then produces the final global answer returned to the user.": {}
+        }
+      }
+    },
+    "Global Sensemaking Evaluation Design.": {
+      "Question generation procedure.": {
+        "The paper evaluates RAG systems on corpus-specific high-level questions.": {
+          "These questions are designed to test global understanding rather than retrieval of isolated facts.": {}
+        },
+        "Question generation starts from a high-level description of the corpus and its intended uses.": {
+          "The full corpus text itself is not directly used to generate evaluation questions in the main setup.": {},
+          "The paper notes that a held-out subset of the corpus could also be used in an alternative implementation.": {}
+        },
+        "The LLM first generates personas of hypothetical users.": {
+          "These personas represent likely users of the RAG system.": {}
+        },
+        "For each persona, the LLM then generates relevant tasks.": {
+          "These tasks represent what that user would use the RAG system to do.": {}
+        },
+        "For each persona-task combination, the LLM generates high-level questions.": {
+          "Questions must require understanding of the entire corpus.": {},
+          "Questions must not depend on retrieving specific low-level facts.": {}
+        },
+        "The evaluation uses fixed generation parameters.": {
+          "Number of users K = 5.": {},
+          "Number of tasks per user N = 5.": {},
+          "Number of questions per user-task combination M = 5.": {},
+          "This yields 125 test questions per dataset.": {}
+        }
+      },
+      "Example activity framing.": {
+        "For the podcast transcript dataset.": {
+          "One example user is a tech journalist seeking insights and trends in the tech industry.": {},
+          "One example task is understanding how tech leaders view policy and regulation.": {},
+          "Example questions ask which episodes focus on policy, how guests view privacy laws, whether guests discuss the innovation-ethics balance, what policy changes are suggested, and whether company-government collaborations are discussed.": {}
+        },
+        "For the news article dataset.": {
+          "One example user is an educator incorporating current affairs into curricula.": {},
+          "One example task is teaching about health and wellness.": {},
+          "Example questions ask what health topics can be integrated into curricula, how articles address preventive medicine and wellness, whether articles contradict each other, what news coverage implies about public health priorities, and how educators can use the dataset to highlight health literacy.": {}
+        }
+      },
+      "Evaluation criteria.": {
+        "Because there are no gold-standard answers, the paper uses head-to-head LLM evaluation.": {
+          "An LLM compares two system outputs for the same question.": {},
+          "It selects one winner or declares a tie if differences are immaterial.": {}
+        },
+        "The three target criteria are.": {
+          "Comprehensiveness.": {
+            "Measures how much detail the answer provides and how completely it covers the question.": {}
+          },
+          "Diversity.": {
+            "Measures how varied and rich the answer is in perspectives and insights.": {}
+          },
+          "Empowerment.": {
+            "Measures how well the answer helps a reader understand the topic and make informed judgments.": {}
+          }
+        },
+        "The paper also includes a control criterion.": {
+          "Directness measures how specifically and clearly the answer addresses the question.": {},
+          "It functions as a reference criterion because directness is expected to trade off against comprehensiveness and diversity.": {}
+        },
+        "The evaluation process uses multiple replicates.": {
+          "This is meant to reduce the effect of stochastic variation in LLM outputs.": {},
+          "Results are averaged across replicates and questions.": {}
+        }
+      }
+    },
+    "Experimental Setup.": {
+      "Datasets.": {
+        "Experiment 1 uses two corpora in the approximately one-million-token range.": {
+          "Both are intended to represent realistic corpora users may encounter.": {}
+        },
+        "Podcast transcripts dataset.": {
+          "Source is public transcripts of Behind the Tech with Kevin Scott.": {},
+          "The podcast contains conversations with thought leaders in science and technology.": {},
+          "The corpus was divided into 1,669 text chunks.": {},
+          "Each chunk contained 600 tokens with 100-token overlaps.": {},
+          "Total size is about 1 million tokens.": {}
+        },
+        "News articles dataset.": {
+          "Source is a benchmark dataset of articles published from September 2013 to December 2023.": {},
+          "It includes entertainment, business, sports, technology, health, and science categories.": {},
+          "The corpus was divided into 3,197 text chunks.": {},
+          "Each chunk contained 600 tokens with 100-token overlaps.": {},
+          "Total size is about 1.7 million tokens.": {}
+        }
+      },
+      "Compared conditions.": {
+        "The study compares six conditions.": {
+          "Four GraphRAG variants at different community levels.": {},
+          "One graph-free global summarization baseline.": {},
+          "One vector RAG baseline.": {}
+        },
+        "C0.": {
+          "Uses root-level community summaries.": {},
+          "It has the fewest summaries and therefore the smallest context footprint.": {}
+        },
+        "C1.": {
+          "Uses high-level community summaries.": {},
+          "These are sub-communities of C0 when present, otherwise projected downward.": {}
+        },
+        "C2.": {
+          "Uses intermediate-level community summaries.": {},
+          "These are sub-communities of C1 when present, otherwise projected downward.": {}
+        },
+        "C3.": {
+          "Uses low-level community summaries.": {},
+          "These are the most numerous summaries and represent the finest graph partition used in the experiment.": {}
+        },
+        "TS.": {
+          "Applies the same map-reduce summarization process directly to shuffled source texts rather than community summaries.": {}
+        },
+        "SS.": {
+          "A semantic-search vector RAG system.": {},
+          "Text chunks are retrieved and added to the context window until the token budget is filled.": {}
+        },
+        "All six conditions share the same context window size and broadly the same answer-generation prompts.": {
+          "They differ only in how the context is created.": {}
+        }
+      },
+      "Implementation configuration.": {
+        "Query-time summarization used a fixed context window size of 8k tokens.": {
+          "This applies to community summaries, community answers, and final global answers.": {}
+        },
+        "Graph indexing for the Podcast dataset with 600-token chunks took 281 minutes.": {
+          "The run used a virtual machine with 16 GB RAM and an Intel Xeon Platinum 8171M CPU at 2.60 GHz.": {},
+          "It used a public OpenAI endpoint for gpt-4-turbo with 2M TPM and 10k RPM.": {}
+        },
+        "Community detection was implemented with the graspologic library.": {},
+        "The graph index for C0-C3 used generic entity and relationship extraction prompts.": {
+          "Entity types and few-shot examples were tailored to the data domain.": {}
+        }
+      }
+    },
+    "Results.": {
+      "Graph sizes and summary hierarchy.": {
+        "The indexing process produced different graph sizes for the two datasets.": {
+          "Podcast transcripts produced a graph with 8,564 nodes and 20,691 edges.": {},
+          "News articles produced a graph with 15,754 nodes and 19,520 edges.": {}
+        },
+        "The number of community summaries differed across hierarchy levels.": {
+          "Podcast dataset.": {
+            "C0 had 34 summaries.": {},
+            "C1 had 367.": {},
+            "C2 had 969.": {},
+            "C3 had 1,310.": {},
+            "TS used 1,669 text chunks.": {}
+          },
+          "News dataset.": {
+            "C0 had 55 summaries.": {},
+            "C1 had 555.": {},
+            "C2 had 1,797.": {},
+            "C3 had 2,142.": {},
+            "TS used 3,197 text chunks.": {}
+          }
+        },
+        "Token budgets varied strongly by condition.": {
+          "Root summaries required a small fraction of the maximum token volume.": {},
+          "Source-text summarization required the largest context footprint.": {}
+        }
+      },
+      "Global approaches versus vector RAG.": {
+        "Across both datasets, global approaches clearly outperformed semantic search vector RAG on comprehensiveness.": {
+          "For podcast transcripts, comprehensiveness win rates against SS ranged from 72% to 83%.": {},
+          "For news articles, they ranged from 72% to 80%.": {},
+          "The paper reports these improvements as statistically significant.": {}
+        },
+        "Global approaches also outperformed vector RAG on diversity.": {
+          "For podcast transcripts, diversity win rates versus SS ranged from 75% to 82%.": {},
+          "For news articles, diversity win rates ranged from 62% to 71%.": {}
+        },
+        "The directness control behaved as expected.": {
+          "Vector RAG produced the most direct responses across comparisons.": {},
+          "This supports the idea that directness trades off against broader, more comprehensive synthesis.": {}
+        },
+        "The main empirical conclusion is that global summarization methods are better suited than vector RAG for corpus-wide sensemaking questions.": {}
+      },
+      "Empowerment findings.": {
+        "Empowerment results were mixed.": {
+          "Mixed outcomes appeared both when comparing global methods to SS and when comparing GraphRAG to TS.": {}
+        },
+        "The authors inspected LLM reasoning for this criterion.": {
+          "The ability to provide specific examples, quotes, and citations was judged important for helping users make informed judgments.": {}
+        },
+        "The paper suggests that prompt tuning for element extraction may help preserve more of these details within the GraphRAG index.": {
+          "This is presented as a possible avenue for improving empowerment performance.": {}
+        }
+      },
+      "Community summaries versus source-text summarization.": {
+        "Comparing GraphRAG to TS showed small but generally consistent gains in comprehensiveness and diversity.": {
+          "Root-level summaries were an exception, showing a more modest pattern.": {}
+        },
+        "For the Podcast dataset.": {
+          "Intermediate-level summaries achieved a comprehensiveness win rate of 57% over TS.": {},
+          "Intermediate-level summaries achieved a diversity win rate of 57% over TS.": {}
+        },
+        "For the News dataset.": {
+          "Low-level summaries achieved a comprehensiveness win rate of 64% over TS.": {},
+          "Low-level summaries achieved a diversity win rate of 60% over TS.": {}
+        },
+        "These results suggest that graph-based organization can improve over a graph-free global summarization baseline.": {
+          "The effect is present but smaller than the gap between global methods and vector RAG.": {}
+        }
+      },
+      "Efficiency and scalability trade-offs.": {
+        "Table 2 shows that GraphRAG can reduce query-time token consumption relative to map-reduce summarization over raw text.": {},
+        "At the low-level summary setting C3.": {
+          "GraphRAG required 26% to 33% fewer context tokens than TS.": {}
+        },
+        "At the root-level summary setting C0.": {
+          "GraphRAG required more than 97% fewer tokens than TS.": {},
+          "For the Podcast corpus, C0 used 26,657 tokens versus 1,014,611 for TS.": {},
+          "For the News corpus, C0 used 39,770 tokens versus 1,707,694 for TS.": {}
+        },
+        "The paper interprets root-level GraphRAG as especially attractive for iterative sensemaking.": {
+          "It provides a substantial reduction in token cost.": {},
+          "It still retains advantages over vector RAG in comprehensiveness and diversity.": {},
+          "This comes with only a modest performance drop relative to more expensive global methods.": {}
+        }
+      }
+    },
+    "Claim-Based Validation.": {
+      "Purpose of Experiment 2.": {
+        "Experiment 2 was designed to validate the LLM-judged findings for comprehensiveness and diversity from Experiment 1.": {},
+        "The paper uses factual claims as a more structured measurement basis.": {
+          "A factual claim is defined as a statement explicitly presenting some verifiable fact.": {}
+        },
+        "The example sentence about California and New York renewable energy incentives is decomposed into two separate claims.": {
+          "California implemented incentives for renewable energy adoption.": {},
+          "New York implemented incentives for renewable energy adoption.": {}
+        }
+      },
+      "Claim extraction and metrics.": {
+        "Claim extraction used Claimify, an LLM-based method.": {
+          "It identifies sentences containing factual claims.": {},
+          "It decomposes them into simple, self-contained claims.": {}
+        },
+        "The authors applied Claimify to answers from all conditions in Experiment 1.": {
+          "After deduplication, they extracted 47,075 unique claims.": {},
+          "The average was 31 claims per answer.": {}
+        },
+        "Two metrics were defined.": {
+          "Comprehensiveness.": {
+            "Measured as the average number of claims extracted from answers under each condition.": {}
+          },
+          "Diversity.": {
+            "Measured by clustering claims for each answer and taking the average number of clusters.": {}
+          }
+        },
+        "Claim clustering used agglomerative clustering from Scikit-learn.": {
+          "Complete linkage was used.": {},
+          "The distance metric was 1 minus ROUGE-L.": {},
+          "Because the threshold affects cluster counts, results were reported across multiple thresholds.": {}
+        }
+      },
+      "Claim-based comprehensiveness findings.": {
+        "All global search conditions and TS produced higher average claim counts than SS on both datasets.": {
+          "This indicates greater comprehensiveness than vector RAG.": {}
+        },
+        "The differences between all global methods and SS were statistically significant.": {
+          "The paper reports p < .05 in all cases.": {}
+        },
+        "Average claim counts were.": {
+          "News articles.": {
+            "C0 34.18.": {},
+            "C1 32.50.": {},
+            "C2 31.62.": {},
+            "C3 33.14.": {},
+            "TS 32.89.": {},
+            "SS 25.23.": {}
+          },
+          "Podcast transcripts.": {
+            "C0 32.21.": {},
+            "C1 32.20.": {},
+            "C2 32.46.": {},
+            "C3 32.28.": {},
+            "TS 31.39.": {},
+            "SS 26.50.": {}
+          }
+        },
+        "These findings align with the LLM-based comprehensiveness judgments from Experiment 1.": {}
+      },
+      "Claim-based diversity findings.": {
+        "For podcast transcripts, all global search conditions had significantly greater diversity than SS across all tested thresholds.": {
+          "This is consistent with Experiment 1.": {}
+        },
+        "For news articles, only C0 significantly outperformed SS across all thresholds.": {
+          "C1-C3 also had higher average cluster counts than SS.": {},
+          "But those differences were statistically significant only for some thresholds.": {}
+        },
+        "Average cluster counts show a consistent directional advantage for global methods.": {
+          "News articles at threshold 0.5.": {
+            "C0 23.42.": {},
+            "C1 21.85.": {},
+            "C2 21.90.": {},
+            "C3 22.13.": {},
+            "TS 21.80.": {},
+            "SS 17.92.": {}
+          },
+          "Podcast transcripts at threshold 0.5.": {
+            "C0 23.16.": {},
+            "C1 22.62.": {},
+            "C2 22.52.": {},
+            "C3 21.93.": {},
+            "TS 21.14.": {},
+            "SS 18.55.": {}
+          }
+        },
+        "The paper notes that differences were smaller for the News dataset than for the Podcast dataset.": {
+          "This matches the weaker statistical separation seen in claim-based diversity on news.": {}
+        }
+      },
+      "Alignment between LLM judgments and claim-based labels.": {
+        "The authors compared pairwise winners from Experiment 1 with winners implied by claim-based metrics.": {},
+        "Because Experiment 1 used five replicates per pairwise comparison.": {
+          "Results were aggregated by majority vote into a single label.": {},
+          "If no majority existed, the label was treated as a tie.": {}
+        },
+        "Exact ties were rare for claim-based metrics.": {
+          "The authors considered threshold-based ties but found the results sensitive to threshold choice.": {}
+        },
+        "They therefore focused on cases where the aggregated LLM label was not a tie.": {
+          "These represented 33% of pairwise comparisons for comprehensiveness.": {},
+          "They represented 39% for diversity.": {}
+        },
+        "In these non-tie cases.": {
+          "LLM labels matched claim-based labels in 78% of pairwise comparisons for comprehensiveness.": {},
+          "LLM labels matched claim-based labels in 69% to 70% for diversity across thresholds.": {}
+        },
+        "The paper interprets this as moderately strong alignment.": {}
+      }
+    },
+    "Prompts and Design Details.": {
+      "Element instance generation prompt.": {
+        "The extraction prompt instructs the model to identify all entities of specified types and all clearly related entity pairs in a text.": {},
+        "For each entity, the prompt requests.": {
+          "Entity name.": {},
+          "Entity type.": {},
+          "A comprehensive description of attributes and activities.": {}
+        },
+        "For each relationship, the prompt requests.": {
+          "Source entity.": {},
+          "Target entity.": {},
+          "Relationship description.": {},
+          "A numeric relationship strength score.": {}
+        },
+        "Output format is a single list of delimited tuples.": {
+          "Entities and relationships are intermixed in one output structure.": {}
+        },
+        "The prompt includes few-shot examples.": {
+          "One example describes the Fed, Jerome Powell, and the Federal Open Market Committee.": {},
+          "It shows how entities and relationships should be formatted and described.": {}
+        }
+      },
+      "Community summary generation prompt.": {
+        "The summary prompt frames the model as helping a human analyst perform information discovery over a network.": {},
+        "It asks for a comprehensive report on a community given entities, relationships, and optional claims.": {},
+        "The requested report structure includes.": {
+          "A short, specific title.": {},
+          "An executive summary.": {},
+          "An impact severity rating from 0 to 10.": {},
+          "A one-sentence explanation of the rating.": {},
+          "A detailed findings section with 5 to 10 insights.": {}
+        },
+        "Each insight should include.": {
+          "A short summary.": {},
+          "An explanatory section grounded in data references\nGrounding rules require references to supporting records.": {},
+          "No unsupported information should be included.": {},
+          "No more than five record IDs should appear in one reference, with “+more” used when needed.": {}
+        },
+        "The prompt returns JSON-formatted output.": {
+          "The example centers on Verdant Oasis Plaza, Harmony Assembly, and the Unity March.": {}
+        }
+      },
+      "Community answer and global answer prompts.": {
+        "The community-answer prompt asks the model to synthesize reports from multiple analysts into a response to a user question.": {
+          "Analyst reports are ranked by helpfulness.": {},
+          "The prompt asks the model to remove irrelevant information and merge the remaining content into a comprehensive answer.": {},
+          "It allows incorporation of relevant general knowledge.": {},
+          "It requires preservation of existing data references.": {}
+        },
+        "The global-answer prompt operates over provided data tables.": {
+          "It asks for a response suitable to the target length and format.": {},
+          "It requires the model to begin with a helpfulness score from 0 to 100 in a specific tag format.": {},
+          "It repeats grounding constraints and forbids unsupported content.": {}
+        },
+        "For SS and TS conditions.": {
+          "The same prompt structure is used with “Sources” replacing “Reports” in references.": {}
+        }
+      },
+      "Evaluation prompt and criteria wording.": {
+        "The relative assessment prompt provides.": {
+          "The question.": {},
+          "Answer 1.": {},
+          "Answer 2.": {},
+          "A criterion description.": {}
+        },
+        "The evaluator must output a JSON object with.": {
+          "Winner.": {},
+          "Reasoning.": {}
+        },
+        "The formal descriptions of criteria emphasize.": {
+          "Comprehensiveness as thorough, complete coverage without redundancy or irrelevance.": {},
+          "Diversity as multi-faceted, multi-perspective coverage with different viewpoints and supporting evidence.": {},
+          "Directness as a clear and concise answer focused on the question.": {},
+          "Empowerment as helping the reader understand the topic and make informed judgments without being misled.": {}
+        }
+      }
+    },
+    "Additional Analyses and Appendices.": {
+      "Self-reflection in entity extraction.": {
+        "The appendix examines self-reflection as a prompt engineering strategy for knowledge graph extraction.": {
+          "The LLM first extracts entities.": {},
+          "It is then prompted to assess whether it missed any.": {},
+          "If entities were missed, it is prompted to glean additional missing entities.": {}
+        },
+        "The model is forced to make a yes-or-no decision about whether extraction was complete.": {
+          "This uses logit bias to constrain the response.": {}
+        },
+        "The process can iterate for multiple rounds up to a preset maximum.": {},
+        "The appendix reports that larger chunks reduce LLM-call cost but tend to reduce extracted entity counts.": {
+          "In HotPotQA, GPT-4 extracted almost twice as many entity references with 600-token chunks as with 2,400-token chunks.": {}
+        },
+        "Self-reflection is presented as a way to support larger chunk sizes without the same quality drop.": {
+          "Figure 3 shows entity-reference counts rising with additional self-reflection iterations across chunk sizes.": {}
+        }
+      },
+      "Community detection example.": {
+        "An appendix visualizes graph communities detected with Leiden on the MultiHop-RAG dataset.": {},
+        "The figures show.": {
+          "Root communities at level 0.": {},
+          "Sub-communities at level 1.": {}
+        },
+        "Visual properties are described.": {
+          "Circles represent entity nodes.": {},
+          "Node size is proportional to degree.": {},
+          "Layout uses OpenORD and Force Atlas 2.": {},
+          "Colors represent entity communities.": {}
+        },
+        "The figure is used to illustrate.": {
+          "The root partition at maximum modularity.": {},
+          "The internal structure revealed by one deeper level of hierarchical clustering.": {}
+        }
+      },
+      "Context window selection.": {
+        "The authors investigated the effect of query-time context window size on baseline performance.": {},
+        "They tested four sizes.": {
+          "8k.": {},
+          "16k.": {},
+          "32k.": {},
+          "64k.": {}
+        },
+        "The goal was to identify an optimal context size for the SS baseline and then use that size uniformly across query-time LLM use.": {},
+        "Results were described as surprising.": {
+          "The smallest tested context window, 8k, was best across all comparisons on comprehensiveness.": {},
+          "It had an average win rate of 58.1%.": {},
+          "It performed comparably with larger contexts on diversity and empowerment.": {}
+        },
+        "Because the authors prioritized comprehensive and diverse answers.": {
+          "They selected 8k as the fixed context window size for the final evaluation.": {}
+        },
+        "The appendix connects this to concerns about information being lost in the middle of long contexts.": {}
+      },
+      "Example answer comparison.": {
+        "The appendix provides an illustrative comparison for the News dataset.": {
+          "The question asks which public figures are repeatedly mentioned across entertainment articles.": {}
+        },
+        "The GraphRAG answer is characterized by broad coverage.": {
+          "It spans actors, directors, musicians, executives, athletes, coaches, influencers, and entrepreneurs.": {},
+          "It emphasizes broad relevance across entertainment sectors.": {}
+        },
+        "The naive RAG answer is narrower.": {
+          "It focuses on a smaller set of named individuals including Taylor Swift, Travis Kelce, Britney Spears, and Justin Timberlake.": {}
+        },
+        "The LLM judge preferred GraphRAG on.": {
+          "Comprehensiveness.": {},
+          "Diversity.": {},
+          "Empowerment.": {}
+        },
+        "The LLM judge preferred naive RAG on.": {
+          "Directness.": {}
+        },
+        "This example mirrors the broader evaluation pattern reported in the main results.": {}
+      },
+      "Statistical testing.": {
+        "The paper reports pairwise comparisons across six conditions, four metrics, 125 questions, and two datasets.": {},
+        "Scoring per question and metric was.": {
+          "100 for the winner.": {},
+          "0 for the loser.": {},
+          "50 each for a tie.": {}
+        },
+        "Scores were averaged across five evaluation runs.": {},
+        "Normality testing with Shapiro-Wilk indicated the data were not normally distributed.": {
+          "The authors therefore used Wilcoxon signed-rank tests.": {},
+          "Holm-Bonferroni correction was applied for multiple comparisons.": {}
+        },
+        "The full statistical table supports the paper’s main claims.": {
+          "Strong significance for comprehensiveness and diversity advantages of global methods over SS.": {},
+          "More mixed patterns for empowerment and directness.": {},
+          "Smaller and more selective differences among the global methods themselves.": {}
+        }
+      }
+    },
+    "Discussion and Conclusion.": {
+      "Limitations of the evaluation.": {
+        "The current evaluation is limited to two corpora.": {
+          "Both are around the one-million-token scale.": {}
+        },
+        "The authors note the need to study generalization across.": {
+          "More domains.": {},
+          "Different use cases.": {}
+        },
+        "They also suggest that hallucination or fabrication analysis would strengthen the work.": {
+          "SelfCheckGPT is mentioned as one possible approach.": {}
+        }
+      },
+      "Future directions.": {
+        "The graph index and hierarchical community structure create multiple avenues for refinement.": {},
+        "One direction is more local RAG over the graph.": {
+          "This would use embedding-based matching between user queries and graph annotations.": {}
+        },
+        "Another direction is hybrid RAG.": {
+          "Embedding-based matching could be combined with just-in-time community report generation.": {},
+          "This generated report could then feed the map-reduce summarization mechanism.": {}
+        },
+        "The authors describe a possible “roll-up” approach.": {
+          "It could operate across multiple levels of the community hierarchy.": {}
+        },
+        "They also mention a complementary “drill down” mechanism.": {
+          "It would follow information scent from high-level community summaries into more detailed lower-level content.": {}
+        }
+      },
+      "Broader impacts.": {
+        "As with any question-answering system over large collections, there are risks if answers do not accurately represent the source data.": {
+          "This can affect downstream sensemaking and decision-making.": {}
+        },
+        "The paper recommends clear disclosure of AI use and of possible output errors.": {},
+        "It argues that GraphRAG may mitigate some risks relative to vector RAG for global questions.": {
+          "Vector RAG may answer such questions with samples of retrieved facts that are incorrectly presented as global summaries.": {},
+          "GraphRAG is presented as more appropriate for broad, corpus-level synthesis.": {}
+        }
+      },
+      "Final conclusions.": {
+        "The paper concludes that GraphRAG combines knowledge graph generation with query-focused summarization to support human sensemaking over entire text corpora.": {},
+        "Initial evaluations show substantial improvements over vector RAG in.": {
+          "Comprehensiveness.": {},
+          "Diversity.": {}
+        },
+        "GraphRAG also compares favorably with graph-free global map-reduce source-text summarization.": {
+          "Especially when considering efficiency and token cost.": {}
+        },
+        "For applications involving many global queries over the same dataset.": {
+          "Root-level community summaries provide a particularly efficient index.": {},
+          "They remain superior to vector RAG.": {},
+          "They achieve competitive performance with other global methods at a fraction of the token cost.": {}
+        }
+      }
+    }
+  }
+}

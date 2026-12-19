@@ -1,0 +1,30 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization": {
+    "Hierarchical merging effectively processes documents exceeding model context limits but recursively amplifies hallucinations, compromising summary faithfulness.": {
+      "Standard hierarchical merging divides long texts into chunks, generates initial summaries, and recursively merges them until a single output remains.": {},
+      "This recursive process lacks direct access to source facts during later stages, increasing the risk of factual inaccuracies even with advanced large language models.": {}
+    },
+    "Integrating relevant source context into the merging pipeline mitigates hallucinations by providing factual grounding at each recursive step.": {
+      "Three distinct strategies identify relevant source passages to accompany intermediate summaries.": {
+        "Extractive summarization isolates salient sentences that naturally align with abstractive summary content.": {},
+        "Information retrieval uses intermediate summaries as queries to fetch top-ranked source passages.": {},
+        "Citation-guided generation instructs the model to reference source passages, which are then ranked by frequency and coverage.": {}
+      },
+      "Selected contexts are integrated into subsequent merging stages through two primary mechanisms.": {
+        "The replacement approach substitutes intermediate summaries entirely with their corresponding source contexts.": {},
+        "The support approach retains intermediate summaries while providing source contexts as supplementary evidence for fact-checking.": {}
+      }
+    },
+    "Comprehensive testing across legal and narrative domains demonstrates that contextual augmentation consistently enhances both faithfulness and overall summary quality.": {
+      "The framework is evaluated using Llama-3.1 models on Multi-LexSum and SuperSummary datasets, employing input-based and reference-based automatic metrics alongside manual fact verification.": {},
+      "The Extract-Support configuration achieves the highest overall performance by balancing comprehensive coverage with factual accuracy.": {},
+      "Replacement strategies significantly boost input-based faithfulness metrics but degrade reference-based quality by overemphasizing peripheral details and losing broader narrative scope.": {},
+      "Manual analysis confirms that supporting evidence guides the model toward more accurate event selection, whereas pure context replacement introduces coherence issues and factual drift.": {}
+    },
+    "Current constraints highlight opportunities for optimizing runtime efficiency, expanding evaluation domains, and developing dynamic context selection mechanisms.": {
+      "Incorporating supporting evidence increases input length during merging, necessitating more efficient context filtering strategies.": {},
+      "High annotation costs and dataset scarcity limit large-scale human evaluation and cross-domain generalization testing.": {},
+      "Future work will focus on adaptive context augmentation that triggers based on intermediate summary quality and explores optimal context-length trade-offs.": {}
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "Multi-document summarization aims to compress a cluster of related documents into a concise, informative summary, and query-oriented variants additionally require the summary to answer a user query.": {
+      "MDS is widely used for news, scientific papers, emails, product reviews, medical documents, lecture feedback, software project activity, and Wikipedia generation.": {
+        "Multi-document summarization is framed as an information-aggregation task that turns a cluster of topic-related documents into a concise, informative summary.": {},
+        "Because multi-document inputs are redundant and overlapping, MDS models must better analyze source documents and merge consistent information.": {},
+        "The survey positions deep learning based MDS as a recent research line and claims to be the first systematic overview of those models.": {}
+      },
+      "Because multi-document inputs contain redundant and overlapping content, MDS models need stronger abilities to analyze the source documents and merge consistent information.": {
+        "The survey frames multi-document summarization as an information-aggregation task that produces a concise summary from a cluster of topic-related documents.": {},
+        "Surveying recent work, the paper claims to be the first systematic overview of deep learning based multi-document summarization models.": {}
+      },
+      "Cross-entropy is the most commonly used MDS objective, and the survey notes that it links predicted summaries to gold summaries through strong supervision.": {
+        "As a concluding contribution, the article presents the first comprehensive review of notable deep learning based multi-document summarization work to date.": {},
+        "In the survey, the authors organize deep learning based MDS papers with a taxonomy that clusters publications and maps them to state-of-the-art network design strategies.": {}
+      },
+      "Existing evaluation metrics from other NLP tasks may be adapted to MDS, including efficiency, effectiveness, and coverage from information retrieval.": {},
+      "Compared with single-document summarization, large-scale MDS datasets are relatively scarce, even though they cover more general scenarios and downstream tasks.": {
+        "Compared with single-document summarization, large-scale MDS datasets are scarce despite supporting broader scenarios and downstream tasks.": {}
+      }
+    },
+    "Looking ahead, the authors identify open problems such as multimodal multi-document summarization, which remains largely under-explored.": {
+      "Compared with text-only MDS, multimodal multi-document summarization needs methods that can integrate information across different input modalities.": {
+        "Because multimodal inputs add another source of variation, future multimodal multi-document summarization will likely depend on broader data collection and more diverse benchmarks.": {}
+      },
+      "The authors describe multimodal multi-document summarization as a promising future extension, but the survey notes that the area has received very little research attention so far.": {
+        "The survey frames multimodal multi-document summarization as an open research direction that still lacks substantial empirical study.": {}
+      },
+      "Because large-scale MDS datasets are still scarce, future work on multimodal settings will likely depend on broader data collection and more diverse benchmarks.": {},
+      "In the conclusion, the survey also points to open problems beyond multimodal inputs, including the need for better objective functions, evaluation metrics, and datasets.": {
+        "Broader benchmark coverage remains a key need for multimodal multi-document summarization, since the survey says future progress will depend on larger and more diverse datasets.": {},
+        "For evaluation, the authors argue that multi-document summarization still needs better metrics, especially measures that transfer from other NLP tasks more reliably.": {},
+        "Training objectives also remain open, with the survey calling for objective functions that better match the goals of multi-document summarization.": {}
+      }
+    },
+    "Among the surveyed neural approaches, convolutional models such as MV-CNN and TCSum address variability and limited supervision by combining multi-view learning or auxiliary classification signals.": {
+      "Because query-oriented MDS must answer a user query, the survey treats it as a distinct variant of multi-document summarization.": {
+        "Surveying recent work, the paper presents itself as the first systematic overview of deep learning based MDS models.": {},
+        "Query-oriented multi-document summarization requires the generated summary to answer a specific user query.": {}
+      },
+      "The survey notes that deep learning based MDS methods are organized not only by representation level but also by how they generate summaries or select sentences.": {},
+      "In training, cross-entropy remains the dominant objective because gold summaries provide strong supervision for predicted candidate summaries.": {
+        "Cross-entropy is favored in multi-document summarization because gold summaries supply direct supervision for candidate-summary prediction.": {}
+      },
+      "For assessment, the survey points out that metrics from information retrieval, such as efficiency, effectiveness, and coverage, may be adapted to MDS.": {},
+      "Compared with other NLP tasks, MDS still lacks abundant large-scale datasets, which limits evaluation across broader scenarios.": {}
+    },
+    "To organize the literature, the survey proposes a taxonomy of neural design strategies and groups existing models by the way they generate or fuse semantic-rich and syntactic-rich representations.": {},
+    "Because prior surveys focused mainly on traditional methods, the authors present the first comprehensive review of deep learning based multi-document summarization and position the work as a panorama for newcomers.": {
+      "For newcomers, the paper is meant to serve as a panorama that helps researchers, practitioners, and educators enter deep learning based MDS quickly.": {},
+      "Looking ahead, the authors identify multimodal multi-document summarization as a promising but still under-explored direction.": {
+        "However, multimodal multi-document summarization has seen little research so far, leaving a promising area that still needs more studies.": {},
+        "In the conclusion, the survey also summarizes existing objective functions, evaluation metrics, and datasets for multi-document summarization.": {},
+        "The authors further discuss open problems and promising future extensions in multi-document summarization research.": {}
+      },
+      "The survey also catalogs the objective functions, evaluation metrics, and datasets used in multi-document summarization research.": {}
+    },
+    "Graph-based modeling also appears as an important strategy, with sentence relation graphs capturing hierarchical relations among multiple documents.": {
+      "At the sentence level, graph-based models use sentence relation graphs to encode hierarchical relations across multiple documents.": {},
+      "Because multi-document inputs are redundant and overlapping, graph structure helps the model merge consistent information from related sources.": {},
+      "The survey also notes that graph-based modeling is one of the neural design strategies used to organize deep learning based MDS methods.": {},
+      "Looking ahead, multimodal multi-document summarization remains a promising but still under-explored extension of graph-based MDS.": {},
+      "In the conclusion, the authors highlight open problems and future extensions as part of the broader MDS research agenda.": {}
+    },
+    "At the representation level, deep learning based MDS methods operate with word-, sentence-, or document-level embeddings to select sentences or generate summaries.": {
+      "Looking ahead, multimodal multi-document summarization remains a promising but still under-explored direction, with little research work reported so far.": {
+        "Multimodal multi-document summarization has seen little research so far, leaving the area promising but still largely under-explored.": {},
+        "The authors additionally discuss open problems and promising future extensions as part of the survey’s closing overview.": {}
+      },
+      "In the conclusion, the authors also summarize the objective functions, evaluation metrics, and datasets used in multi-document summarization research.": {},
+      "The survey further highlights open problems and promising future extensions as part of its broader research overview.": {}
+    },
+    "For training and assessment, the survey reviews objective functions, evaluation metrics, and datasets, while noting that cross-entropy is common, alternative metrics from other NLP tasks may transfer, and large-scale MDS datasets remain scarce.": {
+      "For evaluation, the survey points to metrics from information retrieval—such as efficiency, effectiveness, and coverage—as promising candidates for adaptation to MDS.": {},
+      "The survey also notes that objective functions, evaluation metrics, and datasets are all cataloged together as part of the research overview.": {
+        "Cross-entropy remains the dominant training objective in multi-document summarization because gold summaries provide strong supervision for candidate-summary prediction.": {},
+        "For assessment, the survey suggests that metrics borrowed from information retrieval, including efficiency, effectiveness, and coverage, may be adapted to multi-document summarization.": {}
+      }
+    }
+  }
+}

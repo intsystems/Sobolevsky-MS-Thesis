@@ -1,0 +1,54 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization.": {
+    "1. Problem statement.": {
+      "The task: providing a coherent and faithful abstractive summary of a long document.": {},
+      "The problem: current approaches using LLMs can't produce high-quality summaries.": {
+        "Zero-shot summarization struggles due to context window limitations.": {},
+        "Hierarchical summarization - chunking text, summarizing chunks and merging them into a final summary - cannot produce faithful summaries.": {}
+      },
+      "The task seeks to mitigate hallucinations and enhance summary faithfulness.": {},
+      "The method: enriching hierarchical merging with relevant context from the source document, partially replacing chunk summaries or adding evidence from the source text.": {}
+    },
+    "2. Approach.": {
+      "We use three methods for hierarchical merging.": {
+        "- Extract the most relevant passages by summarizing parts of the text using a specialized model.": {
+          "We use the MemSum extractive summarization model.": {}
+        },
+        "- Retrieve - use the summary of the part as the query for retrieval to extract the most relevant passages.": {
+          "Use BM25 retriever.": {}
+        },
+        "- Cite - make the summary with citations using an LLM (by adding labels of reference sentences from the source text to sentences in the summary).": {}
+      },
+      "On every level of the summarizing process, we use the Incorporate Context module (IC).": {
+        "On the first level, we Extract, Retrieve or Cite every chunk of the text (8K tokens lenght).": {},
+        "On subsequent levels, we have two options.": {
+          "a) Replace - repeat the first level procedure using concatenated passages (the most salient ones) from the text.": {},
+          "b) Support - Extract, Retrive or Cite using concatenated passages and concatenated summaries as input.": {}
+        }
+      }
+    },
+    "3. Experiments.": {
+      "1) Datasets.": {
+        "- Multi-LexSum (federal court docs).": {},
+        "- SuperSummary (novels).": {}
+      },
+      "2) Instruments.": {
+        "- LLama 3.1-8B and -70B with GPTQ-INT4 quantization.": {},
+        "- MemSum trained on Multi-LexSum and on the BOOKSUM datasets.": {}
+      },
+      "3) Metrics.": {
+        "- Faithfulness: SummaC, AlignScore, PRisma.": {},
+        "- Quality against reference summaries: ROUGE (-1, -2, -L), BERTScore.": {}
+      }
+    },
+    "4. Results.": {
+      "Overall, the new approach is better than the baselines (zero-shot and hierarchical summarization).": {},
+      "Extract-Support is the best model judging by the metrics, which is also confirmed by manual analysis.": {},
+      "Certain results differ between models and metrics.": {
+        "Retrieve-Replace and Cite-Replace have the highest faithfulness scores.": {},
+        "Extract-Support and Retrieve-Support consistently outperform baselines in terms of ROUGE and BERTScore.": {},
+        "Extending the maximum merging context length from 8K to 16K and 32K tokens improves results for the Replace method.": {}
+      }
+    }
+  }
+}

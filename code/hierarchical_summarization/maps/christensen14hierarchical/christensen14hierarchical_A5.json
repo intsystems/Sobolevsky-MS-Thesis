@@ -1,0 +1,91 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "Existing multi-document summarization systems were built for short 10–15 document inputs and break down on much larger collections, either failing to run or yielding disorganized output.": {
+      "MDS systems were originally built to generate short summaries from only 10–15 documents, which makes them unsuitable for much larger collections.": {},
+      "On data sets about ten times larger, existing MDS methods either fail to run or produce summaries that are hard to follow.": {
+        "Existing multi-document summarization methods were originally intended for short 10–15 document collections.": {}
+      },
+      "Looking beyond the current implementation, the authors plan to extend the system to even larger document collections and to combine clustering with summarization.": {}
+    },
+    "To address that scaling problem, the paper introduces hierarchical summarization and presents SUMMA as the first implemented system for large document collections.": {
+      "The motivation for hierarchical summarization is the Web-scale explosion of documents, which makes automated organization and summarization necessary for complex topics.": {
+        "SUMMA is described as the first implemented system for this paradigm, turning the idea into a working hierarchical news summarizer.": {
+          "Mimicking expert explanation, the hierarchy is meant to give a broad overview first and then progressively more specific detail.": {
+            "Because the hierarchy is meant to mirror expert explanation, the summary structure starts broad and then becomes progressively more specific.": {},
+            "By letting readers navigate a hierarchy of relatively short summaries, SUMMA supports both top-level orientation and deeper topic exploration.": {}
+          },
+          "SUMMA is presented as an implemented news summarization system, and the authors evaluate its effectiveness against a timeline system and a flat MDS baseline.": {
+            "Mimicking expert explanation, hierarchical summarization is intended to give readers a broad overview first and then progressively more specific detail.": {},
+            "In the reported user study, SUMMA is evaluated against a timeline system and a flat MDS baseline to demonstrate its effectiveness.": {}
+          },
+          "The paper frames hierarchical summarization as a new large-scale summarization task rather than a small tweak to flat multi-document summarization.": {},
+          "By allowing users to navigate a hierarchy of relatively short summaries, the system supports both top-level orientation and deeper topic exploration.": {
+            "Framed as a new task, hierarchical summarization extends large-scale summarization beyond flat multi-document summaries.": {},
+            "At the conclusion of the paper, the hierarchy is described as a practical way to navigate relatively short summaries while moving from orientation to finer topic detail.": {}
+          }
+        },
+        "Hierarchical summarization is framed as a new large-scale multi-document summarization task rather than a minor variant of flat MDS.": {},
+        "Operating on large document collections, the hierarchical summarization paradigm aims to produce summaries that organize information coherently.": {},
+        "By letting readers navigate a hierarchy of relatively short summaries, SUMMA supports broad overviews at the top level and finer detail below.": {}
+      },
+      "As a new multi-document summarization paradigm, hierarchical summarization is designed to operate on large document collections while producing summaries that organize information coherently.": {
+        "The paper motivates hierarchical summarization as a response to Web-scale document growth, which makes automated organization and summarization necessary for complex topics.": {}
+      },
+      "Mimicking how a person learns from an expert, the hierarchy presents an overview first and then progressively more specific information about different aspects.": {},
+      "In user studies, hierarchical summaries were preferred over flat summaries by 92% of participants, and users reported learning just as much.": {
+        "Participants learned just as much from hierarchical summaries as from flat summaries, despite strongly preferring the hierarchical format.": {},
+        "The user study compared SUMMA against both a timeline system and a flat multi-document summarization baseline.": {},
+        "In the reported evaluation, SUMMA was tested in an implemented news summarization setting rather than only as a conceptual design.": {}
+      },
+      "Future versions of SUMMA may choose different organizing principles at different levels, such as entity, location, event, or date.": {
+        "At different parts of the hierarchy, SUMMA may organize content by entity, location, event, or date.": {},
+        "For example, SUMMA can group one level by location or a prominent entity and then switch to date at the next level.": {},
+        "In the current implementation, SUMMA uses temporal clustering as the organizing principle.": {},
+        "Future work will let SUMMA choose the best organizing principle for each hierarchy level based on the data.": {}
+      }
+    },
+    "Built around a hierarchy of short summaries, SUMMA gives readers a broad overview at the top level and lets them drill down for topic-specific detail.": {
+      "In an Amazon Mechanical Turk evaluation, users preferred SUMMA ten times as often as flat multi-document summarization and three times as often as timelines.": {}
+    },
+    "Because hierarchical summaries must remain usable, the system optimizes both salience and coherence, including intra-cluster coherence and parent-to-child coherence.": {
+      "Salience in SUMMA is defined as the value of a sentence to the topic from which the documents are drawn.": {
+        "SUMMA also optimizes for coherence in addition to coverage of salient information.": {
+          "The parent sentence must have positive evidence of coherence with the sentences in its child summary.": {}
+        }
+      },
+      "Having estimated salience, redundancy, and both forms of coherence, SUMMA combines them into a single objective function for candidate hierarchical summaries.": {
+        "Within each cluster, the hierarchical summary is meant to preserve the most salient content rather than an arbitrary sentence sample.": {},
+        "After estimating salience, redundancy, and both coherence terms, SUMMA folds them into a single objective function for scoring candidate hierarchical summaries.": {
+          "SUMMA also enforces coherence inside each child summary, ensuring the sentences in a cluster read as a unified unit.": {},
+          "The objective balances coverage of salient information against coherence, rather than optimizing only for topical coverage.": {},
+          "Positive parent-to-child coherence is required so a parent sentence has supporting evidence from the sentences in its child summary.": {}
+        },
+        "SUMMA treats salience as the value of a sentence to the topic drawn from the document set.": {},
+        "Coherence inside each summary $X_i$ is also required so the child summary reads as a unified unit.": {},
+        "Parent-to-child coherence matters because a parent sentence needs positive evidence of coherence with the sentences in its child summary.": {}
+      },
+      "Within each cluster, the hierarchical summary should convey the most salient information rather than an arbitrary subset of sentences.": {},
+      "The paper also requires coherence inside each summary $X_i$, so the sentences in a child summary read as a unified unit.": {},
+      "Users navigating the hierarchy need parent-to-child coherence, since a parent sentence that bears no relation to its child summary can be confusing.": {}
+    },
+    "In Amazon Mechanical Turk evaluations, users preferred SUMMA over flat summaries and timelines, and the hierarchical format helped them learn just as much or more.": {
+      "Manual scoring of informativeness was done by one of the authors, who checked whether the identified events appeared in the hierarchical summaries, timelines, and flat MDS summaries.": {
+        "In the reported evaluation, SUMMA was tested against both a timeline system and a flat multi-document summarization baseline.": {},
+        "The user study was designed to show that hierarchical summarization helps readers learn about a complex topic better than flat summaries or timelines.": {},
+        "To make the informativeness test feasible, Amazon Mechanical Turk workers read a Wikipedia article on the topic and then named the three most important events plus five secondary events.": {}
+      },
+      "Users overwhelmingly preferred hierarchical summaries to flat summaries, with 92% choosing the hierarchical format and reporting that they learned just as much.": {},
+      "Because reading hundreds of articles is impractical, the evaluation asked Amazon Mechanical Turk workers to read a Wikipedia article on the topic and then identify the most important events.": {
+        "To make the informativeness test feasible, the evaluators had workers read a Wikipedia article on the topic and then name the three most important events plus five secondary events.": {},
+        "Afterward, one author manually checked whether those events appeared in the hierarchical summaries, the timelines, and the flat MDS summaries.": {}
+      }
+    },
+    "Organizing the summary by time, location, entities, or events, the framework supports multiple hierarchical principles and can vary the organizing scheme across levels.": {},
+    "Using hierarchical clustering with a gap-statistic choice of cluster count and a depth limit of three in the reported implementation, SUMMA constructs the summary tree from related news articles.": {
+      "Within each cluster, SUMMA aims to keep the most salient sentences rather than an arbitrary subset.": {},
+      "The hierarchical summary also has to read coherently inside each cluster, so the sentences in a child summary form a unified unit.": {},
+      "Because users move from a parent sentence to its child summary, SUMMA requires positive parent-to-child coherence to avoid confusion.": {}
+    },
+    "Looking ahead, the authors plan to scale to even larger collections and to explore joint clustering and summarization.": {}
+  }
+}

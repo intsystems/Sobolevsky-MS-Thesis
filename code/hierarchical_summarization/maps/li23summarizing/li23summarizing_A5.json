@@ -1,0 +1,127 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "PEERSUM is introduced as a new dataset for generating meta-reviews of scientific papers from reviews, author responses, and abstracts.": {
+      "As a motivation for the dataset, the authors describe meta-reviews as abstractive summaries of reviews, multi-turn discussions, and the paper abstract.": {
+        "Meta-reviews are described as summaries that synthesize reviews, multi-turn discussions, and the paper abstract.": {},
+        "The authors also note that the proposed approach is only a small incremental change over prior GNN pre-training work.": {},
+        "By analyzing difficult cases with conflicting reviews, the authors show that faithfulness drops but remains substantial at 72%.": {}
+      },
+      "In the introduction, PEERSUM is presented as a dataset created specifically to enable automatic meta-review generation.": {},
+      "PEERSUM frames meta-review generation as an abstractive multi-document summarization task that must synthesize reviews, author discussions, and the paper abstract.": {},
+      "Although conflicting reviews make the task harder, the analysis reports that meta-reviews remain largely faithful and still summarize the source material well.": {}
+    },
+    "Because the source documents form a hierarchical conversational structure with cross-references and occasional conflicts, the dataset is designed to capture richer inter-document relationships than prior MDS benchmarks.": {
+      "Existing MDS benchmarks are missing explicit inter-document links, so PEERSUM fills that gap with source documents organized as a tree-like conversation.": {
+        "The dataset and code are released publicly at the PeerSum GitHub repository.": {
+          "The authors describe PEERSUM as a novel multi-document summarization dataset for metareview generation.": {},
+          "In Table 2, the paper compares PEERSUM with other multi-document summarization benchmarks using sample size and document-length statistics.": {}
+        },
+        "The authors describe PEERSUM as a novel dataset for meta-review generation of scientific papers.": {
+          "In the conclusion, the authors restate PEERSUM as an MDS dataset built for metareview generation.": {}
+        },
+        "PEERSUM is intended as a probe for how models reason over, aggregate, and summarize potentially conflicting opinions.": {},
+        "For comparison with other MDS benchmarks, the paper reports statistics on sample size and document length in Table 2.": {}
+      },
+      "Alongside the conversational structure, PEERSUM explicitly marks conflict relations because reviewers can disagree when evaluating the same paper.": {
+        "For benchmarking, the paper reports PEERSUM statistics such as sample size and document length alongside other multi-document summarization datasets.": {
+          "The abstract presents PEERSUM as a novel dataset for generating meta-reviews of scientific papers.": {},
+          "In the conclusion, the authors restate PEERSUM as a multi-document summarization dataset built for metareview generation.": {}
+        },
+        "Public release of the PEERSUM dataset and code is provided through the PeerSum GitHub repository.": {
+          "The paper positions PEERSUM as a novel multi-document summarization benchmark for metareview generation.": {},
+          "Public access to PEERSUM is provided through the PeerSum GitHub repository, which also hosts the code.": {},
+          "For benchmarking, the authors compare PEERSUM with other MDS datasets using sample size and document-length statistics.": {}
+        },
+        "The authors frame PEERSUM as a probe for studying how models reason over, aggregate, and summarize conflicting opinions.": {}
+      },
+      "The dataset is also paired with metadata such as review ratings, confidence scores, and paper acceptance outcomes, which can be used to assess generated meta-reviews.": {
+        "By replacing full Transformer attention with sparse attention over conversational relations such as parent-child links, RAMMER reduces attention to the structure of the review discussion.": {},
+        "To exploit those annotations, RAMMER is trained with a multi-task objective that predicts source-document types, review ratings/confidences, and the paper acceptance outcome.": {},
+        "PEERSUM includes paper acceptance labels, review ratings, and reviewer confidence scores for each sample, giving the dataset extra supervision beyond the source texts themselves.": {
+          "The PEERSUM annotations include acceptance labels, review ratings, and reviewer confidence scores for each sample, adding supervision beyond the source texts.": {},
+          "Because those metadata fields are available per example, PEERSUM can support evaluation or analysis of generated meta-reviews in addition to training.": {},
+          "In the dataset construction, each official review is paired with a 1–10 rating and a 1–5 confidence score, while the paper outcome is recorded as accept or reject.": {}
+        },
+        "Using the contextual embeddings of delimiter tokens, the RAMMER encoder adds a classification layer to infer the types of source documents.": {
+          "Built on the delimiter-token representations, the RAMMER encoder uses a classification head to infer source-document types as an auxiliary task.": {},
+          "By predicting document types from contextual embeddings, RAMMER injects supervision that helps the encoder distinguish reviews, responses, and abstracts.": {},
+          "The auxiliary classifier operates on the contextual embeddings of delimiter tokens rather than on raw token sequences.": {}
+        }
+      },
+      "By combining faithfulness, abstraction, structure, and conflict, PEERSUM is intended as a probe for how models reason over potentially conflicting opinions.": {
+        "The dataset also carries rich metadata, including review ratings, confidence scores, and paper acceptance outcomes, which can support both training and evaluation.": {},
+        "Because the source documents may disagree, the meta-review task must handle conflicting reviewer judgments rather than simply merge consistent evidence.": {},
+        "Framing PEERSUM as a probe, the authors use it to study how models reason, aggregate, and summarize conflicting opinions.": {}
+      }
+    },
+    "To model these relationships, RAMMER combines relationship-aware sparse attention with a multi-task objective that predicts document types and metadata features.": {
+      "A multi-task training objective lets RAMMER predict source-document types together with metadata such as review ratings and paper acceptance outcomes.": {
+        "RAMMER also predicts reviewer confidence and paper acceptance outcomes as auxiliary metadata signals during training.": {},
+        "Despite the auxiliary supervision, RAMMER still struggles to recognize and resolve conflicts among source documents.": {}
+      },
+      "Because the source documents can disagree, the authors report that RAMMER still struggles to recognize and resolve conflicts in PEERSUM.": {
+        "To model the review discussion structure, RAMMER represents seven explicit relationship types as sparse matrices over the source documents.": {},
+        "Using sparse attention, RAMMER replaces full Transformer attention with links such as parent-child relations in the conversational tree.": {}
+      },
+      "Using sparse attention, the RAMMER model encodes tree-like relations among reviews, responses, and the paper abstract as seven explicit relationship matrices.": {},
+      "RAMMER is motivated by the need to capture hierarchical conversational links among source documents without relying on graph neural networks and their extra parameters.": {
+        "The main idea is to use sparse attention by considering hierarchical conversational relationships among source documents.": {}
+      },
+      "On other pre-trained language models, the RSAttn and metadata-based multi-task idea also appears to transfer well.": {}
+    },
+    "On the experimental side, RAMMER is compared against baseline models using automatic metrics, human evaluation, and a new acceptance-outcome-based score.": {
+      "Built around relationship-aware attention manipulation, the model injects a lightweight inductive bias into pre-trained language models so they can capture hierarchical conversational structure.": {
+        "Avoiding graph neural networks, RAMMER keeps the relationship-aware bias lightweight and sidesteps the extra parameters and graph-construction burden of graph-based models.": {},
+        "Because PEERSUM contains conflicting reviewer judgments, RAMMER still has difficulty recognizing and resolving disagreement among source documents.": {},
+        "On other pre-trained language models, the sparse-attention and metadata-driven multi-task ideas transfer well.": {},
+        "Using sparse attention, RAMMER represents the review discussion as seven explicit relationship matrices over reviews, responses, and the abstract.": {}
+      },
+      "Because PEERSUM contains conflicting reviewer judgments, the authors report that RAMMER still struggles to recognize and resolve those conflicts.": {
+        "The authors suggest that meta-review generation remains difficult because models must reconcile disagreements among source documents rather than simply summarize consistent evidence.": {},
+        "Despite the auxiliary supervision, RAMMER still has trouble recognizing and resolving conflicting reviewer judgments in PEERSUM.": {},
+        "Based on the review-discussion structure, RAMMER encodes seven explicit relationship types as sparse matrices over reviews, responses, and the abstract.": {},
+        "Using sparse attention over hierarchical conversational links, RAMMER replaces full Transformer attention with a lightweight structural bias.": {}
+      },
+      "RAMMER is designed to avoid graph neural networks, since graph-based models add trainable parameters and make graph construction difficult for source documents.": {}
+    },
+    "Experimental results show that RAMMER outperforms strong baselines on automatic metrics and that metadata-aware training improves performance.": {
+      "Because PEERSUM contains conflicting reviewer judgments, RAMMER still struggles to recognize and resolve disagreement among source documents.": {}
+    },
+    "Further analysis finds that both RAMMER and other models still struggle with conflicting source documents, leaving conflict handling as an open challenge.": {
+      "PEERSUM addresses a gap in prior MDS benchmarks by providing explicit inter-document relationships among source documents, which existing datasets usually lack.": {},
+      "At the structural level, the source documents form an explicit tree-like conversational hierarchy that mirrors the review discussion.": {},
+      "Because the source documents sometimes disagree, PEERSUM explicitly annotates conflict relationships so meta-reviews can be evaluated on disagreement handling.": {},
+      "The dataset also includes rich metadata such as review ratings, reviewer confidence, and paper acceptance outcomes for each sample.": {},
+      "In analyses of PEERSUM, the authors examine conflict degree together with abstractiveness and faithfulness in the summaries.": {}
+    },
+    "The dataset also includes metadata such as review ratings, confidence scores, and paper acceptance outcomes, which can support both generation and evaluation.": {
+      "Because those annotations are available per example, PEERSUM can also support analysis of generated meta-reviews beyond training alone.": {
+        "PEERSUM’s metadata can be used to evaluate generated meta-reviews by comparing them against paper acceptance outcomes and reviewer scores.": {
+          "For every official review, PEERSUM includes both a 1–10 rating and a 1–5 confidence score, so generated meta-reviews can be checked against reviewer judgments as well as the final decision.": {}
+        },
+        "The dataset records each paper’s acceptance label as either accept or reject, giving meta-review generation an outcome-level signal.": {
+          "PEERSUM also stores a 1–10 rating and a 1–5 confidence score for each official review, adding reviewer-level supervision to the dataset.": {},
+          "For each paper, the dataset records a binary acceptance label, either accept or reject, alongside the review metadata.": {}
+        },
+        "For every official review, PEERSUM includes both a 1–10 rating and a 1–5 confidence score.": {}
+      },
+      "The authors note that reviewer confidence and paper acceptance outcome are especially useful metadata for assessing generated meta-reviews.": {
+        "PEERSUM records a binary paper decision for each submission, giving meta-review generation an outcome-level signal of accept versus reject.": {},
+        "For every official review, the dataset stores both a 1–10 rating and a 1–5 confidence score, adding reviewer-level supervision beyond the source texts.": {},
+        "The paper treats reviewer confidence and acceptance outcome as especially informative signals when assessing generated meta-reviews.": {
+          "PEERSUM records each paper’s acceptance decision as a binary accept-or-reject label, giving the dataset an outcome-level signal.": {}
+        }
+      },
+      "PEERSUM records each paper's acceptance outcome as a binary label, either accept or reject.": {
+        "For each official review, PEERSUM stores a 1–10 rating and a 1–5 confidence score alongside the acceptance label.": {},
+        "Along with the binary accept-or-reject label, PEERSUM provides supervision that helps distinguish papers with different review signals.": {},
+        "The paper treats reviewer confidence and acceptance outcome as especially informative metadata when tuning RAMMER's feature weights.": {}
+      },
+      "For every official review, the dataset provides a 1–10 rating and a 1–5 confidence score.": {
+        "Alongside the ratings, the dataset stores a 1–5 confidence score for every official review.": {},
+        "In the experimental setup, RAMMER's feature weights are tuned on the validation partition, and the best setting gives higher weight to reviewer confidence and paper acceptance outcome.": {}
+      }
+    },
+    "Manual analysis suggests that PEERSUM meta-reviews are largely faithful and highly abstractive, especially when compared with existing MDS datasets.": {}
+  }
+}

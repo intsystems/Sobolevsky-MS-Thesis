@@ -1,0 +1,42 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning — The key for semantic similarity detection.": {
+    "1. The task: paraphrase detection for antiplagiarism in scientific papers.": {
+      "The paper continues many years of the authors' research.": {},
+      "The main goal is to compare statistical methods and deep learning (DL) models.": {},
+      "It contains an analysis of five similarity/distance measures (Cosine and Soft Cosine Similarity, Euclidean, Manhattan, and Word Mover's Distances).": {},
+      "The metrics for evaluation are: Accuracy, Precision Recall and F1, confirmed with the t-test and the Matthews Correlation Coefficient (MMC).": {}
+    },
+    "2. Materials and methods.": {
+      "A. Datasets (corpora).": {
+        "The authors used publically available and annotated paraphrase corpora: Clough & Stevenson (CS), Microsoft Research Paraphrase Corpus (MSRP), Webis-11 and Paraphrase for Plagiarism Including Negatives examples (P4PIN).": {},
+        "The authors created a new corpus (VMEN) consisting of 100 pairs of article abstracts and manually created paraphrased texts based on the original abstracts.": {},
+        "In the beginning of the study, small corpus named “10 docs” was designed, consisting of 10 news documents.": {},
+        "Both new corpora are publicly available on the web: https://vrbanec.com/corpora/.": {},
+        "The corpora are different in every possible aspect: number of texts, number of words (in the whole corpus and individual texts), the mean number of words in texts and variance, and they are highly unbalanced.": {}
+      },
+      "B. Experiments.": {
+        "The first step is text preprocessing.": {
+          "The text was parsed in a way so that numbers and stop words were kept, and then it was converted to lower case.": {},
+          "The authors used NLTK tokenizer.": {}
+        },
+        "The first phase of experiments compared standalone statistical (baseline) measures vs. DL models (a total of 60 experiments).": {
+          "The baseline methods are: TF-IDF, LSA, LDA, HDP, RP, LE, GST, SGST and GWT.": {},
+          "The DL models are: Word2vec, Doc2Vec, FastText, GloVE, USE, ELMo, Laser Embeddings, BERT and RoBERTa.": {},
+          "Similarities were calculated for each pair of documents, and these results were compared with official results from annotated corpora.": {},
+          "A model from the BERT family performed best (“sentence-transformers-paraphrase-distilroberta-base-v1”, which is freely accessible in the Sentence Transformers repository).": {}
+        },
+        "The second phase had to be done to check the potential of models from the BERT family, as well as other transformer-based models.": {
+          "The best model was “jfarray_Model_paraphrase-multilingual-mpnet-base-v2_50_Epochs” (from HuggingFace, not from the BERT family).": {}
+        }
+      }
+    },
+    "3. Results.": {
+      "In the first phase, the best metric was Cosine similarity between pairs of documents embedded using BERT family models, which, even for the large Webis corpus with over 15,000 sentences, went smoothly on middle-range computers and was calculated within minutes.": {},
+      "Complexity and time of evaluation: The best BERT method is not the most time-efficient (86.2 sec vs. 6.6 sec of the leader) and complexity (O(N^2K) vs. O(N^2MlogN) of the leader), but this is still a very good result which justifies the use of the method in the second phase and in future research.": {
+        "Here, the authors denote the number of documents (N), the number of unique terms in the corpus (M) and the number of dimensions used to represent each document (K).": {}
+      },
+      "In the second phase, the best model is “jfarray_Model_paraphrase-multilingual-mpnet-base-v2_50_Epochs” with an average F1 = 0.883.": {},
+      "Based on the results of many experiments, the conclusion is that pre-trained transformer-based language models are the most successful models for detecting semantic similarity between documents or texts.": {}
+    }
+  }
+}

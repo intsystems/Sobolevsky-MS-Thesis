@@ -1,0 +1,69 @@
+{
+  "Do Multi-Document Summarization Models *Synthesize*?": {
+    "Multi-document summarization (MDS) models aim to distill inputs into concise synopses that preserve key content.": {
+      "In some applications, models must synthesize inputs—i.e., aggregate potentially conflicting information—to yield an accurate synopsis.": {
+        "Examples include summarizing film reviews to reflect critic consensus and summarizing clinical trial results to reflect evidence on balance.": {}
+      },
+      "The paper investigates whether modern MDS models implicitly perform synthesis.": {
+        "Experiments are conducted over opinion and evidence synthesis datasets using a suite of summarization models.": {
+          "Models evaluated include fine-tuned transformers (e.g., Pegasus, Longformer, PRIMERA, T5, Flan-T5) and GPT-4.": {},
+          "Models are assessed for their ability to reflect aggregate sentiment or treatment effects in generated summaries.": {}
+        },
+        "Findings show that existing models partially perform synthesis but imperfectly.": {
+          "Models are over-sensitive to changes in input ordering.": {},
+          "Models are under-sensitive to changes in input compositions (e.g., ratio of positive to negative reviews).": {}
+        }
+      },
+      "A method is proposed to improve model synthesis capabilities.": {
+        "The method involves generating a diverse set of candidate outputs and selecting the one best aligned with the expected aggregate measure.": {
+          "Diverse Beam Search (DBS) is used to generate diverse outputs.": {},
+          "An external model is used to estimate the aspect of interest (e.g., sentiment or treatment effect) in candidate outputs.": {},
+          "The candidate output closest to the expected aggregate measure is selected, or the model abstains if no good candidate is produced.": {}
+        },
+        "This method shows promising results under both automatic and manual evaluation.": {}
+      }
+    },
+    "The paper evaluates synthesis in two domains: movie reviews and biomedical systematic reviews.": {
+      "Movie Reviews": {
+        "A dataset of Rotten Tomatoes meta-reviews and critic reviews is used.": {
+          "Meta-reviews summarize critic reviews and are associated with a Tomatometer score reflecting aggregate sentiment.": {},
+          "A BERT model fine-tuned on SST is used to measure sentiment in generated summaries.": {}
+        },
+        "Results show that model-generated summaries have lower correlation with Tomatometer scores compared to human-written summaries.": {
+          "GPT-4 performs exceptionally well, possibly due to longer outputs.": {}
+        }
+      },
+      "Biomedical Systematic Reviews": {
+        "A dataset of Cochrane systematic reviews summarizing clinical trials is used.": {
+          "Reviews include natural language summaries and statistical meta-analysis results.": {},
+          "RobotReviewer is used to predict whether a text reports a significant treatment effect.": {}
+        },
+        "Results show that model-generated summaries align less with meta-analytic results compared to human-written summaries.": {
+          "GPT-4 slightly outperforms human results, possibly due to formulaic generation.": {}
+        }
+      }
+    },
+    "Sensitivity to input ordering and composition is evaluated.": {
+      "Sensitivity to Input Ordering": {
+        "Models are tested for invariance to input ordering by permuting inputs and measuring changes in output sentiment or treatment effect.": {
+          "Results show a wide spread in sentiment or treatment effect under different orderings, indicating sensitivity.": {}
+        }
+      },
+      "Sensitivity to Input Composition": {
+        "Models are tested for responsiveness to changes in input composition (e.g., ratio of positive to negative reviews).": {
+          "Results show models are generally under-sensitive to changes in input composition.": {},
+          "Performance drops when input composition is manipulated to induce expected changes in output.": {}
+        }
+      }
+    },
+    "Related work and conclusions are discussed.": {
+      "Related work includes automatic summarization, sentence fusion, opinion summarization, and analysis of neural models.": {
+        "Prior work has not directly probed model responsiveness to changes in input composition for synthesis.": {}
+      },
+      "Conclusions highlight that models partially perform synthesis but imperfectly, and the proposed method improves synthesis capabilities.": {
+        "Limitations include the focus on modest-sized models and English-language tasks.": {},
+        "Future work could explore why models fail to synthesize and improve base model performance.": {}
+      }
+    }
+  }
+}

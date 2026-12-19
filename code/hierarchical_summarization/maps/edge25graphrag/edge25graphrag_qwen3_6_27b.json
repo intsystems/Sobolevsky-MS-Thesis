@@ -1,0 +1,26 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization": {
+    "Conventional vector RAG systems excel at localized fact retrieval but fundamentally fail to answer global sensemaking questions that require understanding entire text corpora.": {
+      "Standard retrieval methods only fetch semantically similar chunks, missing the interconnected themes and broad trends necessary for comprehensive corpus analysis.": {},
+      "Existing query-focused summarization techniques lack the scalability required to process the massive document collections typically indexed by modern RAG pipelines.": {}
+    },
+    "GraphRAG addresses these limitations by constructing a hierarchical knowledge graph that enables scalable, global sensemaking over large private text corpora.": {
+      "The indexing phase splits source documents into chunks and prompts a large language model to extract entities, relationships, and factual claims.": {},
+      "Extracted elements form a knowledge graph that is recursively partitioned into nested communities using the Leiden algorithm.": {},
+      "Community summaries are generated bottom-up, where leaf-level summaries aggregate raw element descriptions and higher-level summaries recursively incorporate lower-level reports to fit context windows.": {}
+    },
+    "Query processing utilizes a map-reduce architecture that independently evaluates community summaries and aggregates the most relevant insights into a final response.": {
+      "The map step shuffles community summaries into chunks and generates parallel partial answers, each accompanied by a machine-assigned helpfulness score.": {},
+      "The reduce step filters out unhelpful responses, ranks the remaining answers by score, and iteratively compiles them into a context window to produce the global answer.": {}
+    },
+    "An adaptive benchmarking framework evaluates system performance by dynamically generating corpus-specific sensemaking questions through simulated user personas and tasks.": {
+      "Evaluation relies on head-to-head LLM judgments across four criteria: comprehensiveness, diversity, empowerment, and directness.": {},
+      "Experiments on podcast transcripts and news articles demonstrate that GraphRAG significantly outperforms vector RAG in answer comprehensiveness and diversity.": {},
+      "Root-level community summaries achieve competitive performance while consuming over ninety-seven percent fewer context tokens than full text summarization baselines.": {}
+    },
+    "Claim-based statistical validation confirms LLM judgments and highlights the method's robustness, though broader domain testing and hallucination monitoring remain necessary future steps.": {
+      "Factual claim extraction and clustering metrics align moderately strongly with LLM evaluations, reinforcing the reliability of the comparative results.": {},
+      "Future implementations may integrate hybrid retrieval schemes that combine embedding-based matching with just-in-time community report generation.": {}
+    }
+  }
+}

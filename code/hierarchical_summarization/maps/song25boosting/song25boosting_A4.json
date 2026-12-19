@@ -1,0 +1,109 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "Because multi-document inputs are long, redundant, and often flattened in ways that erase structure, the paper argues for modeling cross-document and cross-sentence relations explicitly.": {
+      "Concatenating multiple documents into a single sequence erases document boundaries and leaves inter-document relations unmodeled.": {
+        "Multi-document summarization remains difficult for Seq2Seq encoders because the source set is long and highly redundant.": {
+          "Encoding multiple documents is especially hard for Seq2Seq models because the source collection is both long and highly redundant.": {}
+        },
+        "Flattening several documents into one sequence removes document boundaries, so relations between documents are no longer represented.": {
+          "The multi-document input is typically long and highly redundant, which makes straightforward encoding inefficient.": {},
+          "Encoding multiple documents is a challenge for the Seq2Seq architecture.": {}
+        }
+      },
+      "Lengthy, redundant multi-document inputs make Seq2Seq encoding difficult and motivate richer structure-aware representations.": {
+        "Capturing context in multi-document summarization requires modeling relations between texts, since those links help identify critical information.": {
+          "Modeling cross-document links helps the summarizer recover context and identify critical information that would otherwise be missed.": {}
+        },
+        "Integrating multiple source documents into an extended text can let a decoder-only architecture handle longer sequences than standard encoder–decoder models.": {}
+      },
+      "Attention alone provides only limited gains because sentence-level relations remain largely ignored.": {
+        "Because sentence-level links are still ignored, attention by itself yields only limited improvement for multi-document summarization.": {}
+      },
+      "Encoding cross-text links at multiple levels helps models learn richer representations and better capture context dependencies.": {},
+      "In this paper, the authors use explicit graph representations of source inputs to model relationships between texts for abstractive multi-document summarization.": {}
+    },
+    "On Multi-News and WikiSum, the proposed model outperforms strong baselines and shows especially strong gains when textual relations matter more.": {
+      "Because multi-document inputs are lengthy and redundant, the paper motivates explicit graph-based relation modeling instead of flattening documents into one sequence.": {},
+      "Attention-based Seq2Seq systems still leave sentence-level relations largely unmodeled, which limits the gains they can achieve on multi-document summarization.": {
+        "Relations between texts are crucial for understanding context and extracting critical information from multiple documents.": {}
+      },
+      "In the proposed abstractive MDS method, source texts are represented as graphs so that cross-text relationships can be captured directly.": {
+        "Because relations between texts are crucial for understanding context and extracting critical information, the model treats cross-text links as first-class signals.": {},
+        "Graph-based relation data lets the abstractive MDS system leverage inter-document structure directly instead of relying on flattened input sequences.": {}
+      },
+      "Cross-text relations become especially valuable when the summarizer must comprehend context and extract critical information from several documents.": {
+        "The authors frame cross-text relations as a way to understand context and recover critical information from multiple documents.": {},
+        "In the conclusion, the paper says the hierarchical GCN leverages graph-represented relation data for abstractive multi-document summarization.": {}
+      },
+      "Modeling relations at multiple levels lets the encoder learn richer representations that better preserve context dependencies and summary-relevant information.": {}
+    },
+    "In ablation and analysis studies, the hierarchical GCN modules, graph types, and matrix normalization choices all affect summary quality.": {
+      "At the sentence level, the hierarchical GCN propagates information over fine-grained cross-sentence relationships inside each document.": {
+        "The abstract states that the GCN captures both cross-document and cross-sentence relations, so the encoder learns structure at multiple granularities.": {},
+        "Because the model relies on graph structure, relation modeling is treated as a core mechanism rather than a flattened-text shortcut.": {},
+        "At the document level, the hierarchical GCN builds a cross-document relation graph in which each preprocessed document is a node and each inter-document link is an edge.": {}
+      },
+      "The document-level GCN models cross-document relations by treating each preprocessed document as a node and each inter-document link as an edge.": {},
+      "Given a cluster of documents, the hierarchical GCN encoder updates token-, sentence-, and document-level representations together.": {
+        "At the sentence level, the hierarchical GCN propagates information across fine-grained sentence relations inside each document.": {}
+      }
+    },
+    "To capture those relations, HierGCNSum uses a hierarchical graph convolutional encoder that updates token, sentence, and document representations from a cluster of source documents.": {
+      "HierGCNSum applies a document-level GCN to a cross-document relation graph in which each node is a preprocessed document and each edge encodes a relation between documents.": {},
+      "At the sentence level, the hierarchical encoder uses another GCN to model fine-grained cross-sentence relationships inside each document.": {
+        "Given a cluster of documents, HierGCNSum also applies a document-level GCN to a cross-document relation graph so that each preprocessed document becomes a node and each inter-document link becomes an edge.": {},
+        "At the sentence level, the hierarchical encoder uses another GCN to propagate information across fine-grained sentence relations within each document.": {},
+        "In the experiments, HT extends the Transformer to the document level with a global transformer designed to capture cross-document relationships.": {}
+      },
+      "Given a cluster of documents, the hierarchical GCN encoder also enriches token-level, sentence-level, and document-level features with higher-level hidden representations.": {
+        "At the token level, the hierarchical GCN updates token representations with higher-level hidden information from the surrounding document cluster.": {},
+        "At the document level, the hierarchical GCN establishes and updates document representations for each source document in the cluster.": {}
+      },
+      "In the implementation, HierGCNSum uses a one-layer GCN and normalizes the adjacency matrix with the Inverse method.": {}
+    },
+    "At the core of the encoder, document-level and sentence-level GCNs operate on cross-document and cross-sentence relation graphs to pass information between texts.": {
+      "On Multi-News and WikiSum, the model is evaluated against strong baselines and reports better summarization performance.": {
+        "On WikiSum, the authors also report the same comparative evaluation against strong baselines.": {},
+        "Section 4 presents the performance evaluation on the Multi-News dataset.": {}
+      },
+      "The encoder is designed to handle multiple input documents through a hierarchical GCN structure.": {
+        "The paper also verifies that individual modules in the hierarchical GCN contribute meaningfully to the final model.": {}
+      },
+      "For evaluation, the experiments use ROUGE-1 F1 as the main metric.": {
+        "On WikiSum, the experiments treat Wikipedia main-section generation as a multi-document summarization task.": {
+          "On Multi-News, the paper reports the performance evaluation as a separate benchmark section.": {}
+        },
+        "Because WikiSum articles are longer and depend more on relations across semantic units, the textual relational graph yields better results there.": {},
+        "In matrix-normalization analysis, the Inverse method improves ROUGE-2 F1 by 0.35 points over Symmetric.": {}
+      },
+      "Because WikiSum articles are longer and rely more on relations across semantic units, the textual relational graph gives the model an advantage there.": {},
+      "In the analysis section, the authors test how GCN structures, graph types, and module choices influence summary quality.": {
+        "Graph type is another factor under study, with the authors checking how different relation graphs affect the model.": {},
+        "In ablation tests, individual modules are removed or verified to measure their contribution to the final summary.": {}
+      }
+    },
+    "Built on a Transformer backbone, the model can also combine with pretrained language models such as BERT.": {
+      "On the Multi-News benchmark, the paper contrasts HierGCNSum with attention-based models and other strong multi-document summarization baselines to test cross-sentence and cross-document relation modeling.": {
+        "On Multi-News, the experiments compare HierGCNSum against attention-based systems and other strong baselines to isolate the value of cross-sentence and cross-document relation modeling.": {},
+        "HierGCNSum is the paper's proposed model for multi-document summarization.": {}
+      },
+      "Limited hardware led the authors to pair HierGCNSum with BERT, creating a HierGCNSum+BERT variant for comparison.": {
+        "For the experimental comparison, the paper cites LexRank, Lead, FT, PG-BRNN, and HiMAP results from an earlier study.": {},
+        "Limited hardware resources forced the authors to use HierGCNSum+BERT as a comparison variant rather than a full-scale pretrained setup.": {},
+        "On the evaluation benchmarks, HierGCNSum+BERT is reported to improve significantly across all metrics after adding BERT pretraining.": {}
+      },
+      "Compared with PRIMER, the strongest pretrained-language-model baseline, HierGCNSum still trails by a noticeable margin.": {
+        "Against PRIMER, the strongest pretrained-language-model baseline, HierGCNSum remains behind by a clear margin.": {},
+        "Limited hardware resources led the authors to evaluate a HierGCNSum+BERT variant instead of a full-scale pretrained setup.": {},
+        "Adding BERT pretraining substantially improves HierGCNSum on all evaluation metrics, according to the reported HierGCNSum+BERT results.": {}
+      },
+      "The conclusion reports that the hierarchical GCN enriches word, sentence, and document representations with high-level hidden features.": {
+        "Cross-document and cross-sentence relation graphs help the hierarchical GCN learn richer semantic information during encoding.": {},
+        "At the conclusion, the hierarchical GCN is described as generating high-level hidden features that enrich word, sentence, and document representations.": {}
+      },
+      "In the analysis section, the authors vary GCN structures and graph types to verify the contribution of individual modules.": {}
+    },
+    "Graph construction includes similarity, topic, and discourse graphs, with discourse links derived from markers, coreference, and entity links.": {},
+    "Future work aims to improve scalability for large graphs and reduce dependence on supervised data in low-resource settings.": {}
+  }
+}

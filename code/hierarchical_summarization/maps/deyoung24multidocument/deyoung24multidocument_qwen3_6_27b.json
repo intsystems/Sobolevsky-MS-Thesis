@@ -1,0 +1,32 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "Modern multi-document summarization models partially perform implicit synthesis but exhibit significant imperfections when aggregating conflicting information.": {
+      "Evaluations across movie reviews and biomedical systematic reviews reveal that models are overly sensitive to input ordering yet under-responsive to changes in input composition.": {
+        "Permuting the sequence of input documents causes measurable fluctuations in synthesized sentiment or treatment effect conclusions across most evaluated architectures.": {},
+        "Manipulating the ratio of positive to negative reviews or removing studies to flip meta-analysis significance yields disproportionately muted shifts in model outputs.": {}
+      },
+      "Experiments utilize a Rotten Tomatoes dataset to measure sentiment alignment with critic consensus scores and a Cochrane dataset to assess alignment with statistical meta-analysis outcomes.": {
+        "Sentiment calibration is quantified using a fine-tuned BERT regression model that correlates generated text with continuous Tomatometer ratings.": {},
+        "Clinical evidence alignment is assessed using RobotReviewer to classify whether summaries correctly reflect significant versus non-significant treatment effects.": {}
+      },
+      "Standard transformer architectures and specialized opinion summarization models consistently underperform human authors in accurately reflecting aggregate latent properties.": {
+        "Models like Pegasus, T5, and Flan-T5 show moderate correlation improvements with scale, while specialized systems like QT and PlanSum demonstrate inherent ordering robustness but lower overall synthesis fidelity.": {},
+        "GPT-4 emerges as a notable exception, frequently matching or surpassing human baseline performance on synthesis metrics despite occasional ordering dependencies.": {}
+      }
+    },
+    "A post-hoc inference strategy that generates diverse candidate summaries and selects the one best aligned with an expected aggregate measure substantially improves synthesis accuracy.": {
+      "Diverse Beam Search generates multiple candidate summaries to capture a broader range of potential aggregate interpretations without sacrificing fluency.": {},
+      "An external measurement model estimates the latent property of each candidate, enabling the selection of the output closest to the mathematically expected aggregate.": {
+        "Approximate selection using predicted aggregates yields substantial gains in correlation metrics, while oracle selection demonstrates the theoretical upper bound of this reranking approach.": {}
+      },
+      "The framework incorporates a cautious abstention mechanism that withholds output when no candidate sufficiently matches the target synthesis, proving particularly valuable for high-stakes clinical evidence summaries.": {
+        "Abstention rates vary by model and task, with systematic reviews showing higher refusal rates that successfully prevent the propagation of misleading clinical conclusions.": {}
+      }
+    },
+    "Current synthesis evaluation and improvement methods remain constrained by architectural limitations and task-specific design choices.": {
+      "The analysis focuses exclusively on English-language tasks and relatively modest model sizes due to computational constraints for long-sequence training.": {},
+      "Optimizing for single-aspect synthesis via post-hoc reranking may inadvertently degrade other summary qualities like overall fluency or factual coverage.": {},
+      "Future research must address why models fail to naturally synthesize conflicting evidence and develop training objectives that explicitly control aggregate property generation.": {}
+    }
+  }
+}

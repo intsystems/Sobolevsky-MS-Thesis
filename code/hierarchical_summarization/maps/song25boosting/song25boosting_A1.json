@@ -1,0 +1,139 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "Multi-document summarization is difficult because long, redundant inputs and simple concatenation can hide relations between documents and miss salient information.": {
+      "Encoding multiple documents remains difficult for Seq2Seq architectures, which struggle to model cross-document relations directly.": {
+        "Because plain concatenation discards document-to-document links, some multi-document summarization methods flatten all inputs into a single sequence.": {
+          "Encoding multiple documents is challenging for Seq2Seq architectures because cross-document relations are hard to model directly.": {},
+          "Concatenating multiple documents into one sequence ignores relations between documents, so the input structure becomes flattened.": {},
+          "Some multi-document summarization systems treat several documents as a single-document summarization problem by simple concatenation.": {}
+        },
+        "Attention-based Seq2Seq models offer only a modest gain in modeling cross-document relations for multi-document summarization.": {
+          "Because Seq2Seq encoders struggle to represent relations across multiple documents directly, attention alone yields only a modest improvement.": {},
+          "Simple concatenation flattens the input and discards links between documents, so cross-document structure is not preserved for summarization.": {},
+          "Multi-document summarization methods need richer structure than a single-document formulation because the available information is spread across several sources.": {}
+        },
+        "Developing multi-document summarization methods is important for efficiently handling rich textual data and exploiting the information spread across several documents.": {
+          "Simple concatenation is a common baseline in multi-document summarization, but the resulting sequence formulation drops explicit links between documents.": {},
+          "The paper motivates multi-document summarization as a way to process rich textual data more efficiently and exploit information distributed across several sources.": {}
+        },
+        "Keywords in the paper point to a hierarchical relation graph and graph convolutional networks as the core technical direction.": {}
+      },
+      "Graph-based modeling is motivated by the need to capture relations among documents instead of flattening them into a single sequence.": {
+        "On the Multi-News test set, the authors compare similarity, topic, and discourse graphs to see which graph structure helps summarization most.": {},
+        "Cross-document and cross-sentence relation graphs are used to inject richer semantic information during encoding.": {}
+      },
+      "On the Multi-News test set, similarity, topic, and discourse graphs are compared to study which graph type best benefits summarization.": {
+        "Graph characterizations such as similarity, topic, and discourse graphs are introduced as alternative ways to represent relations among documents and sentences.": {},
+        "By using a hierarchical network structure, HierGCNSum enriches token representations with sentence-level and document-level context during encoding.": {},
+        "Similarity graphs help Hierarchical GCN capture redundant information, which can improve the quality of generated summaries.": {}
+      },
+      "With hierarchical graph representations, the model can enrich token embeddings with sentence- and document-level context.": {
+        "Constructing sentence-level graphs inside each document lets HierGCNSum connect sentence features with similarity-based edges before document-level aggregation.": {},
+        "In Section 4.4.1, the authors evaluate sentence-level and document-level graph representations to identify the best combination for summarization quality.": {}
+      },
+      "HierGCNSum constructs sentence-level graphs inside each document, using sentence features as nodes and similarity weights as edges.": {
+        "In Section 4.4.1, the authors compare sentence-level and document-level graph representations to find the best combination for summarization.": {}
+      }
+    },
+    "HierGCNSum is introduced as a practical abstractive summarization method that explicitly leverages graph representations of text relations.": {
+      "Because multi-document inputs contain redundant and dispersed information, HierGCNSum is designed to learn richer semantic representations during encoding.": {
+        "Teaching machines to extract core information from multiple source documents remains a central challenge for multi-document summarization.": {
+          "Encoding multiple documents is especially hard for Seq2Seq models because cross-document relations are difficult to represent directly.": {},
+          "Focusing on cross-text relations, the paper proposes a graph-based approach that leverages relation data for abstractive multi-document summarization.": {}
+        },
+        "On Multi-News and WikiSum, HierGCNSum outperforms other strong baselines in automatic evaluation.": {},
+        "Focusing on cross-text relations, HierGCNSum represents document and sentence links with graphs to support abstractive summarization.": {}
+      },
+      "After text representations are obtained, the encoder adds explicit graph structure so hidden relations across the input text can be captured.": {},
+      "In ablation experiments, graph convolution supports complementary information exchange across sentence and document granularities, which leads to stable scores.": {
+        "The ablation analysis links stable summarization performance to the hierarchical GCN’s ability to integrate information rather than isolate each granularity.": {},
+        "In the paper’s qualitative case study, the proposed model produces a summary judged highly relevant and concise.": {}
+      }
+    },
+    "Built on this hierarchy, the encoder enriches token representations by exchanging complementary information across granularities.": {
+      "During encoding, cross-document and cross-sentence relation graphs help HierGCNSum learn richer semantic information from the input text.": {
+        "Because multi-document inputs spread information across several sources, HierGCNSum is designed to handle richer textual content than a flat Seq2Seq encoder can manage.": {
+          "Because concatenation ignores relations between documents, HierGCNSum uses graph structure to preserve cross-document and cross-sentence links during encoding.": {},
+          "The development of multi-document summarization is driven by the need to process rich textual data efficiently and exploit information spread across many sources.": {},
+          "Some multi-document summarization systems still concatenate all source documents into one long sequence, but that formulation treats the input like a single-document task.": {}
+        },
+        "Flattening multiple documents into one sequence is a weak baseline, since concatenation removes explicit links between documents and sentences.": {},
+        "Evaluations on Multi-News and WikiSum show that HierGCNSum outperforms strong attention-based and graph-based baselines in automatic scoring.": {}
+      },
+      "Because similarity graphs can expose redundancy, Hierarchical GCN uses graph representations to capture repeated information and improve generated summaries.": {
+        "With a hierarchical network structure, HierGCNSum enriches token representations by passing information upward from sentences and documents.": {},
+        "Using similarity graphs, Hierarchical GCN captures redundant information in the source text and turns that structure into better summaries.": {},
+        "Graph convolution is implemented as a one-layer GCN with inverse normalization of the adjacency matrix, keeping the encoder simple.": {}
+      }
+    },
+    "Ablation and graph-type analyses indicate that cross-sentence and cross-document graphs both contribute to better summarization quality.": {
+      "On Multi-News, the graph-design study compares similarity, topic, and discourse graphs to see which relation type best supports summarization.": {
+        "The paper frames graph construction as a way to preserve cross-document and cross-sentence links that concatenation would otherwise discard.": {},
+        "On Multi-News, topic and discourse graphs are evaluated against similarity graphs to determine which relation type best supports summarization.": {}
+      },
+      "Constructing sentence-level graphs inside each document lets HierGCNSum connect sentence features with similarity weights between sentences.": {
+        "Because multi-document inputs contain redundant content, graph construction is used to expose repeated information that a flat sequence encoder would miss.": {},
+        "Using similarity weights between sentences, the sentence-level graph captures local sentence relations inside each document.": {}
+      }
+    },
+    "To address cross-document structure, the paper argues for graph-based modeling that captures relations in all directions rather than relying on plain Seq2Seq attention.": {
+      "The paper frames multi-document summarization as a semantic representation problem, since the encoder must distill core information from several source documents at once.": {
+        "On Multi-News and WikiSum, the model is reported to outperform other strong baselines in automatic evaluation.": {
+          "Section 3 provides a detailed walkthrough of the multi-document summarization method.": {}
+        },
+        "Comparative experiments against attention-based and graph-based baselines are used to test whether cross-sentence and cross-document relations improve summarization quality.": {},
+        "Focusing on cross-text relations, the paper presents a graph-based approach for abstractive multi-document summarization.": {},
+        "In the conclusion, the authors emphasize that graph relations help HierGCNSum learn richer semantic information during encoding.": {}
+      },
+      "On Multi-News, HierGCNSum is compared with attention-based and graph-based baselines to test whether cross-sentence and cross-document relations improve summarization.": {
+        "Evaluating the model on Multi-News and WikiSum, the experiments report that HierGCNSum outperforms other strong baselines.": {
+          "On Multi-News and WikiSum, the experimental comparison shows that HierGCNSum beats other strong baselines in automatic evaluation.": {}
+        },
+        "Focusing on cross-text relations, HierGCNSum uses graphs to represent document and sentence links for abstractive multi-document summarization.": {},
+        "In the conclusion, the paper says that cross-document and cross-sentence relation graphs help the encoder learn richer semantic information.": {}
+      },
+      "Because cross-document links are not enough on their own, the method also uses cross-sentence relation graphs to inject richer semantic information during encoding.": {
+        "On Multi-News, the authors compare the model against attention-based and graph-based baselines to test whether relation graphs improve summarization quality.": {},
+        "During encoding, the proposed method uses cross-document and cross-sentence relation graphs to help the model learn richer semantic information.": {},
+        "In the conclusion, the authors emphasize that graph relations strengthen semantic learning in the encoding process.": {}
+      },
+      "In the encoder, explicit graph structure is added after text representations are obtained so the model can capture implicit relations hidden across the input text.": {
+        "The hierarchical GCN layer is inserted after text encoding so the model can recover implicit semantic links that are not explicit in the raw input.": {},
+        "By adding an explicit graph on top of text representations, HierGCNSum lets sentence- and document-level relations guide the encoder’s semantic aggregation.": {},
+        "After the text encoder finishes, graph convolution helps the model exchange complementary information across the input text instead of relying on sequence order alone.": {},
+        "The authors describe this graph insertion as a way to capture hidden relations across the text input during summarization.": {}
+      },
+      "Ablation analysis suggests that graph convolution supports complementary information exchange across granularities, which leads to stable performance.": {
+        "In ablation experiments, graph convolution yields consistent scores because complementary information is exchanged and integrated across sentence and document granularities.": {},
+        "The ablation study links stable summarization performance to the hierarchical GCN’s ability to share information across granularities rather than isolating each level.": {},
+        "Balanced representation across granularities appears important for multi-document summarization, since GCN-based models perform similarly at different levels of granularity.": {}
+      }
+    },
+    "On Multi-News and WikiSum, the experiments show that HierGCNSum outperforms strong baselines, and BERT further improves the model.": {
+      "For implementation, HierGCNSum uses a one-layer GCN and inverse adjacency normalization, keeping the graph convolution lightweight.": {
+        "The authors also note that graph representations such as similarity graphs help HierGCNSum take fuller advantage of relational structure during encoding.": {},
+        "Because multi-document inputs contain redundant information, HierGCNSum uses similarity graphs to expose repeated content and improve summary quality.": {}
+      },
+      "To study graph design, the authors run a Multi-News analysis comparing similarity, topic, and discourse graphs.": {
+        "On Multi-News, the graph-design study finds that similarity graphs are the most effective choice for capturing redundancy and improving summaries.": {},
+        "Because topic and discourse graphs encode different relations, the authors compare them against similarity graphs to see which structure best supports summarization.": {},
+        "The Multi-News analysis treats graph choice as a mechanism question, testing whether relation type changes how well the encoder can exploit redundant information.": {},
+        "Graph construction in Hierarchical GCN is motivated by the need to expose repeated content in multi-document inputs, where redundancy is common across sources.": {}
+      },
+      "Limited hardware resources led the authors to pair HierGCNSum with BERT, forming the HierGCNSum+BERT variant used in the experiments.": {
+        "Advantageously, HierGCNSum can integrate with popular pre-trained language models such as BERT.": {}
+      },
+      "Advantageously, HierGCNSum can integrate with pretrained language models such as BERT when additional capacity is available.": {}
+    },
+    "After text encoding, the model adds hierarchical graph convolution over sentence-level and document-level graphs to learn implicit semantic relations across the input.": {
+      "HierGCNSum uses a one-layer GCN with inverse normalization of the adjacency matrix in its implementation.": {
+        "When hardware resources permit, HierGCNSum can be paired with a pretrained language model such as BERT to strengthen the summarizer.": {},
+        "For implementation, HierGCNSum combines the one-layer GCN with inverse adjacency normalization to keep the graph convolution simple.": {}
+      },
+      "Advantageously, HierGCNSum can also be combined with a pretrained language model such as BERT when hardware resources allow.": {}
+    },
+    "Human evaluation and case studies also report concise, highly relevant summaries from the proposed model.": {
+      "On Multi-News, the authors compare similarity, topic, and discourse graphs to see which relation type best supports summarization.": {}
+    }
+  }
+}

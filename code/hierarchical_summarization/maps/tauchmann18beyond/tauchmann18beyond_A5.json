@@ -1,0 +1,109 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Automatic summarization has mostly been evaluated on small news-style collections, leaving large heterogeneous document sets underexplored.": {
+      "Because the corpus construction pipeline targets large heterogeneous collections, the authors analyze its scalability as part of the content-selection stage.": {
+        "Crowdsourcing is used first to extract relevant content from the source collection before hierarchical ordering begins.": {},
+        "Publishing the annotation tool as open-source software is intended to help others build new hierarchical summarization corpora.": {},
+        "The authors also describe the crowdsourcing setup in detail so the corpus-construction procedure can be reproduced more easily.": {},
+        "Analyzing the content-selection stage lets the authors assess how well the corpus-construction approach scales to heterogeneous sources.": {}
+      },
+      "In large heterogeneous document collections, rare facts and arguments can be absent from both automatic and reference summaries when generic strategies ignore them.": {
+        "Because the hierarchy has no shared root node, the annotation scheme organizes each facet as a separate tree.": {
+          "Keywords in the abstract highlight the method’s focus on hierarchical summarization for large corpora drawn from heterogeneous sources.": {},
+          "The annotation scheme is designed for aspect-oriented summarization, where each facet is represented as its own tree rather than being merged under a single root.": {},
+          "Constructing the corpus in this way lets the authors turn large document collections into structured summaries that are easier to organize and reuse.": {}
+        },
+        "Keywords in the abstract emphasize that the work combines hierarchical summarization with large corpora, heterogeneous sources, crowdsourcing, and aspect-oriented summarization.": {
+          "The paper introduces a novel corpus-construction method for turning large document collections into structured hierarchical summaries.": {}
+        },
+        "The paper’s corpus-construction method is presented as a way to turn large document collections into structured hierarchical summaries.": {}
+      },
+      "The paper frames hierarchical structuring as a way to summarize information from large document collections in a more organized form.": {},
+      "Using expert annotators with clear guidelines, the second stage organizes selected content hierarchically rather than leaving it as an unordered set of nuggets.": {},
+      "Open-source release of the annotation tool and detailed crowdsourcing setup are presented as a way to encourage new hierarchical summarization corpora.": {}
+    },
+    "The resulting hierarchies represent both generic overviews and facet-specific summaries, with root branches capturing broad issues and subtrees capturing detailed aspects.": {
+      "Because large document collections can contain hundreds of sources, automatic summarization needs structures that scale beyond the small news-style datasets used in earlier work.": {
+        "The paper argues that existing summarization corpora are too narrow, since most datasets consist of short newswire collections centered on a single event or entity.": {},
+        "In the introduction, the authors note that current benchmark setups are unrealistic for broader summarization research because they rarely cover heterogeneous source collections.": {}
+      },
+      "Each facet tree can be specialized to a domain-specific branch, such as symptoms for diagnosis or procedures with their advantages and disadvantages.": {
+        "Automatic systems could, in principle, process hundreds of documents from many sources and still produce a concise overview for the reader.": {},
+        "In the introduction, the authors use diagnosis as an example, where one branch covers symptoms and other branches cover procedures, benefits, and drawbacks.": {}
+      },
+      "Hierarchical summaries are meant to support information seeking by giving readers an overview first and then letting them drill down into controversial topic facets.": {
+        "Because aspect-oriented corpora cover only a small fraction of the source collection, the paper argues that new hierarchical summarization datasets are still needed.": {},
+        "Automatic construction of hierarchical summaries is especially relevant for complex information seeking, where readers need both an overview and access to specific controversial facets.": {},
+        "At the corpus level, each hierarchy can be read as a generic summary at the root and as multiple facet-oriented summaries in the branches.": {}
+      },
+      "In heterogeneous low-redundancy texts, frequency is a weak importance signal, so annotators can drift toward a biased notion of what matters.": {
+        "Generic summary strategies often miss low-frequency but salient points in large heterogeneous collections, which motivates the corpus design.": {},
+        "Query-focused and aspect-oriented summaries avoid frequency bias, but the authors note that such corpora are less cost-efficient to annotate.": {}
+      },
+      "Aspect-oriented summaries are less cost-efficient to annotate, since they cover only a small fraction of the collection and still require careful selection of important content.": {}
+    },
+    "To address that gap, the paper proposes a hierarchical corpus-construction approach that organizes important information into facet trees.": {
+      "Because the hierarchy has no shared root node, the annotation scheme typically yields multiple facet trees rather than a single tree.": {
+        "After content selection, trained annotators arrange the relevant information into a hierarchy rather than leaving it as an unordered set of nuggets.": {}
+      },
+      "Analyzing the content-selection stage also lets the authors study how scalable the corpus-construction approach is.": {
+        "Crowdsourcing is used to extract relevant content before trained annotators impose a hierarchy on the selected information.": {},
+        "Providing detailed crowdsourcing instructions and an open-source annotation tool helps make the corpus-construction workflow reproducible for others.": {},
+        "On heterogeneous source collections, the content-selection stage serves as a way to evaluate how well the corpus-construction approach scales.": {}
+      },
+      "Crowdsourcing handles the first stage of content selection, letting the corpus-construction pipeline process large document collections efficiently.": {},
+      "For the second stage, expert annotators impose a hierarchy on the selected content with clear guidelines and a dedicated open-source annotation tool.": {
+        "Using expert annotators, the second stage applies clear guidelines to keep the hierarchical organization consistent.": {},
+        "An open-source annotation tool supports the manual structuring of selected content into hierarchies.": {}
+      }
+    },
+    "After nugget collection, expert annotators arrange the content into hierarchies using a dedicated annotation tool and process.": {
+      "After crowdsourced nugget collection, the selected information is structured into hierarchies rather than left as an unordered set of facts.": {
+        "Automatically generated summaries are most valuable when they help readers save time across long document sets drawn from many sources.": {},
+        "Because large heterogeneous collections contain facts that appear only in a few documents, generic summary strategies often miss those low-frequency but salient points.": {},
+        "Constructing suitable evaluation corpora becomes increasingly difficult as the volume, velocity, and variety of source documents grow.": {}
+      },
+      "Within the corpus repository, the source documents, original Amazon Mechanical Turk nuggets, and post-processed nuggets are packaged as input for the annotation tool.": {},
+      "A new annotation process is introduced together with a tool that supports the hierarchical ordering stage.": {}
+    },
+    "Because important facts in heterogeneous collections often appear only in a few documents, generic summaries miss low-frequency but salient content.": {
+      "For content selection, the authors frame the task as crowdsourcing information nuggets from heterogeneous source documents.": {},
+      "During HIT design, each worker sees seven consecutive sentences from the input data at once.": {}
+    },
+    "Crowdsourcing is used for content selection, with workers marking information nuggets from large document collections.": {
+      "Because individual annotators cannot stay equally concentrated for many hours, the paper relies on crowdsourcing to distribute the content-selection workload.": {
+        "For the largest topic clusters, the annotators built hierarchies with 10 to 30 facet trees, showing that the scheme can support very broad topic coverage.": {},
+        "Across those large clusters, the average hierarchy depth reached five levels, indicating that the selected content was organized into fairly detailed subfacets.": {},
+        "In the qualitative analysis, the paper reports that the biggest clusters required many separate facet trees rather than a single shallow structure.": {}
+      },
+      "To keep the selected nuggets reliable, the authors restrict participation to workers with at least a 98% acceptance rate and manually inspect the annotations.": {
+        "Each tree in the hierarchy captures a different facet of the document collection, such as general definitions, specific facts, or opinions.": {},
+        "Restricting participation to workers with at least a 98% acceptance rate helps filter out low-quality crowd annotations before they enter the nugget set.": {},
+        "Manual inspection of the crowd output lets the authors reject annotations that do not meet their standards and block problematic workers when necessary.": {}
+      },
+      "In each HIT, crowd workers mark facts, opinions, hypotheses, statements, and claims that they would include in a summary of the overall topic.": {},
+      "The annotation campaign produced 68,220 information nuggets in total, showing that the collection step scales to a large volume of source material.": {},
+      "For the largest topic clusters, the annotators built hierarchies with 10 to 30 facet trees and an average depth of five levels.": {}
+    },
+    "Finally, the corpus is positioned as a reusable resource for training and evaluating hierarchical, generic, query-based, and exploratory summarization systems.": {
+      "No other dataset is known to cover all evaluation steps of such a hierarchical summarization system.": {
+        "Furthermore, the novel hierarchical-summarization annotation tool is released as open-source software to encourage new corpus creation.": {},
+        "The authors note that the annotation tool and HIT design make the corpus-construction workflow reusable for similar corpora in other domains or languages.": {}
+      },
+      "The corpus is also intended for training and evaluating automatic hierarchical summarization systems.": {
+        "The corpus is also meant to support table-of-contents generation, information exploration, and the structuring of argumentative information.": {}
+      },
+      "In addition to hierarchical summarization, the corpus supports table-of-contents generation, information exploration, and structuring argumentative information.": {
+        "The corpus is positioned as a reusable benchmark for training and evaluating automatic hierarchical summarization systems.": {},
+        "No other dataset is known to cover every evaluation step of such a hierarchical summarization system.": {}
+      },
+      "Based on the annotation tool and HIT design, the corpus-construction approach can be reused for similar corpora in other domains or languages.": {}
+    },
+    "In the experiments, the authors report large-scale annotations, deep facet structures, and a hierarchy-overlap metric for analyzing the produced trees.": {
+      "The authors define hierarchy overlap as a novel evaluation metric for analyzing the resulting hierarchies.": {
+        "Manual inspection is used to evaluate the parameters of the hierarchy-overlap metric.": {}
+      },
+      "For structural analysis, the paper also gives a formal semantic-cotopy definition that compares a nugget with the nuggets in its sub- and supernodes.": {}
+    }
+  }
+}

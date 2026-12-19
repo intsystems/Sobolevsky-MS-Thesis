@@ -1,0 +1,112 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "Multi-document summarization is presented as an information-aggregation task that condenses a cluster of related documents into a concise summary, with applications ranging from news and scientific papers to emails and medical text.": {
+      "Before the deep-learning methods are discussed, the survey distinguishes single-document summarization from multi-document summarization and introduces the shared concepts used in both settings.": {
+        "In the introduction, text is described as being summarized from either one document or several documents, which motivates the SDS/MDS split.": {},
+        "The survey also frames the transition from single-document summarization to multi-document summarization as a prerequisite for the later deep-learning discussion.": {},
+        "Before the method taxonomy begins, the paper defines SDS and MDS and introduces the concepts shared by both settings.": {}
+      },
+      "Generating multi-document summaries also demands outputs that are succinct, coherent, and able to synthesize new words and sentences from the source corpus.": {
+        "Summarization tasks split into single-document summarization and multi-document summarization, depending on whether the input comes from one source or a document set.": {},
+        "By generating succinct and coherent outputs, multi-document summarization systems must also synthesize new words and sentences from the source corpus.": {}
+      },
+      "Because multiple documents contain overlapping and complementary facts, MDS requires stronger mechanisms for analyzing inputs and merging consistent information.": {},
+      "MDS models must also identify redundancy and contradictions across source documents so the final summary remains complete on its own.": {},
+      "The Hi-MAP model refines pointer-generator networks by reweighting attention with MMR scores to promote important sentences and suppress redundancy.": {}
+    },
+    "Graph neural summarizers build relation graphs over words, sentences, or documents so that similarity edges can capture cross-document structure.": {
+      "MDS is framed as an information-aggregation task that produces an informative, concise summary from a cluster of topic-related documents.": {},
+      "The survey treats the SDS/MDS split as a basic task distinction, with single-document summarization and multi-document summarization defined before the method taxonomy begins.": {
+        "At the start of the survey, text is presented as being summarized from either one document or several documents, which motivates the basic split between SDS and MDS.": {},
+        "The survey uses the SDS/MDS distinction to set up the rest of the taxonomy, so later method families are compared under a shared task definition.": {},
+        "Defining single-document summarization and multi-document summarization first helps the authors introduce the concepts that both settings rely on before any deep-learning methods are discussed.": {},
+        "Before the method taxonomy begins, the paper positions the task definition step as a transition from general setup to the detailed review of existing techniques.": {},
+        "Introducing the shared concepts early gives the survey a common vocabulary for comparing later summarization methods across the two task settings.": {}
+      }
+    },
+    "The survey’s main contribution is a new taxonomy that organizes deep learning based multi-document summarization by neural design strategy and reviews models, objective functions, datasets, and evaluation metrics.": {
+      "Objective functions receive dedicated discussion since they guide summarization models toward specific goals and differ in ways that earlier literature rarely spells out.": {
+        "Because earlier literature rarely distinguishes them, the paper emphasizes that different objective functions deserve separate comparison.": {},
+        "The survey notes that objective functions are especially important when summarization models must be steered toward different purposes.": {}
+      },
+      "Architecture design strategies are treated as a central axis of the taxonomy because many different neural architectures have been applied to multi-document summarization tasks.": {
+        "Because deep learning models can capture highly nonlinear relations in text, the survey treats architecture choice as a key determinant of multi-document summarization performance.": {},
+        "The survey argues that a comprehensive review is needed so researchers can better understand the rapid progress of deep-learning-based summarization methods.": {},
+        "In the paper’s introduction, the authors frame the rise of deep learning for summarization as a motivation for organizing prior work into a clearer research taxonomy.": {}
+      },
+      "Beyond models and losses, the survey also catalogs benchmark datasets and evaluation metrics to give a fuller picture of deep learning based MDS research.": {
+        "The survey’s benchmark discussion includes representative multi-document summarization datasets, reflecting the need for standardized testbeds in this area.": {},
+        "For evaluation, the survey also reviews common metrics used to judge multi-document summarization systems, alongside the datasets themselves.": {},
+        "The paper further points to open problems and promising future extensions in MDS research, showing that the benchmark-and-metric overview is tied to future work.": {},
+        "In the conclusion, the authors say the survey is meant to give readers a comprehensive understanding of MDS and to clarify the field’s most notable advances.": {}
+      },
+      "Transformer-based multi-document summarizers are described as mostly following an encoder-decoder structure, which makes that family easy to organize within the survey.": {},
+      "However, the survey notes that deep learning based multi-document summarization still faces unresolved challenges and open problems.": {
+        "The survey highlights the scarcity of high-quality multi-document summarization datasets as a major bottleneck for future progress.": {},
+        "Because the field still has open problems, the paper frames the survey as a resource for understanding rapid progress in neural summarization.": {},
+        "In the conclusion, the authors say the survey is intended to clarify the field’s most notable advances and to guide future studies.": {}
+      }
+    },
+    "Because large text collections are growing quickly, the survey argues that deep learning has become central to multi-document summarization and that recent research on neural MDS has expanded rapidly.": {
+      "Driven by larger public datasets and stronger computing power, neural networks with deeper and more complex structures are now being applied to MDS.": {
+        "In the abstract, the authors describe the taxonomy as a concise summary of the state of the art in neural network design for summarization.": {},
+        "The survey’s taxonomy is introduced as a way to generalize nine neural network design strategies for multi-document summarization.": {}
+      },
+      "Because earlier summarization systems often relied on manually crafted features, the survey positions neural methods as a shift away from hand-engineered sentence cues.": {
+        "The survey introduces a novel taxonomy that generalizes nine neural network design strategies for deep-learning-based multi-document summarization.": {}
+      },
+      "Deep learning based methods are reported to achieve outstanding performance on most MDS tasks, which helps explain their prominence in the survey.": {
+        "The survey notes that many earlier summarization surveys still centered on traditional algorithms rather than deep learning methods, which leaves a gap in coverage for neural MDS research.": {},
+        "Because non-deep-learning MDS methods sometimes outperform neural systems, the paper suggests that stronger use of linguistic information may still matter for summary quality.": {}
+      },
+      "The survey notes that deep learning based MDS methods have become a major research focus, with publication counts rising quickly over the last five years.": {},
+      "The authors also argue that many prior survey papers focused on traditional algorithms rather than deep learning based methods, leaving a gap this survey aims to fill.": {
+        "Most earlier survey papers still centered on traditional summarization algorithms, so neural multi-document summarization remained underrepresented in survey coverage.": {},
+        "Focusing on general text summarization rather than the multi-document setting also left neural MDS methods without a dedicated survey treatment.": {},
+        "Because non-deep-learning MDS methods sometimes outperform neural systems, the authors suggest that linguistic information may still be an important factor in summary quality.": {}
+      }
+    },
+    "Objective functions receive separate attention because multi-task and multiple-objective training can guide summarization when manual annotation is scarce.": {
+      "Because objective functions steer summarization models toward different goals, the survey separates them into a dedicated taxonomy rather than treating all losses as interchangeable.": {
+        "Objective-function design is tied to optimization guidance, since single-document and multi-document summarization can share evaluation indices and training signals for model selection.": {}
+      },
+      "The paper also notes that objective-function design is tied to optimization guidance, since SDS and MDS can share evaluation indices and training signals for model selection.": {
+        "The survey highlights that different objective functions are rarely distinguished in prior summarization literature.": {},
+        "Because objective functions steer summarization models toward different goals, the paper treats loss design as a separate taxonomy item rather than an interchangeable detail.": {}
+      },
+      "Highlighting rarely discussed differences among losses, the survey argues that objective functions deserve comparison alongside models, datasets, and metrics in deep-learning-based MDS.": {},
+      "In the conclusion, the authors extend the objective-function discussion to open problems and future research directions for multi-document summarization.": {
+        "The survey also catalogs the main evaluation metrics used to judge multi-document summarization systems.": {},
+        "Alongside metrics, the conclusion points readers to representative multi-document summarization datasets as part of the broader research overview.": {},
+        "Future work in multi-document summarization is framed around unresolved open problems and promising extensions.": {},
+        "The authors present the survey as a guide that should help readers understand the field’s key advances and identify directions for later studies.": {}
+      }
+    },
+    "Handling multi-document input remains difficult because models must preserve salient content while producing summaries that are coherent, non-redundant, factual, and grammatically readable.": {
+      "The survey distinguishes MDS from SDS by defining both tasks before introducing the concepts shared by the two settings.": {
+        "Before the method taxonomy begins, the survey defines single-document summarization and multi-document summarization as the two task settings that frame the rest of the discussion.": {},
+        "At the start of the survey, the authors position this definition step as a transition from task setup to the detailed review of existing techniques.": {},
+        "Introducing the shared concepts first helps the survey compare later deep-learning methods under a common vocabulary for SDS and MDS.": {}
+      },
+      "Generating a final summary for MDS also requires the output to be complete in itself, not merely coherent and concise.": {
+        "Handling complex input sequences is difficult because summarizers must retain the most critical content while avoiding non-redundant, factual, and grammatically readable errors.": {},
+        "The survey notes that MDS systems need more sophisticated algorithms to identify redundancy and contradictions across documents so the final summary remains complete on its own.": {
+          "Because multiple source documents can conflict, duplicate one another, or complement each other, MDS models need stronger mechanisms for handling complex information.": {},
+          "At the output stage, multi-document summarization systems must produce a summary that is coherent, complete, and self-contained rather than merely concise.": {}
+        }
+      },
+      "Because multiple source documents often overlap, MDS models must detect conflict, duplication, and complementarity across the input set.": {},
+      "In the Hi-MAP model, attention weights are reweighted with MMR scores so important sentences are promoted and redundant content is suppressed.": {
+        "The Hi-MAP model uses MMR scores as a reranking signal, so sentence importance is estimated jointly with redundancy reduction.": {},
+        "By combining attention with maximal marginal relevance, Hi-MAP can favor informative sentences while downweighting repeated content across documents.": {},
+        "In the paper’s description of Hi-MAP, the attention mechanism is adapted to multi-document input rather than left as a plain pointer-generator attention layer.": {}
+      }
+    },
+    "Across the method survey, the paper groups deep learning approaches into recurrent, convolutional, graph-based, pointer-generator, Transformer, and hybrid architectures.": {},
+    "Large-scale multi-document datasets are still relatively scarce, so the survey catalogs representative benchmarks and highlights open needs for higher-quality datasets and future cross-document modeling.": {
+      "Compared with single-document summarization, large-scale multi-document datasets remain scarce because they cover broader scenarios and many downstream tasks.": {},
+      "The survey’s benchmark discussion centers on the 10 most representative datasets used for multi-document summarization and its variant tasks.": {},
+      "RTS appears in the dataset catalog as a TREC track that provides several RTS datasets for retrieval-style summarization research.": {}
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "e31d427f69824eb6b929a9ecf626dbf9",
+  "text": "Revisiting Hierarchical Summarization in the Era of LLMs",
+  "source": null,
+  "children": [
+    {
+      "id": "a8dfd5d6dc384fcbbedfc99dae15489f",
+      "text": "Hierarchical summarization is a way of organizing information from key points to more specific details, allowing one to delve into a topic to any desired extent and only dive into more details where needed. This method, however, didn’t get much attention in scientific literature, possibly due to the lack of quality datasets and proper evaluation metrics for the task.",
+      "source": {
+        "page": 1,
+        "sentence": 3,
+        "original": "Hierarchical summarization is a way of organizing information from key points to more specific details, allowing one to delve into a topic to any desired extent and only dive into more details where needed."
+      },
+      "children": [],
+      "appended_sources": [
+        {
+          "page": 1,
+          "sentence": 4,
+          "original": "This method, however, didn’t get much attention in scientific literature, possibly due to the lack of quality datasets and proper evaluation metrics for the task."
+        }
+      ]
+    },
+    {
+      "id": "86428ca520004de685261f3395c39bf2",
+      "text": "We propose a revised formulation of the task and introduce a novel method for hierarchical summarization of scientific papers, minigraph, based on integration of knowledge graphs into LLMs. We also propose several evaluation methods designed specifically for hierarchical summarization.",
+      "source": {
+        "page": 1,
+        "sentence": 5,
+        "original": "We propose a revised formulation of the task and introduce a novel method for hierarchical summarization of scientific papers, minigraph, based on integration of knowledge graphs into LLMs."
+      },
+      "children": [
+        {
+          "id": "9773f28556534eccb6cfbe5e1a505b99",
+          "text": "Moreover, we construct a corpus of hierarchical summaries of scientific papers, offering quality data for hierarchical summarization evaluation.",
+          "source": {
+            "page": 1,
+            "sentence": 7,
+            "original": "Moreover, we construct a corpus of hierarchical summaries of scientific papers, offering quality data for hierarchical summarization evaluation."
+          },
+          "children": []
+        }
+      ],
+      "appended_sources": [
+        {
+          "page": 1,
+          "sentence": 6,
+          "original": "We also propose several evaluation methods designed specifically for hierarchical summarization."
+        }
+      ]
+    },
+    {
+      "id": "8d2aef52ec374b31b66a3a010b6c98f3",
+      "text": "Finally, we benchmark minigraph, as well as several other LLM-based methods, revealing the great potential of using LLMs for hierarchical summarization.",
+      "source": {
+        "page": 1,
+        "sentence": 8,
+        "original": "Finally, we benchmark minigraph, as well as several other LLM-based methods, revealing the great potential of using LLMs for hierarchical summarization."
+      },
+      "children": [
+        {
+          "id": "f5bcd495058c477a92ad842696a0f0ad",
+          "text": "However, this method has received very limited attention, possibly due to the lack of quality natural language processing (NLP) methods, datasets, and proper evaluation metrics.",
+          "source": {
+            "page": 1,
+            "sentence": 19,
+            "original": "However, this method has received very limited attention, possibly due to the lack of quality natural language processing (NLP) methods, datasets, and proper evaluation metrics."
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

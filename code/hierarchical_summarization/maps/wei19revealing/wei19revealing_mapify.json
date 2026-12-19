@@ -1,0 +1,579 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation.": {
+    "Introduction and Research Motivation.": {
+      "Mind-maps as a knowledge representation form.": {
+        "A mind-map is described as a hierarchical map in which major ideas connect directly to a central concept and other ideas branch outward from those major ideas.": {
+          "This structure helps readers visually access knowledge and ideas more easily than plain text.": {},
+          "Research cited in the paper indicates that mind-maps can support learning more effectively than traditional text presentation.": {},
+          "Mind-maps place key concepts in upper nodes, making important information easier to identify quickly.": {},
+          "The paper notes practical uses such as studying, organizing information, decision making, and writing.": {}
+        },
+        "Existing tools mainly support manual or semi-automatic creation.": {
+          "Editors such as FreeMind, MindMapper, and Visual Mind help users build mind-maps by hand.": {},
+          "Semi-automatic systems can suggest some elements of a map, but still require substantial human effort to finish the structure.": {},
+          "The authors position fully automatic generation as a way to reduce manual work in reading, comprehension, and map writing.": {}
+        }
+      },
+      "Challenges in automatic mind-map generation.": {
+        "The central difficulty is revealing the semantic skeleton of an article.": {
+          "Existing often rely on morphological analysis, syntactic parsing, discourse analysis, and co-reference resolution.": {},
+          "These methods usually focus on relations within individual sentences.": {},
+          "They then connect sentence-level subgraphs only in a simple way through co-reference resolution.": {}
+        },
+        "The authors argue that simple cross-sentence linking is insufficient.": {
+          "Parsed diagrams of separate sentences may fail to share concepts even when the article clearly has a coherent semantic structure.": {},
+          "Important article-level relations go beyond surface overlap and require detecting associations across sentences.": {},
+          "The paper gives examples such as part-of relations and cause-effect relations to show that different sentence pairs can be linked through deeper semantic structure.": {}
+        },
+        "A key idea introduced is the notion of a precursor.": {
+          "A precursor is presented as the original idea from which successor ideas derive.": {},
+          "The successor expands, supports, or specifies the precursor.": {},
+          "Determining whether one sentence is the origin of another is framed as a cognitive problem that must be learned case by case.": {}
+        }
+      },
+      "Core proposal and contributions.": {
+        "The paper proposes a multi-grained framework for automatic mind-map generation.": {
+          "The framework first detects pairwise semantic linkages among sentences.": {},
+          "It then generates a hierarchical salient-sentence-based mind-map.": {},
+          "Finally, it compresses that map into a key-snippet-based mind-map.": {}
+        },
+        "The salient-sentence-based map uses full sentences to preserve richer semantic information.": {
+          "A sentence is treated as originating from some semantic perspective of its precursor.": {},
+          "Successor sentences elaborate the precursor with more specific or varied ideas.": {}
+        },
+        "The paper identifies three main contributions.": {
+          "A complete multi-grained framework for automatic mind-map generation.": {},
+          "A novel neural model for relation detection using multi-hop self-attention and a gated recurrence network.": {},
+          "Two complementary map forms.": {
+            "A salient-sentence-based map that is easy to read.": {},
+            "A key-snippet-based map that highlights an article’s critical points.": {}
+          }
+        }
+      }
+    },
+    "Related Work and Conceptual Positioning.": {
+      "Mind-maps compared with other conceptual representations.": {
+        "The paper distinguishes mind-maps from other types of concept maps and conceptual graphs.": {
+          "In formal reasoning traditions, conceptual graphs are closely tied to predicate calculus.": {},
+          "Their nodes and relations are represented at a much finer granularity than in mind-maps.": {},
+          "This fine-grained structure makes them meaningfully different from the article-level, human-readable structure of mind-maps.": {}
+        },
+        "The paper also contrasts mind-maps with psychology-oriented conceptual graphs.": {
+          "In that formulation, nodes can themselves be propositions.": {},
+          "Relations are often limited to a generic set of propositions for a particular domain.": {},
+          "By contrast, mind-map nodes and edges are not subject to such restrictions.": {}
+        },
+        "Hierarchical topic models are mentioned as a related visualization approach.": {
+          "They organize words into a hierarchical tree.": {},
+          "However, they visualize a corpus rather than a single article.": {},
+          "The paper treats mind-maps as article-level visualizations, making them a distinct target.": {}
+        }
+      },
+      "Sentence matching and neural relation modeling.": {
+        "The work is situated within natural language sentence matching.": {
+          "Sentence matching compares two sentences and identifies the relationship between them.": {},
+          "It is a core technology for tasks such as paraphrase identification, natural language inference, question answering, and information retrieval.": {}
+        },
+        "The authors adopt the common architecture pattern used in sentence matching.": {
+          "This hot-spot structure includes embedding, encoding, interaction, aggregation, and prediction layers.": {},
+          "Their proposed governing relationship detector follows this broad template.": {}
+        },
+        "The paper extends earlier sentence-pair approaches in two specific ways.": {
+          "It uses multi-hop attention to extract multiple semantic perspectives from a sentence.": {},
+          "It adapts an episodic memory style mechanism into a gated recurrence network to explore sequential evidence in relation to a reference sentence.": {}
+        }
+      },
+      "Extractive summarization as inspiration and limitation.": {
+        "The salient-sentence-based mind-map generator borrows ideas from extractive summarization.": {
+          "Summarization methods often compute salience scores based on pairwise relationships between sentences.": {},
+          "These relationships are usually restricted to similarity between sentences.": {}
+        },
+        "The paper argues that similarity alone is inadequate for mind-map generation.": {
+          "A graph of sentence similarities can be derived, but it does not naturally convert into a mind-map.": {},
+          "In the motivating example, sentence similarities among the four example sentences would all be zero.": {},
+          "This means a method like LexRank would fail to recover the semantic structure needed for a meaningful mind-map.": {}
+        },
+        "The authors therefore emphasize directed semantic association rather than undirected similarity.": {
+          "Their approach seeks to identify whether one sentence governs another.": {},
+          "This is intended to capture implicit article structure that similarity-based systems miss.": {}
+        }
+      }
+    },
+    "Multi-grained Framework for Mind-map Generation.": {
+      "Problem definition and mind-map constraints.": {
+        "The task is defined as mapping an input news article to a mind-map graph.": {
+          "The article is denoted by A.": {},
+          "The mind-map is denoted by M with node collection C and edge collection E.": {}
+        },
+        "Nodes are semantic units.": {
+          "They may be words, phrases, sentences, or other text snippets.": {},
+          "In this paper, sentence-level and phrase-level nodes are the main focus.": {}
+        },
+        "Edges are directed governing relations.": {
+          "If one node implies another, there is a directed edge from the governor to the governed node.": {},
+          "The precursor is called the semantic governor.": {},
+          "The successor is called the semantic governed.": {}
+        },
+        "The paper formalizes two constraints for hierarchical mind-maps.": {
+          "Each node has at most one precursor.": {
+            "If two edges point to the same node, their source nodes must be the same.": {}
+          },
+          "No subset of the map is isolated from the rest.": {
+            "Any two submaps must be connected by at least one edge between their nodes.": {}
+          }
+        },
+        "These constraints support readability.": {
+          "The structure matches the usual understanding of a hierarchical mind-map.": {},
+          "Major ideas attach near the center and subordinate ideas branch outward.": {}
+        }
+      },
+      "Overall architecture.": {
+        "The framework contains three main modules.": {
+          "Governing Relationship Detector.": {},
+          "Salient-Sentence-Based Mind-map generator.": {},
+          "Key-Snippet-Based Mind-map generator.": {}
+        },
+        "The process begins with a raw text input.": {
+          "The governing relationship detector analyzes sentence pairs.": {},
+          "It computes the probability that one sentence governs another.": {}
+        },
+        "The output of relation detection is a governing matrix.": {
+          "For an article with m sentences, the matrix is of size m by m.": {},
+          "Each entry G(i, j) represents the probability that sentence i is the governor of sentence j.": {}
+        },
+        "The salient-sentence-based generator uses this matrix to build a hierarchical sentence-level mind-map.": {
+          "It arranges sentences into a structure reflecting directed semantic dependency.": {},
+          "This produces a map that preserves full sentence meaning and is easier to interpret.": {}
+        },
+        "The key-snippet-based generator prunes and compresses the sentence-level map.": {
+          "It extracts key phrases from salient sentence nodes.": {},
+          "This yields a more concise and human-like mind-map.": {}
+        }
+      },
+      "Multi-grained design philosophy.": {
+        "The framework is called multi-grained because it represents information at more than one semantic granularity.": {
+          "One level uses full sentences as nodes.": {},
+          "Another level uses extracted key snippets or phrases.": {}
+        },
+        "The sentence-level representation preserves richer semantics.": {
+          "Whole sentences contain more information than isolated snippets.": {},
+          "This helps the system first capture deep cross-sentence semantic associations.": {}
+        },
+        "The phrase-level representation improves visual conciseness.": {
+          "Key phrases make the final mind-map closer to the style humans often draw manually.": {},
+          "Important article points become more immediately visible.": {}
+        },
+        "The design therefore separates semantic understanding from visual compression.": {
+          "First detect relations between sentences.": {},
+          "Then form a readable hierarchy.": {},
+          "Finally reduce each node to its key phrase when appropriate.": {}
+        }
+      }
+    },
+    "Multi-perspective Recurrence Detector Learning.": {
+      "Governing relationship detection as a classification task.": {
+        "The paper formulates governing relationship detection as binary classification.": {
+          "Given a sentence pair, the model estimates the conditional probability P(y|si, sj).": {},
+          "The output label y equals 1 when sentence si governs sentence sj.": {}
+        },
+        "A predicted governing probability directly corresponds to an edge probability in the mind-map.": {
+          "P(1|si, sj) is interpreted as P(e(si, sj)).": {},
+          "The predicted class is the one with the highest probability.": {}
+        },
+        "This formulation allows standard neural sentence-pair modeling techniques to be applied.": {
+          "The challenge is not merely to measure similarity.": {},
+          "The task is to determine a directed semantic relation between two sentences.": {}
+        },
+        "The detector is named the Multi-perspective Recurrence Detector.": {
+          "It is designed specifically to capture latent semantic perspectives in the governor sentence.": {},
+          "It also accumulates evidence from the governed sentence in relation to those perspectives.": {}
+        }
+      },
+      "Five-layer model structure.": {
+        "The detector consists of five layers.": {
+          "Embedding layer.": {},
+          "Encoding layer.": {},
+          "Interaction layer.": {},
+          "Aggregation layer.": {},
+          "Prediction layer.": {}
+        },
+        "The embedding layer represents each word as a dense vector.": {
+          "The model uses word2vec embeddings.": {},
+          "Each input sentence becomes a sequence of d-dimensional word vectors.": {}
+        },
+        "The encoding layer constructs sentence representations with contextual information.": {
+          "A BiLSTM encodes each sentence.": {},
+          "For the governor sentence, the model extracts multiple latent semantic perspectives as weighted sums of hidden states.": {},
+          "For the governed sentence, the hidden states are kept as contextual embeddings without information loss.": {}
+        },
+        "The interaction layer compares the two encoded sentences.": {
+          "A gated recurrence module examines the governed sentence while attending to each perspective from the governor.": {},
+          "The final state is treated as semantic evidence for the relation.": {}
+        },
+        "The aggregation and prediction layers convert interaction output into a final decision.": {
+          "Rows of the factor matrix are concatenated into a fixed-length vector.": {},
+          "A linear layer followed by softmax produces the probability distribution over classes.": {}
+        }
+      },
+      "Encoding layer with BiLSTM and multi-hop self-attention.": {
+        "The model first applies a BiLSTM to obtain contextual embeddings for the governed sentence.": {
+          "Each hidden state combines forward and backward contextual information.": {},
+          "These hidden states are treated as semantic units of the governed sentence.": {}
+        },
+        "For the governor sentence, the encoding process extracts multiple perspectives.": {
+          "Another BiLSTM generates hidden states for the governor.": {},
+          "Multi-hop self-attention is then applied to retrieve different latent semantic perspectives.": {}
+        },
+        "The attention mechanism produces an annotation matrix.": {
+          "The number of attention hops determines how many distinct sentence parts or perspectives are extracted.": {},
+          "The annotation matrix weights the BiLSTM hidden states.": {}
+        },
+        "The perspective matrix is computed as weighted sums of governor hidden states.": {
+          "This produces an embedding matrix with one row per latent perspective.": {},
+          "The result is intended to reflect multiple semantic viewpoints contained in the governor sentence.": {}
+        },
+        "This multi-perspective representation is crucial to the paper’s approach.": {
+          "Rather than compressing a sentence into one vector, the system keeps several focused semantic views.": {},
+          "These views serve as references when extracting evidence from the governed sentence.": {}
+        }
+      },
+      "Interaction layer with gated recurrence.": {
+        "The interaction layer is designed to verify the relation between the input sentences.": {
+          "It computes a relation factor matrix whose rows correspond to evidence with respect to each governor perspective.": {},
+          "Each row represents evidence gathered from the governed sentence while attending to one perspective of the governor.": {}
+        },
+        "The model uses a modified LSTM with gating.": {
+          "At each time step, it reads one contextual embedding from the governed sentence.": {},
+          "It also considers the previous memory state and one governor perspective vector.": {}
+        },
+        "A rich feature function captures similarities and differences.": {
+          "It includes raw vectors, element-wise products, absolute differences, and bilinear interactions.": {},
+          "These comparisons relate the current governed token representation to both prior memory and the governor perspective.": {}
+        },
+        "A gate decides how much new information to incorporate.": {
+          "The gate is computed from the combined comparison features.": {},
+          "The updated evidence state mixes newly processed information with the previous state.": {}
+        },
+        "The final forward and backward states form the evidence vector for that perspective.": {
+          "Collectively, all perspective-specific evidence vectors form the relation factor matrix.": {},
+          "This structure is intended to capture deeper semantic association rather than shallow lexical overlap.": {}
+        }
+      },
+      "Training data and learning setup.": {
+        "The training corpus is automatically constructed from CNN news articles.": {
+          "Each article contains a title, highlights, and content.": {},
+          "Highlights summarize key aspects of the news, so the authors treat them as governors of the sentences in their corresponding paragraphs.": {},
+          "The title is treated as the governor all highlights.": {}
+        },
+        "The assumption was validated with human experts.": {
+          "The authors sampled 20 documents for manual checking.": {},
+          "Experts verified the assumption and observed that highlights and matched paragraph sentences often share key phrases.": {}
+        },
+        "TFIDF matching is used to create aligned training pairs.": {
+          "A highlight is assigned to govern a paragraph based on similarity to one or more sentences in that paragraph.": {},
+          "Negative samples are generated randomly.": {}
+        },
+        "This process yields a large real-world dataset.": {
+          "The corpus contains 2,213,212 governing pairs.": {},
+          "It is built from 90,000 articles.": {},
+          "The authors emphasize that this saved considerable manual effort.": {}
+        },
+        "Training configuration details are provided.": {
+          "The corpus is split into 80% training, 10% development, and 10% test.": {},
+          "Word embeddings have size 300.": {},
+          "Hidden size is 200 for BiLSTM dimensions.": {},
+          "Batch size is 64.": {},
+          "Dropout is 0.5.": {},
+          "ADADELTA is used for optimization.": {}
+        }
+      }
+    },
+    "Multi-Grained Mind-map Generation Methods.": {
+      "Salient-sentence-based mind-map generation.": {
+        "The salient-sentence-based generator converts the directed sentence graph from the detector into a hierarchical mind-map.": {
+          "The matrix is bi-directional in the sense that G(i, j) is not necessarily equal to G(j, i).": {},
+          "A naive pruning strategy would compare edge strengths directly and remove weaker or cyclic edges.": {}
+        },
+        "The paper rejects simple edge-by-edge pruning.": {
+          "Inferring sentence hierarchy from isolated matrix values is considered unreliable.": {},
+          "A sentence should be chosen as a governor based on its overall ability to govern its successors.": {}
+        },
+        "The proposed solution is a recursive algorithm.": {
+          "It identifies the most salient sentence as the ancestor of other sentences.": {},
+          "Salience is computed as the aggregate probability of governing other sentences.": {},
+          "The most salient sentence with sufficient confidence becomes the current governor.": {}
+        },
+        "The process then recurses on subsets of remaining sentences.": {
+          "After removing the governor, the remaining sentences are clustered into two groups using k-means.": {},
+          "Each subgroup is then processed recursively with the selected governor as root.": {},
+          "Recursion stops when a subgroup has fewer than two sentences.": {}
+        },
+        "This procedure builds a tree-like hierarchy.": {
+          "It imposes at most one precursor per node.": {},
+          "It is intended to produce a more globally coherent mind-map than local edge pruning.": {}
+        }
+      },
+      "Salience score, threshold, and depth control.": {
+        "The algorithm computes a salience score for each sentence from the governing matrix.": {
+          "The score aggregates the probabilities that the sentence governs others.": {},
+          "This reflects a sentence’s overall importance as a semantic origin.": {}
+        },
+        "A confidence threshold T controls whether a candidate governor is accepted.": {
+          "If the average salience is above the threshold, the sentence is added to the mind-map.": {},
+          "If the sentence is the only remaining candidate in a subgroup, it may be accepted without further verification.": {}
+        },
+        "The threshold directly affects map depth.": {
+          "If T is set to 0, at least one sentence in every iteration becomes a root node for a subgroup.": {},
+          "As T increases, some subgroup roots are treated as fake roots and omitted.": {},
+          "Larger T values therefore reduce depth.": {}
+        },
+        "The algorithm’s recursive binary clustering yields logarithmic iteration behavior.": {
+          "Because sentences are split into two groups at each step, the number of iterations is approximately log2(m).": {},
+          "Here m is the number of sentences in the article.": {}
+        },
+        "The paper treats threshold tuning as an important practical parameter.": {
+          "It influences complexity, readability, and the final balance between detail and abstraction.": {}
+        }
+      },
+      "Key-snippet-based mind-map generation.": {
+        "The key-snippet-based generator compresses the sentence-level map into a phrase-level map.": {
+          "It takes the output of the salient-sentence-based generator as input.": {},
+          "Each sentence node is replaced, when possible, by a key phrase extracted from that sentence.": {}
+        },
+        "The system uses the keyword extraction algorithm of Rose et al..": {
+          "The extractor identifies key phrases and assigns importance scores.": {},
+          "The highest-scoring phrase is chosen to replace the sentence.": {}
+        },
+        "The method includes fallbacks and duplicate control.": {
+          "If no key phrase is found, the full sentence is kept.": {},
+          "A global keyword set is maintained to avoid duplicate phrases in the mind-map.": {},
+          "If the highest-scoring phrase already appears in the current map, the second-highest-scoring phrase is chosen.": {}
+        },
+        "This stage makes the output more human-like.": {
+          "Sentence nodes are often informative but visually heavy.": {},
+          "Key phrases produce a more concise map while retaining the hierarchy discovered in the earlier stage.": {}
+        },
+        "The paper presents the two map types as complementary.": {
+          "The sentence-based map is easier to read and understand.": {},
+          "The key-snippet map better emphasizes an article’s core semantics.": {}
+        }
+      }
+    },
+    "Experiments.": {
+      "Experimental methods and baselines.": {
+        "The proposed full framework is evaluated as MRDMF.": {
+          "This stands for the multi-grained framework equipped with the Multi-perspective Recurrence Detector.": {}
+        },
+        "The paper compares MRDMF with several baselines.": {
+          "Parsing-based methods.": {},
+          "A similarity-based method.": {},
+          "Neural alternatives with simpler interaction or encoding designs.": {}
+        },
+        "ParserA extracts subject-verb-object tuples from each sentence.": {
+          "Subject and object are treated as governor and governed nodes.": {},
+          "The verb serves as the edge label.": {}
+        },
+        "ParserB extends ParserA.": {
+          "It uses pronoun resolution to recover missed links when the same entity is referred to by different words.": {},
+          "It also enriches nodes by including adjacent adjectives with subjects and objects.": {}
+        },
+        "LexRank serves as the similarity-based baseline.": {
+          "Governing probabilities between sentences are computed from cosine similarity of TFIDF vectors.": {},
+          "Salient sentences are selected using PageRank in the style of LexRank summarization.": {},
+          "The resulting sentence graph is passed through the same SSM and KSM generators.": {}
+        },
+        "Two neural baselines are also used.": {
+          "DLMG simplifies MRDMF by removing multi-perspective modeling and simplifying encoding and interaction.": {},
+          "MAMG includes multi-hop self-attention for both sentences but encodes their perspectives independently and uses a different interaction scheme.": {}
+        }
+      },
+      "Evaluation metric and test data.": {
+        "The authors design a recall-based similarity metric inspired by ROUGE.": {
+          "Because mind-maps are subjective outputs, direct exact-match evaluation is difficult.": {},
+          "The metric compares generated mind-maps with manually created ones.": {}
+        },
+        "The comparison is based on minimal subgraphs of two nodes.": {
+          "Comparing subgraphs is treated as equivalent to comparing the plain text in the corresponding nodes.": {},
+          "This makes the task resemble summary evaluation.": {}
+        },
+        "A greedy matching strategy is used.": {
+          "Each edge in the manual mind-map is compared against all edges in the generated map.": {},
+          "The most similar pair is selected based on ROUGE scores between corresponding node texts.": {},
+          "Once matched, that generated pair is removed from further consideration.": {}
+        },
+        "The generated map is truncated before comparison.": {
+          "It is reduced to the same size as the manual map by removing the least salient nodes.": {},
+          "This prevents the system from inflating similarity by simply outputting more nodes.": {}
+        },
+        "The final score ranges from 0 to 1.": {
+          "It averages similarity over all matched pairs.": {}
+        },
+        "The test set contains 100 CNN news articles.": {
+          "It totals about 60,000 words.": {},
+          "The average article length is about 956 words.": {},
+          "For each article, one annotator produced a mind-map and another reviewed it.": {},
+          "Disagreements were resolved by discussion to reach consensus### Main experimental results.": {}
+        },
+        "The results show a clear advantage for the proposed framework  - ParserA achieves similarity scores of 0.059 for SSM and 0.048 for KSM.": {
+          "ParserB achieves 0.059 for SSM and 0.049 for KSM.": {},
+          "LexRank achieves 0.37 for SSM and 0.34 for KSM.": {},
+          "DLMG achieves 0.41 for SSM and 0.39 for KSM.": {},
+          "MAMG achieves 0.43 for SSM and 0.40 for KSM.": {},
+          "MRDMF achieves the best scores with 0.54 for SSM and 0.52 for KSM.": {}
+        },
+        "The paper reports sizable improvements for MRDMF.": {
+          "Compared with LexRank, improvements are 49.44%.": {},
+          "Compared with DLMG, improvements are 32.52%.": {},
+          "Compared with MAMG, improvements are 27.79%.": {}
+        },
+        "The results support the paper’s main claims.": {
+          "Directed semantic relation detection is more effective than similarity-based ranking.": {},
+          "Multi-perspective extraction improves over single-vector sentence encoding.": {},
+          "The gated recurrence interaction better captures deep semantic association than independent perspective encoding.": {}
+        }
+      },
+      "Interpretation of baseline performance.": {
+        "LexRank benefits from considering inter-sentence relations, but it remains limited.": {
+          "Its initial graph is based on TFIDF similarity.": {},
+          "This provides only shallow, unidirectional similarity between sentences.": {},
+          "It does not capture implicit, directed relations well.": {}
+        },
+        "MAMG outperforms DLMG because multi-perspective extraction is helpful.": {
+          "Capturing multiple latent semantic perspectives allows better representation of sentence meaning.": {},
+          "This supports the paper’s argument for multi-hop attention.": {}
+        },
+        "MRDMF outperforms MAMG because of its interaction design.": {
+          "MAMG encodes perspectives for both sentences independently in advance.": {},
+          "MRDMF instead uses a gated recurrence module to encode semantic association evidence in the governed sentence while incorporating each perspective of the governor.": {},
+          "The paper attributes the improvement largely to this deeper interaction schema.": {}
+        },
+        "Parsing-based methods perform poorly.": {
+          "Their concept selection is based heavily on frequency and location.": {},
+          "This mismatches the structure of manual mind-maps.": {},
+          "They also fail when sentences do not share subjects or objects.": {},
+          "As a result, they are weak at discovering cross-sentence associative relations.": {}
+        }
+      },
+      "Threshold determination and performance variation.": {
+        "The paper studies how the confidence threshold T affects performance.": {
+          "Both SSM and KSM show similar performance trends as T varies.": {},
+          "Good results are obtained for middle-range threshold values.": {}
+        },
+        "Small threshold values make maps too complicated.": {
+          "Too many sentences are admitted as governors.": {},
+          "This increases map depth and structural complexity.": {}
+        },
+        "Large threshold values discard too many governing relations.": {
+          "This makes the map too shallow.": {},
+          "Important connections can be lost.": {}
+        },
+        "Based on the experiments, the paper sets T around 0.4 in application.": {
+          "This balances detail and readability.": {},
+          "The main reported experimental results use T = 0.4.": {}
+        },
+        "The paper also explains why the curves end at zero when T = 1.": {
+          "Salience scores are normalized by the number of governed sentences.": {},
+          "The average salience score cannot exceed 1.": {},
+          "Therefore no sentence can satisfy the threshold, no nodes are selected, and similarity becomes zero.": {}
+        }
+      }
+    },
+    "Case Studies and Observations.": {
+      "Successful match case.": {
+        "One case study shows a generated map that closely matches the manual mind-map.": {
+          "The main difference is the location of one sentence in the hierarchy.": {},
+          "That sentence is considered semantically equivalent to another one in the manual map.": {}
+        },
+        "The authors argue that the generated map still enables readers to grasp the key ideas and their relations quickly.": {
+          "The hierarchy exposes how information is structured in the article.": {},
+          "Directed relations make semantic dependencies clear.": {}
+        },
+        "The comparison between SSM and KSM in this case shows complementary strengths.": {
+          "SSM is easier to understand because salient sentence nodes contain complete semantics.": {},
+          "KSM more clearly highlights core semantics by reducing nodes to key phrases.": {}
+        },
+        "This example is used to support the practical value of the multi-grained design.": {
+          "One representation favors readability.": {},
+          "The other favors concise emphasis of the main points.": {}
+        }
+      },
+      "More difficult argumentative case.": {
+        "A second case study reveals a limitation of the method.": {
+          "The generated SSM differs from the manual one in overall hierarchy shape.": {},
+          "The system produces a thinner and taller hierarchy with five levels.": {},
+          "The manual map is flatter with three levels.": {}
+        },
+        "The manual map emphasizes a distinction between main points and supporting evidence.": {
+          "Main points are listed at the second level.": {},
+          "Evidence is then attached underneath to support those points.": {}
+        },
+        "The generated map instead preserves more opinions than evidence.": {
+          "After truncation to the most salient concepts, opinion sentences are kept because they are more informative.": {},
+          "Evidence sentences are less likely to survive this pruning.": {}
+        },
+        "The paper concludes that the method is weaker on argumentative essays.": {
+          "It struggles to balance the importance of opinions and evidence.": {},
+          "The authors identify this as an area for future improvement.": {}
+        }
+      },
+      "Broader implications and applications.": {
+        "The case studies suggest that generated mind-maps can reveal article concepts through hierarchical organization.": {
+          "Readers can identify key concepts more easily.": {},
+          "They can also navigate from higher-level ideas down to details through directed links.": {}
+        },
+        "The paper highlights several potential benefits of automatic mind-map generation.": {
+          "Helping people read and study complicated issues.": {},
+          "Supporting information organization.": {},
+          "Assisting data mining applications.": {}
+        },
+        "The authors also suggest integration with other NLP tasks.": {
+          "Mind-maps could help summarization methods focus on particular parts of an article.": {},
+          "They could aid question answering systems when clues are scattered across long texts.": {}
+        },
+        "These applications reinforce the paper’s broader motivation.": {
+          "Automatic mind-map generation is presented not only as a visualization task.": {},
+          "It is also a way to expose semantic structure for downstream language understanding.": {}
+        }
+      }
+    },
+    "Conclusion.": {
+      "Main findings.": {
+        "The paper presents a multi-grained framework for automatic mind-map generation.": {
+          "It combines relation detection, sentence-level hierarchy construction, and phrase-level compression.": {},
+          "The method is designed for news articles.": {}
+        },
+        "Governing relationship detection is identified as an essential component.": {
+          "The framework treats mind-map generation as dependent on recovering directed semantic relations between sentences.": {},
+          "This goes beyond shallow similarity or sentence-internal parsing.": {}
+        },
+        "The proposed neural design centers on two mechanisms.": {
+          "Multi-hop attention reveals latent perspectives of the governor sentence.": {},
+          "Gated recurrence interaction computes semantic association evidence in the governed sentence while incorporating each governor perspective.": {}
+        }
+      },
+      "Performance and practical value.": {
+        "On real news data, the framework outperforms parsing-based, similarity-based, and alternative neural methods.": {
+          "The experimental evidence supports the proposed relation-driven formulation.": {},
+          "It also validates the importance of multi-perspective encoding and gated interaction.": {}
+        },
+        "The resulting mind-maps are useful in two forms.": {
+          "Sentence-based maps are easier to read because they preserve complete semantics.": {},
+          "Key-snippet-based maps are more compact and highlight core points.": {}
+        },
+        "The paper frames these outputs as aids for reading, information organization, and data mining applications.": {
+          "This positions the work as both a visualization contribution and a semantic understanding contribution.": {}
+        }
+      },
+      "Stated limitations and future direction.": {
+        "The paper notes that the method is less effective for argumentative essays.": {
+          "It can have difficulty balancing opinions and supporting evidence.": {},
+          "Salience-based truncation tends to preserve more informative opinion sentences rather than factual support.": {}
+        },
+        "The authors indicate that improving performance on argumentative writing is a future goal.": {
+          "This suggests that relation detection alone may not fully resolve discourse structure in all genres.": {},
+          "Better treatment of evidence structure is implied as a needed extension.": {}
+        }
+      }
+    }
+  }
+}

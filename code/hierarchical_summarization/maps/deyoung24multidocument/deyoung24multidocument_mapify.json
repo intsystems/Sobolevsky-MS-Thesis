@@ -1,0 +1,47 @@
+{
+  "The Limits of Synthesis in Multi-Document Summarization (MDS).": {
+    "Introduction and Core Concepts.": {
+      "Multi-Document Summarization (MDS).": {
+        "Goal: Produce concise synopses of collections of inputs.": {},
+        "Examples: News articles, scientific literature, clinical trials.": {}
+      },
+      "Defining Synthesis.": {
+        "Aggregating potentially conflicting information to yield an accurate synopsis.": {},
+        "Reflecting the mean consensus (e.g., film critic consensus).": {},
+        "Weighting evidence on balance in biomedical systematic reviews.": {}
+      }
+    },
+    "Research Goals and Questions.": {
+      "Key Questions.": {
+        "Do summaries reflect the anticipated aggregate aspect of interest?": {},
+        "How well calibrated is the aspect communicated in the generated summary?": {},
+        "Do results apply to MDS architectures beyond transformers?": {},
+        "Can model synthesis capabilities be improved?": {}
+      }
+    },
+    "Experimental Setup.": {
+      "Datasets.": {
+        "Rotten Tomatoes (Leone, 2020): Movie meta-reviews (sentiment synthesis).": {},
+        "Evidence Synthesis (Wallace et al., 2021): Systematic reviews of clinical trials.": {}
+      },
+      "Models Evaluated.": {
+        "Fine-tuned transformer models.": {},
+        "Large Language Models (LLMs), including GPT-4.": {}
+      }
+    },
+    "Main Findings and Model Limitations.": {
+      "Imperfect Synthesis Performance.": {
+        "Models are over-sensitive to changes in input ordering.": {},
+        "Models are under-sensitive to changes in input compositions (e.g., sentiment ratio).": {},
+        "Standard training objectives (ROUGE) don't capture synthesis quality.": {}
+      }
+    },
+    "Proposed Solution.": {
+      "Improving Synthesis Capabilities.": {
+        "Generate an explicitly diverse set of candidate outputs.": {},
+        "Select the candidate best aligned with the expected aggregate measure of inputs.": {},
+        "Option to abstain if no high-quality candidate is produced.": {}
+      }
+    }
+  }
+}

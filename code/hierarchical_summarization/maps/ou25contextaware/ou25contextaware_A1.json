@@ -1,0 +1,136 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization": {
+    "Hierarchical merging is a common strategy for very long inputs, but recursive merging can amplify hallucinations and factual errors.": {
+      "For very long texts, hierarchical merging remains popular because it summarizes chunks separately before combining them into a final output.": {
+        "Long-input tasks such as document question answering and repository-level code understanding remain difficult for most LLMs, especially open-source models.": {},
+        "Specialized methods have been developed for summarizing very long texts, and hierarchical merging is among the most widely used approaches.": {}
+      },
+      "The paper motivates contextual augmentation because recursive merging can magnify hallucinations and factual errors in long-document summaries.": {
+        "Because recursive merging can amplify LLM hallucinations, the method targets factual inaccuracies that arise during long-document summarization.": {},
+        "The paper proposes to mitigate hallucinations by enriching hierarchical merging with context drawn from the source document.": {}
+      },
+      "At the model level, the proposed pipeline adds source-document context beyond the first merge stage through either Replace or Support.": {
+        "The pipeline offers two concrete ways to inject source context after the first merge: Replace swaps in the corresponding input context, while Support keeps the context as evidence for later refinement.": {
+          "Because recursive merging can amplify hallucinations, contextual augmentation is introduced to improve factuality in long-document summaries.": {},
+          "Replacing intermediate summaries with relevant input context or refining them with supporting evidence are the two main augmentation variants described in the conclusion.": {},
+          "The authors report that contextual augmentation yields more factual summaries overall.": {}
+        },
+        "By using source-document passages during later merges, the hierarchical merging pipeline aims to curb hallucinations that can accumulate in recursive summarization.": {
+          "Recursive merging can amplify hallucinations, so the pipeline is designed to reduce factual errors in long-document summarization.": {},
+          "The conclusion describes two augmentation variants: Replace swaps in relevant input context, while Support keeps that context as evidence for later refinement.": {}
+        },
+        "On legal and narrative benchmarks, contextual augmentation improves factuality and outperforms both zero-shot prompting and standard hierarchical merging for Llama 3.1 models.": {
+          "Mitigating hallucinations in long-document summarization motivates the pipeline’s use of source-document context during hierarchical merging.": {},
+          "On legal and narrative benchmarks, contextual augmentation improves factuality for Llama 3.1 models.": {}
+        },
+        "Previous long-document summarization work has also explored sparse attention, linearized attention, positional-encoding changes, and discourse-aware fine-tuning to reduce the cost of long inputs.": {}
+      },
+      "The authors also note that contextual augmentation produces more factual summaries overall.": {
+        "The proposed hierarchical merging pipeline offers two context-injection variants beyond the first merge stage: Replace swaps in the corresponding input context, while Support keeps that context as evidence for later refinement.": {
+          "In the paper’s conclusion, contextual augmentation is described as a way to make hierarchical merging more faithful by drawing on source-document passages during later merges.": {},
+          "The authors propose two augmentation variants after the first merge stage: Replace substitutes the intermediate summary with relevant input context, whereas Support retains that context as evidence for refinement.": {}
+        }
+      }
+    },
+    "On legal and narrative benchmarks, contextual augmentation consistently beats zero-shot and standard hierarchical merging baselines for the Llama 3.1 family.": {
+      "The paper frames contextual augmentation as a way to curb hallucinations that recursive hierarchical merging can otherwise amplify.": {},
+      "As a practical design choice, the pipeline adds source-document context after the first merge stage through Replace or Support.": {
+        "The paper’s motivation is to reduce hallucinations by enriching hierarchical merging with source-document context.": {
+          "Recursive merging can amplify hallucinations, so source-document context is added to keep later summaries more faithful.": {},
+          "Using citations as context gives the pipeline an explicit attribution signal by aligning generated sentences with source passages.": {},
+          "The conclusion describes contextual augmentation as a practical route to more factual summaries.": {}
+        },
+        "At the conclusion, the authors describe contextual augmentation as a route to more factual summaries.": {
+          "Because recursive merging can amplify hallucinations, the method is introduced to counter the factual errors that arise when long documents are summarized in stages.": {},
+          "At the design level, the pipeline offers three context-use routes: Replace, Support, and citation-based attribution to source passages.": {}
+        },
+        "Beyond the first merge stage, the pipeline can either replace the intermediate abstractive summary with the corresponding input context or keep that context as supporting evidence.": {
+          "The paper’s proposed augmentation family includes an attribution-based route that aligns generated sentences with cited passages from the source document.": {}
+        }
+      },
+      "On legal and narrative datasets, contextual augmentation yields more factual summaries and outperforms zero-shot prompting and standard hierarchical merging for Llama 3.1 models.": {
+        "Using citations as context gives the hierarchical merging pipeline an explicit grounding signal by tying summary sentences back to source evidence.": {
+          "Because recursive merging can amplify hallucinations, source-document context is added to counter factual errors in long summaries.": {},
+          "The proposed augmentation family includes Replace, which swaps in relevant input context, and Support, which keeps that context as evidence for later refinement.": {}
+        },
+        "At the design level, the pipeline also includes an attribution-based route that aligns generated sentences with cited source passages.": {
+          "Cited passages give the hierarchical merging pipeline an explicit grounding signal by tying summary sentences back to source evidence.": {}
+        }
+      },
+      "For very long documents in law and narrative, hierarchical merging remains attractive because those inputs often exceed the token limits of current models.": {
+        "Long-input summarization remains difficult for most LLMs, especially open-source models, which struggle on tasks that require operating over very long sequences.": {},
+        "The paper’s broader motivation is to make long-document summarization more feasible for applications such as question answering and repository-level code understanding.": {},
+        "Hierarchical merging is still a popular long-text summarization strategy, and the paper positions it as a practical baseline for very long documents.": {},
+        "Because legal and narrative documents can exceed current token limits, hierarchical merging stays attractive as a way to process them in stages.": {}
+      }
+    },
+    "To improve faithfulness, the paper enriches hierarchical merging with relevant context from the source text.": {
+      "As a limitation, future work suggests selecting context more selectively using positional cues or structural knowledge to reduce overhead.": {
+        "The paper’s limitation is that broader context injection may be less efficient than a more targeted retrieval of only the most relevant passages.": {},
+        "Using positional cues or structural knowledge could make context selection more selective and lower the overhead of contextual augmentation.": {},
+        "Future work points to structural signals as a way to keep hierarchical merging faithful while avoiding unnecessary context processing.": {}
+      },
+      "The paper also proposes three context-selection routes: extractive sentence selection, retrieval with the current partial output as a query, and attribution through cited passages.": {
+        "The extractive route isolates salient sentences inside each chunk so later abstractive generation can rely on more grounded evidence.": {},
+        "Using the current partial output as a query, the retrieval route fetches supporting passages for the next merge step.": {},
+        "Cited passages provide attribution-based context, letting the pipeline align generated sentences with source evidence.": {}
+      },
+      "Once relevant context is identified, the pipeline can either replace the abstractive intermediate output or act as supporting evidence for the next merging step.": {
+        "Supporting contexts are paired with earlier partial summaries so the next merge can stay grounded in source evidence.": {
+          "Wu et al. (2021) use reinforcement learning to fine-tune an LLM for chunk-level summarization before hierarchically merging those chunk summaries into one final output.": {},
+          "For long-document summarization, the dive-and-conquer pipeline first summarizes each chunk separately and then combines the partial summaries in a merge stage.": {},
+          "Hierarchical merging in the cited long-document method is explicitly staged, with chunk summaries serving as the inputs to the final synthesis step.": {},
+          "Using reinforcement learning, the approach adapts the LLM to produce chunk summaries that can be merged more effectively downstream.": {}
+        },
+        "Replace and Support differ in how the context is used: one swaps in the relevant passage, while the other preserves it as evidence for refinement.": {},
+        "Hierarchical long-document summarization has also been explored with a dive-and-conquer setup that fine-tunes an LLM to summarize chunks before merging them.": {
+          "Using reinforcement learning, Wu et al. (2021) adapt an LLM to produce chunk-level summaries before the final merge stage.": {},
+          "The approach is designed to make downstream merging easier by generating summaries that can be combined more effectively.": {}
+        }
+      },
+      "Extending the maximum merging context length from 8K to 16K and 32K tokens lets the pipeline incorporate more surrounding text during later merges.": {
+        "Because recursive merging can amplify hallucinations, the method is introduced to curb factual errors in summaries of very long documents.": {
+          "The paper notes that prior hierarchical summarization methods were mostly tested on much shorter datasets, leaving performance on 100K-token inputs uncertain.": {},
+          "Providing supporting contexts for earlier partial summaries is one way the pipeline guides the next merge toward more grounded output.": {}
+        },
+        "Extractive sentence selection is expected to isolate supporting evidence within each chunk so that later abstractive summaries stay more factual.": {
+          "As extractive sentence selection identifies salient sentences inside each chunk, the pipeline can isolate supporting evidence for later abstractive generation.": {}
+        },
+        "Supporting contexts are paired with previously generated partial summaries to guide the next merging step.": {
+          "Below are several summaries of different parts of a document, followed by the supporting contexts for those summaries.": {}
+        }
+      }
+    },
+    "Three context-selection strategies are explored: extractive sentence selection, retrieval with initial summaries as queries, and attribution through cited passages.": {
+      "The authors frame these context-selection choices as a way to reduce hallucinations and improve faithfulness during hierarchical merging.": {},
+      "Extractive sentence selection is intended to isolate salient evidence inside each chunk so later abstractive generation stays more grounded.": {},
+      "Using initial summaries as queries, the retrieval strategy fetches supporting passages for the next merge step.": {
+        "Cited passages give the hierarchical merging pipeline an attribution-based grounding signal by aligning generated sentences with source evidence.": {},
+        "The paper also notes a limitation: broader context injection may be less efficient than targeting only the most relevant passages.": {}
+      },
+      "Attribution-based context links generated sentences to cited passages, giving the pipeline an explicit grounding signal.": {
+        "Cited passages let the hierarchical merging pipeline align generated sentences with source evidence, making attribution the most explicit grounding route.": {},
+        "Using citations as context also supports later refinement, since the pipeline can keep the cited passage as evidence instead of swapping it out.": {}
+      },
+      "Once relevant context is found, the pipeline can either replace the intermediate abstractive output or keep the context as evidence for refinement.": {
+        "Broader context injection may be less efficient than targeting only the most relevant passages, which motivates more selective selection schemes.": {}
+      }
+    },
+    "Beyond selecting context, the pipeline can either replace intermediate abstractive outputs with retrieved context or use that context as supporting evidence during later merges.": {},
+    "In claim-level evaluation, Extract-Support yields the highest correctness rate and the fewest unsupported claims among the compared methods.": {
+      "In the results table, Extract-Support is the top method for correctness, while the remaining systems trail behind on unsupported-claim rates.": {},
+      "Extract-Support achieves 72.7% correct claims, 18.2% incorrect claims, and 9.1% not-present claims, outperforming Cite-HMerge, Zero-shot, HMerge, and Extract-Replace on claim-level faithfulness.": {
+        "When claims are compared directly, the method’s advantage comes from selecting different salient events rather than changing the overall summary organization.": {},
+        "In the results table, Extract-Support is the top method for correctness, while the other systems leave more unsupported claims.": {},
+        "Extract-Support reduces incorrect and not-present claims relative to Cite-HMerge, Zero-shot, HMerge, and Extract-Replace, indicating stronger claim-level faithfulness.": {}
+      },
+      "Compared with the original HMerge, Extract-Support preserves a similar overall structure but changes which key events are selected for the final claims.": {
+        "When claims are compared directly, Extract-Support keeps the same broad summary organization as original HMerge but swaps in different salient events for the final output.": {},
+        "On the claim-level faithfulness metric, Extract-Support reaches 72.7% correct claims, 18.2% incorrect claims, and 9.1% not-present claims.": {},
+        "Compared with Cite-HMerge, Zero-shot, HMerge, and Extract-Replace, Extract-Support leaves fewer unsupported claims and fewer hallucinated claims overall.": {},
+        "In the results table, Extract-Support is the strongest system for correctness, while the other methods trail behind on unsupported-claim rates.": {}
+      }
+    },
+    "Future work points to more selective context incorporation, such as using positional cues or structural knowledge to reduce overhead.": {}
+  }
+}

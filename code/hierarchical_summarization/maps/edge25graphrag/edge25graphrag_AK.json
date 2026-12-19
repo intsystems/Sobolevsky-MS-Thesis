@@ -1,0 +1,61 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization.": {
+    "1. Why GraphRAG?": {
+      "Current vector RAG approaches do not support sensemaking and global question answering.": {},
+      "LLMs need huge text corpora to answer complex sensemaking questions.": {},
+      "The presented approach, GraphRAG, enables sensemaking over large text corpus.": {},
+      "GraphRAG is available as open-source software at https://github.com/microsoft/graphrag.": {}
+    },
+    "2. The method.": {
+      "First, we split source texts into text chunks (600 tokens was the best).": {},
+      "Then we extract entities and relationships between them from chunks.": {
+        "Claims about entities (dates, events, interactions) could also be extracted using an LLM.": {}
+      },
+      "After this, we make a knowledge graph.": {
+        "Entities become nodes of graph.": {},
+        "Relationships between entities become edges.": {},
+        "Duplicates become edge weights.": {}
+      },
+      "Next, we detect graph communities and sub-communities using Leiden community detection.": {},
+      "Finally, we generate community summaries.": {
+        "Summaries are generated from leaf-level communities to higher-level ones.": {},
+        "we use prioritization of edges using their degree (weights) to fit the token limit in the context window of the LLM.": {},
+        "For higher levels of the hierarchy, we try to make summaries shorter to fit the token limit.": {}
+      }
+    },
+    "3. The user's query.": {
+      "Configuration of the system use on of the Graph Levels (from Root to Leaf).": {},
+      "Prepare community summaries (for given level). Summaries randomly shuffled and divided by chunks.": {},
+      "Intermediate answers are generated in parralel and scored by LLM (least scores filtered out).": {},
+      "Intermediate answers are sorted  by score and add to LLM's context window to generate  the global answer.": {}
+    },
+    "4. Important things to consider.": {
+      "Experiments using news and podcasts contain a lot of entities such as names, companies, events.": {},
+      "We use only four graph community levels.": {},
+      "Generated answers could not accurately represent source data.": {}
+    },
+    "5. Evaluation.": {
+      "We used an LLM for generation.": {
+        "First, the LLM generated K users.": {},
+        "Then, it generated N tasks each.": {},
+        "Finally, M questions were generated for (K, N) pairs.": {}
+      },
+      "LLM-as-a-judge was used for evaluation of several quality aspects.": {
+        "Comprehensiveness: how much detail does the answer provide to cover all aspects and details of the question?": {},
+        "Diversity: how varied and rich is the answer in providing different perspectives and insights on the question?.": {},
+        "Empowerment: how well does the answer help the reader understand the topic and make informed judgments about it?": {},
+        "Directness: how specifically and clearly does the answer address the question?": {}
+      },
+      "We generate answers using GraphRAG and a competing system and provide them to the evaluator.": {}
+    },
+    "6. Results.": {
+      "GraphRAG significantly outperformed vector RAG.": {},
+      "GraphRAG outperfomed source text summarization.": {},
+      "GraphRAG provided community summaries that were small but consistent compared to source texts.": {}
+    },
+    "7. Future work.": {
+      "We could try to use embedding-based matching of user queries and graph annotations.": {},
+      "We can also consider hybrid RAG schemes that combine embedding-based matching with community report generation.": {}
+    }
+  }
+}

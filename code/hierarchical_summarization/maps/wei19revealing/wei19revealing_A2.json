@@ -1,0 +1,94 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "If the value of T increases, the root node for a sub-group may be regarded as fake root, the depth of the mind-map decreases.": {
+      "A mind-map is a diagram used to represent ideas linked to and arranged around a central concept.": {
+        "It's easier to visually access the knowledge and ideas by converting a text to a mind-map.": {},
+        "A mind-map is widely known as a hierarchical map in which the major ideas are directly connected to the central concept, and other ideas branch out from those [Kudelić et al., 2011].": {},
+        "Research has shown that cognitive structures of knowledge are better in learning with mind-maps than traditional way of plain text [Dhindsa et al., 2011].": {},
+        "Mind-maps highlight key concepts by putting them in upper nodes, and are therefore used as an aid to studying and organizing information, making decisions and writing [Willis and Miertschin, 2006].": {},
+        "The proposed method truncates a generated mind-map to the same size of the artificial one by removing the least salient nodes (see Step 3).": {}
+      },
+      "Promising results have been achieved on the comparison with manual mind-maps.": {},
+      "Semi-automatic systems find and suggest elements of a map, and a person has to do the rest by hand [Zubrinic et al., 2012].": {
+        "Mind-maps highlight key concepts by putting them in upper nodes, and are therefore used as an aid to studying and organizing information, making decisions and writing [Willis and Miertschin, 2006].": {
+          "To entirely release the manual efforts on reading, comprehension, and writing, some automatic methods [Brucks and Schommer, 2008; Rothenberger et al., 2008; Zubrinic et al., 2012; Elhoseiny": {}
+        },
+        "To entirely release the manual efforts on reading, comprehension, and writing, some automatic methods [Brucks and Schommer, 2008; Rothenberger et al., 2008; Zubrinic et al., 2012; Elhoseiny": {}
+      },
+      "The key phrase with the highest score is selected as a replacement of the corresponding sentence.": {
+        "Verifying the origin is a cognitive problem which could be learned case-by-case.": {}
+      },
+      "3. two kinds of mind-maps are provided: the mind-map with salient sentences is easy to read; the mind-map with key phrases highlights the critical points of an article.": {
+        "1. we construct a framework for multi-grained mind-map automatic generation.": {}
+      },
+      "1. we construct a framework for multi-grained mind-map automatic generation.": {}
+    },
+    "However, highlighting the semantic skeleton of an article remains a challenge.": {
+      "The key issue is to detect the relations amongst concepts beyond intra-sentence.": {}
+    },
+    "In this paper, we propose a multi-grained framework for automatic mind-map generation.": {
+      "A typical pipeline for automatic mind-map generation includes morphological analysis, syntactic parsing, discourse analysis, and co-reference resolution.": {},
+      "In this paper, we propose a multi-grained framework for the automatic mind-map generation.": {
+        "In the experiments, we evaluate the proposed Multi-grained Framework equipped with the Multi-perspective Recurrence Detector (MRDMF).": {}
+      }
+    },
+    "That is, a novel neural network is taken to detect the relations at first, which employs multi-hop self-attention and gated recurrence network to reveal the directed semantic relations via sentences.": {
+      "2. we propose a novel neural network model for relation detection of mind-maps, which employs multi-hop self-attention and gated recurrence network to detect semantic association evidence among the sentences;": {
+        "deep semantic association cross sentences at first.": {}
+      },
+      "The multi-hop attention reveals the latent perspectives of the governor sentence.": {
+        "We present a multi-grained framework for mind-map generation: (1) Detect the pairwise semantic linkages among sentences; (2) Generate the hierarchical salient-sentence-based mind-map (SSM, see Fig.1(c)); (3) Compress SSM to the key-snippet-based mind-map (KSM, see Fig.1(d)).": {},
+        "Different from MAMG, during the generation process of the perspectives of the governed sentence, our proposed MRDMF employs a gated recurrence module to encode the semantic association evidence in the governed sentence by incorporating each perspective of the governor sentence.": {}
+      },
+      "The key contributions of this paper include:": {},
+      "Multi-hop Attention Mind-map Generation (MAMG) takes into account the multiple perspectives of a sentence.": {
+        "It is another core layer.": {},
+        "We employ a linear layer to classify the matching vector to two classes and apply the softmax function in the layer.": {},
+        "Dual LSTM Mind-map Generation (DLMG) is a simplified version of MRDMF.": {}
+      },
+      "We employ a linear layer to classify the matching vector to two classes and apply the softmax function in the layer.": {},
+      "Different from MAMG, during the generation process of the perspectives of the governed sentence, our proposed MRDMF employs a gated recurrence module to encode the semantic association evidence in the governed sentence by incorporating each perspective of the governor sentence.": {},
+      "We figure out that governing relationship detection is an essential part of the mind-map generation.": {}
+    },
+    "deep semantic association cross sentences at first.": {
+      "A recursive algorithm is then designed to select the most salient sentences to constitute the hierarchy.": {
+        "Thus we propose a recursive algorithm to determine the governing relationship by the overall properties of sentences (see Algorithm 1).": {
+          "For example, remove the edge $e(si,sj)$ if $\\mathbf{G}(i,j) < \\mathbf{G}(j,i)$ , and discard the weakest edge when there is a circle.": {}
+        }
+      },
+      "Different from MRDMF, MAMG independently encodes the perspectives of both sentences to be detected in advance.": {
+        "As shown in Fig. 3, the latent semantic perspectives of the governor $si$ are computed as multiple weighted sums of hidden states from a BiLSTM.": {}
+      },
+      "Thus we propose a recursive algorithm to determine the governing relationship by the overall properties of sentences (see Algorithm 1).": {},
+      "In addition, the salience score of a sentence is normalized to [0,1] by the number of sentences it governs (see Step 5 in Algorithm 1).": {}
+    },
+    "For each pair of the governor and its governed node in the manual mind-map, the algorithm finds the most similar pair (msp) in the generated mind-map, accumulates the similarity, and removes the selected pair (see Step 7-10, where r(x,y) denotes the ROUGE score between x and y).": {
+      "The human-like mind-map is automatically constructed with the key phrases in the salient sentences.": {},
+      "In this paper, we focus on mining mind-maps of news articles.": {
+        "Such a simple connection is not sufficient in the mind-map generation.": {
+          "As shown in Fig. 1(b), the parsed diagrams of sentences share no concepts.": {},
+          "3. two kinds of mind-maps are provided: the mind-map with salient sentences is easy to read; the mind-map with key phrases highlights the critical points of an article.": {},
+          "In this section, we present a Mulit-perspective Recurrence Detector (MRD) for the governing relationship detection.": {
+            "In the experiments, we evaluate the proposed Multi-grained Framework equipped with the Multi-perspective Recurrence Detector (MRDMF).": {}
+          }
+        },
+        "As shown in Fig. 1(b), the parsed diagrams of sentences share no concepts.": {}
+      },
+      "The hierarchical salient-sentence-based mind-map is obtained by recursively identifying the most salient sentence as the ancestor of the other sentences.": {
+        "In the salient-sentence-based mind-map, a sentence originates from some semantic perspectives of its precursor and expands with more specific and various ideas.": {}
+      },
+      "In the training, to learn the semantic association evidence for connecting two given sentences, we employ multi-hop self-attention to encode the latent semantic perspectives mentioned in the precursor sentence.": {},
+      "The key-snippet-based one is generated by extracting key phrases from the salient sentence nodes.": {},
+      "3. two kinds of mind-maps are provided: the mind-map with salient sentences is easy to read; the mind-map with key phrases highlights the critical points of an article.": {},
+      "KSM generator prunes the salient-sentence-based mind-map to the key-snippet-based mind-map.": {
+        "The proposed method truncates a generated mind-map to the same size of the artificial one by removing the least salient nodes (see Step 3).": {
+          "In the experiments, we evaluate the proposed Multi-grained Framework equipped with the Multi-perspective Recurrence Detector (MRDMF).": {}
+        }
+      }
+    },
+    "The case studies demonstrate that the generated mind-maps reveal the underlying semantic structures of the articles.": {
+      "The overall governing relationship detection employs the natural language inference algorithm proposed by [Lin et al., 2017].": {}
+    },
+    "The key contributions of this paper include:": {}
+  }
+}

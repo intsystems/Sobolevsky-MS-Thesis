@@ -1,0 +1,36 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "The paper addresses the challenge of encoding multiple documents in multi-document summarization (MDS) by proposing a hierarchical approach using Graph Convolutional Networks (GCN).": {
+      "Current Seq2Seq architectures struggle with MDS due to long and redundant inputs, and concatenating documents ignores inter-document relations.": {},
+      "Attention-based Seq2Seq models improve cross-document relation modeling but fail to capture sentence-level relations effectively.": {},
+      "The proposed method leverages hierarchical relations (word, sentence, document) using GCNs to enrich semantic representations.": {
+        "GCNs generate high-level hidden features by propagating semantic information across documents and sentences.": {}
+      },
+      "The model outperforms attention-based baselines, achieving significant improvements in ROUGE scores on Multi-News and WikiSum datasets.": {}
+    },
+    "The introduction highlights the need for MDS techniques to process large textual data efficiently.": {
+      "Abstractive methods produce fluent summaries but require advanced NLP, while extractive methods select key phrases but lack fluency.": {},
+      "Seq2Seq models excel in single-document summarization (SDS) but face challenges in MDS due to multiple document encoding.": {},
+      "Existing MDS models often concatenate documents, ignoring hierarchical structures and leading to redundancy or missed information.": {},
+      "Graph-based representations are underutilized in abstractive MDS but show promise for capturing cross-document and cross-sentence relations.": {}
+    },
+    "The proposed HierGCNSum model employs a hierarchical GCN encoder and a decoder to capture multi-granularity relations.": {
+      "The encoder constructs sentence-level and document-level semantic graphs to represent relations.": {
+        "Graphs are built using similarity, topic, or discourse relations, with similarity graphs performing best in experiments.": {}
+      },
+      "The hierarchical GCN layer updates token, sentence, and document representations by integrating self-attention and GCNs.": {
+        "Self-attention captures intra-sentence context, while GCNs propagate information across sentences and documents.": {},
+        "Document-level GCNs aggregate neighbor information to generate high-level features.": {}
+      },
+      "The decoder uses a sparse attention mechanism and pointer-generator network to handle long inputs and out-of-vocabulary words.": {}
+    },
+    "Experiments demonstrate the model's superiority over baselines on Multi-News and WikiSum datasets.": {
+      "HierGCNSum achieves higher ROUGE scores than GraphSum and Hierarchical Transformer, especially when combined with BERT.": {},
+      "Ablation studies confirm the importance of document-level and sentence-level GCNs for performance.": {},
+      "Human evaluations rate HierGCNSum summaries as more informative, concise, and fluent than those from baselines.": {}
+    },
+    "The paper concludes that hierarchical GCNs effectively capture cross-text relations for abstractive MDS.": {
+      "Future work includes improving scalability for large graphs and reducing reliance on supervised data.": {}
+    }
+  }
+}

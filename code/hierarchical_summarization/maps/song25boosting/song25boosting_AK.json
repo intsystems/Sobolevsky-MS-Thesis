@@ -1,0 +1,77 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks.": {
+    "Multi-Document Summarization (MDS) is required to efficiently utilize large amounts of available information.": {
+      "There are 2 methodologies for MDS (Multi-Document Summarization).": {
+        "a) Extractive summarization (make text more compact).": {},
+        "b) Abstractive summarization based on the comprehension of documents (may contain words and phrases not found in the source document).": {}
+      },
+      "The paper mainly talks about abstractive MDS.": {},
+      "Current MDS approaches have several problems.": {
+        "They experience difficulties detecting relations between documents and inside each document.": {},
+        "When trying to put all the context into one sequence for summarization, it is difficult to capture critical information.": {},
+        "Existing graph-based abstractive MDS research focuses on augmenting the attention mechanism by designing graph structures and finding cross-document relations, but not finding cross-sentence relations.": {},
+        "The result of the problems mentioned above is low summary quality.": {}
+      }
+    },
+    "The paper proposes a hierarchical approach to leveraging the relations between words, sentences, and documents for abstractive multi-document summarization using Graph Convolutional Networks (GCN) for capturing cross-document and cross-sentence relations.": {
+      "The Hierarchical Graph Convolutional Network (GCN) model (HierGCNSum) takes a cluster of documents, establishes and updates the representations of tokens, sentences, and documents.": {
+        "HierGCNSum is based on the Transformer architecture (encoder and decoder).": {},
+        "The GCN captures cross-sentence and cross-document relationships with sentence-level and document-level semantic graphs.": {},
+        "The hierarchical network structure enriches representations of tokens with representations of sentences and documents.": {},
+        "After that, the decoder generates the abstractive summary based on the output representations of the encoder.": {}
+      },
+      "The first step is the encoder module.": {
+        "The HierGCNSum encoder constructs the semantic graph at two levels: sentence-level and document-level.": {
+          "In the document-level graph, nodes are vectors (TF-IDF values of words), and edges represent cosine similarity between nodes (vectors).": {},
+          "The sentence-level graph inside each document consists of nodes and edges as sentence features and similarity weights between sentences.": {},
+          "Graphs are constructed with 3 graph representations: similarity graphs, topic graphs, and discourse graphs (the authors then compare them in Experiments).": {}
+        },
+        "The embedding layer converts tokens into feature vectors.": {
+          "It assigns special positional embeddings encoding document position, sentence position and token position within the sentence.": {}
+        },
+        "The Hierarchical GCN is a stack of identical layers (each with a GCN and a feed-forward layer).": {
+          "The representation of tokens, sentences, and documents is established and updated.": {},
+          "Sentence representations merge info into token representations: 𝑀𝑒𝑟𝑔𝑒(𝑎, 𝑏) = 𝑘 ∗ 𝑎 + (1 − 𝑘) ∗ 𝑏(5) 𝑘 = 𝑠𝑖𝑔𝑚𝑜𝑖𝑑(𝑊 [𝑎; 𝑏]), where W is learnable.": {},
+          "Representations of sentences enhance document representations.": {},
+          "Sentence-level and document-level GCNs are two sequential cascade GCN types, effectively capturing semantic relationships between sentences and documents.": {},
+          "Sentence-level GCNs and document-level GCNs work the same way.": {},
+          "The representations of tokens, sentences, and documents are fed into a two-layer feed-forward network with ReLU as the activation function.": {}
+        }
+      },
+      "The HierGCNSum decoder consists of several identical layers.": {
+        "Each layer has three sub-layers: a masked self-attention layer, an encoder–decoder attention layer, and a feed-forward layer.": {
+          "The masking mechanism ensures that generation of each word only depends on the known output.": {}
+        },
+        "The sparse attention mechanism is employed in the encoder–decoder attention layer.": {},
+        "The feed-forward layer (FFN) is applied to further transform the hidden state.": {},
+        "The probability distribution over the vocabulary is calculated by the softmax function applied to the last decoding layer output.": {
+          "A pointer-generator network is integrated to tackle the out-of-vocabulary problem, as it allows copying words from the source.": {},
+          "Whether a word is selected as the output word is determined both by the generation probability and the copy probability.": {},
+          "The copy probability is the attention distribution over the input sequence.": {}
+        }
+      },
+      "This method could be combined with pre-trained language models, using representations of documents as their input.": {}
+    },
+    "Experiments include comparison with baseline models and testing of the effect of model structures and graph types.": {
+      "All models have been tested on the Multi-News and WikiSum datasets.": {
+        "For evaluation, ROUGE (-1, -2, -L) metrics have been used.": {},
+        "HierCGNSum has been compared with LexRank, HiMAP, GraphSum, Flat Transformer, and several other models.": {}
+      },
+      "HierGCNSum exceeds all baselines in terms of three ROUGE metrics.": {
+        "Using HierCGNSum with BERT slightly improves results.": {}
+      },
+      "Analysis of various parts of the model is then performed.": {
+        "Increasing the number of layers in the GCN makes result worse.": {},
+        "The full model is less effective than the same one w/o the doc&sent-level GCN.": {},
+        "Two adjacency matrix normalization approaches are implemented: the Inverse method and the Symmetric one.": {
+          "The Inverse method achieves a 0.35 points improvement on ROUGE-2 F1 compared with Symmetric.": {}
+        }
+      },
+      "HierGCNSum won by a huge margin in human evaluation (it produced very relevant and concise summaries).": {}
+    },
+    "Future work will be done in two directions.": {
+      "1) Implementation of pruning and distributed techniques for large graphs.": {},
+      "2) Exploration of methods for enhancing summary quality while minimizing the dependence on supervised data in resource-constrained settings.": {}
+    }
+  }
+}

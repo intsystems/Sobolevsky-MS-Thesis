@@ -1,0 +1,110 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "Multi-document summarization is presented as an information-aggregation task that compresses a cluster of related documents into a concise, informative summary.": {
+      "Text summarization is framed as a broader NLP task that turns one text or a set of related texts into a concise summary for downstream uses such as news digests, search, and report generation.": {
+        "In the introduction, the paper positions text summarization as a core NLP task that supports downstream applications such as news digests, search, and report generation.": {
+          "Text can be summarized from either one document or several documents, yielding the single-document and multi-document settings.": {},
+          "Before the method review begins, the survey defines SDS and MDS and introduces the concepts shared by both settings.": {}
+        },
+        "The survey distinguishes single-document summarization from multi-document summarization, treating them as two related problem settings.": {
+          "The survey is organized to move from definitions into the details of existing deep-learning techniques for summarization.": {}
+        },
+        "Before the technical survey begins, the authors define SDS and MDS and introduce the shared concepts used by both settings.": {
+          "Summarization can target either a single source or a cluster of related documents, yielding the SDS and MDS problem settings.": {},
+          "Before the technical survey turns to methods, the authors introduce the shared concepts that apply to both SDS and MDS.": {}
+        },
+        "Summarization can target either one document or several documents, depending on whether the input is a single source or a document cluster.": {
+          "The survey defines single-document summarization as compressing one source text into a shorter summary.": {},
+          "Multi-document summarization is described as summarizing a cluster of related documents rather than a lone input.": {},
+          "In the survey structure, the paper first lays out definitions and then moves into deep-learning techniques for summarization.": {},
+          "Before the method review begins, the authors introduce the shared concepts used in both SDS and MDS.": {}
+        }
+      },
+      "Generating multi-document summaries is difficult because models must preserve the most critical content while remaining coherent, non-redundant, factually consistent, and grammatically readable.": {
+        "Conflict, duplication, and complementarity across source documents make multi-document summarization harder than single-document summarization.": {},
+        "Handling multiple documents requires models to reason over more complex information than a single-source summarizer typically faces.": {}
+      },
+      "MDS models therefore need stronger abilities to analyze input documents and merge consistent information before producing the final summary.": {},
+      "Across multiple source documents, conflict, duplication, and complementarity force multi-document summarization models to handle more complex information than single-document systems.": {}
+    },
+    "The paper distinguishes single-document summarization from multi-document summarization and explains that MDS must handle higher redundancy, conflict, and complementarity across sources.": {
+      "The survey frames multi-document summarization as an information-aggregation task that produces an informative, concise summary from a cluster of topic-related documents.": {
+        "Summarization is presented as a broader NLP task that turns one text or several texts on the same topic into a concise summary for downstream use.": {
+          "Before the technical survey begins, the authors define single-document summarization and multi-document summarization as the two core problem settings.": {},
+          "In the survey structure, the paper first lays out shared concepts for SDS and MDS and then moves into deep-learning techniques.": {}
+        },
+        "Text summarization can be performed on either a single document or a cluster of related documents, yielding the SDS and MDS problem settings.": {}
+      },
+      "Retaining the most critical content while avoiding redundancy and factual inconsistency remains a central challenge for complex input sequences.": {
+        "Because multiple source documents can disagree or repeat one another, multi-document summarization models must resolve conflict, duplication, and complementarity in the input cluster.": {},
+        "Handling multi-document inputs requires stronger information-processing ability than single-document summarization, since the model has to merge consistent facts before decoding.": {}
+      },
+      "Because multi-document summarization must reconcile overlapping and contradictory source content, the survey says MDS models need stronger information-handling ability than single-document systems.": {},
+      "Generating a coherent summary from multiple documents requires models to analyze the inputs and merge consistent information before decoding.": {}
+    },
+    "Deep learning has become the focus of the survey because neural methods can capture complex nonlinear relations and often outperform traditional MDS approaches.": {
+      "To organize the literature, the authors introduce a novel taxonomy that generalizes nine neural-network design strategies.": {
+        "In the method section, the authors introduce a taxonomy that generalizes nine neural-network design strategies.": {}
+      },
+      "Deep-learning-based methods are reported to achieve strong performance on multi-document summarization tasks in most cases.": {
+        "Non-deep-learning multi-document summarization methods can sometimes outperform deep models because they rely more heavily on linguistic information.": {}
+      },
+      "With recent gains in computational power and public datasets, deeper neural networks have become practical for multi-document summarization.": {},
+      "The survey notes that many earlier summarization reviews still centered on traditional algorithms rather than deep-learning methods.": {
+        "Non-deep-learning MDS methods can still outperform neural systems in some cases because they rely more heavily on linguistic information.": {},
+        "The discussion suggests that linguistic cues remain valuable for multi-document summarization, even when deep models are available.": {}
+      },
+      "Pointer-generator models generate concise summaries by passing the highest-scoring sentences into another PG network.": {}
+    },
+    "Survey authors organize deep-learning MDS methods with a new taxonomy that covers model architectures, objective functions, benchmark datasets, and evaluation metrics.": {
+      "Highlighting a rarely discussed aspect of training, the authors compare objective functions and note that these losses differ in important ways.": {},
+      "The survey emphasizes that architecture design strategies are central to deep-learning MDS, and many different network families have been applied across variants of the task.": {
+        "Most Transformer-based multi-document summarization systems use an encoder-decoder structure.": {},
+        "In the discussion, the survey notes that deep-learning-based multi-document summarization models still face unresolved challenges.": {}
+      },
+      "Most Transformer-based MDS systems use an encoder-decoder structure, which makes the Transformer family a distinct architectural pattern in the literature.": {
+        "Transformer-based multi-document summarization systems are typically built as encoder-decoder models, rather than using a different architectural family.": {}
+      },
+      "For evaluation and resources, the survey also covers benchmark datasets and metrics, including the broader set of measures used in other NLP tasks.": {}
+    },
+    "For training and evaluation, the survey highlights shared SDS-MDS metrics such as ROUGE, multiple objective functions, and the scarcity of large-scale MDS datasets.": {
+      "The authors emphasize that objective functions deserve separate attention, since different losses are rarely discussed in the existing MDS literature.": {},
+      "On the data side, the survey points out that large-scale multi-document summarization datasets remain scarce, which limits training and benchmarking.": {
+        "ROUGE is presented as a core evaluation family for summarization and other NLP tasks, so the survey treats it as a shared benchmark across SDS and MDS.": {
+          "ROUGE is described as a collection of recall-oriented indicators, and the survey notes that the metric family is widely used in machine translation as well as text summarization.": {},
+          "Beyond summarization, the survey points out that many other NLP tasks already have established evaluation metrics, which makes ROUGE part of a broader benchmarking landscape.": {}
+        },
+        "Beyond summarization, many other NLP tasks already have established evaluation metrics, which the survey contrasts with the narrower metric landscape in MDS.": {
+          "Recall-Oriented Understudy for Gisting Evaluation (ROUGE) is highlighted as a widely used metric family in machine translation and text summarization, showing how other NLP tasks already have mature evaluation standards.": {},
+          "By contrast, the survey says multi-document summarization still has a narrower metric landscape than many other NLP tasks, so evaluation remains less standardized.": {}
+        },
+        "The survey also flags objective functions as a separate training concern, noting that different losses deserve attention in their own right.": {
+          "ROUGE is highlighted as the main recall-oriented evaluation family for summarization, and the survey notes that it is also widely used in machine translation.": {},
+          "By contrast, multi-document summarization still lacks a similarly standardized set of metrics, so evaluation remains less settled than in other NLP areas.": {}
+        }
+      },
+      "For evaluation, ROUGE is described as a core metric in summarization and other NLP tasks, making it a shared benchmark across SDS and MDS.": {},
+      "Because ROUGE is only one of several evaluation indicators, the survey notes that many NLP metrics beyond summarization are also relevant for assessing MDS systems.": {}
+    },
+    "Because large volumes of online text make manual analysis tedious, the survey argues that new summarization techniques are needed for efficient processing.": {
+      "Summarization can target either one document or several documents, yielding the single-document and multi-document settings.": {}
+    },
+    "Graph, Transformer, pointer-generator, recurrent, and hybrid neural designs are reviewed as the main architecture families for deep-learning-based MDS.": {},
+    "In its closing discussion, the survey points to open problems such as limited high-quality datasets and the need for broader task-oriented MDS benchmarks.": {
+      "In the discussion of methods, deep-learning-based multi-document summarization models are described as still facing unresolved challenges.": {
+        "In the discussion, the survey says deep-learning-based multi-document summarization still faces unresolved challenges.": {}
+      },
+      "For evaluation, the survey notes that multi-document summarization still lacks a similarly standardized metric suite, unlike many other NLP tasks.": {
+        "Beyond summarization, many NLP tasks already rely on mature evaluation metrics, which highlights how sparse the MDS metric landscape remains.": {},
+        "ROUGE serves as a widely used recall-oriented metric family for machine translation and text summarization, making it a benchmark that MDS can borrow from adjacent tasks.": {
+          "ROUGE is highlighted as a widely used recall-oriented metric family in machine translation and text summarization, showing how MDS can borrow benchmarks from adjacent tasks.": {}
+        },
+        "The survey also frames evaluation as part of a broader open-problems agenda, alongside datasets and future extensions in MDS research.": {}
+      },
+      "The conclusion also calls for broader task-oriented benchmarks so future MDS systems can be assessed on more diverse settings.": {
+        "In the closing discussion, the authors frame evaluation as part of a broader open-problems agenda for future MDS research.": {},
+        "Broader task-oriented benchmarks are presented as a way to test future MDS systems in more diverse settings.": {}
+      }
+    }
+  }
+}

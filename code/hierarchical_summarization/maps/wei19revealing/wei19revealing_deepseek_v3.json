@@ -1,0 +1,28 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "A mind-map is a hierarchical diagram representing ideas linked to a central concept, aiding in visual knowledge access.": {
+      "Mind-maps enhance learning and information organization compared to plain text.": {},
+      "Automatic mind-map generation faces challenges in detecting inter-sentence semantic relations.": {}
+    },
+    "The paper proposes a multi-grained framework for automatic mind-map generation.": {
+      "A novel neural network detects relations using multi-hop self-attention and gated recurrence networks.": {
+        "Multi-hop self-attention reveals latent semantic perspectives in sentences.": {},
+        "Gated recurrence networks explore semantic associations between sentences.": {}
+      },
+      "A recursive algorithm selects salient sentences to form a hierarchical mind-map.": {},
+      "Key phrases from salient sentences are used to construct human-like mind-maps.": {}
+    },
+    "The framework generates two types of mind-maps: Salient-Sentence-based (SSM) and Key-Snippet-based (KSM).": {
+      "SSM uses entire sentences to maintain semantic richness.": {},
+      "KSM extracts key phrases to highlight critical points.": {}
+    },
+    "Experimental results show the framework outperforms traditional and neural network-based methods.": {
+      "The Multi-perspective Recurrence Detector (MRD) achieves higher similarity to manual mind-maps.": {},
+      "Case studies demonstrate the framework's ability to reveal underlying semantic structures.": {}
+    },
+    "The framework's contributions include efficient relation detection and multi-grained mind-map generation.": {
+      "It addresses the challenge of cross-sentence semantic association.": {},
+      "The generated mind-maps aid in reading, information organization, and data mining.": {}
+    }
+  }
+}

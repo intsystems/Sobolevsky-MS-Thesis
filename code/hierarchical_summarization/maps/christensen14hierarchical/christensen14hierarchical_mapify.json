@@ -1,0 +1,264 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization.": {
+    "Motivation and Problem Setting.": {
+      "Limits of existing multi-document summarization.": {
+        "The source argues that the rapid growth of documents on the Web creates a need for automated methods that can organize and summarize large collections about complex topics.": {
+          "Existing multi-document summarization systems are described as being designed for short, unstructured summaries.": {},
+          "They are typically intended for collections of about 10 to 15 documents.": {
+            "The source notes that in DUC evaluations, summaries have a budget of 665 bytes and cover 10 documents.": {}
+          }
+        },
+        "Traditional MDS is presented as inadequate for much larger collections.": {
+          "It does not scale well when the input becomes ten times larger.": {},
+          "It is also not suitable when the desired output must be proportionately longer.": {}
+        },
+        "Two kinds of failure are highlighted for flat MDS at larger scale.": {
+          "Some systems cannot run on large input collections.": {},
+          "Others generate summaries that are disorganized and difficult to understand.": {}
+        },
+        "The source emphasizes that complex topics require more than a simple short summary.": {
+          "Large topics involve too much information for a single flat summary to convey effectively.": {},
+          "They also require structure, not only compression, to support understanding.": {}
+        }
+      },
+      "Need for organization and user-oriented access.": {
+        "For large-scale summarization, the paper argues that summaries must do more than list salient facts.": {
+          "They must organize information coherently.": {},
+          "They must make it easier for a reader to understand relationships among aspects of a topic.": {}
+        },
+        "The source explicitly links large-scale summarization with personalized interaction.": {
+          "Users should be able to explore different aspects of the information.": {},
+          "Users should be able to access varying levels of detail according to their interests.": {}
+        },
+        "This requirement reflects a shift from static summarization to navigable summarization.": {
+          "A single flat output is insufficient when the information space is broad.": {},
+          "The summary should support exploration rather than force every user into the same reading path.": {}
+        },
+        "Coherence is positioned alongside coverage as a central design goal.": {
+          "The system is not only expected to include salient information.": {},
+          "It is also expected to present that information in a way that is understandable and well organized.": {}
+        }
+      }
+    },
+    "Hierarchical Summarization as a New Paradigm.": {
+      "Core idea of hierarchical summarization.": {
+        "The paper proposes hierarchical summarization as a new paradigm for scaling up multi-document summarization.": {
+          "It is specifically intended for large document collections.": {},
+          "It is presented as a novel alternative to conventional flat summaries.": {}
+        },
+        "The central output is a hierarchy of relatively short summaries.": {
+          "The top level gives a general overview of the topic.": {},
+          "Lower levels provide increasingly detailed information.": {}
+        },
+        "The approach is designed to mirror how an expert would explain a complex topic to a non-expert.": {
+          "First, the expert would provide an overview.": {},
+          "Then the expert would elaborate on specific aspects as needed.": {}
+        },
+        "This framing makes the hierarchy an information access structure as well as a summary.": {
+          "It supports progressive disclosure of detail.": {},
+          "It lets readers move from broad understanding to focused exploration.": {}
+        }
+      },
+      "Defining characteristics.": {
+        "The summary is hierarchically organized.": {
+          "The organization may follow one or more principles mentioned in the source.": {
+            "Time.": {},
+            "Location.": {},
+            "Entities.": {},
+            "Events.": {}
+          }
+        },
+        "Each non-leaf summary is associated with a set of child summaries.": {
+          "Each child summary provides details about an element in the parent summary.": {},
+          "The source gives the example that the element can be a sentence.": {}
+        },
+        "Users navigate the summary interactively.": {
+          "A user can click on an element of a parent summary.": {},
+          "That action displays the associated child summary.": {}
+        },
+        "This structure preserves short summaries at each level while still covering more information overall.": {
+          "The top level remains concise.": {},
+          "Additional detail is available only when the user requests it.": {}
+        }
+      },
+      "Relationship to large-scale summarization.": {
+        "Hierarchical summarization is positioned as a response to the scaling problem.": {
+          "Instead of producing one long flat summary, it distributes content across linked summaries.": {},
+          "This reduces the burden on any single summary to be both complete and highly readable.": {}
+        },
+        "The model supports both breadth and depth.": {
+          "Breadth appears in the top-level overview.": {},
+          "Depth appears in child summaries focused on specific aspects.": {}
+        },
+        "The approach is also a way to reconcile coherence and informativeness.": {
+          "Coherence benefits from keeping individual summaries relatively short.": {},
+          "Informativeness benefits from making more details available lower in the hierarchy.": {}
+        },
+        "The paradigm is therefore presented not just as a new display format.": {
+          "It is an organizational strategy for summarization at scale.": {},
+          "It rethinks what the output of a summarizer should be for complex topics.": {}
+        }
+      }
+    },
+    "SUMMA System.": {
+      "System identity and role.": {
+        "The paper presents SUMMA as the first implemented system for hierarchical summarization.": {
+          "It operationalizes the proposed paradigm.": {},
+          "It serves as the system used in the evaluation discussed in the source.": {}
+        },
+        "SUMMA produces a hierarchy of short summaries rather than a single long summary.": {
+          "The root summary acts as an overview.": {},
+          "Lower-level summaries let users drill down into particular topics of interest.": {}
+        },
+        "The system is explicitly framed as scalable summarization.": {
+          "It is designed for larger document collections than standard MDS systems.": {},
+          "It aims to organize information so the result remains comprehensible.": {}
+        }
+      },
+      "Optimization goals.": {
+        "SUMMA is said to optimize for coherence as well as coverage of salient information.": {
+          "Coherence concerns the readability and organization of the summary content.": {},
+          "Coverage concerns inclusion of important information from the document collection.": {}
+        },
+        "This dual objective distinguishes the system from approaches that focus only on selecting important sentences.": {
+          "The source suggests that salience alone is insufficient for complex topics.": {},
+          "Organization is necessary to make the information useful.": {}
+        },
+        "The emphasis on relatively short summaries at each node supports these goals.": {
+          "Short units are easier to keep coherent.": {},
+          "Hierarchical structure allows broader coverage without forcing all content into one place.": {}
+        }
+      },
+      "Interaction model within SUMMA.": {
+        "SUMMA supports navigation through the hierarchy.": {
+          "Users begin at the top-level overview.": {},
+          "They can move to lower-level summaries by selecting items from the parent summary.": {}
+        },
+        "This interaction allows users to control how much detail they see.": {
+          "Readers with general interest can stay at the overview level.": {},
+          "Readers with deeper interest in a subtopic can explore the corresponding branch.": {}
+        },
+        "The interaction design reflects the paper’s emphasis on personalized exploration.": {
+          "Different users may follow different paths.": {},
+          "The same hierarchy can support multiple information needs.": {}
+        }
+      }
+    },
+    "Example Hierarchical Summary.": {
+      "1998 embassy bombings example.": {
+        "The source uses the topic of the 1998 embassy bombings to illustrate the idea of a hierarchical summary.": {
+          "Figure 1 is described as an example hierarchy for this topic.": {},
+          "Each rectangle in the figure represents a summary.": {}
+        },
+        "Sentences within summaries are represented as individual elements.": {
+          "In one version of the figure, these are labeled as x_i,j.": {},
+          "This notation helps show how specific sentences in a parent summary connect to child summaries.": {}
+        },
+        "The root summary provides an overview of events in August 1998.": {
+          "This is the highest-level summary in the example.": {},
+          "It gives a broad account before the user requests more detail.": {}
+        }
+      },
+      "Content of the top-level overview.": {
+        "The overview summary includes several major events connected to the bombings.": {
+          "On August 7, 1998, car bombs exploded outside U.S. embassies in Kenya and Tanzania.": {},
+          "Several days later, the United States began investigations into the bombings.": {}
+        },
+        "It also includes the U.S. retaliation.": {
+          "The United States launched missile strikes on suspected terrorist camps in Afghanistan and Sudan on August 20.": {}
+        },
+        "The overview mentions controversy and aftermath.": {
+          "Some questioned the timing of President Clinton’s decision to launch the strikes.": {},
+          "On August 22, with bin Laden having survived the strikes, the U.S. outlined other efforts to damage his network.": {}
+        },
+        "International response is also part of the overview.": {
+          "Russia, Sudan, Pakistan, and Afghanistan condemned the strikes.": {},
+          "Clinton proposed methods to inflict financial damage on bin Laden.": {}
+        }
+      },
+      "Drill-down behavior in the example.": {
+        "The figure demonstrates how a user explores the hierarchy by selecting a sentence from the overview.": {
+          "In one description, selecting the last sentence leads to a more detailed summary of the missile strikes.": {},
+          "In another description, selecting the third sentence leads to a more detailed summary of the missile strikes.": {}
+        },
+        "A second level of drill-down is also shown.": {
+          "Selecting a sentence from the missile-strikes summary opens an even more detailed summary.": {},
+          "The source describes this lower-level summary in two related ways.": {
+            "As a more detailed summary about bin Laden’s escape.": {},
+            "As a more detailed summary of the U.S. options.": {}
+          }
+        },
+        "One sentence quoted from this lower-level summary concerns negotiation with the Taliban.": {
+          "It says that one possibility is for the United States to negotiate with the Taliban to surrender bin Laden.": {},
+          "It adds that diplomats who had dealt with the Taliban doubted that such negotiations would lead anywhere.": {}
+        },
+        "The example illustrates the intended use pattern of hierarchical summarization.": {
+          "Start with a broad overview.": {},
+          "Select a point of interest.": {},
+          "Receive a focused and more detailed summary of that aspect.": {}
+        }
+      }
+    },
+    "Evaluation and Reported User Preference.": {
+      "Comparison against alternative summary forms.": {
+        "The source reports an evaluation using Amazon Mechanical Turk.": {
+          "This evaluation compares SUMMA with other summary formats.": {}
+        },
+        "Two baselines are mentioned.": {
+          "Flat multi-document summaries.": {},
+          "Timelines.": {}
+        },
+        "The comparisons focus on user preference and, in one version of the abstract, learning outcomes.": {
+          "Preference is emphasized strongly across both versions of the abstract.": {},
+          "Learning is discussed in relation to timelines and flat summaries in the duplicated abstract text.": {}
+        }
+      },
+      "Reported outcomes.": {
+        "Users preferred SUMMA far more often than flat multi-document summaries.": {
+          "One statement says users preferred SUMMA ten times as often as flat MDS.": {}
+        },
+        "Users also preferred SUMMA over timelines.": {
+          "One statement says users preferred SUMMA three times as often as timelines.": {}
+        },
+        "The duplicated abstract adds learning-related claims.": {
+          "Compared to flat multi-document summaries, users preferred SUMMA ten times as often and learned just as much.": {},
+          "Compared to timelines, users preferred SUMMA three times as often and learned more in twice as many cases.": {}
+        },
+        "These findings are used to support the claim that hierarchical summarization is effective for complex topics.": {
+          "It is not only more liked by users.": {},
+          "It also supports information acquisition at least as well as, and in some cases better than, competing formats.": {}
+        }
+      }
+    },
+    "Central Contributions and Positioning.": {
+      "Main contributions claimed the source.": {
+        "The paper claims a new approach to scaling up summarization.": {
+          "This approach is hierarchical summarization.": {},
+          "It is presented as distinct from standard flat MDS.": {}
+        },
+        "It introduces SUMMA as the first implemented system for this paradigm.": {
+          "The contribution is therefore both conceptual and practical.": {},
+          "The paper does not stop at defining the idea but demonstrates it in a working system.": {}
+        },
+        "The source presents hierarchical organization as a key contribution.": {
+          "The summary is no longer a single end product.": {},
+          "It becomes a structured information space that can be navigated.": {}
+        }
+      },
+      "Why the contribution matters.": {
+        "The contribution addresses a mismatch between existing summarization methods and modern information environments.": {
+          "The Web contains large collections of documents on complex topics.": {},
+          "Existing methods were designed for small sets and very short summaries.": {}
+        },
+        "It recognizes that understanding large topics requires structure.": {
+          "More information alone is not enough.": {},
+          "The information must be arranged so users can absorb it progressively.": {}
+        },
+        "The paper’s framing suggests that summarization should support exploration.": {
+          "Different users care about different aspects of a topic.": {},
+          "A hierarchical output lets each user pursue relevant detail without overwhelming everyone at the top level.": {}
+        }
+      }
+    }
+  }
+}

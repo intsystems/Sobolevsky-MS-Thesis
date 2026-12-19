@@ -1,0 +1,159 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization": {
+    "Hierarchical Merging is a technique commonly used to summarize very long texts (>100K tokens) by breaking down the input into smaller sections, summarizing those sections individually, and then merging or combining those summaries into a final coherent summary.": {
+      "In this paper, we seek to mitigate hallucinations by enriching hierarchical merging with context from the source document.": {
+        "Hierarchical Merging is a technique commonly used to summarize very long texts (>100K tokens) by breaking down the input into smaller sections, summarizing those sections individually, and then merging or combining those summaries into a final coherent summary.": {},
+        "com/Leonard907/CAHM of very long documents in domains such as law and narrative which typically exceed input size limitations of most current models (>100K tokens).": {},
+        "All summary generation steps are performed using LLMs and zero-shot prompting.": {},
+        "Wu et al. (2021) propose a dive-and-conquer approach for long document summarization in which an LLM is fine-tuned via reinforcement learning to summarize each chunk and then hierarchically merge chunk-level summaries into a final summary.": {}
+      },
+      "Although it helps address the limitations of large language models (LLMs) with fixed input length constraints, the recursive merging process can amplify LLM hallucinations, increasing the risk of factual inaccuracies.": {},
+      "Another line of work adopts a divide-andconquer approach, splitting the long input into manageable chunks.": {
+        "The chunks can be processed independently (Wang et al., 2023; Bertsch et al., 2023) or through progressively merging adjacent chunks as they are processed along the transformer layers (Song et al., 2024) .": {
+          "Previous studies have introduced specialized techniques for summarizing very long texts, with hierarchical merging (Wu et al., 2021; Chang et al., 2024) being one of the most popular methods.": {}
+        }
+      },
+      "Wu et al. (2021) propose a dive-and-conquer approach for long document summarization in which an LLM is fine-tuned via reinforcement learning to summarize each chunk and then hierarchically merge chunk-level summaries into a final summary.": {},
+      "For hierarchical merging, generating intermediate summaries with citations is advantageous as it eschews the need for additional retrieval or extraction mechanisms.": {
+        "Most existing models learn to generate citations (Menick et al., 2022; Nakano et al., 2022) or implement a post-processing step (Bohnet et al., 2022; Gao et al., 2023) where the text is first generated and then edited to be made attributable (e.g., to retrieved web content).": {},
+        "However, we experimentally find that generating accurate citations is challenging requiring models to understand and execute complex instructions.": {}
+      },
+      "In this paper, we examined how input contexts can be integrated into hierarchical merging so as to produce more faithful summaries for very long source documents (>100K tokens).": {}
+    },
+    "All summary generation steps are performed using LLMs and zero-shot prompting.": {
+      "Large language models (LLMs) have made significant strides in processing longer contexts, with models like Gemini (Team, 2024a) reportedly being able to handle up to 2 million tokens.": {
+        "Although it helps address the limitations of large language models (LLMs) with fixed input length constraints, the recursive merging process can amplify LLM hallucinations, increasing the risk of factual inaccuracies.": {
+          "Merging continues until a single final summary is produced.": {}
+        },
+        "Merging continues until a single final summary is produced.": {}
+      },
+      "We proposed different approaches to contextual augmentation ranging from replacing intermediate summaries with relevant input context, to refining them while using the context as supporting evidence, and implicitly aligning summary sentences (via citations) to input passages.": {
+        "In this paper, we seek to mitigate hallucinations by enriching hierarchical merging with context from the source document.": {},
+        "We propose three methods for selecting context from the source document: 1) extractive summarization identifies key sentences from the input to produce a coherent abstractive summary; 2) retrieval uses initial summaries as queries to retrieve relevant input passages, and 3) attribution generates summaries with references to input passages.": {
+          "Examining input-based metrics more closely, both SummaC and AlignScore show significant improvements when input passages are incorporated via Replace.": {
+            "A key question concerns how relevant context can be identified and used in the merging process.": {
+              "Once relevant context is identified, it can either replace the abstractive summary or serve as supporting evidence for subsequent merging steps.": {}
+            }
+          }
+        },
+        "In the future, we would like to learn when to perform context augmentation based on the quality of the intermediate summary (i.e., calling context augmentation as a tool) and to explore trade-offs between context length and summary quality.": {}
+      },
+      "A key question concerns how relevant context can be identified and used in the merging process.": {},
+      "We propose three methods for selecting context from the source document: 1) extractive summarization identifies key sentences from the input to produce a coherent abstractive summary; 2) retrieval uses initial summaries as queries to retrieve relevant input passages, and 3) attribution generates summaries with references to input passages.": {
+        "• We propose three methods for selecting contexts: extractive summarization, retrieval, and text generation with citations.": {},
+        "• We analyze how the mechanism of contextual augmentation as a replacement to intermediate summaries or supporting evidence affects the faithfulness of the final summary.": {}
+      },
+      "• We propose three methods for selecting contexts: extractive summarization, retrieval, and text generation with citations.": {
+        "• We analyze how the mechanism of contextual augmentation as a replacement to intermediate summaries or supporting evidence affects the faithfulness of the final summary.": {}
+      },
+      "Compared to Extract, this approach leverages the ability of recent LLMs to distill important information from the input and describe it succinctly.": {
+        "We maintain the same retrieval units but select more passages that fit within this increased context length window, thereby generating next-level summaries with greater information density.": {},
+        "Our findings indicate that contextual augmentation leads to more factual summaries.": {}
+      }
+    },
+    "Our findings indicate that contextual augmentation leads to more factual summaries.": {
+      "Experimental results on datasets representing legal and narrative domains show that contextual augmentation consistently outperforms zero-shot and hierarchical merging baselines for the Llama 3.1 model family.": {
+        "Specifically, we propose different approaches to contextual augmentation ranging from replacing intermediate summaries with relevant input context, to refining them while using the context as supporting evidence, and aligning them implicitly (via citations) to the input.": {},
+        "We proposed different approaches to contextual augmentation ranging from replacing intermediate summaries with relevant input context, to refining them while using the context as supporting evidence, and implicitly aligning summary sentences (via citations) to input passages.": {},
+        "In the future, we would like to learn when to perform context augmentation based on the quality of the intermediate summary (i.e., calling context augmentation as a tool) and to explore trade-offs between context length and summary quality.": {}
+      },
+      "We propose three methods for selecting context from the source document: 1) extractive summarization identifies key sentences from the input to produce a coherent abstractive summary; 2) retrieval uses initial summaries as queries to retrieve relevant input passages, and 3) attribution generates summaries with references to input passages.": {
+        "A key question concerns how relevant context can be identified and used in the merging process.": {},
+        "In addition to traditional query-based retrieval which we implement using the intermediate summaries as queries, we also turn to extractive summarization to select and rank source document sentences that best represent its content.": {},
+        "Models summarize the book Things we Hide from the Light (by Lucy Score) from the SuperSummary dataset.": {}
+      },
+      "In this paper, we examined how input contexts can be integrated into hierarchical merging so as to produce more faithful summaries for very long source documents (>100K tokens).": {
+        "We propose three methods for selecting context from the source document: 1) extractive summarization identifies key sentences from the input to produce a coherent abstractive summary; 2) retrieval uses initial summaries as queries to retrieve relevant input passages, and 3) attribution generates summaries with references to input passages.": {},
+        "If we choose to Replace summaries with their context, we simply substitute chunks with Concatenated Passages and repeat the first-level process.": {}
+      },
+      "As we identify salient sentences within each chunk, we expect extractive methods to be able to isolate supporting evidence for ultimately generating more factual abstractive summaries.": {
+        "Our analysis further indicates that abstractive summaries play a crucial role in hierarchical merging by ensuring comprehensiveness, while augmenting them with relevant contexts enhances summary faithfulness.": {}
+      },
+      "In summary, results with reference-based metrics strongly suggest that methods incorporating abstractive summaries during hierarchical merging (as in Support and baseline approaches) are better at maintaining comprehensive coverage compared to methods that rely solely on input contexts for final summary generation (Replace approaches), which may become overly specific and miss broader aspects of the source material.": {
+        "• We develop a novel pipeline that incorporates input context into hierarchical merging for very long document summarization.": {}
+      },
+      "Various methods have been proposed for long document extractive summarization, focusing on reinforcement learning (Gu et al., 2022; Bian et al., 2023) and adapting LLMs for sentence extraction (Lu et al., 2023; Hemamou and Debiane, 2024) .": {
+        "However, these methods were primarily evaluated on datasets with relatively short inputs, such as arXiv (Cohan et al. 2018 ; 5K tokens) and GovReport (Huang et al. 2021 ; 10K tokens), making their effectiveness on inputs exceeding 100K tokens uncertain.": {}
+      }
+    },
+    "In the future, we would like to learn when to perform context augmentation based on the quality of the intermediate summary (i.e., calling context augmentation as a tool) and to explore trade-offs between context length and summary quality.": {
+      "In this paper, we seek to mitigate hallucinations and enhance summary faithfulness by enriching hierarchical merging with relevant context from the source document.": {
+        "Although hierarchical merging effectively handles inputs exceeding model length limits, it cannot produce faithful summaries even when using the most performant LLMs (Kim et al., 2024; Li et al., 2024) .": {
+          "Our contributions are summarized as follows:": {},
+          "Extract-Support is the best model.": {}
+        },
+        "We propose three methods for selecting context from the source document: 1) extractive summarization identifies key sentences from the input to produce a coherent abstractive summary; 2) retrieval uses initial summaries as queries to retrieve relevant input passages, and 3) attribution generates summaries with references to input passages.": {}
+      },
+      "Our proposal modifies hierarchical merging to consider evidence from the source document at the intermediate summary generation stage.": {
+        "In this paper, we seek to mitigate hallucinations and enhance summary faithfulness by enriching hierarchical merging with relevant context from the source document.": {
+          "In addition to traditional query-based retrieval which we implement using the intermediate summaries as queries, we also turn to extractive summarization to select and rank source document sentences that best represent its content.": {}
+        }
+      },
+      "Our contributions are summarized as follows:": {},
+      "As described in Section 3, the proposed hierarchical merging pipeline of- fers two approaches for incorporating context beyond the first level: either via replacing abstractive summaries with corresponding input contexts (Replace) or via using input contexts as supporting evidence (Support).": {
+        "Our contributions are summarized as follows:": {},
+        "Retrieve-Support trails closely behind with multiple highest and second highest appearances.": {},
+        "We also observe that the original HMerge method shows strong performance at FACT-PREC, but falls behind on FACT-REC which leads to worse PRISMA scores.": {
+          "Specifically, follow the format below: Cite-HMerge 49.9 31.7": {}
+        }
+      },
+      "Subsequently, we use the full Llama-3.1 70B model to generate summaries for each chunk via zero-shot prompting, which serve as reference summaries.": {
+        "When examining the impact of model size, scaling to 70B parameters yields moderate improvements on reference-based metrics, although gains on inputbased metrics are less substantial.": {
+          "The relative performance of these methods (Extract-Support being most factual and Extract-Replace being least factual) aligns with automatic results using reference-based metrics such as PRISMA (see last column in Tables 2 and 3 ).": {}
+        }
+      }
+    },
+    "We proposed different approaches to contextual augmentation ranging from replacing intermediate summaries with relevant input context, to refining them while using the context as supporting evidence, and implicitly aligning summary sentences (via citations) to input passages.": {
+      "In addition to traditional query-based retrieval which we implement using the intermediate summaries as queries, we also turn to extractive summarization to select and rank source document sentences that best represent its content.": {},
+      "In the context of our summarization task, we use intermediate summaries as queries to retrieve relevant input contexts.": {
+        "1 2 s1 s1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .": {}
+      },
+      "Compared to Support methods, Replace methods show significantly inferior performance across both model scales, with particularly pronounced differences on SuperSummary, where Replace methods lag behind Support by approximately 20 points across all three context selection methods in 70B": {
+        "As mentioned earlier, we propose three methods for incorporating context, i.e., Extract, Retrieve, and Cite.": {
+          "Compared to Extract, this approach leverages the ability of recent LLMs to distill important information from the input and describe it succinctly.": {},
+          "For Retrieve, we split input documents into uniform length passages with 100 tokens each.": {},
+          "Similar to Retrieve, we set the passage length to 100 tokens each for Cite.": {}
+        }
+      }
+    },
+    "There should be no explicit mention of words like \"document\" or \"summary\" in the summary.": {
+      "If we choose to Replace summaries with their context, we simply substitute chunks with Concatenated Passages and repeat the first-level process.": {},
+      "Below is a document:": {
+        "Below are several summaries of different parts of a document with each summary having sentences with labels at the end ([1], [2], ...) and separated by line breaks: ---": {}
+      },
+      "After each summary sentence, you should assign a label to that sentence showing which paragraph in the document it corresponds to.": {},
+      "There should be no explicit mention of words like \"document\" and \"summary\" in the summary.": {},
+      "Specifically, follow the format below: <sentence 1>.": {
+        "Below are several summaries of different parts of a document: ---{} ---Below are the supporting contexts of the previously shown summaries:": {}
+      }
+    },
+    "Future research could explore more efficient ways of incorporating contextual information into the summarization process, by selectively including context, e.g., based on positional information or knowledge about the structure of the input.": {
+      "Limited Dataset Domain This work focuses on the specific task of full-text summarization for very long documents (>100K tokens).": {},
+      "This constraint significantly limits the available datasets, restricting both the domains and samples we can use to test our proposed pipeline.": {
+        "Limited Dataset Domain This work focuses on the specific task of full-text summarization for very long documents (>100K tokens).": {}
+      }
+    },
+    "It was Knox Morgan, Nash's brother, who was there to talk to Nash about something.": {
+      "It has been months since Nash Morgan, Police Chief of Knockemout, Virginia, was shot attempting to break up a stolen car ring run by Duncan Hugo, the son of an underworld kingpin in nearby Washington.": {
+        "Meanwhile, Nash, who has trauma because of the shooting, yearns for the stability of a relationship.": {},
+        "One day, after rushing to the scene of nasty car accident, Nash encounters his estranged father, who is recovering from misusing alcohol after Nashs mother died.": {},
+        "Nash and his friends were searching for Lina, following a lead on a partial plate number that Waylay memorized.": {},
+        "However, their intimacy was interrupted by Lina's parents, who had arrived unexpectedly.": {},
+        "Angelina, dressed as Nancy Drew, is at a Halloween party with her friends Naomi and Sloane, when they are approached by Nash Morgan and his brothers, Knox, Nolan, and Lucian.": {}
+      },
+      "Wrestling with her own kind of PTSD (she nearly died from a heart defect when she was 15), Lina hesitates to share with Nash that she is in town to recover a vintage Porsche stolen by the same crime ring responsible for his shooting.": {
+        "Angelina Solavita, an insurance investigator known for tracking down stolen property, moves into the apartment next door to Nash.": {},
+        "Hugo planned to use Lina to lure Nash to the barn, where he would be killed.": {},
+        "Nash arrived and proposed to Lina, who accepted.": {},
+        "She attends a Halloween party at the library, where she runs into an old friend from high school, Angie, and her family.": {},
+        "She is also dealing with her feelings for Nash and trying to navigate their complicated relationship.": {}
+      },
+      "Duncan Hugo is apprehended.": {
+        "Nash suddenly remembers that it was Tate Dilton who shot him that night.": {}
+      },
+      "Nash gives Lina an engagement ring, and the two talk happily about the future they will have together.": {},
+      "Nash was not interested in talking, but Knox was insistent.": {},
+      "In a separate storyline, Nolan, a marshal, was trying to get Lina to open up about her past.": {}
+    }
+  }
+}

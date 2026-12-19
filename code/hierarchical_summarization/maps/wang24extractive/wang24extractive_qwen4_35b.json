@@ -1,0 +1,142 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "Text summarization condenses a document into a concise, logically connected summary, and extractive summarization achieves this by selecting sentences directly from the source text.": {
+      "The goal is to extract crucial information and reduce document length while preserving essential meaning, which lowers the information burden on users, saves manpower and material resources, and supports applications such as information retrieval and title generation.": {},
+      "Abstractive summarization relies on neural encoder-decoder architectures such as Seq2Seq, where the encoder reads the full text and the decoder generates new sentences word by word, producing less redundant summaries but risking poor fluency, grammatical errors, and statements inconsistent with the original.": {},
+      "Extractive summarization avoids these problems by treating summarization as a classification problem in which important sentences are selected verbatim, and its summaries typically show good fluency and grammar.": {},
+      "The core challenge of extractive summarization lies in learning comprehensive sentence context information and modeling inter-sentence relationships in the encoder so that sentence classifiers can extract more valuable sentences.": {},
+      "Extractive methods have evolved from unsupervised graph- and clustering-based ranking that uses cosine similarity between sentences, through RNN-based models that struggle with long-distance dependencies, to pre-trained transformer language models and topic- or graph-augmented designs.": {
+        "BERTSUM improved the BERT embedding layer and was the first application of BERT to text summarization, achieving state-of-the-art performance on the CNN/DailyMail dataset.": {},
+        "A hierarchical transformer designed to capture long-range inter-sentence relationships brought no significant gains for summarization and suffered from slow training speed and potential overfitting.": {},
+        "Neural topic models and graph neural networks have been introduced to capture global semantic information, with one approach using a neural topic model for document theme features and a graph neural network to represent documents as graphs and thereby obtain inter-sentence relationships.": {}
+      }
+    },
+    "Two shortcomings limit existing methods on long documents: they fail to recognize the explicit hierarchical structures and section headings inherent in long texts, and they concentrate on global topic information while neglecting the local topics of individual sections.": {
+      "Human summarizers tend to focus on main sections such as Methodology, Experimental and Conclusion while giving less emphasis to Background or Related Work, and sentences within a section are more strongly related to each other than sentences outside it.": {},
+      "Traditional transformer-based summarization methods usually regard text as a sequential structure and therefore struggle with longer documents.": {},
+      "The longer a document is, the more topics it may discuss, because each section presents different topic information, so understanding both logical relations between sentences and the document's internal hierarchy helps identify important sentences.": {}
+    },
+    "The proposed long-document extractive summarization model integrates local topic information and document hierarchy information into sentence representations to improve the decision of whether a sentence belongs to the summary.": {
+      "The architecture combines a text encoder, a module for extracting local topic information, and a module for embedding the hierarchical structure information of the document, and the integrated information is fused into sentence representations to enhance summary quality.": {},
+      "LSTM-Minus is used to obtain distributed representations of local information for summarization, and instead of a fixed three-segment paragraphing scheme, paragraph length is determined dynamically from the number of sentences so that the starting and ending positions of each paragraph can be computed and used to divide segments and calculate their topic information.": {},
+      "Experiments on the PubMed dataset reveal excellent performance of the proposed method compared with several baseline models.": {}
+    },
+    "Related work spans the extractive summarization paradigms, long-document encoders, and the LSTM-Minus segment embedding technique that this study adapts.": {
+      "Extractive summarization is currently formulated mainly either as a sentence ranking task or as a binary sequence labeling task.": {
+        "In the ranking paradigm, models assign scores to each sentence, place higher-scored sentences at the front of the list, and take the top sentences as the summary.": {
+          "A topic-aware convolutional neural network extracts features from documents with convolutional layers, weights them according to topic, and applies selection-based ranking, producing concise summaries that still preserve valuable information on multiple datasets.": {},
+          "A variational autoencoder approach evaluates sentence importance for multi-document summarization by learning abstract semantic representations directly from raw data and introducing KL divergence to constrain representations toward a prior distribution, improving generalization.": {}
+        },
+        "In the sequence labeling paradigm, features of each sentence or paragraph are encoded and fed to a decoder that predicts labels determining which sentences enter the summary.": {
+          "SummaRuNNer is an RNN-based sequence model that generates summaries by learning the importance of each sentence and has shown good performance on multiple text datasets.": {},
+          "A latent variable extractive model treats sentences as latent variables and infers summaries using sentences with activated variables.": {}
+        }
+      },
+      "Because RNN-based methods handle sentence-level long-distance dependencies poorly and may omit language or structural information due to the input format, researchers turned to transformer pre-trained encoders, graph representations, and topic models.": {
+        "A deep differential amplifier enhances the features of summary sentences by contrasting them with non-summary sentences.": {},
+        "A star-architecture method models sentences as satellite nodes and introduces a virtual central node to learn inter-sentence relationships, achieving promising results on three public datasets.": {},
+        "Topic features extracted by a neural topic model can be embedded into BERT to generate topic-aware vector representations that improve summary quality.": {}
+      },
+      "Since summarization inputs are longer than in general natural language processing tasks, a transformer-only encoder is insufficient for long texts and incurs high computational cost, which motivated several long-document improvements.": {
+        "One approach divides documents into equal-size blocks, encodes each block, merges block encodings with neural topic model features to form global topic features, and builds a comparison graph between topic and sentence features to filter summary sentences, performing well on both long and short documents.": {},
+        "The Longformer replaces transformer self-attention with sliding window self-attention, reducing complexity to linear level so that long documents can be handled easily, yet it fails to model local semantic information and document hierarchy structure, which affects its performance.": {}
+      },
+      "LSTM-Minus learns embeddings of text segments by subtracting LSTM hidden vectors, representing the span from word w_i to word w_j as h_j − h_i so that segment information from both external and internal context is captured, and it was later extended to a bidirectional span representation for constituency parsing.": {}
+    },
+    "The task is defined over a document D of n sentences, from which m sentences capturing the central idea must be selected with m much smaller than n, formulated as per-sentence binary classification with labels y_i in {0,1}.": {
+      "The model comprises three main modules: a pre-trained language model based encoder, a local topic information extraction module, and a text hierarchical information embedding module, after which a sigmoid layer computes each sentence's confidence score.": {},
+      "The design is inspired by the long-document extractive model of Ruan et al., which incorporates hierarchical structure information, and the present model extends it by adding local topic information that further deepens the understanding of long texts.": {}
+    },
+    "Text hierarchical information is captured at two levels: the sentence's position within the document hierarchy and the title of the section it belongs to.": {
+      "Because scientific papers consist of multiple sections each containing paragraphs on different topics, paragraphs serve as the unit of hierarchical division, and the sentence-level structure is expressed as the two-dimensional vector (s_s, g_s).": {
+        "The first dimension s_s encodes the linear position of the paragraph containing the sentence relative to the whole article, so all sentences in the same paragraph share the same value and are marked as more strongly correlated.": {},
+        "The second dimension g_s encodes the linear position of the sentence within its paragraph, further expressing linear relations among sentences inside the paragraph.": {}
+      },
+      "Section titles are concise summaries of section content and are highly relevant to the text they head, so they are incorporated as additional hierarchical information during sentence encoding.": {
+        "Since many section titles are semantically similar, such as 'Method' and 'Methodology', eight section title categories are defined for the PubMed dataset: introduction, background, case, Method, result, discussion, conclusion, and additional information.": {},
+        "If a section title does not fall into any predefined category, the original section title itself is used directly.": {}
+      }
+    },
+    "Document encoding maps the sentences of the input document into fixed-length vector representations, and the Longformer is chosen as the encoder.": {
+      "Previous extractive methods commonly used RNN or BERT encoders, but BERT cannot process an entire long document, which leads to information loss.": {},
+      "Traditional transformer self-attention computes softmax(QK^T/sqrt(d_k))V with Q, K, V of dimension L by d, giving spatial complexity O(L²), whereas Longformer's sliding window self-attention scales linearly as O(L) with input length.": {},
+      "A [BOS] and an [EOS] tag are inserted at the beginning and end of each sentence, and the embedding layer sums Token Embeddings, Segment Embeddings and Position Embeddings to form each word's embedded representation before the pre-trained Longformer learns the context of the input sequence.": {},
+      "After encoding, the [BOS] tag hidden state is taken as the context representation of each sentence.": {}
+    },
+    "The local topic information extraction module captures the context of the topic segment to which a sentence belongs by adapting LSTM-Minus.": {
+      "A Bi-LSTM encodes the sentence context representations produced by the encoder to obtain hidden vector representations of each sentence.": {},
+      "The local context of the i-th topic segment is obtained by subtracting hidden vectors at the segment boundaries, where the forward part f_i is computed from the hidden state at the segment end and the previous segment start, the backward part b_i from the segment start and the next segment end, and the two are concatenated into t_i.": {},
+      "For the second topic segment in the illustration, the local topic information is expressed as [f_5 − f_2, b_3 − b_6], combining forward hidden states of the fifth and second sentences with backward hidden states of the third and sixth sentences.": {},
+      "Zero vectors are introduced at the beginning and end of both forward and backward propagation to prevent index out of range.": {},
+      "The computed local contextual information is concatenated with the sentence context encoding of the document to enrich the sentence representation.": {}
+    },
+    "Hierarchical structure information is encoded with trainable position embeddings and section title semantics before being fused with the contextual and topic representations.": {
+      "Two mainstream linear position encoding methods exist: fixed sine/cosine values as in the transformer, which only mark a character's position without context, and randomly initialized trainable values as in BERT, which learn the function of each position along with the model.": {},
+      "The BERT-style position encoding is therefore used to encode the hierarchical vector, concatenating the position encodings of the paragraph position and the sentence position, each of half the sentence dimension.": {},
+      "Section title information is encoded by feeding extracted section titles into the same pre-trained encoder and summing the hidden states of each character, which integrates semantic information from all positions within the title.": {}
+    },
+    "Training and inference proceed by passing the fused sentence vectors through a two-layer stacked transformer that learns hierarchical information at both sentence and document levels, followed by a sigmoid layer predicting whether a sentence belongs to the summary.": {
+      "The predicted probability is obtained by applying the sigmoid to a linear transformation of the sentence vector representation that already incorporates local topic and hierarchical structure information.": {},
+      "Binary cross entropy is used as the loss function, computed per sentence from the predicted probability and the true label, and the model is optimized by minimizing this loss.": {}
+    },
+    "Experiments evaluate the model on three public datasets using ROUGE scores, comparing it against recent extractive and abstractive summarization models.": {
+      "Three datasets are used to verify generalization: the short news dataset CNN/Daily Mail and the long text datasets PubMed and ArXiv.": {
+        "CNN contains 92,579 documents with an average length of 656 words and average abstract length of 43 words, while DailyMail contains 219,506 documents averaging 693 words and 52-word abstracts, together making up 310,000 news articles.": {},
+        "PubMed, built on the PubMed biomedical literature search engine, contains 133,215 documents averaging 3,016 words with 203-word abstracts.": {},
+        "ArXiv, containing papers from various domains, contains 215,913 documents averaging 5,825 words with 272-word abstracts.": {},
+        "Following Cohan et al. and See et al., the splits are 287,227 training, 11,490 test and 13,368 validation examples for CNN/DM, 119,924, 6,633 and 6,658 for PubMed, and 203,037, 6,440 and 6,436 for ArXiv.": {}
+      },
+      "ROUGE, including ROUGE-L, ROUGE-N, ROUGE-W and ROUGE-S, is used for evaluation, with ROUGE-1, ROUGE-2 and ROUGE-L adopted as the metrics in this work.": {
+        "ROUGE-N measures n-gram recall by comparing co-occurrence of n-grams between the model-generated summary and the reference summary.": {},
+        "ROUGE-L is based on the longest common subsequence between reference and model summaries, combining recall and precision through a beta-weighted harmonic form.": {}
+      },
+      "The model was built with PyTorch and trained on an RTX4090 GPU with 24GB memory using gradient accumulation every two steps.": {
+        "The encoder is 'Longformer-base-4096', which like BERT consists of 12 transformer layers with a hidden size of 768.": {},
+        "Training follows the strategy of Liu et al., with a warm-up phase of 10,000 steps followed by 50,000 training steps.": {},
+        "Hyperparameters include the Adam optimizer with epsilon 1e-8 and betas (0.9, 0.999), batch size 600, learning rate 2e-3, two stacked transformer layers, and dropout 0.1 for the stacked transformer.": {}
+      },
+      "Comparisons cover unsupervised and oracle references, abstractive models, and recent extractive models.": {
+        "LEAD extracts the first sentences of a document as the summary, while ORACLE greedily selects sentences maximizing ROUGE and is often regarded as the upper limit of model performance.": {},
+        "Abstractive baselines include PEGASUS, which is pre-trained unsupervised specifically for summarization, BigBird PEGASUS, T5, a general transformer-based text-to-text transformation model, Topic-GraphSum, which integrates pre-trained language models with topic modeling, and Pointer-Generator with Coverage, which copies words from the source while retaining generation ability and uses a coverage mechanism to control repetition.": {},
+        "Extractive baselines include BERTSUM, which adds a [CLS] sentinel token per sentence and predicts sentence scores; Sent-CLF and Sent-PT, which use hierarchical bidirectional LSTMs and differ in using sentence pointers versus score prediction; Longformer-Ext, which stacks 12 layers of enhanced transformers combining local and global attention; Reformer-Ext, which uses hash-based attention and reversible computation; ExtSum-LG with redundancy loss and ExtSum-LG with MMR, which reduce redundant sentences through added loss terms or score recalculation; TextRank, which builds a graph of words, phrases and sentences inspired by PageRank; HiBERT, a hierarchical bidirectional transformer pre-trained with unlabeled data; and HSSAS, which uses hierarchical self-attention over sentences and documents.": {}
+      },
+      "On PubMed, the unsupervised LEAD-7 method, which takes the first seven sentences, yields unsatisfactory results of 37.95 R-1, 13.33 R-2 and 34.10 R-L, suggesting that the opening sentences of PubMed articles carry less information than those of CNN/DailyMail.": {
+        "The greedy ORACLE reaches 58.15 R-1, 34.16 R-2 and 51.69 R-L and serves as the performance ceiling for this dataset.": {},
+        "The proposed model attains 46.49 R-1, 20.52 R-2 and 42.06 R-L, higher than all compared extractive and abstractive models on this dataset.": {},
+        "It surpasses PEGASUS on R-1 and R-2 while being slightly lower on R-L, and compared with BigBird PEGASUS it is slightly lower on R-2 and R-L but slightly higher on R-1, which is notable because PEGASUS-Large has 540M parameters while the proposed model has only 193M.": {},
+        "T5 performs poorly with 9.37 R-1, 3.70 R-2 and 8.49 R-L because it is not specifically trained for text summarization tasks.": {},
+        "Against BERTSUM the model improves R-1, R-2 and R-L by 5.4%, 5.01% and 5.21%, showing that using Longformer as the encoder effectively addresses the length limitations of BERT pre-trained language models.": {},
+        "Against Longformer-Ext, which shares the same encoder, the model improves R-1, R-2 and R-L by 2.74%, 3.15% and 2.35%, indicating that combining local context and hierarchical structure information enhances long-text extractive summarization.": {}
+      },
+      "On ArXiv, whose documents are longer than PubMed's, LEAD-10 still yields unsatisfactory results of 37.37 R-1, 10.85 R-2 and 33.17 R-L, while ORACLE reaches 53.88, 23.05 and 44.90.": {
+        "The proposed model achieves 45.84 R-1, 19.03 R-2 and 40.36 R-L, outperforming Topic-GraphSum, PEGASUS, BERTSUM, Sent-CLF, Sent-PT, Reformer-Ext and both ExtSum-LG variants.": {},
+        "The strong performance indicates that the ArXiv dataset exhibits a noticeable hierarchical structure, so the hierarchical structure information extraction module helps the model understand the source text and improve summary quality.": {},
+        "PEGASUS performs slightly worse on ArXiv than on PubMed because the average document length in ArXiv is significantly greater.": {}
+      },
+      "On CNN/DM, the unsupervised LEAD-3 performs better than on the long text datasets because the first three news sentences often encapsulate most of the meaning, reaching 40.24 R-1, 17.70 R-2 and 36.45 R-L against an ORACLE of 56.22, 33.74 and 52.19.": {
+        "The proposed model obtains 44.37 R-1, 20.89 R-2 and 41.06 R-L, improving over TextRank by 4.17, 3.33 and 4.62 points, which shows the benefit of considering hierarchical structure and paragraph-level topic information rather than only word and sentence similarity.": {},
+        "It competes favorably with PEGASUS and surpasses all other compared models, indicating that the local topic information extraction module and hierarchical structure information give a more comprehensive representation of the topic ideas in news text and complement the transformer encoder.": {}
+      },
+      "Ablation experiments use a baseline sharing BERTSUM's structure but with Longformer-base-4096 as encoder, whose 4096-token limit is overcome by replicating the original Token Position Embeddings multiple times and training the additional embeddings together with the summarization model.": {
+        "Local Information (L-Inf) denotes the local topic information, while article hierarchical embeddings (AHE) encompass chapter title embeddings and sentence-level structure within the article.": {},
+        "The baseline scores 41.11 R-1, 15.64 R-2 and 36.97 R-L on PubMed.": {},
+        "Adding article hierarchical information raises scores by 4.84%, 4.36% and 4.57% for R-1, R-2 and R-L, reaching 45.95, 20.00 and 41.54, which shows that hierarchical structure information helps the model identify important sentences in long texts.": {},
+        "Adding local topic information raises scores by 4.38%, 3.86% and 4.15%, reaching 45.49, 19.50 and 41.12, suggesting that because different chapters represent different topics, local topic information lets the model comprehend article content more deeply.": {},
+        "Combining both modules yields the best results of 46.49, 20.52 and 42.06, higher than either single addition, confirming that each proposed module is necessary and contributes to overall performance.": {}
+      },
+      "An analysis of where extracted summary sentences occur in PubMed test documents compares the top 30 sentences selected by the proposed model, the Oracle method and the baseline model, plotting sentence number against occurrence proportion.": {
+        "The Oracle model produces a uniform distribution of summary sentences across the document.": {},
+        "The baseline model, lacking perception of overall document structure and local topic information, is biased toward the first 10 sentences and ignores later ones.": {},
+        "The proposed model overcomes this bias and its distribution closely resembles that of the Oracle, indicating that explicitly incorporating local topic and hierarchical structure information lets the model learn the internal structure at a more meaningful level and reduces its overreliance on the linear position of sentences.": {}
+      }
+    },
+    "The study focuses on how multiple topic information and the inherent hierarchical structure of long texts affect summary quality, and proposes a model combining both to address the abundance of topics and complex text hierarchy.": {
+      "Comparative experiments on PubMed demonstrate superior performance in long text extractive summarization relative to other models, and ablation experiments confirm the necessity of each proposed module.": {},
+      "A recognized limitation is that the model's extraction of hierarchical information is less effective for short news texts such as CNN/Daily Mail that lack clear hierarchical structures, where the enhancement effects are not significant.": {},
+      "Future work will focus more on topic information in the text, comparing it with real summaries and constructing a comparative graph to guide the model toward selecting sentences similar to those in real summaries.": {}
+    },
+    "All data used are exclusively sourced from publicly available published datasets, used in accordance with their terms of use and copyright policies without conflict with others' data.": {
+      "The PubMed dataset comes from open source links and is available through a public repository release of integrated data and models.": {}
+    }
+  }
+}

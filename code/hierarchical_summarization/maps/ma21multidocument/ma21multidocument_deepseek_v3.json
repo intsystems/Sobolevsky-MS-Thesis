@@ -1,0 +1,46 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "Multi-document summarization (MDS) is an effective tool for information aggregation that generates an informative and concise summary from a cluster of topic-related documents.": {
+      "MDS generates more comprehensive and accurate summaries from documents written at different times, covering different perspectives, but is more complicated due to diverse and redundant information.": {
+        "MDS requires models to have stronger capabilities for analyzing input documents, identifying and merging consistent information.": {},
+        "MDS enjoys a wide range of real-world applications, including summarization of news, scientific publications, emails, product reviews, medical documents, and more.": {}
+      },
+      "Deep learning has gained enormous attention in recent years due to its success in various domains, including natural language processing.": {
+        "Deep learning based models reduce dependence on manual feature extraction and pre-knowledge in linguistics, improving engineering ease.": {},
+        "With improvements in computational power and public datasets, neural networks with deeper layers and complex structures have been applied in MDS.": {}
+      },
+      "This survey systematically overviews recent deep learning based MDS models, proposing a novel taxonomy and summarizing state-of-the-art techniques.": {
+        "The survey highlights differences between various objective functions rarely discussed in existing literature.": {},
+        "Several future directions pertaining to this new and exciting field are proposed.": {}
+      }
+    },
+    "The survey covers various aspects of recent advanced deep learning based works in MDS, categorizing works from six aspects.": {
+      "Section 2 discusses the problem definition, processing framework, and similarities and differences between single-document and multi-document summarization.": {
+        "MDS involves larger searching spaces but has smaller-scale training data than SDS, setting obstacles for deep learning models.": {},
+        "There are no specific evaluation metrics designed for MDS; existing SDS evaluation metrics cannot evaluate relationships between generated abstracts and different input documents well.": {}
+      },
+      "Section 3 presents nine deep learning architecture design strategies, six deep learning based methods, and variant tasks of MDS.": {
+        "Design strategies include Naive Networks, Ensemble Networks, Auxiliary Task Networks, Reconstruction Networks, Fusion Networks, Graph Neural Networks, Encoder-Decoder Structure, Pre-trained Language Models, and Hierarchical Networks.": {},
+        "Deep learning based methods include RNNs, CNNs, GNNs, Pointer-generator Networks, Transformers, and Deep Hybrid Models.": {}
+      },
+      "Section 4 summarizes objective functions guiding model optimization.": {
+        "Objective functions include Cross-Entropy, Reconstructive, Redundancy, Max Margin, Multi-Task, and other types.": {}
+      },
+      "Section 5 discusses evaluation metrics, including ROUGE and other metrics.": {
+        "ROUGE variants include ROUGE-N, ROUGE-L, ROUGE-W, ROUGE-S, ROUGE-SU, and ROUGE-WE.": {},
+        "Other evaluation metrics include BLEU, Perplexity, Pyramid, Responsiveness, Data Statistics, METEOR, SUPERT, Preferences based Metric, BERTScore, MoverScore, Importance, and Human Evaluation.": {}
+      },
+      "Section 6 summarizes standard and variant MDS datasets.": {
+        "Datasets include DUC & TAC, OPOSUM, WikiSum, Multi-News, Opinosis, Rotten Tomatoes, Yelp, Scisumm, WCEP, and Multi-XScience.": {},
+        "Datasets for MDS variants include Debatepedia, AQUAMUSE, QBSUM, DIALOGSUM, AMI, MEDIASUM, QMSum, and RTS datasets.": {}
+      },
+      "Section 7 discusses future research directions and open issues.": {
+        "Future directions include capturing cross-document relations, creating high-quality datasets, improving evaluation metrics, reinforcement learning, pre-trained language models, explainable models, adversarial attack and defense, and multi-modality for MDS.": {}
+      }
+    },
+    "The survey concludes by summarizing key contributions and hoping to provide readers with a comprehensive understanding of MDS tasks.": {
+      "Key contributions include proposing a categorization scheme, reviewing development movements, and discussing open issues and future research directions.": {},
+      "The survey aims to clarify notable advances and shed light on future studies in MDS research.": {}
+    }
+  }
+}

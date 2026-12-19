@@ -1,0 +1,76 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization": {
+    "The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections.": {
+      "To combine the strengths of these contrasting methods, we propose GraphRAG, a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text.": {
+        "However, RAG fails on global questions directed at an entire text corpus, such as \"What are the main themes in the dataset?\", since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task.": {},
+        "However, vector RAG approaches do not support sensemaking queries, meaning queries that require global understanding of the entire dataset, such as \"What are the key trends in how scientific discoveries are influenced by interdisciplinary research over the past decade?\"": {},
+        "For our evaluation, we set K = M = N = 5 for a total of 125 test questions per dataset.": {},
+        "Initial evaluations show substantial improvements over a vector RAG baseline for both the comprehensiveness and diversity of answers, as well as favorable comparisons to a global but graph-free approach using map-reduce source text summarization.": {}
+      },
+      "To demonstrate this ability, we developed a novel application of the LLM-as-a-judge technique (Zheng et al., 2024) suitable for questions targeting broad issues and themes where there is no ground-truth answer.": {
+        "RAG generally refers to any system where a user query is used to retrieve relevant information from external data sources, whereupon this information is incorporated into the generation of a response to the query by an LLM (or other generative AI model, such as a multi-media model).": {},
+        "GraphRAG contrasts with these approaches by focusing on a previously unexplored quality of graphs in this context: their inherent modularity (Newman, 2006) and the ability to partition graphs into nested modular communities of closely related nodes (e.g., Louvain, Blondel et al. 2008; Leiden, Traag et al. 2019).": {}
+      },
+      "We have presented GraphRAG, a RAG approach that combines knowledge graph generation and query-focused summarization (QFS) to support human sensemaking over entire text corpora.": {
+        "In canonical RAG approaches, the retrieval process returns a set number of records that are semantically similar to the query and the generated answer uses only the information in those retrieved records.": {},
+        "Compared to vector RAG, however, GraphRAG shows promise as a way to mitigate these downstream risks for questions of a global nature, which might otherwise be answered by samples of retrieved facts falsely presented as global summaries.": {}
+      },
+      "In this work, we propose an approach for generating a set of questions for evaluating global sensemaking over the entirety of the corpus.": {
+        "GraphRAG contrasts with these approaches by focusing on a previously unexplored quality of graphs in this context: their inherent modularity (Newman, 2006) and the ability to partition graphs into nested modular communities of closely related nodes (e.g., Louvain, Blondel et al. 2008; Leiden, Traag et al. 2019).": {},
+        "Our adaptive benchmarking procedure uses persona generation to create queries that are representative of real-world RAG system usage.": {}
+      },
+      "Some prior work proposes criteria for having LLMs quantify the quality of": {
+        "In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach.": {}
+      }
+    },
+    "The entity Quantum Systems, with description \"Quantum Systems is a firm that previously owned NeoChip.\"": {
+      "The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections.": {
+        "In this step, the LLM is prompted to extract instances of important entities and the relationships between the entities from a given chunk.": {}
+      },
+      "However, RAG fails on global questions directed at an entire text corpus, such as \"What are the main themes in the dataset?\", since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task.": {},
+      "Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities.": {},
+      "GraphRAG contrasts with vector RAG in its ability to answer queries that require global sensemaking over the entire data corpus.": {
+        "To start, the documents in the corpus are split into text chunks.": {}
+      },
+      "A relationship between NeoChip and Quantum Systems, with description \"Quantum Systems owned NeoChip from 2016 until NeoChip became publicly traded.\"": {
+        "Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023).": {}
+      },
+      "For both the News and Podcast datasets, all global search conditions (C0-C3) and source text summarization (TS) had greater comprehensiveness than vector RAG (SS).": {},
+      "However, the differences in mean diversity scores between SS and the global search conditions were smaller for the News dataset than for the Podcast dataset, aligning directionally with the claim-based results.": {
+        "Since each pairwise comparison in Experiment 1 was performed five times, while the claim-based metrics provided only one outcome per comparison, we aggregated the Experiment 1 results into a single label using majority voting.": {},
+        "In these cases, the aggregated LLM label matched the claim-based label in 78% of pairwise comparisons for comprehensiveness and 69-70% for diversity (across all distance thresholds), indicating moderately strong alignment.": {}
+      }
+    },
+    "For situations requiring many global queries over the same dataset, summaries of root-level communities in the entity-based graph index provide a data index that is both superior to vector RAG and achieves competitive performance to other global methods at a fraction of the token cost.": {
+      "However, RAG fails on global questions directed at an entire text corpus, such as \"What are the main themes in the dataset?\", since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task.": {
+        "Given a sensemaking query and a text with an implicit and interconnected set of concepts, an LLM can generate a summary that answers the query.": {},
+        "The GraphRAG method and its ability to perform global sensemaking over an entire corpus form the main contribution of this work.": {}
+      },
+      "We have presented GraphRAG, a RAG approach that combines knowledge graph generation and query-focused summarization (QFS) to support human sensemaking over entire text corpora.": {
+        "Retrieval augmented generation (RAG) (Lewis et al., 2020) is an established approach to using LLMs to answer queries based on data that is too large to contain in a language model's context window, meaning the maximum number of tokens (units of text) that can be processed by the LLM at once (Kuratov et al., 2024; Liu et al., 2023).": {
+          "The challenge, however, arises when the volume of data requires a RAG approach, since vector RAG approaches are unable to support sensemaking over an entire corpus.": {}
+        },
+        "Our adaptive benchmarking procedure uses persona generation to create queries that are representative of real-world RAG system usage.": {},
+        "Given a user query, the community summaries generated in the previous step can be used to generate a final answer in a multi-stage process.": {}
+      },
+      "Retrieval augmented generation (RAG) (Lewis et al., 2020) is an established approach to using LLMs to answer queries based on data that is too large to contain in a language model's context window, meaning the maximum number of tokens (units of text) that can be processed by the LLM at once (Kuratov et al., 2024; Liu et al., 2023).": {
+        "In the canonical RAG setup, the system has access to a large external corpus of text records and retrieves a subset of records that are individually relevant to the query and collectively small enough to fit into the context window of the LLM.": {},
+        "The LLM then generates a response based on both the query and the retrieved records (Baumel et al., 2018; Dang, 2006; Laskar et al., 2020; Yao et al., 2017).": {}
+      },
+      "Initial evaluations show substantial improvements over a vector RAG baseline for both the comprehensiveness and diversity of answers, as well as favorable comparisons to a global but graph-free approach using map-reduce source text summarization.": {
+        "Finally, GraphRAG answers queries through map-reduce processing of community summaries; in the map step, the summaries are used to provide partial answers to the query independently and in parallel, then in the reduce step, the partial answers are combined and used to generate a final global answer.": {},
+        "We have presented GraphRAG, a RAG approach that combines knowledge graph generation and query-focused summarization (QFS) to support human sensemaking over entire text corpora.": {}
+      },
+      "Finally, for each pairwise comparison in Experiment 1, we tested whether the answer preferred by the LLM aligned with the winner based on the claim-based metrics.": {
+        "In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach.": {}
+      },
+      "The graph index, rich text annotations, and hierarchical community structure supporting the current GraphRAG approach offer many possibilities for refinement and adaptation.": {
+        "However, softer matching approaches can be used with minor adjustments to prompts or code.": {},
+        "In these cases, the aggregated LLM label matched the claim-based label in 78% of pairwise comparisons for comprehensiveness and 69-70% for diversity (across all distance thresholds), indicating moderately strong alignment.": {},
+        "Our evaluation to date has focused on sensemaking questions specific to two corpora each containing approximately 1 million tokens.": {},
+        "In particular, we see potential in hybrid RAG schemes that combine embeddingbased matching with just-in-time community report generation before employing our map-reduce summarization mechanisms.": {}
+      }
+    },
+    "NeoChip's shares surged during their first week of trading on the NewTech Exchange.": {}
+  }
+}

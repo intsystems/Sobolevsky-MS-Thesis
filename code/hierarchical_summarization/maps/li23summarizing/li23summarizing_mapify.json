@@ -1,0 +1,636 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation.": {
+    "Overview.": {
+      "Problem Setting and Motivation.": {
+        "Text summarization systems must identify internal relationships across source texts and aggregate information effectively to produce high-quality summaries.": {
+          "This is especially difficult in multi-document summarization because source documents often have complex, semi-parallel relationships.": {},
+          "Existing multi-document summarization datasets generally do not provide explicit inter-document relationships, even though such relationships naturally occur.": {},
+          "This gap makes it difficult to study how models understand relationships across documents for information integration and abstractive summarization.": {}
+        },
+        "The paper frames meta-review generation as an abstractive multi-document summarization task.": {
+          "A meta-reviewer must comprehend and summarize official reviews, public reviews, multi-turn author-reviewer discussions, and the abstract.": {},
+          "These source documents are connected through a hierarchical conversational structure.": {},
+          "They may also contain cross-references and conflicting information.": {}
+        },
+        "The application motivation is practical as well as methodological.": {
+          "Draft meta-reviews could help reduce the workload of meta-reviewers.": {},
+          "Meta-reviewing is described as a highly time-consuming process at many scientific venues.": {},
+          "The setting offers a realistic environment for studying reasoning over multiple related documents.": {}
+        },
+        "The paper introduces both a dataset and a model.": {
+          "PEERSUM is a new dataset for meta-review generation.": {},
+          "RAMMER is a relationship-aware model designed to exploit the structure and metadata in PEERSUM.": {},
+          "The work aims to understand how machines can reason over, aggregate, and summarize potentially conflicting opinions.": {}
+        }
+      },
+      "Main Contributions.": {
+        "The paper presents PEERSUM, a dataset for generating meta-reviews of scientific papers.": {
+          "The summaries are meta-reviews.": {},
+          "The sources include reviews, discussions, and paper abstracts.": {},
+          "The dataset captures explicit conversational structure among source documents.": {}
+        },
+        "The paper proposes RAMMER, a relationship-aware multi-task meta-review generator.": {
+          "It introduces sparse attention guided by conversational relationships.": {},
+          "It adds multi-task objectives that predict metadata features such as review ratings.": {},
+          "It is designed as a lightweight way to inject structural inductive bias into pre-trained language models.": {}
+        },
+        "Experimental results show that RAMMER outperforms strong baselines on a range of automatic metrics.": {
+          "Improvements are reported on ROUGE-L, BERTScore, UniEval consistency, UniEval relevance, and a new acceptance-outcome-based metric.": {},
+          "The model performs strongly for both conflict and non-conflict subsets, though gains vary by metric.": {}
+        },
+        "Further analysis shows a major unresolved challenge.": {
+          "RAMMER and other models still struggle to recognize and resolve conflicts in source documents.": {},
+          "This indicates that meta-review generation remains difficult despite performance gains.": {},
+          "The authors position conflict handling as a promising direction for future research.": {}
+        }
+      }
+    },
+    "Related Work.": {
+      "Multi-Document Summarization Datasets.": {
+        "Several existing abstractive multi-document summarization datasets are discussed.": {
+          "WCEP, Multi-News, Multi-XScience, and WikiSum are named as prominent datasets.": {},
+          "These datasets come from domains such as news, scientific writing, and Wikipedia.": {},
+          "They support research on multi-document summarization but lack explicit inter-document structure.": {}
+        },
+        "Multi-XScience is highlighted as a scientific-domain dataset with highly abstractive summaries.": {
+          "It uses related work paragraphs as summaries for cited paper abstracts.": {},
+          "However, the summaries are not always reflective of the cited papers.": {},
+          "The paper notes that less than half of summary statements are grounded in the source documents.": {}
+        },
+        "WikiSum and WCEP are noted to have related limitations.": {
+          "They augment source documents with retrieved documents.": {},
+          "As a result, many sources may only be loosely related to the final summary.": {},
+          "This weakens the source-summary grounding relationship.": {}
+        },
+        "Existing datasets do not explicitly represent conflicting information or inter-document relations.": {
+          "Such relationships may still exist implicitly in those datasets.": {},
+          "But they are not made available in a way that supports direct modeling.": {},
+          "This leads to underexplored work on inter-document relationship comprehension in abstractive summarization.": {}
+        },
+        "Prior meta-review generation datasets in the peer-review domain are also discussed.": {
+          "Some only consider official reviews.": {},
+          "Others do not include the rich hierarchical conversational structure found in PEERSUM.": {},
+          "PEERSUM is positioned as addressing these limitations.": {}
+        }
+      },
+      "Structural Inductive Bias for Summarization.": {
+        "Transformer-based pre-trained language models dominate abstractive summarization.": {
+          "Examples cited include BART, PEGASUS, and related encoder-decoder models.": {},
+          "These models are effective but are designed for flat text sequences.": {},
+          "This makes explicit structure integration challenging.": {}
+        },
+        "Most multi-document summarization methods flatten the input.": {
+          "They concatenate all source documents into a long sequence.": {},
+          "This loses explicit inter-document relationships.": {},
+          "It treats multi-document input as if it were unstructured text.": {}
+        },
+        "Graph neural networks are a major alternative for structure-aware summarization.": {
+          "Prior work uses graphs to represent document and discourse relationships.": {},
+          "However, graph construction is difficult.": {},
+          "These approaches also introduce additional trainable parameters beyond the base pre-trained model.": {}
+        },
+        "Attention manipulation offers a lighter-weight alternative.": {
+          "Prior work has used attention biases to encode sentence syntax or single-document structure.": {},
+          "These methods usually focus on lower-level structure.": {},
+          "RAMMER extends this line of work to broader inter-document relationships in multi-document input.": {}
+        }
+      }
+    },
+    "The PEERSUM Dataset.": {
+      "Dataset Construction.": {
+        "PEERSUM is built from peer-review data scraped from OpenReview.": {
+          "The data comes from two computer science conferences, ICLR and NeurIPS.": {},
+          "The included years are ICLR 2018–2022 and NeurIPS 2021–2022.": {},
+          "Each sample consists of a meta-review paired with its source documents.": {}
+        },
+        "The source documents are collected to match what meta-reviewers are expected to summarize.": {
+          "The paper abstract is included.": {},
+          "Official reviews and public reviews are included.": {},
+          "Multi-turn discussions among authors and reviewers are included.": {}
+        },
+        "The summary target is the meta-review itself.": {
+          "The authors argue that meta-reviewers follow venue guidelines requiring careful summarization of the material on the peer-review page.": {},
+          "They acknowledge that private discussion may exist outside the observable page.": {},
+          "Even so, they believe the meta-review is reflective of observable reviews, discussions, and the abstract, and later provide empirical support for this claim.": {}
+        },
+        "The source documents form an explicit tree-like hierarchical conversational structure.": {
+          "Threads include official review threads, public review threads, author comment threads, and the paper abstract thread.": {},
+          "Responses appear as child nodes under review or comment documents.": {},
+          "This structure is central to the design of the dataset and the proposed model.": {}
+        },
+        "PEERSUM contains 14,993 samples according to the dataset construction section.": {
+          "The train, validation, and test split is 11,995 / 1,499 / 1,499.": {},
+          "Another statistics table reports 15,983 samples, indicating the paper presents two nearby sample counts in different places.": {},
+          "The dataset includes rich metadata beyond text alone.": {}
+        }
+      },
+      "Source Document Types and Metadata.": {
+        "PEERSUM contains seven types of source documents.": {
+          "Official reviews written by assigned reviewers.": {},
+          "Public reviews written by public users.": {},
+          "Author comments as overall responses by paper authors.": {},
+          "Official responses within official review threads.": {},
+          "Public responses within public review threads.": {},
+          "Author responses within a thread.": {},
+          "The paper abstract.": {}
+        },
+        "The source documents are arranged into conversation threads.": {
+          "The paper abstract forms its own thread.": {},
+          "Official reviews and their responses form official review threads.": {},
+          "Public reviews and their responses form public review threads.": {},
+          "Author comments form separate author comment threads.": {}
+        },
+        "Each sample also includes metadata.": {
+          "Paper acceptance outcome, represented as accept or reject.": {},
+          "A rating from 1 to 10 for each official review.": {},
+          "A confidence score from 1 to 5 for each official review.": {}
+        },
+        "Dataset-level thread statistics are reported for ICLR and NeurIPS.": {
+          "ICLR has 9,835 samples and NeurIPS has 5,158 in the reported conference-specific table.": {},
+          "The average number of official-review threads per cluster is 3.51 for ICLR and 3.67 for NeurIPS.": {},
+          "Author-comment threads average 0.59 in ICLR and 0.01 in NeurIPS.": {},
+          "Public-review threads average 0.22 in ICLR and 0.00 in NeurIPS.": {},
+          "Paper-abstract threads average 1.0 for both venues.": {}
+        },
+        "The conversational trees have measurable structure.": {
+          "The average tree height is 3.63.": {},
+          "The average tree width is 5.31.": {},
+          "These values indicate that the source is not just a bag of documents but a structured discussion environment.": {}
+        }
+      },
+      "Comparison with Other Datasets.": {
+        "PEERSUM is compared with other multi-document summarization datasets using statistics on sample size and document length.": {
+          "Compared datasets include WikiSum, Multi-News, WCEP, and Multi-XScience.": {},
+          "The comparison spans domain, number of documents, document length, and summary length.": {},
+          "PEERSUM is positioned as relatively document-rich and long-form.": {}
+        },
+        "PEERSUM operates in the peer-review domain.": {
+          "This differs from Wikipedia, news, and related-work summarization domains.": {},
+          "The domain naturally includes evaluative language, discussion, and disagreements.": {},
+          "These features make the task distinct from standard factual summarization.": {}
+        },
+        "PEERSUM has 10.48 documents per sample on average.": {
+          "This is more than Multi-News and Multi-XScience.": {},
+          "It is less than WikiSum and WCEP.": {},
+          "The number suggests a moderately dense multi-document setting.": {}
+        },
+        "PEERSUM documents are relatively long.": {
+          "Average tokens per document are 397.32.": {},
+          "Average sentences per document are 19.66.": {},
+          "This creates long-context challenges for summarization models.": {}
+        },
+        "Summaries are also substantial.": {
+          "Average summary length is 142.74 tokens.": {},
+          "Average summary length is 6.51 sentences.": {},
+          "This makes the task more than headline generation or ultra-short compression.": {}
+        }
+      },
+      "Conflicts in Source Documents.": {
+        "A distinctive feature of PEERSUM is the presence of conflicting information.": {
+          "The paper notes that source documents occasionally contain contradictory information or viewpoints.": {},
+          "This can arise when reviewers disagree about the quality of a paper.": {},
+          "The meta-review must summarize or reconcile these disagreements.": {}
+        },
+        "Conflicts are operationalized using review rating differences.": {
+          "A sample is labeled CF if at least one pair of official reviews has a rating difference of 4 or more.": {},
+          "Samples without such a pair are labeled Non-CF.": {},
+          "The dataset explicitly provides indicators of conflict relationships.": {}
+        },
+        "Conflict is not rare but not dominant.": {
+          "13.6% of the dataset consists of CF samples.": {},
+          "These cases are treated as more difficult summarization instances.": {},
+          "The authors use them to evaluate whether models can recognize and resolve disagreement.": {}
+        },
+        "Example contradictory reviewer sentiments illustrate the problem.": {
+          "One reviewer may describe a paper as a small incremental change with low novelty.": {},
+          "Another may describe the main contribution as novel and potentially high impact.": {},
+          "Another pair contrasts “Introduction section is not well-written” with “This paper is well and looks correct”.": {}
+        },
+        "Conflict handling is central to the paper’s challenge framing.": {
+          "Models must not only aggregate content.": {},
+          "They must also detect disagreement across documents.": {},
+          "They may need to represent or resolve conflicts in a way consistent with human meta-reviews.": {}
+        }
+      },
+      "Abstractiveness and Faithfulness.": {
+        "The paper evaluates abstractiveness using novel n-gram percentages.": {
+          "Source documents and summaries are preprocessed with lemmatization and stop-word removal.": {},
+          "The percentage of unigrams, bigrams, and trigrams in summaries that do not appear in source documents is measured.": {},
+          "This follows methodology from prior summarization work.": {}
+        },
+        "PEERSUM summaries are highly abstractive.": {
+          "Novel unigram percentage is 28.28.": {},
+          "Novel bigram percentage is 82.31.": {},
+          "Novel trigram percentage is 92.95.": {}
+        },
+        "PEERSUM is more abstractive than several common datasets on higher n-grams.": {
+          "It is more abstractive than WikiSum, Multi-News, and WCEP on bigrams and trigrams.": {},
+          "Multi-XScience is even more abstractive.": {},
+          "But the paper argues that PEERSUM maintains better faithfulness than Multi-XScience.": {}
+        },
+        "Faithfulness is tested through manual grounding annotation.": {
+          "Ten volunteers who are computer science PhD students familiar with peer review annotate 60 samples.": {},
+          "They highlight text spans in meta-reviews that can be semantically anchored to source documents.": {},
+          "The sample includes 25 Non-CF and 35 CF items.": {}
+        },
+        "The faithfulness results support the dataset’s quality.": {
+          "For Non-CF samples, 79.67% of words in the meta-review are grounded in source documents.": {},
+          "For CF samples, the percentage drops to 72.74%.": {},
+          "Although conflicts make grounding harder, the summaries are still described as largely faithful.": {}
+        },
+        "Example meta-reviews show that meta-reviewers do summarize reviews, responses, discussion, and the paper itself.": {
+          "One explicitly says the meta-review is written after considering the reviews, authors’ responses, discussion, and the paper.": {},
+          "Another mentions substantial improvements during the discussion phase.": {},
+          "Another notes that reviewers shared a sentiment and that author responses did not sway reviewer opinion.": {}
+        }
+      }
+    },
+    "The RAMMER Model.": {
+      "Model Overview and Input Representation.": {
+        "RAMMER stands for Relationship-aware Multi-task Meta-review Generator.": {
+          "It is designed for meta-review generation over PEERSUM.": {},
+          "It is built on an encoder-decoder pre-trained language model.": {},
+          "Its purpose is to generate a meta-review from a cluster of source documents.": {}
+        },
+        "The model has two central design ideas.": {
+          "Relationship-aware sparse attention encodes the hierarchical conversational structure.": {},
+          "Multi-task learning exploits dataset metadata such as review ratings and acceptance outcomes.": {}
+        },
+        "The input format is based on concatenation with explicit separators.": {
+          "All source documents are concatenated into a single sequence.": {},
+          "A special delimiter token  <doc-sep>  marks the beginning of each document.": {},
+          "If a pre-trained model tokenizer does not support  <doc-sep> , the model uses  </s>  instead.": {}
+        },
+        "The full architecture contains six main components.": {
+          "A relationship-aware sparse encoder.": {},
+          "A standard Transformer decoder for meta-review generation.": {},
+          "Two regression heads for reviewer confidences and review ratings.": {},
+          "Two classification heads for document types and paper acceptance outcome.": {}
+        },
+        "The architecture distinguishes two attention patterns.": {
+          "Full attention is allowed within each source document.": {},
+          "Relationship-aware sparse attention is allowed only between documents connected in the conversational tree.": {},
+          "This preserves rich local context while biasing cross-document interactions toward meaningful structural links.": {}
+        }
+      },
+      "Relationship-Aware Sparse Attention.": {
+        "The encoder uses relationship-aware sparse attention to incorporate structure directly into attention.": {
+          "This is intended to introduce structural inductive bias into a pre-trained Transformer.": {},
+          "The model focuses cross-document attention according to the hierarchical conversation.": {},
+          "The approach is lightweight compared with graph-based methods.": {}
+        },
+        "Seven relationship types are defined between documents.": {
+          "Ancestor-1 captures the parent asymmetric relationship and attention from the parent document toward the current one.": {},
+          "Ancestor-all captures all ancestor asymmetric relationships, reflecting that ancestors may provide context.": {},
+          "Descendant-1 captures the child asymmetric relationship and attention from the child toward the current one.": {},
+          "Descendant-all captures all descendant asymmetric relationships, reflecting that concerns may be addressed later in discussion.": {},
+          "Siblings captures symmetric relationships among sibling documents that may provide complementary information.": {},
+          "Document-self captures full self-attention within each document.": {},
+          "Same-thread captures symmetric relationships among documents inside the same thread.": {}
+        },
+        "These relationships are represented as matrices.": {
+          "An element is 1 if one document is connected to another under a given relation.": {},
+          "Otherwise the element is 0.": {},
+          "The matrices are expanded from document level to token level for use inside attention.": {}
+        },
+        "Attention uses a weighted combination of the relation matrices.": {
+          "Connections to documents not participating in any selected relationships are masked out.": {},
+          "Trainable balancing weights β are learned for different relationships.": {},
+          "Different heads can focus on different relationships because each head has its own β vector.": {}
+        },
+        "The attention mechanism is implemented efficiently.": {
+          "Instead of constructing full attention masking matrices, the model uses matrix block multiplication.": {},
+          "It computes attention only between document pairs that share at least one relationship.": {},
+          "This reduces memory consumption and supports long source documents without substantially increasing computation complexity.": {}
+        }
+      },
+      "Multi-Task Learning with Metadata.": {
+        "RAMMER uses metadata supervision through four auxiliary tasks.": {
+          "Predicting review confidence.": {},
+          "Predicting review rating.": {},
+          "Predicting source document type.": {},
+          "Predicting paper acceptance outcome.": {}
+        },
+        "The overall training objective combines generation and auxiliary losses.": {
+          "The generation loss is standard cross-entropy on the reference meta-review.": {},
+          "Review confidence and rating are trained with mean squared error losses.": {},
+          "Acceptance outcome and document type are trained with cross-entropy classification losses.": {},
+          "The full objective is a weighted sum of all five losses.": {}
+        },
+        "The motivation is to improve meta-review generation by forcing the model to encode richer properties of the input.": {
+          "Review ratings and confidence provide signals about reviewer stance and certainty.": {},
+          "Document type provides structural semantics about what each source document represents.": {},
+          "Acceptance outcome provides a summary-level supervision signal.": {}
+        },
+        "The weights on the tasks are tuned on the validation set.": {
+          "The optimal configuration is αg = 2, αc = 2, αr = 1, αo = 1, αa = 2.": {},
+          "This suggests all metadata features help.": {},
+          "Reviewer confidence and paper acceptance outcome appear especially important under the selected weighting.": {}
+        }
+      },
+      "Encoder Auxiliary Tasks.": {
+        "Encoder-side auxiliary tasks rely on delimiter token embeddings.": {
+          "The model identifies the positions of special document-separator tokens in the input.": {},
+          "These embeddings act as document representations.": {},
+          "Predictions are made from these document-level contextual embeddings.": {}
+        },
+        "Review confidence prediction is handled as regression.": {
+          "A regression layer is applied to the delimiter embedding for each official review.": {},
+          "The output is passed through a sigmoid.": {},
+          "Mean squared error is computed against normalized ground-truth confidence values.": {}
+        },
+        "Review rating prediction is also handled as regression.": {
+          "It uses a separate regression layer over the same delimiter-based encoder embedding.": {},
+          "Ratings are normalized to the range [0, 1].": {},
+          "Mean squared error is computed against normalized official-review ratings.": {}
+        },
+        "Source document type prediction is handled as classification.": {
+          "A classification layer maps each document delimiter embedding to a type distribution.": {},
+          "The loss is computed over all source documents in the sample.": {},
+          "Ground truth document types are represented as one-hot vectors.": {}
+        },
+        "The encoder tasks encourage the document representations to encode structure and metadata jointly.": {
+          "Delimiter embeddings must reflect the review’s rating and confidence if the document is an official review.": {},
+          "They must also identify whether a document is a review, response, comment, or abstract.": {},
+          "This turns separator tokens into structurally meaningful anchors.": {}
+        }
+      },
+      "Decoder Auxiliary Task.": {
+        "The decoder has one auxiliary task, predicting paper acceptance outcome.": {
+          "The model averages the output embeddings from the final decoder layer.": {},
+          "A multilayer perceptron maps this pooled representation to an acceptance prediction.": {},
+          "Cross-entropy is used as the loss.": {}
+        },
+        "This task is designed to assess whether the generated representation captures the decision-relevant content of the meta-review.": {
+          "Acceptance is treated as a summary-level label.": {},
+          "The task complements text generation by encouraging decision-consistent decoding.": {},
+          "It connects the generated summary with an externally meaningful downstream target.": {}
+        },
+        "The acceptance-outcome objective also inspires a new evaluation metric later in the paper.": {
+          "That metric checks whether generated meta-reviews preserve decision information.": {},
+          "It is used as a reference-free consistency-style evaluation signal.": {},
+          "This makes acceptance prediction important both during training and during evaluation.": {}
+        }
+      }
+    },
+    "Experiments.": {
+      "Experimental Setup.": {
+        "The paper compares RAMMER against strong abstractive summarization baselines.": {
+          "Short single-document models include BART and PEGASUS.": {},
+          "Long single-document models include LED and PegasusX.": {},
+          "Multi-document models include PRIMERA.": {}
+        },
+        "The large variant of each model is used.": {
+          "The models are to have a similar parameter scale.": {},
+          "RAMMER itself is instantiated with different backbones in preliminary testing.": {},
+          "All models are fine-tuned on PEERSUM.": {}
+        },
+        "Input and output budgets differ across models.": {
+          "All models use a maximum output length of 512 tokens.": {},
+          "Short-input models use 1,024 input tokens.": {},
+          "Long-input and multi-document models use 4,096 input tokens.": {}
+        },
+        "The source truncation strategy is document-balanced.": {
+          "For each sample, the maximum input budget is divided by the total number of source documents.": {},
+          "Each document is truncated to that computed per-document length.": {},
+          "This ensures all documents have representation within the total budget.": {}
+        },
+        "Training details for RAMMER include large-batch optimization settings.": {
+          "Training uses a batch size of 128 with gradient accumulation.": {},
+          "Label smoothing of 0.1 is applied.": {},
+          "All experiments are run on four NVIDIA 80G A100 GPUs.": {}
+        },
+        "Appendix hyperparameters provide exact settings for all models.": {
+          "BART uses Adafactor, learning rate 3e-, batch size 64, beam size 5, and length penalty 1.0.": {},
+          "PEGASUS uses Adafactor, learning rate 5e-5, batch size 256, beam size 8, and length penalty 0.8.": {},
+          "PRIMERA uses Adam, learning rate 3e-5, batch size 16, beam size 5, and length penalty 1.0.": {},
+          "LED uses Adam, learning rate 3e-5, batch size 32, beam size 5, and length penalty 0.8.": {},
+          "PegasusX uses Adafactor, learning rate 8e-4, batch size 64, beam size 1, and length penalty 1.0.": {},
+          "RAMMER uses Adafactor, learning rate 5e-5, batch size 128, beam size 5, and length penalty 1.0.": {}
+        }
+      },
+      "Evaluation Metrics.": {
+        "The paper uses several automatic metrics to evaluate generated meta-reviews.": {
+          "ROUGE is used to measure lexical overlap.": {},
+          "BERTScore is used to measure similarity with contextual embeddings.": {},
+          "UniEval is used for fine-grained summarization evaluation.": {}
+        },
+        "ROUGE and BERTScore are described differently.": {
+          "ROUGE focuses on surface word forms and n-gram overlap.": {},
+          "BERTScore uses contextual embeddings.": {},
+          "The paper reports F1 versions of both metrics.": {}
+        },
+        "UniEval is used selectively.": {
+          "The authors only report consistency and relevance.": {},
+          "These correspond to faithfulness and informativeness priorities in summarization.": {},
+          "The framework treats evaluation as boolean question answering.": {}
+        },
+        "The paper introduces an additional evaluation metric called ACC.": {
+          "A BERT-based classifier is first fine-tuned on ground truth meta-reviews and paper acceptance outcomes.": {},
+          "It then predicts the paper acceptance outcome from generated meta-reviews.": {},
+          "If a generated meta-review is consistent with the ground truth meta-review, the predicted acceptance outcome should match the true paper outcome.": {}
+        },
+        "ACC is presented as an alternative reference-free metric.": {
+          "It does not depend directly on matching the exact wording of the reference meta-review.": {},
+          "It assesses whether the generated review preserves decision-relevant information.": {},
+          "Later discussion suggests the authors consider ACC one of the more reliable indicators of generation quality.": {}
+        }
+      },
+      "Backbone Initialization Results.": {
+        "RAMMER can be initialized with different encoder-decoder pre-trained language models.": {
+          "The paper compares BART, PRIMERA, and LED initializations on the validation set.": {},
+          "These differ in both architecture and maximum input length.": {},
+          "The test evaluates how well RAMMER’s sparse attention and multi-task learning transfer across backbones.": {}
+        },
+        "The reported validation results show LED initialization performs best.": {
+          "BART initialization yields ROUGE-L 27.51, BERTScore 15.57, and ACC 0.738.": {},
+          "PRIMERA initialization yields ROUGE-L 29.30, BERTScore 13.24, and ACC 0.745.": {},
+          "LED initialization yields ROUGE-L 30.31, BERTScore 17.35, and ACC 0.759.": {}
+        },
+        "The authors choose LED as RAMMER’s backbone for main experiments.": {
+          "The result indicates that long-document capacity is beneficial.": {},
+          "It also suggests the RAMMER design is not tied to a single pre-trained model.": {},
+          "The relationship-aware and metadata-based extensions are presented as broadly compatible with multiple backbones.": {}
+        }
+      },
+      "Automatic Evaluation Results.": {
+        "The main test results compare baselines and RAMMER on Non-CF, CF, and combined test sets.": {
+          "RAMMER achieves the strongest results overall across most metrics.": {},
+          "Improvements are clearest on BERTScore, UniEval consistency, UniEval relevance, and ACC.": {},
+          "ROUGE-L gains are also present, though on CF samples multiple models are close.": {}
+        },
+        "On Non-CF samples, RAMMER leads all compared models.": {
+          "ROUGE-L 30.39, BERTScore 17.42, UniEval consistency 75.07, UniEval relevance 83.84, ACC 0.768.": {},
+          "These are marked as significantly better than others in the same group.": {},
+          "The result supports the effectiveness of conversational structure and metadata in easier settings.": {}
+        },
+        "On CF samples, performance drops across all systems.": {
+          "This supports the claim that conflict cases are harder to summarize.": {},
+          "RAMMER obtains BERTScore 15.88, UniEval consistency 73.21, UniEval relevance 83.15, and ACC 0.724.": {},
+          "The authors note that the ROUGE-L result on CF is similar to other strong models.": {}
+        },
+        "Comparing CF and Non-CF subsets reveals difficulty caused by conflict.": {
+          "The drop is especially notable in ACC and BERTScore.": {},
+          "The authors suggest these may be particularly useful metrics for meta-review generation quality.": {},
+          "Conflict sensitivity appears to expose weaknesses that average performance can hide.": {}
+        },
+        "Two RAMMER ablations are reported.": {
+          "Removing relationship-aware sparse attention lowers ROUGE-L to 29.67, BERTScore to 16.88, UniEval consistency to 71.36, UniEval relevance to 83.01, and ACC to 0.758.": {},
+          "Removing multi-task learning gives ROUGE-L 30.27, BERTScore 17.01, UniEval consistency 72.99, UniEval relevance 83.57, and ACC 0.749.": {},
+          "The ablations indicate that both components contribute and complement each other.": {}
+        },
+        "The paper leaves open which component is more important.": {
+          "Most metrics suggest relationship-aware sparse attention has a stronger effect.": {},
+          "ACC appears to suggest the multi-task objective may be especially important.": {},
+          "The best full-system performance comes from using both together.": {}
+        }
+      },
+      "Human Evaluation of Conflict Recognition and Resolution.": {
+        "The paper conducts targeted human evaluation on conflict handling.": {
+          "Forty CF samples are randomly selected.": {},
+          "Two volunteers familiar with peer review assess the outputs.": {},
+          "The focus is on whether summaries detect and resolve conflicts found in official reviews.": {}
+        },
+        "The evaluation is done in two stages.": {
+          "First, annotators assess whether the ground truth meta-review itself recognizes conflicts.": {},
+          "Twenty-three of the forty ground truth meta-reviews are judged to explicitly recognize conflicts.": {},
+          "Only these 23 are then used for model comparison.": {}
+        },
+        "For the 23 samples, annotators judge generated meta-reviews on two binary criteria.": {
+          "Conflict recognition, meaning whether the summary mentions or discusses conflicting viewpoints.": {},
+          "Conflict resolution, meaning whether the summary resolves the conflict in a manner consistent with the ground truth meta-review.": {}
+        },
+        "Results are weak for all models.": {
+          "PRIMERA recognizes 3 of 23 conflicts and resolves 2 of 23.": {},
+          "LED recognizes 4 of 23 and resolves 4 of 23.": {},
+          "PegasusX recognizes 5 of 23 and resolves 5 of 23.": {},
+          "RAMMER recognizes 8 of 23 but resolves only 3 of 23.": {}
+        },
+        "The findings are mixed but important.": {
+          "RAMMER is relatively better at recognizing conflicts than the baselines.": {},
+          "However, it still fails to recognize conflicts in the majority of cases.": {},
+          "Conflict resolution remains poor for all models, including RAMMER.": {},
+          "This reinforces the claim that resolving disagreement in conversational multi-document input is a major open challenge.": {}
+        }
+      }
+    },
+    "Appendices and Supporting Material.": {
+      "Real Example of PEERSUM Source Structure.": {
+        "The appendix provides a real example of a PEERSUM sample.": {
+          "The example is randomly selected from the dataset.": {},
+          "Author and reviewer names are removed.": {},
+          "The content differs from the schematic illustration in the main text, but both share hierarchical inter-document relations.": {}
+        },
+        "The example visually demonstrates the source document organization.": {
+          "A paper abstract appears at the top.": {},
+          "A meta-review is associated with the full cluster.": {},
+          "Author comments, official reviews, public reviews, and multiple responses are shown in separate threaded regions.": {}
+        },
+        "The example clarifies the target task.": {
+          "Automatic meta-review generation means generating the meta-review from the paper abstract, official/public reviews, and the multi-turn discussions.": {},
+          "It makes the conversational structure concrete rather than abstract.": {},
+          "It supports the paper’s claim that the source is a tree of related textual units rather than a flat document set.": {}
+        }
+      },
+      "Annotation Instructions for Faithfulness Assessment.": {
+        "The appendix includes the full instructions used to annotate PEERSUM quality.": {
+          "The goal of the annotation is to assess whether meta-review statements are exclusively drawn from source documents.": {},
+          "Annotators highlight statements that can be grounded in reviews, discussions, and the paper abstract.": {},
+          "The task distinguishes source-grounded content from external judgment or knowledge.": {}
+        },
+        "Annotators are told to read both source documents and the meta-review.": {
+          "Source documents include the paper abstract, reviews, and all response/discussion content on OpenReview.": {},
+          "The meta-review is the decision section of the OpenReview page.": {},
+          "Highlighted text should be grounded primarily in those sources.": {}
+        },
+        "The instructions recognize nuance.": {
+          "Statements with light meta-reviewer judgment may still be highlighted if most content is clearly drawn from source documents.": {},
+          "Content heavily dependent on external expertise, private knowledge, or reading beyond the provided abstract should not be highlighted.": {},
+          "This aims to preserve important grounded content while filtering out unsupported interpretation.": {}
+        },
+        "The provided annotation examples clarify difficult cases.": {
+          "One example highlights a sentence about reviewers pointing out major deficiencies that authors did not address.": {},
+          "Another example distinguishes grounded criticisms from future-impact speculation and workshop recommendation language.": {},
+          "A third example shows how to exclude statements based on the area chair’s own field knowledge, paper reading, or evaluative judgment while still highlighting source-based claims such as broad reviewer inclination to reject.": {}
+        },
+        "These instructions support the faithfulness analysis in the main paper.": {
+          "They show how groundedness was operationalized.": {},
+          "They also expose the challenge of separating summarization from decision-making judgment in meta-reviews.": {}
+        }
+      },
+      "Generated Meta-Review Examples.": {
+        "The appendix presents five groups of generated meta-reviews from PRIMERA, LED, PegasusX, and RAMMER.": {
+          "The examples are randomly selected from the PEERSUM test set.": {},
+          "Ground truth meta-reviews are shown alongside model outputs.": {},
+          "ROUGE scores are reported for each generated summary.": {}
+        },
+        "The examples illustrate strengths and weaknesses of current systems.": {
+          "Models often reproduce the high-level topic and a few major reviewer concerns.": {},
+          "They vary in completeness, specificity, and alignment with the ground truth.": {},
+          "RAMMER often produces stronger content than baselines but still misses nuance.": {}
+        },
+        "Several examples show partial but imperfect summaries.": {
+          "In the first example, RAMMER captures the proposed methods and reviewer concern about scalability and practicality.": {},
+          "In the second example, RAMMER captures batch size invariance, the policy-decoupling idea, and lack of theoretical justification.": {},
+          "In the third example, RAMMER reflects concerns about technical contribution and the paper’s conclusion that legislation may be needed.": {}
+        },
+        "Some examples reveal model limitations clearly.": {
+          "In the fourth example, PRIMERA generates a much more positive meta-review than the ground truth rejection-oriented summary.": {},
+          "In the fifth example, RAMMER produces a much shorter and less detailed summary than the ground truth.": {},
+          "Across examples, even the best systems do not consistently reproduce the level of balance and specificity found in human meta-reviews.": {}
+        },
+        "The appendix reinforces the paper’s conclusion that PEERSUM is challenging.": {
+          "Even when RAMMER outperforms baselines on automatic metrics, output quality still leaves room for improvement.": {},
+          "The examples show why aggregate metrics alone may not capture nuanced meta-review quality.": {},
+          "They provide qualitative evidence that the task remains difficult despite encouraging quantitative gains.": {}
+        }
+      }
+    },
+    "Conclusion and Limitations.": {
+      "Conclusion.": {
+        "The paper introduces PEERSUM as a new multi-document summarization dataset for meta-review generation.": {
+          "It is distinctive because summaries are highly abstractive yet largely grounded in source documents.": {},
+          "It provides explicit inter-document structure and rich metadata.": {},
+          "It also includes explicit conflicting information in the sources.": {}
+        },
+        "The paper proposes RAMMER as a structure-aware and metadata-aware generation model.": {
+          "It extends Transformer-based encoder-decoder models with sparse attention based on document relationships.": {},
+          "It also uses multi-task learning to predict metadata features.": {},
+          "The model is presented as general enough to adapt to other tasks with inter-document relationships.": {}
+        },
+        "Results are favorable overall.": {
+          "RAMMER consistently outperforms strong baselines on automatic metrics.": {},
+          "It benefits from both conversational structure and metadata.": {},
+          "Human evaluation suggests it is relatively better at conflict recognition than other systems.": {}
+        },
+        "The main unresolved issue is conflict resolution.": {
+          "RAMMER still fails to recognize and resolve conflicts in most difficult cases.": {},
+          "This limitation is emphasized in the conclusion.": {},
+          "The paper identifies this as a promising avenue for future work.": {}
+        }
+      },
+      "Limitations.": {
+        "The paper acknowledges that meta-review generation may be more than summarization.": {
+          "Writing a meta-review may require judgment and wisdom from the meta-reviewer.": {},
+          "The task may involve evaluation, not just aggregation.": {},
+          "The authors do not reject this concern and instead assess how much meta-review content is grounded in observable source documents.": {}
+        },
+        "The faithfulness assessment is useful but limited.": {
+          "The human annotation results are described as encouraging.": {},
+          "However, the task could be improved by decomposing it into more objective subtasks.": {},
+          "One suggested improvement is explicitly linking meta-review statements to source sentences.": {}
+        },
+        "Large language model comparisons are limited.": {
+          "The authors do not include closed-source models such as ChatGPT.": {},
+          "They argue such models may have been trained on OpenReview data, making comparison problematic.": {},
+          "They suggest that evaluating large open-source models such as OPT, LLaMA, or Falcon would be interesting future work.": {}
+        },
+        "The current work only models explicit conversational structure.": {
+          "This helps conflict recognition somewhat but not conflict resolution.": {},
+          "The paper suggests that implicit structure such as argument and discourse links may be useful.": {},
+          "Adapting the method to incorporate such structures is presented as feasible but not explored in this paper.": {}
+        }
+      }
+    }
+  }
+}

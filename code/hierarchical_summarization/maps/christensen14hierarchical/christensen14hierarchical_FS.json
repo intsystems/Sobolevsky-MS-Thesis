@@ -1,0 +1,153 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization.": {
+    "Current multi-document summarization (MDS) systems are inadequate for large document collections on complex topics.": {
+      "The explosion in the number of documents on the Web necessitates automated approaches that organize and summarize large document collections on a complex topic.": {},
+      "Current MDS systems do not scale to data sets ten times larger and proportionately longer summaries: they either cannot run on large input or produce a disorganized summary that is difficult to understand.": {
+        "Existing methods for multi-document summarization (MDS) are designed to produce short summaries of 10-15 documents.": {},
+        "Most extractive summarization research aims to maximize coverage while reducing redundancy.": {
+          "Lin and Bilmes (2011) proposed a state-of-the-art system that uses submodularity in sentence selection to accomplish these goals.": {},
+          "Christensen et al. (2013) presented an algorithm for coherent MDS, but it does not scale to larger output.": {}
+        },
+        "Timelines, another approach to MDS, have their own shortcomings.": {
+          "Recent papers in timeline generation have emphasized the relationship with summarization.": {},
+          "While timelines can be useful for understanding events, they do not generalize to other domains.": {},
+          "Additionally, long timelines can be overwhelming, short timelines have low information content, and there is no method for personalized exploration.": {}
+        }
+      },
+      "Another shortcoming of current MDS systems is that the output is static – users with different interests will see the same information.": {
+        "Some structured summarization approaches attempt to identify major aspects of a topic, but do not compile content to describe those aspects.": {
+          "Rather, they rely on pre-existing, labeled paragraphs.": {},
+          "Aspects are identified either by a training corpus of articles in the same domain, by an entity-aspect LDA model, or by Wikipedia templates of related topics.": {},
+          "These methods assume a common structure for all topics in a category, and do not allow for more than two levels in the structure.": {}
+        },
+        "A related track seeks to identify relationships between documents by discovering document threads.": {
+          "This research operates on the document level, while ours operates on the sentence level.": {},
+          "Shahaf and Guestrin (2010) formalized the characteristics of a good chain of articles and proposed an algorithm to connect two specified articles.": {},
+          "Gillenwater et al. (2012) proposed a probabilistic technique for extracting a diverse set of threads from a given collection.": {},
+          "Shahaf et al. (2012) extended work on coherent threads to finding coherent maps of documents, where a map is set of intersecting threads representing how the threads interact and relate.": {}
+        },
+        "A few papers have examined the relationship between summarization and hierarchies.": {
+          "Some focused on creating a hierarchical summary of a single document relying on the structure inherent in single documents.": {},
+          "Others investigated creating hierarchies of words or phrases to organize documents.": {},
+          "Other research identifies the hierarchical structure of the documents and generates a summary that prioritizes more general information according to the structure, or gains coverage by drawing sentences from different parts of the hierarchy.": {}
+        }
+      }
+    },
+    "We propose a new approach to scaling up summarization called hierarchical summarization.": {
+      "A hierarchical summary of a document collection is a set of summaries organized into a hierarchy. ": {
+        "The summary is hierarchically organized along one or more organizational principles such as time, location, entities, or events.": {
+          "Some organizing principles will fit the data in a document collection better than others.": {},
+          "A system may select different organization for different portions of the hierarchy, for example, organizing first by location or prominent entity and then by date for the next level.": {}
+        },
+        "Each non-leaf summary is associated with a set of child summaries where each gives details of an element (e.g. sentence) in the parent summary.": {
+          "The child summary may include sub-events or background and reactions to the event or topic in the parent.": {}
+        },
+        "A user can navigate within the hierarchical summary by clicking on an element of a parent summary to view the associated child summary.": {}
+      },
+      "Hierarchical summarization organizes information from a general overview to more specific details.": {
+        "The top level of a hierarchical summary provides a general overview of the topic.": {},
+        "Users can navigate the hierarchy to drill down for more details on topics of interest.": {
+          "The parent-to-child links provide a means for a user to navigate the summary.": {}
+        }
+      },
+      "In this way, the system can present large amounts of information without overwhelming the user, and the user can tailor the output to their interests.": {
+        "The information presented at the start is small and grows only as the user directs it, so as not to overwhelm the user.": {},
+        "Each user directs his or her own experience, so a user interested in one aspect need only explore that section of the data without having to view or understand the entire summary.": {},
+        "It mimics how someone with a general interest in a complex topic would learn about it from an expert – first, the expert would provide an overview, and then more specific information about various aspects.": {}
+      }
+    },
+    "We present SUMMA, the first hierarchical summarization system.": {
+      "SUMMA operates on a corpus of related news articles.": {},
+      "It performs hierarchical summarization by decomposing it into two steps: hierarchical clustering and summarizing over the clustering.": {
+        "Hierachical clustering organizes the information into manageable, semantically-related sections and induces a hierarchical structure over the input.": {
+          "A hierarchical clustering is a tree in which if one cluster is the parent of another one, then each sentence of the first cluster is also in the second one.": {},
+          "Since SUMMA operates on news articles, we opt for temporal organization.": {},
+          "Before clustering, we timestamp all sentences.": {},
+          "After acquiring the timestamps, we perform hierarchical temporal clustering to group sentences into sets that make sense to summarize together.": {}
+        },
+        "The hierarchical clustering serves as input to the second step – summarizing given the hierarchy.": {
+          "The hierarchical summary follows the hierarchical structure of the clustering.": {},
+          "Each node in the hierarchy has an associated flat summary, which summarizes the sentences in that cluster.": {},
+          "Moreover, the number of sentences in a flat summary is exactly equal to the number of child clusters of the node, since the user will click a sentence to get to the child summary.": {}
+        },
+        "Summarizing over the clustered information aims to optimize for salience, non-redundancy and coherence, both intra-cluster and parent-to-child.": {
+          "Each cluster summary in the hierarchical summary should convey the most salient information in that cluster.": {},
+          "The hierarchical summary should not include redundant sentences.": {},
+          "A hierarchical summary must also have intra-cluster coherence and parent-to-child coherence.": {},
+          "The objective function balances salience and coherence while constrained by non-redundancy and the given budget.": {},
+          "Optimizing this objective function is NP-hard, so we approximate a solution by using beam search over the space of partial hierarchical summaries.": {}
+        }
+      },
+      "SUMMA manages to summarize over an order of magnitude more documents than traditional MDS systems, producing summaries an order of magnitude larger.": {}
+    },
+    "User evaluation shows that users overwhelmingly prefer hierarchical summaries to other state-of-the-art automatic summaries while acquiring at least the same amount of knowledge.": {
+      "We conducted an Amazon Mechanical Turk (AMT) evaluation where AMT workers compared the output of SUMMA to that of timelines and flat summaries.": {
+        "Our experiments are designed to evaluate how effective hierarchical summarization is in summarizing a large, complex topic and how well this helps users learn about the topic.": {},
+        "Previous work has used AMT workers for summary evaluations and has shown high correlations with expert ratings.": {}
+      },
+      "We compared SUMMA against two baseline systems which represent the main NLP methods for large-scale summarization: an algorithm for creating timelines over sentences (Chieu and Lee, 2004), and a state-of-the-art flat MDS system (Lin and Bilmes, 2011).": {
+        "Each system was given the same budget (over 10 times the traditional MDS budget, which is 665 bytes).": {},
+        "Unfortunately, we were unable to obtain more recent timeline systems from authors of the systems.": {},
+        "(Christensen et al., 2013) is a state-of-the-art coherent MDS system, but does not scale to 300 documents.": {}
+      },
+      "We evaluated SUMMA on ten news topics, representing a range of tasks.": {
+        "We chose topics containing a set of related events that unfolded over several months and were prominent enough to be reported in at least 300 articles.": {},
+        "We drew our articles from the Gigaword corpus, which contains articles from the New York Times and other major newspapers.": {},
+        "For each topic, we used the 300 documents that best matched a key word search.": {},
+        "We selected topics which were between five and fifteen years old so that evaluators would have relatively less pre-existing knowledge about the topic.": {}
+      },
+      "The first experiment showed that users preferred hierarchical summaries three times more often than timelines and over ten times more often than flat summaries.": {
+        "We asked AMT workers to choose which summary format they prefer and why.": {
+          "We hired AMT workers and assigned two topics to each worker.": {},
+          "We paired up workers such that one worker would see output from SUMMA for the first topic and a competing system for the second and the other worker would see the reverse.": {},
+          "Five workers were hired to view each topic-system pair.": {},
+          "For quality control, we asked workers to complete a qualification task first, in which they were required to write a short summary of a news article.": {}
+        },
+        "When we examined the reasons given by the users, we found that the people who preferred the hierarchical summaries liked that they gave a big picture overview and were then allowed to drill down deeper.": {
+          "Some also explained that it was easier to remember information when presented with the overview first.": {},
+          "Typical responses included, “Could gather and absorb the information at my own pace,” and, “Easier to follow and understand.”": {}
+        },
+        "When users preferred the timelines, they usually remarked that it was more familiar, i.e. “I liked the familiarity of the format. I am used to these timelines and they feel comfortable.”": {},
+        "Users complained that the flat summaries were disjointed, confusing, and very frustrating to read.": {}
+      },
+      "The second experiment showed that hierarchical summaries allowed for state-of-the-art knowledge acquisition quality.": {
+        "Instead of asking a set of predefined questions, we assess the knowledge gain by following the methodology of (Shahaf et al., 2012)– asking users to write a paragraph summarizing the information learned.": {
+          "Evaluating how much a user learned is inherently difficult, more so when the goal is to allow the user the freedom to explore information based on individual interest.": {},
+          "For each topic, five AMT workers spent three minutes reading through a timeline or summary and were then asked to write a description of what they had learned.": {},
+          "We then asked other AMT workers to read and compare the descriptions written by the first set of workers.": {},
+          "The workers were asked which user appeared to have learned more and why.": {},
+          "Standard checks such as approval rating, location filtering, etc. were used for removing spam.": {}
+        },
+        "Descriptions written by workers using SUMMA were preferred over twice as often as those from timelines.": {
+          "We looked more closely at those cases where the participants either preferred the timelines or were indifferent and found that this preference was most common when the topic was not dominated by a few major events, but was instead a series of similarly important events.": {},
+          "In latter cases, the hierarchical summaries provided little advantage over the timelines because it was more difficult to arrange the sentences hierarchically.": {}
+        },
+        "Users descriptions from flat MDS were preferred nearly as often as those from SUMMA.": {
+          "While the flat summaries were disjointed, they were good at including salient information, with the most salient tending to be near the start of the summary.": {},
+          "Thus, descriptions from both SUMMA and flat MDS generally covered the most salient information.": {}
+        }
+      },
+      "Evaluation of informativeness and coherence showed that SUMMA had achieved encouraging summarization quality.": {
+        "ROUGE-based coverage evaluation showed that the systems have similar coverage of Wikipedia articles on the topic.": {
+          "We automatically assessed informativeness by calculating the ROUGE-1 scores of the output of each of the systems.": {},
+          "Results show that none of the differences in scores between systems are significant.": {}
+        },
+        "Manual coverage evaluation showed SUMMA achieved the highest recall of important events.": {
+          "We performed an additional manual evaluation that assesses the recall of important events for each system.": {},
+          "SUMMA achieved scores significantly better than timelines and slightly better than Flat-MDS.": {},
+          "In SUMMA summaries, 81% of the primary events are present in the first or second level, and 76% of the secondary events are mentioned by the third level.": {}
+        },
+        "Parent-to-child coherence evaluation showed encouraging results for a first algorithm for the task, even though there is scope for improvement.": {
+          "One of the authors graded how much each non-leaf sentence in a summary was coherent with its child summary on a scale of one to five, with one being incoherent and five being perfectly coherent.": {},
+          "We found that for the top level of the summary, the parent sentence generally represented the most important event in the cluster and the child summary usually expressed details or reactions of the event.": {},
+          "For the second level, the problems were more basic: the parent sentence occasionally expressed a less important fact that the child summary did not then expand on or, more commonly, the child summary was not focused enough.": {}
+        }
+      },
+      "All of this motivates future work in the field of hierarchical summarization.": {
+        "This first implementation performs temporal clustering – in future work, we will investigate dynamically selecting an organizing principle that is best suited to the data at each level of the hierarchy: by entity, by location, by event, or by date.": {},
+        "We also intend to scale the system to even larger document collections, and explore joint clustering and summarization.": {},
+        "Lastly, we plan to research hierarchical summarization in other domains.": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "Mind-maps organize ideas around a central concept, but extracting the semantic skeleton of an article remains difficult.": {
+      "The authors note that automatic mind-map generation can be combined with other applications.": {},
+      "Built as a multi-grained framework, the method is presented as a general approach for automatic mind-map generation.": {},
+      "On the real news dataset, the proposed framework surpasses parsing-based, similarity-based, and neural-network baselines.": {}
+    },
+    "Because existing approaches mostly stay within sentence boundaries, the paper targets relations among concepts beyond intra-sentence links.": {
+      "A mind-map represents ideas around a central concept, so the framework aims to connect major ideas directly to that center.": {
+        "The paper proposes a multi-grained framework for automatic mind-map generation.": {
+          "The introduction distinguishes two output styles: a mind-map built from salient sentences for readability and a key-phrase mind-map for highlighting critical points.": {},
+          "For the snippet-based variant, the framework starts from salient sentence nodes and compresses them into shorter key phrases while preserving sentence-level meaning.": {},
+          "Mind-map generation is framed as a readability problem as well as an emphasis problem, since major ideas should attach to the central concept while secondary ideas branch outward.": {}
+        },
+        "Two output forms are produced by the framework: a mind-map built from salient sentences for readability and a key-phrase mind-map for highlighting critical points.": {
+          "For readability, one output form keeps salient sentences in the mind-map so major ideas remain easy to read.": {},
+          "To emphasize critical points, the other output form compresses salient content into key phrases.": {}
+        },
+        "Because the method must preserve meaning before compression, salient sentence nodes are used as the starting point for extracting shorter key phrases.": {
+          "The framework produces two distinct mind-map outputs: one keeps salient sentences for readability, and the other compresses them into key phrases to highlight critical points.": {},
+          "Because the key-phrase map is meant to emphasize critical points, the framework starts from salient sentence nodes rather than isolated fragments.": {},
+          "At the output level, the mind-map with salient sentences is designed for easy reading, whereas the key-phrase mind-map is designed for emphasis.": {},
+          "In the paper’s conclusion, the authors describe the method as a multi-grained framework for automatic mind-map generation.": {}
+        }
+      },
+      "Highlighting the semantic skeleton of an article remains difficult, which motivates the relation-detection component.": {
+        "Since a whole sentence carries richer meaning than scattered internal snippets, the framework tries to preserve sentence-level semantics before compressing them into snippets.": {
+          "For the snippet-based output, the framework preserves the meaning of salient sentences before reducing them to compact key phrases.": {},
+          "The key-snippet variant is formed by extracting key phrases from the salient sentence nodes, yielding a finer-grained mind-map representation.": {},
+          "Generating the snippet-level map starts from salient sentences and then compresses those nodes into shorter phrases for emphasis.": {}
+        },
+        "Generating the key-snippet-based mind-map starts from salient sentence nodes, from which the model extracts key phrases to form the finer-grained representation.": {
+          "Because a whole sentence carries richer semantic information than scattered internal snippets, the key-snippet generator preserves sentence-level meaning before compressing it into shorter phrases.": {},
+          "For the snippet-based output, salient sentence nodes are reduced to compact key phrases so the resulting mind-map emphasizes critical points in a finer-grained form.": {}
+        },
+        "Hierarchical mind-maps improve readability by linking major ideas directly to the central concept and letting secondary ideas branch outward.": {
+          "The paper frames readability as a design goal of mind-maps, since major ideas should attach directly to the central concept while less important ideas branch outward.": {},
+          "Mind-map generation is presented as a multi-grained task, with one variant emphasizing salient sentences and another compressing them into key snippets.": {}
+        },
+        "In the experimental setup, Multi-hop Attention Mind-map Generation uses multiple perspectives of a sentence to detect associations more robustly.": {
+          "Because the relation detector must judge semantic links from more than one angle, Multi-hop Attention Mind-map Generation uses multiple perspectives of a sentence to make association detection more robust.": {}
+        }
+      },
+      "Because prior methods often rely on co-reference to stitch sentence subgraphs together, the paper introduces a detector for governing relationships among sentences.": {
+        "The abstract identifies relation detection beyond intra-sentence links as the central technical challenge for mind-map generation.": {},
+        "Semi-automatic mind-map tools still leave much of the structure-building work to a human annotator, which motivates full automation.": {},
+        "Recursively selecting the most salient sentence as an ancestor yields the hierarchical salient-sentence mind-map used by the framework.": {},
+        "At the architecture level, the framework includes a Governing Relationship Detector, a salient-sentence generator, and a key-snippet generator.": {}
+      },
+      "The framework outputs two mind-map variants: one built from salient sentences for readability and another built from key snippets for emphasizing critical points.": {},
+      "Multi-hop Attention Mind-map Generation explicitly considers multiple perspectives of a sentence when detecting associations.": {}
+    },
+    "Using multi-hop self-attention and gated recurrence, the relation detector captures semantic association evidence from multiple perspectives.": {
+      "The authors position relation detection as the key step for uncovering concepts beyond intra-sentence links.": {},
+      "Because a whole sentence carries richer semantic information than scattered internal snippets, the detector is designed to use sentence-level evidence rather than fragment-level cues.": {},
+      "At the architecture level, the governing-relation detector is one module inside a larger framework that also includes salient-sentence and key-snippet generators.": {},
+      "The paper frames governing-relation detection as a pairwise classification problem that predicts whether one sentence governs another.": {},
+      "Multi-hop Attention Mind-map Generation is described as considering multiple perspectives of a sentence to make association detection more robust.": {}
+    },
+    "On real news data, the proposed framework outperforms parsing-based, similarity-based, and neural baselines.": {
+      "Because relation detection must go beyond intra-sentence cues, the paper treats governing relationship detection as a pairwise classification problem over sentence pairs.": {},
+      "The authors describe the detector as using multi-hop self-attention and gated recurrence to gather semantic association evidence among sentences.": {
+        "Hierarchical mind-maps are designed for readability, with major ideas attached directly to the central concept and secondary ideas branching outward.": {},
+        "Multi-hop Attention Mind-map Generation considers multiple perspectives of a sentence when forming associations, which helps the detector capture richer evidence.": {
+          "Hierarchical mind-maps are easier to read because major ideas attach directly to the central concept while secondary ideas branch outward.": {}
+        }
+      }
+    },
+    "For readability and emphasis, the framework recursively selects salient sentences as ancestors and then extracts key phrases from those nodes.": {
+      "The framework’s output is a hierarchical salient-sentence mind-map, where recursively chosen ancestor sentences organize the document for readability.": {
+        "For the snippet-based variant, salient sentence nodes are compressed into key phrases so the resulting mind-map can emphasize critical points.": {},
+        "The paper presents automatic mind-map generation as a multi-grained framework rather than a single-output system.": {}
+      },
+      "To form the finer-grained variant, the framework compresses salient sentence nodes into key phrases so the mind-map can emphasize critical points.": {
+        "On real news data, the framework is reported to outperform parsing-based, similarity-based, and neural-network baselines.": {}
+      },
+      "At the representation stage, the detector computes weighted sums over annotation matrices and hidden states to produce sentence embeddings of shape r × 2u.": {}
+    },
+    "The proposed framework generates automatic mind-maps in a multi-grained way, producing both salient-sentence maps and key-snippet maps.": {},
+    "At the architecture level, the system combines a Governing Relationship Detector with generators for salient sentences and key snippets.": {
+      "In the architecture, the Governing Matrix is produced as pairwise sentence probabilities over the document, with one entry for each sentence pair.": {},
+      "Developing the governing relationship detector, the paper introduces a Multi-perspective Recurrence Detector as the core learning module.": {
+        "Because governing relations are learned as pairwise sentence classification, the detector builds a governing matrix whose entries are sentence-pair probabilities over the document.": {},
+        "At the module level, the Multi-perspective Recurrence Detector is broken into core layers that are described separately in the model structure.": {}
+      },
+      "For the detector’s representation step, weighted sums over annotation matrices and hidden states yield a sentence embedding of shape r × 2u.": {
+        "At the representation stage, the detector multiplies the annotation matrix A with hidden states Hi to form r weighted sums.": {},
+        "The resulting sentence embedding has dimension r × 2u, matching the multi-perspective recurrence detector’s output shape.": {}
+      },
+      "During training, the BiLSTM layers use a 300-dimensional word embedding size and a hidden size of 200.": {}
+    },
+    "Modeling governing relations as classification, the detector estimates pairwise sentence probabilities and builds a governing matrix over the document.": {
+      "The governing matrix is an m × m output whose entry G(i,j) stores the probability of a governing relation between sentence si and sentence sj.": {
+        "Introducing the governing-relation detector, the paper names a Multi-perspective Recurrence Detector (MRD) as the learning module for this task.": {}
+      },
+      "Framing the task as governing-relation detection, the paper introduces the Multi-perspective Recurrence Detector as the learning module for this component.": {},
+      "The authors describe the core layers of MRD separately after introducing the detector architecture.": {}
+    }
+  }
+}

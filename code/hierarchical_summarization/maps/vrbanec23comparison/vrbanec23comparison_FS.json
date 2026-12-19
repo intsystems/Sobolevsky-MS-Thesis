@@ -1,0 +1,261 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning — The key for semantic similarity detection": {
+    "Automatic detection of concealed plagiarism in the form of paraphrases is a difficult task, and finding a successful unsupervised approach for paraphrase detection is necessary as a precondition to change that.  ": {
+      "Plagiarism is an unacceptable phenomenon in the academic community, against which it is necessary to fight constantly even though sometimes it looks like a Sisyphean task.  ": {
+        "The term originates from the Latin words “plagiar” meaning to steal, “plager” meaning to kidnap.  ": {},
+        "Generally, it is an act of taking someone else's intellectual or artistic work without clearly indicating actual authorship.  ": {},
+        "In the academic community, plagiarism is the act of using someone else's words, concepts, or structure without giving credit to the original author, and it is considered one of the most significant violations of academic honesty.  ": {}
+      },
+      "Academic plagiarism detection is crucial for journal editors, reviewers, mentors, and professors, and it has been a steadily growing problem at all academic levels for decades.  ": {
+        "Open access to scientific publications facilitates the struggle for improved availability of published articles with which similarity detection or antiplagiarism software could compare.  ": {},
+        "As one of the answers to the problem of academic plagiarism, scientific publications' editors check the originality of submitted articles using specialized programs.  ": {
+          "The problem is that the existing software is designed to detect mainly word co-occurrences and slight modifications or, if advanced, use query expansion on lexical resources such as WordNet and therefore cannot detect most concealed plagiarism.  ": {},
+          "Even more, machine paraphrasing is rapidly developing.  ": {}
+        },
+        "Plagiarists are aware that their documents could be checked for plagiarism, and they become more cautious, plagiarizing in a concealed manner and using different paraphrasing techniques.  ": {
+          "Paraphrasing plagiarism could be made using synonyms, similar words, phrases with the same meanings, multiple translations, inserting or deleting, word reordering, or in recent years, by using online rewriting systems equipped with artificial intelligence where it is unlikely that paraphrases are to be detected by any software.  ": {}
+        },
+        "Human experts are still able to detect paraphrasing, but the task is becoming increasingly complex because paraphrasing methods are ever more sophisticated.  ": {
+          "According to the annual competition results on plagiarism detection, human accuracy is statistically about one-third of the correct detection of simulated paraphrases.  ": {}
+        }
+      },
+      "Deep Learning models represent natural language in the form of vectors called embeddings, representing words or whole texts.": {
+        "Those embeddings implicitly contain the semantics of texts from which they were created, and this semantic meaning potentially allows us to overcome the restrictions of existing software.  ": {},
+        "Embeddings are made by training neural networks on large text corpora.  ": {},
+        "It has been shown that DL models have a strong potential for detecting concealed plagiarism.": {
+          "The results of previous studies have shown that several DL models perform better than the best statistical methods in determining paraphrases.  ": {}
+        }
+      },
+      "Although not many researchers use DL to determine plagiarism, they tried to find semantic similarities in several ways.  ": {
+        "Some used ontologies, usually WordNet, with additions like fuzzy similarity measures, morphological and syntactic analysis, machine learning from examples and hashing.  ": {},
+        "Others used intrinsic methods, citation-based plagiarism detection, graphical representation, natural language processing, and a multidimensional approach.  ": {},
+        "One study presented a semantic-based approach to text plagiarism based on WordNet and Wikipedia as knowledge bases that can resolve the problems of synonymy and hyponymy or hypernymy.  ": {},
+        "Similarly, another study used WordNet as the knowledge base in the proposed algorithm for paraphrase identification.  ": {},
+        "One research group invented an algorithm capable of learning ontology from documents using the Web Ontology Language OWL and then applying it to ontology mapping for an automatic system for semantic plagiarism detection.  ": {},
+        "Another study considered finding synonyms over WordNet in the same place as proof of semantic plagiarism.  ": {},
+        "Some researchers used a fuzzy semantic-based string similarity approach for their plagiarism detection method.  ": {
+          "Using shingling and Jaccard coefficient, they pull potential source documents.": {},
+          "They then compare them by sentence granularity, simultaneously computing a fuzzy degree of similarity using WordNet.  ": {}
+        },
+        "One study suggested a semantic similarity method for analysing comparable text that relies on a combination of morphological and syntactic analysis, WordNet, and machine learning from examples.  ": {},
+        "Another study proposed an algorithm based on sentence hashing combined with replacing words for representative ones using synonyms and WordNet, thesaurus, \"IS A\" ontology, and reducing texts only to lemmas.  ": {},
+        "One study used the intrinsic method of semantic similarity discovery: stylometry analysis, using five categories of stylometric features.  ": {},
+        "Another study used citation patterns within scientific documents to detect disguised plagiarism.  ": {},
+        "One research group designed a method of detecting plagiarism based on graph representation.  ": {},
+        "Another used NLP techniques to analyse the text's structure to identify plagiarized texts.  ": {},
+        "Another study measured the semantic similarity of texts using two corpus-based and six knowledge-based word similarity measures.  ": {},
+        "One research group tried to detect high obfuscation plagiarism with a Logical Regression model in which they integrated lexicon, syntax, semantics and structure features.  ": {},
+        "Some researchers used ontology-based and distributional measures to get some semantic similarity measures and faced significant research problems.  ": {}
+      },
+      "One particularly good example of a language model fit for paraphrase detection is BERT, a bidirectional language representation model presented by Google based on the Transformer architecture.": {
+        "Standard language models are unidirectional and are often sub-optimal for sentence-level tasks.  ": {},
+        "The BERT family is designed to capture bidirectional context in language.  ": {
+          "BERT takes into account both the context to the left and right of a given word or sequence of words.  ": {},
+          "These models are based on the transformer architecture, a deep neural network architecture specifically designed for natural language processing tasks.  ": {},
+          "They differ in terms of their training approach, model size, and performance on various NLP tasks.  ": {},
+          "They are all pre-trained on large amounts of text data and can be fine-tuned on specific NLP tasks such as sentiment analysis, text classification, and named entity recognition.  ": {}
+        },
+        "Inspired by BERT, many other pre-trained transformer-based language models like RoBERTa, DistilBERT, and GPT have been developed.  ": {
+          "RoBERTa is a variant of BERT developed by Facebook AI that improves upon BERT's training approach.": {},
+          "DistilBERT is a smaller, distilled version of BERT developed by Hugging Face, designed to be faster and more memory efficient than BERT while maintaining a similar level of performance on NLP tasks.  ": {},
+          "GPT is a transformer-based language model developed by OpenAI, and although it is similar to the BERT family in many ways, it differs in some key aspects.  ": {}
+        }
+      },
+      "The idea of using the semantic potential of DL models is not new, researchers have used it for years, but there is a small number of documented studies on their use in the detection of plagiarism.  ": {
+        "One study used a two-phase DL method to detect plagiarism in Persian.  ": {},
+        "Another study used the DL Word2Vec model trained on English Wikipedia combined with Soft Cosine Similarity to get the semantic similarity of texts.  ": {},
+        "One research group tried to identify means, tools and measures for plagiarism and paraphrasing detection and performed many experiments calculating similarities between texts using several corpus-based DL models paired with the Cosine Similarity measure.  ": {},
+        "Another study used supervised training for the classification task of paraphrase identification on MSRP corpus, gaining results with 86.2% accuracy and 90.1% of F1.  ": {},
+        "In this context, one research group has determined that 83% is an upper bound for an automatic paraphrase recognition on the MSRP dataset since it is the exact agreement between the human judges who labelled the candidate paraphrase pairs.  ": {},
+        "Similarly, another group obtained 89.81% identification results for F1 using unsupervised detection, a fine-tuned BERT model for paraphrase identification, and their dataset for testing.  ": {},
+        "Furthermore, another research group used three BERT models and XLNET for uninterrupted paraphrasing detection on the MSRP corpus, achieving 85.8% to 91.5% of F1 results.  ": {},
+        "One study used CS corpus and ConceptNet Numberbatch pre-trained word embeddings, reporting an F1 score of 90.6% for identifying word reorderings and an F1 score of 80.2% for identifying synonymous substitutions for the entire dataset.  ": {},
+        "Another research group performed research using CS corpus, Word2Vec and WEKA Toolkit classifiers for an F1 score of 94.8%.  ": {},
+        "Another study took a small part of 500 documents from the Webis corpus, of which they further separated 30 of them for the test dataset, manually built 18 plagiarized query documents, and used Cosine similarity, Jaccard's coefficient, and Levenshtein distance for similarity detection.  ": {},
+        "One research group presented a dataset for cross-language text alignment subtask of plagiarism detection and used Laser Embeddings and BERT for it.": {
+          "Laser Embeddings is a relatively new DL model from Facebook, supporting 93 languages and providing equal or similar vectors for the same word from different languages.  ": {},
+          "Since translations are often misused for paraphrasing and plagiarism, using Laser Embeddings for paraphrase detection is interesting.  ": {},
+          "However, the study concluded that BERT is better for paraphrase detection.  ": {}
+        }
+      },
+      "Previous studies attempted to respond to some vital research issues concerning detecting concealed plagiarism in the form of paraphrases.  ": {
+        "Initially, all kinds of approaches against plagiarism needed to be determined.  ": {},
+        "Then the complete taxonomy of academic plagiarism and plagiarism methods was done.  ": {},
+        "After that, the hypothesis was confirmed that DL models could effectively detect text semantic similarity.  ": {},
+        "It was logical to presume that any similarity or distance measure paired with DL model embeddings would gain similar semantic similarity detection effectiveness.  ": {}
+      },
+      "The study results presented in this article are the penultimate stage of the authors' many years of effort and struggle with plagiarism, specifically the effective detection of paraphrasing forms of plagiarism.  ": {}
+    },
+    "This comparative study identifies the most efficient methods for unsupervised paraphrased document detection using similarity measures alone or combined with Deep Learning models.  ": {
+      "For our experiments, we prepared and used six paraphrase corpora.  ": {
+        "First, we decided to use publicly available and annotated paraphrase corpora.  ": {
+          "Corpora are different in every possible aspect: number of texts, number of words, the mean number of words in texts, variance and outliers.": {},
+          "It should also be noted though that when reading results, their random baselines are much lower than 50% because they are all highly unbalanced.  ": {},
+          "Since those corpora have very different characteristics, the need for additional ones was imposed.  ": {}
+        },
+        "We also created a new corpus of 200 documents called the VMEN corpus.  ": {
+          "The new VMEN corpora consists of 100 short texts and their paraphrases.  ": {},
+          "Those short texts are abstracts of scientific articles in English, downloaded from an official Croatian scientific portal.  ": {},
+          "We manually created the abstract's paraphrased version for each original, resulting in the final VMEN corpora comprising 200 texts. ": {},
+          "Two hyperparameters have been used to solve the problem of outliers, and their values were used as a threshold for cutting off text endings depending on the mean and the standard deviation of corpora.  ": {}
+        },
+        "At the beginning of the research, we also constructed another small corpus, named 10 docs, consisting of 10 documents which we used only for determining and tuning hyper-parameters and speeding up programming.  ": {},
+        "Both new corpora are publicly available on the web.  ": {}
+      },
+      "After preparing corpora, experiments were conducted in two phases. ": {
+        "In the first phase, we performed extensive experiments using standalone statistically based measures of similarity or pairs of DL models combined with different similarity or distance measures, resulting in 60 different methods for determining similarities between documents or texts.": {
+          "We compared two groups of approaches in determining the similarity of texts: statistical-based and DL-based approaches.  ": {},
+          "The first group was a kind of control group of approaches: Term Frequency-Inverse Document Frequency, Latent Semantic Indexing or Latent Semantic Analysis, Latent Dirichlet Allocation, Hierarchical Dirichlet Process, Random Projections or Random Indexing, LogEntropy, Jaccard, Levenshtein, modified Greedy String Tilling or Scored Greedy String Tilling which we used with the name of Greedy Word Tiling because the expression better describes the essence of that similarity measure.  ": {},
+          "The second group of approaches were DL models: Word2vec, Doc2Vec, FastText, GloVe, Universal Sentence Encoder, ELMo, Laser Embeddings, BERT, and RoBERTa.  ": {},
+          "Cosine and Soft Cosine were used as similarity measures were, and Manhattan, Euclidean, and Word Mover's Distance were used as distance measures.  ": {}
+        },
+        "Besides that, in the second phase of the research, 145 additional pre-trained transformer-based language models were combined with different similarity measures.  ": {},
+        "The first step in both phases was text preprocessing.": {
+          "Texts were extracted from various file formats and preprocessed using various natural language processing methods according to a presented methodology.  ": {},
+          "Briefly put, after parsing text from documents considering various potential formats, languages and codings, texts have been further preprocessed so that numbers and stop words are kept, in contrast to the common NLP procedure because of better results.  ": {},
+          "Texts have been converted to lower cases and used the NLTK tokeniser to get words.  ": {},
+          "Words with only one character have been left in texts because that approach resulted in better results.  ": {},
+          "In Universal Sentence Encoder, ELMo, BERT, and Laser models, unmodified plain text was used, leaving even punctuations, as this was the best approach for those models.  ": {}
+        },
+        "DL models gave us vector embeddings representing words or whole texts.  ": {
+          "For Word2Vec, Doc2Vec, GloVe, and FastText, embeddings were obtained by training neural networks on corpora input.  ": {},
+          "For Universal Sentence Encoder, ELMo, BERT, and Laser, their embeddings were downloaded as pre-trained models from the internet.  ": {},
+          "For some models, it was necessary to create document vectors from word vectors, for example, in the form of centroids.  ": {}
+        },
+        "The similarities were calculated for each pair of documents, and these results were compared with official results from annotated corpora.  ": {
+          "The experiments calculated similarities between entire texts resulting in decimal values in the interval from zero to one.  ": {},
+          "In the Clough & Stevenson corpora, the official annotations were not binary.  ": {},
+          "Due to the methodological uniformity of experiments with other standard corpora, these non-binary annotations were transformed into binary form.  ": {}
+        },
+        "We established optimal model configurations in a unified matter for all models.": {
+          "An optimal number of dimensions was calculated using an equation for calculating the dimensions of DL models: dimension equals log base two of the number of unique words in corpora times log base two of the number of documents or texts.  ": {},
+          "The hyperparameters were established according to contribution to better results measured by F1 measure and confirmed by Matthews Correlation Coefficient, using preliminary experiments on a simple test corpus \"10 docs\".  ": {},
+          "Models were not fine-tuned because it would be counterproductive given the idea that detecting paraphrases can be done over any set of texts or on any domain.  ": {}
+        },
+        "Standard procedures concerning dataset division were used for all experiments and corpora: 80% of the dataset was randomly selected for training and 20% for the test.  ": {
+          "For smaller corpora, cross-validation of experiments and their results had to be done, and we did it in five cycles of train-test experiments, where 20% were randomly selected for the test dataset and the rest for the training dataset.  ": {},
+          "Values of thresholds obtained from the best results on train experiments were used for test ones.  ": {},
+          "The five cycles' results served to calculate the arithmetic mean.  ": {}
+        },
+        "We developed comprehensive Python software with many publicly available libraries for performing experiments, processing large amounts of raw data and evaluating results.  ": {
+          "Our experiments were performed on modest computers with the GNU/Linux Debian operating system.  ": {},
+          "Because of the lack of support for Cuda drivers, only CPU cores were used, without possible massive multithreading using GPU.  ": {}
+        }
+      },
+      "We used standard evaluation metrics commonly used in machine learning and statistical analysis.  ": {
+        "Specificity is a measure of the proportion of true negatives among all actual negative instances.  ": {},
+        "Accuracy is a measure of the proportion of correct predictions among all predictions.  ": {
+          "Accuracy is a commonly used evaluation metric for binary classification, but it may not be appropriate when the class distribution is imbalanced.  ": {},
+          "One researcher suggests that evaluation metrics such as precision, recall, and F-measure should be used to evaluate machine learning models.  ": {}
+        },
+        "Precision is a measure of the proportion of true positives among all predicted positive instances.  ": {},
+        "Recall is a measure of the proportion of true positives among all actual positive instances.  ": {},
+        "F-measure is a weighted harmonic mean of precision and recall.  ": {
+          "F0.5 and F2 scores are variants of the F-measure that weigh precision and recall differently.  ": {},
+          "F0.5 score gives more weight to precision, while F2 score gives more weight to recall.  ": {}
+        },
+        "The t-test is a statistical test used to determine if the means of two sets of data are significantly different from each other.  ": {},
+        "The Matthews Correlation Coefficient is a measure of correlation between predicted and observed binary classifications.  ": {
+          "It takes into account true positives, false positives, true negatives, and false negatives and ranges between minus one and plus one, where plus one indicates perfect agreement, zero indicates random agreement, and minus one indicates perfect disagreement.  ": {},
+          "Matthews Correlation Coefficient is commonly used in machine learning to evaluate the performance of binary classification models.  ": {}
+        },
+        "Accuracy, Precision, Recall, F-score, Matthews Correlation Coefficient and confusion matrix were calculated using the scikit-learn Python module, and t-test by using the scipy module.  ": {},
+        "Since both similarity and distance measures have been used, the conversion of distance results into similarity results was performed most straightforwardly, complementary as S equals one minus D given that S and D are between zero and one.  ": {
+          "Other possible conversions were also tried, but they gave the same results, so the least computationally demanding conversion was selected.  ": {}
+        }
+      },
+      "The experimental results demonstrate that DL models outperform statistical methods and that a model from the BERT family performed best.  ": {
+        "BERT-based models are already pre-trained and can be downloaded from the web, containing text embeddings, which are to be paired with cosine similarity to get similarities between texts.  ": {},
+        "The BERT derivative named distilroberta-base-paraphrase-v1 model brought the best result, an F1 score of 0.867, paired with the Cosine similarity measure and a threshold value of 0.59.": {
+          "It was trained on millions of paraphrased sentences.  ": {},
+          "That is a perfect result for similarity measure because the implementation of Cosine similarity is super-fast and has a low demand for computing resources.  ": {},
+          "A threshold value is significant as the value from the zero to one interval where some method has the best result when converting from real similarity value to binary form needed to determine whether some text is a paraphrase.  ": {}
+        },
+        "The second-best results belong to the Universal Sentence Encoder model, another DL model.  ": {},
+        "Several statistically-based measures produced very good results, but some string-based measures like Levenshtein or Greedy Word Tiling and, a bit surprisingly, some DL models like Doc2Vec performed lower than expected.  ": {
+          "That can be interpreted in a way that although the text was paraphrased, lightly or heavily changed, with phrases replaced with those of the same meaning, with as many synonyms used as can, in the end, the altered text must retain a sufficient number of the exact words and phrases because they are from the same domain, and that can trigger suspicions about plagiarism too.  ": {},
+          "However, as paraphrasers continue to use more sophisticated methods, statistical models will be less efficient, and DL models will become irreplaceable.  ": {}
+        },
+        "Interestingly, the same DL model can perform very differently when paired with different measures.  ": {},
+        "The best-performing model used in the research's first phase, model \"sentence-transformers-paraphrase-distilroberta-base-v1\", is freely accessible from the Sentence Transformers repository.  ": {
+          "Sentence Transformers is a Python framework for achieving state-of-the-art performance on various tasks.  ": {},
+          "The Sentence Transformers models map sentences and paragraphs to a 768-dimensional dense vector space and can then be used for tasks like clustering or semantic search.  ": {},
+          "The framework can compute sentence or text embeddings for more than 100 languages.  ": {},
+          "These embeddings can then be compared using some similarity or distance measure to find sentences with similar meanings, that is, for use in semantic similarity detection, semantic search, or paraphrase mining.  ": {}
+        },
+        "Despite their complexity, BERT-based models performed well time-wise.": {
+          "As noted by Reimers and Gurevych, when seeking semantic textual similarity between two sentences, BERT family models require that both sentences are fed into the network, which causes a massive computational overhead.  ": {},
+          "According to the same authors, constructing some BERT family models makes them unsuitable for semantic similarity.  ": {},
+          "However, when we used downloaded pre-trained models, the results were very good and even more, calculating Cosine similarities between pairs of document embeddings using BERT family models, even for large Webis corpora with over 15,000 sentences on middle-range computers, went smoothly and within minutes.  ": {},
+          "At the same time, some usually standard methods for similarity calculation between strings and words, like Levenshtein or Greedy Word Tiling, are very demanding for computer resources and time needed for calculations.  ": {}
+        }
+      },
+      "Since BERT is just one of the pre-trained transformer-based language models, 145 more models trained for paraphrase detection were found, downloaded and used in the second series of experiments, which gave even better results.  ": {
+        "After the first phase identified a model from the BERT family as the best model, and since there are many publicly available BERT derivatives and other pre-trained transformer-based language models, the second phase had to be done to check their paraphrase potential.  ": {
+          "It turned out that the most successful model from phase one, a BERT derivative, has many derivatives, and several other pre-trained transformer-based language models could be used.  ": {},
+          "They should have different potentials for paraphrase detection, some possibly higher than the one used in the first phase.  ": {},
+          "It was necessary to explore the abilities of all available pre-trained transformer-based language models made with paraphrase detection in mind or at least for similarity detection and determine the best one for the last stage of future research, which aims to find paraphrased parts of previously detected similar documents.  ": {}
+        },
+        "We perform a detailed analysis of four DL models and their submodels trained on five corpora, 149 pre-trained language models, and identify that a specific model has the best overall performance.  ": {},
+        "The best performing model of the second phase, with an F1 score of 0.883, is the multi-lingual knowledge-distilled version of the MPNet model developed by the Hugging Face team.  ": {
+          "The model is not a BERT derivative; it is based on a different transformer-based architecture and has been trained specifically for the task of paraphrase generation.  ": {},
+          "It has been trained on a large multilingual corpus and can generate paraphrases in multiple languages.  ": {},
+          "The model maps sentences and paragraphs to a 768-dimensional dense vector space and can be used for tasks like clustering or semantic search.  ": {},
+          "Hugging Face is a popular open-source library for natural language processing that provides a wide range of pre-trained models for various NLP tasks, and one of these tasks is paraphrase detection.  ": {},
+          "The MPNet model is a transformer-based language model similar to BERT but uses a different pre-training approach and architecture.  ": {},
+          "The model author is very active in the Hugging Face community web with its own uploaded 36 models.  ": {}
+        },
+        "Some DL models achieved significantly better results than those obtained by the best statistical methods, especially pre-trained transformer-based language models.": {
+          "Transformer-based models reached average values of Accuracy and F1 of 85.8% and 88.3% respectively.": {},
+          "They even reached top values of 99.9% and 98.4% for Accuracy and F1 on some corpora.  ": {},
+          "It proved the hypothesis that some DL models are more successful than the best statistically-based methods in that task.  ": {},
+          "These results are even better than those of supervised and combined approaches.  ": {},
+          "Therefore, here presented results prove that detecting concealed plagiarism becomes an attainable goal.  ": {},
+          "Although given excellent results, the presented study did not aim to improve state-of-the-art paraphrase detection results, but to compare the unsupervised approaches and measures using the same methodology for all of them, to detect the relatively best method for paraphrase detection.  ": {}
+        }
+      }
+    },
+    "We also define the complexities of the methods compared and present the computation times for each of them.": {
+      "F1 results are not the only parameter defining the suitability of some methods for future usage.": {},
+      "Another parameter is very pragmatic: the chosen method should be fast and of lightweight demands on computer resources.  ": {
+        "One way to evaluate methods according to that criteria is to use Big O notation to describe the time complexity of an algorithm or method.  ": {
+          "It represents the upper bound of the number of operations an algorithm or method will perform as the size of the input grows, and these notations are presented in a table.  ": {},
+          "Complexities presented with the Big O notation are defined by the size of the corpus: the number of documents, the number of unique terms in the corpus, the number of topics used, the number of iterations used for some models, the number of dimensions used to represent each document, and the dimensionality of the embedding vectors.  ": {}
+        },
+        "Another way to measure the methods' feasibility for further usage in paraphrase detection is by collecting times spent by computer to calculate methods, that is, using time consumption as a performance indicator.  ": {}
+      },
+      "During development, the problems arising from the complexity of methods had to be solved.  ": {
+        "These problems were related to memory consumption and parallelism.  ": {},
+        "The objective for each method was the same: to use all available cores in the critical parts of the method and the maximum efficient usage of RAM.  ": {
+          "Minimizing virtual memory usage was crucial because the time needed for calculations exponentially grows when some method uses it.  ": {}
+        },
+        "Due to the long-term calculation for some methods and distance measures, particularly Greedy Word Tiling and Word Mover's Distance, there was a huge problem calculating results on large corpora, especially on the most extensive corpus.  ": {}
+      },
+      "We show the times needed to execute methods, that is, produce the similarity matrix between documents or texts for the largest corpus, as an indicator of method complexity.  ": {
+        "The times' values used by methods lead to the conclusion that using the Word Mover's Distance measure is unsuitable and meaningless because of very high values, multiple times higher than other measures.  ": {
+          "We needed Greedy Word Tiling as the baseline, that is, to compare one of the leading string-based measures with the DL-based methods.  ": {}
+        },
+        "The Greedy Word Tiling is even more computer resources demanding than Word Mover's Distance, although we spent much time on every possible optimisation technique and heuristics to make it possible to finish calculations within hardly acceptable time.  ": {},
+        "The best ranked method according to F1 results is not the most efficient in time consumption, but this is still a very good result and it justifies the use of the method in the second phase and in future research.  ": {}
+      }
+    },
+    "The article's results and conclusions are a firm base for future semantic similarity, paraphrasing, and plagiarism detection studies, clearly marking state-of-the-art tools and methods. ": {
+      "The article answers the primary question of which DL models should be further used in the context of the achieved results and confirmation of usage of cosine similarity as a measure to be paired with DL embeddings.  ": {
+        "DL models have a great capacity to detect semantic similarities of text, especially where statistical methods fail.  ": {},
+        "By conducting experiments using 60 different methods and 146 submethods of the best one, we confirmed that the choice of similarity measure could not significantly improve the models' results but can significantly influence the speed of calculations, and if a wrong measure is used, can degrade results.  ": {},
+        "Based on the results of many experiments, the conclusion is that pre-trained transformer-based language models are the most successful models for detecting similarities between documents or texts.  ": {}
+      },
+      "The efficient detection of similarities between documents is the foundation for further and final research on detecting paraphrased parts of documents.  ": {
+        "By switching focus from similarity detection of whole documents to similarity detection of smaller text units, like sentences, several consecutive sentences or paragraphs, pre-trained transformer-based language models should be considered the state-of-the-art and primary tool for paraphrase detection.  ": {},
+        "The results from the corpus with the shortest texts are the most interesting in further searching for similarities between shorter texts.  ": {},
+        "In the next stage of the research that is being prepared, documents triggered by the threshold as sufficiently similar will be compared at the level of smaller language units, detecting semantically similar parts of documents, that is, paraphrases.  ": {},
+        "The prerequisite for the next stage is the knowledge of the best tool, that is, with which methods it will be implemented, and presented results are the key.  ": {},
+        "Smaller parts of documents, such as chapters, paragraphs, windows of sentences and sentences themselves, will be compared using the top language model at the moment and Cosine similarity measure, marked as a potential paraphrase if it exceeds the threshold value, and then further analysed in the final phase to make a machine indication about whether the text has been paraphrased or not.": {}
+      },
+      "This study and its contributions could be put in the context of broader comprehensive research on detecting paraphrasing, plagiarism and, generally, text similarities.  ": {
+        "The natural language processing methodology is fundamental for gaining good results, and the one described in our study slightly differs from common practice.  ": {}
+      },
+      "With these conclusions, the research objectives presented in this article have been achieved, and the path for further research is open and clear.  ": {}
+    }
+  }
+}

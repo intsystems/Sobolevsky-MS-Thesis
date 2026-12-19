@@ -1,0 +1,102 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "Financial reports motivate the paper because these documents are long, structurally complex, and formatted very differently from news articles or other domains.": {
+      "Because few state-of-the-art summarizers exploit document hierarchy, key concepts, or topics, the paper positions RUNNER against a gap in prior hierarchical summarization work.": {},
+      "Hierarchical summarization can organize financial-report content into a tree-like structure and let users navigate to topics of interest interactively.": {
+        "In contrast to corpus-level hierarchical summarizers, RUNNER organizes each document around its own internal structure and topics.": {},
+        "RUNNER begins with text cleaning, sentence splitting, and tokenization before later summarization steps.": {}
+      },
+      "Compared with earlier hierarchical summarization methods, RUNNER models the document’s internal hierarchy and topic structure instead of projecting everything onto a corpus-wide hierarchy.": {
+        "Text preprocessing in RUNNER starts with cleaning the document, splitting it into sentences, and tokenizing the text.": {}
+      },
+      "The paper describes the method as combining discourse structure with topic modeling to summarize financial reports.": {}
+    },
+    "Implemented in Python on modest hardware, the approach is presented as a practical system for hierarchical financial-report summarization.": {
+      "Because financial texts differ from other domains in length, structure, and format, the method is framed as a domain-specific summarizer rather than a generic news summarizer.": {},
+      "The paper emphasizes that financial annual reports are not just long but also section-heavy and filled with specialized financial language, numbers, and tables.": {
+        "The paper frames financial texts as a different summarization target from other domains because their length, structure, and format all diverge from standard documents.": {},
+        "Financial annual reports in the FNS 2020 corpus are especially long and section-dense, so the summarizer must cope with internal organization rather than a flat text stream.": {},
+        "Written in specialized financial language, the reports also mix many technical terms with numerical data and tables, which makes their format unlike ordinary prose.": {},
+        "On the FNS 2020 shared-task data, the documents are described as having many sections, reinforcing the need to handle hierarchy explicitly.": {}
+      },
+      "Combining discourse structure with topic modeling, RUNNER is designed to exploit a report’s internal organization instead of treating the document as a flat sequence.": {},
+      "Hierarchical summarization is presented as a navigation aid that organizes complex materials into a tree-like structure and helps users jump to topics of interest.": {
+        "Because the same hierarchical idea may transfer beyond finance, the authors point to educational materials as another domain with layered structure and discourse that unfolds over time.": {},
+        "Hierarchical summarization is described as a navigation aid that lets users move through complex materials by topic rather than reading a flat sequence.": {}
+      }
+    },
+    "Noting that few summarizers exploit document hierarchy, the authors propose a method that uses internal structure and topics rather than a corpus-level hierarchy.": {
+      "Financial annual reports pose a harder summarization target because they are long, section-heavy, and filled with domain-specific language, numbers, and tables.": {
+        "Financial annual reports also differ from other domains in format, since the documents mix special terminology with numerical data and tables.": {},
+        "The paper frames financial texts as challenging because their length and structure make them unlike documents from other domains.": {},
+        "On the FNS 2020 shared-task data, the reports are described as section-rich documents written in financial language.": {},
+        "Because the target documents contain many sections, the summarization problem must handle internal organization rather than a flat text stream.": {}
+      },
+      "For financial texts, the paper highlights three key differences from other domains: length, structure, and format.": {
+        "The paper treats document structure as a central challenge because the reports are organized into many sections rather than a single continuous narrative.": {},
+        "On the FNS 2020 shared-task corpus, the authors emphasize that financial annual reports combine length, section structure, and domain-specific formatting in one setting.": {},
+        "Financial annual reports in the FNS 2020 data are especially long and section-heavy, which makes them harder to summarize than flatter documents.": {},
+        "Written in financial language, the reports also contain many special terms, numerical values, and tables, so the summarizer must cope with a very different format.": {}
+      },
+      "Combining discourse structure with topic modeling, the method is designed to summarize financial reports by exploiting their internal organization.": {
+        "The paper notes that financial texts differ from other domains in three ways: length, structure, and format.": {},
+        "Financial annual reports in FNS 2020 are long, section-heavy documents written in specialized financial language with many numbers and tables.": {},
+        "On the FNS 2020 shared-task corpus, the reports provide a challenging setting because their internal organization must be handled explicitly rather than as a flat text stream.": {},
+        "In the experiments, RUNNER is evaluated in four variants that combine two node-importance strategies with two summarization strategies.": {},
+        "The authors compare RUNNER against the MUSE and POLY baselines to assess whether the proposed hierarchy-aware approach improves summarization quality.": {}
+      },
+      "Hierarchical summarization is presented as a way to organize complex materials into a tree-like structure and support interactive navigation to topics of interest.": {
+        "Summarization research has shifted from simple extractive, unsupervised methods toward abstractive supervised systems built with deep language models.": {},
+        "The authors suggest that hierarchical summarization is especially useful for educational materials, which also have layered structure and a discourse that unfolds over time.": {},
+        "Looking beyond financial reports, the paper argues that the same tree-like organization could help users move through complex documents by topic.": {}
+      }
+    },
+    "For topic discovery, the system applies Latent Dirichlet Allocation and then orders topic nuclei by importance until the summary length limit is reached.": {
+      "In contrast to prior hierarchical summarizers, the paper emphasizes document-level internal structure and topics rather than a hierarchy projected from the whole corpus.": {},
+      "The authors also note that only a small number of state-of-the-art summarizers exploit document hierarchy, key concepts, or topics when building hierarchical summaries.": {},
+      "Because the method is built around topic modeling, RUNNER first identifies latent topics before selecting the most important topic nuclei for the final hierarchy.": {},
+      "Hierarchical summarization is presented as a navigation aid, since the resulting structure can organize complex materials and let users move to topics of interest interactively.": {}
+    },
+    "Built as an unsupervised pipeline, RUNNER cleans text, splits sentences, marks entities, segments sections, and extracts section titles with heuristic rules.": {
+      "Because RUNNER is unsupervised, the experiments use only the test set to compute average dataset statistics.": {
+        "Because RUNNER is unsupervised, the experiments avoid any training split and rely only on the test set for dataset statistics.": {}
+      },
+      "In the evaluation setup, RUNNER is tested in four variants that pair two node-importance strategies with two summarization strategies.": {
+        "Because RUNNER is unsupervised, the experiments do not require any training set.": {},
+        "For the test-set analysis, average dataset statistics are computed only from the documents in the test split.": {},
+        "The evaluation compares four RUNNER variants formed by two node-importance strategies and two summarization strategies.": {}
+      },
+      "On the FNS 2020 corpus, the dataset contains 500 documents with about 63.6k words, 40 sentences, and 5.3 sections per report.": {
+        "The FNS 2020 corpus averages about 13.5k words per section, showing that each report is highly section-dense as well as long.": {},
+        "The authors also benchmark those variants against the MUSE and POLY baselines to judge whether hierarchy-aware summarization improves quality.": {}
+      },
+      "Against the MUSE and POLY baselines, the paper measures whether the hierarchy-aware variants improve summarization quality.": {
+        "Against MUSE and POLY, the paper checks whether hierarchy-aware summarization yields better quality than these baseline methods.": {}
+      }
+    },
+    "In evaluation, the paper uses both extrinsic clustering-based measures and intrinsic ROUGE comparison against reference summaries.": {
+      "Intrinsic evaluation relies on ROUGE because the automatically produced summary is scored against a set of human reference summaries.": {},
+      "On the FNS 2020 shared-task data, RUNNER is compared against the unsupervised POLY baseline and the supervised MUSE baseline to judge whether hierarchy-aware summarization improves quality.": {},
+      "ROUGE-L precision is highlighted as the metric where RUNNER even surpasses supervised MUSE, suggesting that the generated summaries are more coherent and less scattered.": {}
+    },
+    "Across the FNS 2020 experiments, RUNNER beats POLY and even surpasses the supervised MUSE on ROUGE-L precision, suggesting more coherent summaries.": {
+      "The FNS 2020 comparison is reported in Appendix Tables 4–7, where the paper lists results for all participating systems.": {
+        "For the LDA stage, RUNNER uses the Python gensim4 package to perform topic modeling.": {}
+      },
+      "On ROUGE-L precision, RUNNER11 reaches 0.396 and RUNNER21 reaches 0.325, both above POLY’s 0.182 but below MUSE’s 0.381.": {},
+      "Implemented in Python and run on an Intel Pentium Gold G5400 server with 16GB RAM, RUNNER was evaluated in a modest runtime environment.": {}
+    },
+    "Looking ahead, the authors expect the same hierarchical summarization idea to transfer to educational materials with similarly layered discourse.": {
+      "Because educational materials also unfold through layered topics, the authors suggest that hierarchical summarization could support the same kind of topic-oriented navigation in that domain.": {
+        "Interactive navigation is the main benefit the authors expect from hierarchical summarization in educational texts, since users could jump directly to topics of interest.": {},
+        "Looking beyond finance, the paper frames hierarchical summarization as a general way to organize complex materials into a tree-like structure.": {}
+      },
+      "The paper argues that hierarchical summarization is useful beyond finance because complex materials can be organized into a tree-like structure for interactive exploration.": {
+        "Looking beyond finance, the authors expect hierarchical summarization to transfer to educational materials because those texts also have layered discourse and topics that unfold over time.": {},
+        "Hierarchical summarization is also presented as a navigation aid, since the tree-like organization can let users jump directly to topics of interest.": {}
+      },
+      "In future work, the authors plan to adapt the method and its extension to educational texts, which are described as having a highly hierarchical discourse flow.": {},
+      "Educational materials are singled out as a promising next domain because their discourse develops over time while preserving a strong internal hierarchy.": {}
+    }
+  }
+}

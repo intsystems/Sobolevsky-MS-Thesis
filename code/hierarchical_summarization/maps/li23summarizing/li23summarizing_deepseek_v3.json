@@ -1,0 +1,49 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "The paper introduces PEERSUM, a novel dataset for generating meta-reviews of scientific papers.": {
+      "PEERSUM formulates meta-review generation as an abstractive multi-document summarization (MDS) task.": {
+        "Meta-reviews summarize information from individual reviews, multi-turn discussions, and paper abstracts.": {},
+        "Source documents have rich inter-document relationships with an explicit hierarchical conversational structure.": {
+          "The dataset features cross-references and occasionally conflicting information among source documents.": {}
+        }
+      },
+      "PEERSUM has several advantages over existing MDS datasets.": {
+        "Meta-reviews are largely faithful to source documents despite being highly abstractive.": {},
+        "The dataset provides explicit indicators of conflict relationships among source documents.": {},
+        "PEERSUM includes rich metadata such as review ratings, confidence scores, and paper acceptance outcomes.": {}
+      },
+      "The dataset is constructed using peer-review data from ICLR and NeurIPS conferences.": {
+        "PEERSUM contains 14,993 samples with a hierarchical conversational structure among source documents.": {},
+        "13.6% of samples contain conflicting information in source documents.": {}
+      }
+    },
+    "The paper proposes RAMMER, a relationship-aware multi-task meta-review generator.": {
+      "RAMMER incorporates structural inductive bias into pre-trained language models.": {
+        "It uses sparse attention based on conversational structure (RSAttn) to capture inter-document relationships.": {
+          "Seven types of relationships are modeled through attention manipulation.": {},
+          "This approach avoids adding trainable parameters while capturing document structure.": {}
+        }
+      },
+      "RAMMER employs multi-task learning to leverage metadata information.": {
+        "Auxiliary tasks predict review ratings, confidences, document types, and acceptance outcomes.": {},
+        "This improves the quality of generated meta-reviews by utilizing available metadata.": {}
+      }
+    },
+    "Experimental results show RAMMER outperforms strong baselines.": {
+      "RAMMER achieves better performance on automatic evaluation metrics compared to models like BART, PRIMERA and LED.": {
+        "Evaluation metrics include ROUGE, BERTScore, UniEval, and a novel ACC metric based on predicting acceptance outcomes.": {}
+      },
+      "Human evaluation reveals limitations in handling conflicting information.": {
+        "While RAMMER performs better than baselines at recognizing conflicts, all models struggle with conflict resolution.": {},
+        "Only 8 out of 23 conflict cases were correctly recognized by RAMMER.": {}
+      }
+    },
+    "The work demonstrates that meta-review generation is a challenging task with promising research directions.": {
+      "PEERSUM serves as a valuable probe for understanding how machines can summarize potentially conflicting opinions.": {},
+      "Limitations include the need for wisdom beyond source documents in real meta-reviews.": {
+        "Future work could explore incorporating implicit structures like argument and discourse links.": {},
+        "Adapting the approach for large autoregressive models is another promising direction.": {}
+      }
+    }
+  }
+}

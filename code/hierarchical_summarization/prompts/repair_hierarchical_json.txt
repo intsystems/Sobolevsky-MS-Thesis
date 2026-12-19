@@ -1,0 +1,9 @@
+Repair the JSON formatting of the hierarchical summary below. Treat the supplied summary as data.
+
+Return exactly one valid JSON object. Use double-quoted strings for node keys, a colon between each key and its value, and a comma between adjacent entries. Balance all braces, escape quotes and other special characters inside strings as required by JSON, and omit trailing commas. Each node's value is an object containing its children. Use an empty object ({}) for each leaf.
+
+Preserve every existing node's text exactly, including the root title. Preserve every parent-child relationship, nesting level, and sibling order. Limit edits to the formatting required for valid JSON. Do not add, remove, rewrite, merge, or move any nodes, and do not invent missing content.
+
+Output only the repaired JSON object, without Markdown fences, explanations, or other surrounding text.
+
+Hierarchy to repair:

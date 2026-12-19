@@ -1,0 +1,127 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning—The key for semantic similarity detection": {
+    "Although it has been shown that DL models have a strong potential for detecting concealed plagiarism (Vrbanec & Mestrovi ˇ c, 2020), one of the goals of this research was to confirm the hypothesis that some DL models perform better paraphrase detection than any statistical, and therefore, DL models are the future of paraphrase detection.": {
+      "Automatic detection of concealed plagiarism in the form of paraphrases is a difficult task, and finding a successful unsupervised approach for paraphrase detection is necessary as a precondition to change that.": {
+        "This comparative study identified the most efficient methods for unsupervised paraphrased document detection using similarity measures alone or combined with Deep Learning (DL) models.": {},
+        "2. We perform a detailed analysis of four DL models (Word2Vec, Doc2Vec, FastText, and GloVe) and their submodels (nine in total) trained on five corpora, 149 pre-trained language models; four in the first phase (USE, ELMo, BERT and Laser) and (146 in the second) in paraphrase detection on five corpora, identify that \"jfarray\\Model\\paraphrase-multilingual-mpnet-base-v2\\50\\Epochs\" has the best overall performance.": {},
+        "4. We defined the complexities of all 60 methods from phase one in O notation and presented the times needed for implementation.": {},
+        "By switching focus from similarity detection of whole documents to similarity detection of smaller text units, like sentences, several consecutive sentences or paragraphs, pre-trained transformer-based language models should be considered the state-of-the-art and primary tool for paraphrase detection.": {}
+      },
+      "This comparative study identified the most efficient methods for unsupervised paraphrased document detection using similarity measures alone or combined with Deep Learning (DL) models.": {
+        "It proved the hypothesis that some DL models are more successful than the best statistically-based methods in that task.": {},
+        "Deep Learning (DL) models (Bojanowski et al., 2016; Le & Mikolov, 2014; Lebret & Collobert, 2015; Mikolov et al., 2013; Pagliardini et al., 2017; Pennington et al., 2014; Wu et al., 2018) are language representation models in the form of vectors or so-called embeddings, representing words or whole texts made by training neural networks with large documents corpora.": {},
+        "Those embeddings implicitly contain the semantics of texts from which they were created, and this semantic meaning potentially allows us to overcome the restrictions of existing software.": {},
+        "Initially, all kinds of approaches against plagiarism need to be determined (Vrbanec & Mestrovi ˇ c, 2017).": {}
+      },
+      "By switching focus from similarity detection of whole documents to similarity detection of smaller text units, like sentences, several consecutive sentences or paragraphs, pre-trained transformer-based language models should be considered the state-of-the-art and primary tool for paraphrase detection.": {
+        "The text similarities between documents are obtained from 60 different methods using five paraphrase corpora, including the new one made by authors, as an important original contribution.": {},
+        "Based on the results of many experiments, the conclusion is that pre-trained transformer-based language models are the most successful models for detecting similarities between documents or texts.": {},
+        "The presented results are important for any future research on paraphrase identification.": {}
+      },
+      "Results given by methods used in experiments are evaluated by standard measures of Accuracy, Precision, Recall, and F1, confirmed with t-test and Matthews Correlation Coefficient (MMC).": {
+        "Even more, machine paraphrasing is rapidly developing.": {},
+        "According to the annual competition results on plagiarism detection organized by Pan, their Accuracy is statistically about one-third of the correct detection of simulated paraphrases (Barron-Cedeño et al., 2013; Meuschke & Gipp, 2013; Thompson & Bowerman, 2017).": {},
+        "Based on the results of many experiments, the conclusion is that pre-trained transformer-based language models are the most successful models for detecting similarities between documents or texts.": {}
+      }
+    },
+    "2. We perform a detailed analysis of four DL models (Word2Vec, Doc2Vec, FastText, and GloVe) and their submodels (nine in total) trained on five corpora, 149 pre-trained language models; four in the first phase (USE, ELMo, BERT and Laser) and (146 in the second) in paraphrase detection on five corpora, identify that \"jfarray\\Model\\paraphrase-multilingual-mpnet-base-v2\\50\\Epochs\" has the best overall performance.": {
+      "This comparative study identified the most efficient methods for unsupervised paraphrased document detection using similarity measures alone or combined with Deep Learning (DL) models.": {
+        "This study and its contributions could be put in the context of broader comprehensive research on detecting paraphrasing, plagiarism and, generally, text similarities.": {
+          "As speed is very important parameter of methods' usage usability, complexities of all 60 methods are presented in both forms: O notation, and times needed for their calculations.": {
+            "These results are even better than those of supervised and combined approaches.": {},
+            "Complexities presented in Table 4 with the O(N, M, T, I, K, D) notation are defined by the size of the corpus – the number of documents (N), the number of unique terms in the corpus (M), the number of topics used (T), the number of iterations used for some models (I), the number of dimensions used to represent each document (K), and the dimensionality of the embedding vectors (D).": {}
+          }
+        }
+      },
+      "Many experiments were carried out, and their results were compared.": {},
+      "These results are even better than those of supervised and combined approaches.": {
+        "Another parameter is very pragmatic: the chosen method should be fast and of lightweight demands on computer resources.": {},
+        "As speed is very important parameter of methods' usage usability, complexities of all 60 methods are presented in both forms: O notation, and times needed for their calculations.": {}
+      },
+      "That information should be used to formalize the methodology of unsupervised paraphrase identification.": {},
+      "Indeed, even better models for the paraphrase detection task have been discovered: for CS corpus result of the F1 measure for the top method was raised from 95.9% to 97.9%, for the MSRP corpus from 82.3% to 84.4%, for P4PIN from 93.7% to 97.8%, for VMEN from 95.8% to 98.4%, and for Webis from 69.7% to 69.9%.": {
+        "We conduct an extensive set of experiments for measuring the semantic similarity of texts and compare the performance of 60 methods/ models on five paraphrase corpora ranking them according to the standard evaluation measures.": {}
+      },
+      "We analyse five similarity/distance measures (Cosine and Soft Cosine Similarities, Euclidean, Manhattan, and Word Mover's Distances) for measuring text similarity in combination with different DL models to compare various similarity/distance measures and identify the best measure for text similarity.": {},
+      "This subsection presents results from the first phase of the presented research, where 60 methods were used to calculate similarities of documents/texts from five corpora.": {},
+      "It was necessary to explore the abilities of all available pre-trained transformer-based language models made with paraphrasing": {},
+      "That was done in the second stage of the research.": {}
+    },
+    "Some DL models achieved significantly better results than those obtained by the best statistical methods, especially pre-trained transformer-based language models with average values of Accuracy and F1 of 85.8% and 88.3%, respectively, with top values of 99.9% and 98.4% for Accuracy and F1 on some corpora.": {
+      "It was logical to presume that any similarity/distance measure paired with DL model embeddings would gain similar semantic similarity detection effectiveness.": {
+        "The article answers the primary question of which DL models should be further used in the context of the achieved results and confirmation of usage of cosine similarity as a measure to be paired with DL embeddings.": {},
+        "This study extensively compares different methods and approaches in detecting the semantic similarity of texts from five different corpora.": {}
+      },
+      "Since BERT is just one of the pre-trained transformer-based language models, 145 more trained for paraphrase detection were found, downloaded and used in the second series of experiments, which gave even better results.": {
+        "In addition to using statistical models as the basis of comparison and baseline for performance, DL models paired with similarity/distance measures were used.": {}
+      },
+      "By conducting experiments using 60 different methods (statistical-based, string-based or pairs similarity/distance measures with DL models) and 146 submethods of the best one, we confirmed that the choice of similarity measure could not significantly improve the models' results but can significantly influence the speed of calculations, and if wrong measure used, can degrade results.": {
+        "At the top of Table 2, the BERT derivate named \"distilroberta-base-paraphrase-v1\" model brought the best result (F1 = 0.867) paired with the Cosine similarity measure and the threshold value of 0.59.": {}
+      },
+      "This study extensively compares different methods and approaches in detecting the semantic similarity of texts from five different corpora.": {},
+      "Many experiments have been performed to prove hypotheses that DL models are the key and the future of semantic similarity detection as a precondition for efficient paraphrase detection.": {
+        "DL models have a great capacity to detect text semantic similarities, especially where statistical methods fail.": {},
+        "By conducting experiments using 60 different methods (statistical-based, string-based or pairs similarity/distance measures with DL models) and 146 submethods of the best one, we confirmed that the choice of similarity measure could not significantly improve the models' results but can significantly influence the speed of calculations, and if wrong measure used, can degrade results.": {}
+      },
+      "However, as paraphrasers continue to use more sophisticated methods, statistical models will be less efficient, and DL models will become irreplaceable.": {}
+    },
+    "Furthermore, the study has confirmed Cosine similarity as the right choice for accompanying embeddings from DL models due to its speed, straightforward implementation, as a de-facto standard measure of similarity, and with no need for transformation of distance results into similarity ones.": {
+      "Some DL models achieved significantly better results than those obtained by the best statistical methods, especially pre-trained transformer-based language models with average values of Accuracy and F1 of 85.8% and 88.3%, respectively, with top values of 99.9% and 98.4% for Accuracy and F1 on some corpora.": {
+        "The article answers the primary question of which DL models should be further used in the context of the achieved results and confirmation of usage of cosine similarity as a measure to be paired with DL embeddings.": {},
+        "The study accurately detected those models that achieved the best overall results: \"jfarray\\Model\\paraphrase-multilingual-mpnet-base-v2\" (with variants of 50, 30, 10, and 1 Epochs), \"AIDA-UPM\\_mstsb-paraphrase-multilingual-mpnet-base-v2,\" \"paraphrase-multilingual-mpnet-base-v2,\" and \"paraphrase-mpnet-base-v2.\"": {},
+        "Furthermore, the study has confirmed Cosine similarity as the right choice for accompanying embeddings from DL models due to its speed, straightforward implementation, as a de-facto standard measure of similarity, and with no need for transformation of distance results into similarity ones.": {},
+        "The BERT family models are dominant in detecting short text.": {}
+      },
+      "After the first phase identified a model from the BERT family (distilroberta-base-paraphrase-v1) as the best model, and since there are many publicly available BERT derivates and other pre-trained transformer-based language models, the second phase has to be done to check their paraphrase potential.": {
+        "We summarize the main contributions of this study as follows:": {}
+      },
+      "The framework can compute sentence/text embeddings for more than 100 languages.": {
+        "For USE, ELMo, BERT, and Laser, their embeddings are downloaded as pre-trained models from the internet.": {
+          "The BERT family models are dominant in detecting short text.": {}
+        },
+        "The results from the corpus with the shortest texts (MSRP) are the most interesting in further searching for similarities between shorter texts.": {}
+      },
+      "Most presented methods refer to DL models paired with similarity/distance measures, while the rest are standalone statistical measures.": {
+        "Interestingly, the same DL model can perform very differently when paired with different measures: FastText with WMD (F1 = 0.823) vs FastText with Manhattan distance (F1 = 0.597); Doc2Ved Dbow with WMD (F1 = 0.815) vs Doc2Vec Dbow with Euclidean distance (F1 = 0.347), and several other similar cases.": {}
+      },
+      "As speed is very important parameter of methods' usage usability, complexities of all 60 methods are presented in both forms: O notation, and times needed for their calculations.": {
+        "The study accurately detected those models that achieved the best overall results: \"jfarray\\Model\\paraphrase-multilingual-mpnet-base-v2\" (with variants of 50, 30, 10, and 1 Epochs), \"AIDA-UPM\\_mstsb-paraphrase-multilingual-mpnet-base-v2,\" \"paraphrase-multilingual-mpnet-base-v2,\" and \"paraphrase-mpnet-base-v2.\"": {}
+      },
+      "The results from the corpus with the shortest texts (MSRP) are the most interesting in further searching for similarities between shorter texts.": {
+        "The prerequisite for the next stage is the knowledge of the best tool, that is, with which methods it will be implemented, and presented results are the key.": {}
+      }
+    },
+    "deep learning, paraphrase, plagiarism, semantic similarity, text corpora": {
+      "Therefore, here presented results prove that detecting concealed plagiarism becomes an attainable goal.": {},
+      "This study and its contributions could be put in the context of broader comprehensive research on detecting paraphrasing, plagiarism and, generally, text similarities.": {
+        "In the academic community, plagiarism is (Gipp, 2014) the act of using someone else's words, concepts, or structure without giving credit to the original author, and it is considered one of": {}
+      },
+      "According to the annual competition results on plagiarism detection organized by Pan, their Accuracy is statistically about one-third of the correct detection of simulated paraphrases (Barron-Cedeño et al., 2013; Meuschke & Gipp, 2013; Thompson & Bowerman, 2017).": {
+        "Even more, machine paraphrasing is rapidly developing.": {}
+      },
+      "That can be interpreted in a way that although the text was paraphrased, lightly or heavily changed, with phrases replaced with those of the same mining, with as many synonyms used as can, in the end, the altered text must remain a sufficient number of the exact words and phrases because they are from the same domain, and that can trigger suspicions about plagiarism too.": {
+        "Top statistical methods gained slightly better results than expected, yet lower than top DL models and string-based significantly lower results.": {}
+      }
+    },
+    "By conducting experiments using 60 different methods (statistical-based, string-based or pairs similarity/distance measures with DL models) and 146 submethods of the best one, we confirmed that the choice of similarity measure could not significantly improve the models' results but can significantly influence the speed of calculations, and if wrong measure used, can degrade results.": {
+      "We needed GWT as the baseline, that is, to compare one of the leading string-based measures with the DL-based methods.": {
+        "In the first phase, we performed extensive experiments using standalone statistically based measures of similarity or pairs of DL models combined with different similarity/distance measures, resulting in 60 different methods for determining similarities between documents or texts.": {},
+        "The first group was a kind of control group of approaches (the baseline): Term Frequency-Inverse Document Frequency (Tf-Idf) (Salton & Buckley, 1988), Latent Semantic Indexing or Latent Semantic Analysis (LSI) (Deerwester et al., 1990), Latent Dirichlet Allocation (LDA) (Blei et al., 2003), Hierarchical Dirichlet Process (HDP) (Teh et al., 2006), Random Projections or Random Indexing (RP) (Sahlgren, 2005), LogEntropy (LE) (Lee et al., 2005), Jaccard (Jaccard, 1912), Levenshtein (Levenshtein, 1966), modified Greedy String Tilling (GST) or Scored Greedy String Tilling (SGST) (Vsianský, ˇ 2019) we used with the name of Greedy Word Tilling (GWT) because the expression GWT better describes the essence of that similarity measure.": {},
+        "The \"cosbert\" method (bolded), which is the best ranked according to F1 results, is not the most efficient in time consumption, but this is still very good result and it justifies the use of method in the second phase and in future research.": {},
+        "TABLE 5 Time consumption used by methods on Webis-11 (train subset) corpus.": {}
+      },
+      "In the first phase, we performed extensive experiments using standalone statistically based measures of similarity or pairs of DL models combined with different similarity/distance measures, resulting in 60 different methods for determining similarities between documents or texts.": {},
+      "://onlinelibrary.wiley.com/doi/10.1111/exsy.13386 by Moscow": {
+        "of Physics and Technology, Wiley Online Library on [01/12/2025]": {}
+      },
+      "These problems were related to memory (RAM) consumption and parallelism.": {},
+      "| Rank | Method | Time[s] | | 1 | cosw2vcbow | 6.6 | | 2 | cosw2vsg | 14.3 | | 3 | le | 19.4 | | 4 | tfidf | 25.7 | | 5 | cosd2vwdm | 29.4 | | 6 | cosd2vwdbow | 30.9 | | 7 | cosgld | 32.9 | | 8 | scsd2vwdbow | 42.9 | | 9 | cosd2vddbow | 49.4 | | 10 | scsd2vwdm | 49.4 | | 11 | cosd2vddm | 54.6 | | 12 | cosft | 60.7 | | 13 | lsi | 65.3 | | 14 | scsw2vcbow | 77.3 | | 15 | hdp | 80.9 | | 16 | cosbert | 86.4 | | 17 | cosglw | 132.1 | | 18 | scsw2vsg | 220.6 | | 19 | rp | 274.8 | | 20 | lda | 290.7 | | 21 | coslaser | 849.3 | | 22 | cosuse | 854.9 | | 23 | jacc | 873.5 | | 24 | mdd2vwdm | 2543.0 | | 25 | mdd2vwdbow | 2559.8 | | 26 | mdw2vcbow | 2570.8 | | 27 | mdft | 2589.9 | | 28 | edw2vcbow | 2600.5 | | 29 | edd2vwdm | 2619.0 | | 30 | edd2vwdbow | 2628.7 | | 31 | mdw2vsg | 2669.1 | | 32 | edglw | 2693.9 | | 33 | mdglw | 2696.5 | | 34 | edft | 2701.8 | | 35 | edw2vsg | 2755.9 | | 36 | edd2vddbow | 2994.9 | | 37 | mdgld | 3005.5 | | 38 | edd2vddm | 3030.6 | | 39 | mdd2vddm | 3030.8 | | 40 | mdd2vddbow | 3035.1 | | 41 | edgld | 3040.2 | | 42 | edbert | 3708.9 | | 43 | mdbert | 3781.2 | | 44 | mdlaser | 3831.2 | | 45 | mduse | 4381.9 | | 46 | eduse | 4450.7 |": {}
+    },
+    "By switching focus from similarity detection of whole documents to similarity detection of smaller text units, like sentences, several consecutive sentences or paragraphs, pre-trained transformer-based language models should be considered the state-of-the-art and primary tool for paraphrase detection.": {
+      "In the next stage of the research that is being prepared, documents triggered by the threshold as sufficiently similar (detected by Cosine measure and some language model) will be compared at the level of smaller language units (sentences, few sentences, sections), detecting (semantically) similar parts of documents, that is, paraphrases.": {
+        "The future work includes searching semantically similar parts of documents previously identified as similar enough using threshold values also defined in this research.": {}
+      },
+      "The future work includes searching semantically similar parts of documents previously identified as similar enough using threshold values also defined in this research.": {}
+    }
+  }
+}

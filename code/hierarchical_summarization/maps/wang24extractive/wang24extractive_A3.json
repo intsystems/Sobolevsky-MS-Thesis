@@ -1,0 +1,91 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "HSSAS40: By introducing a hierarchical self-attention mechanism to encode sentences and documents, the extraction of sentences as summaries is facilitated.": {
+      "In recent years, the transformer-based language models have achieved remarkable success in the feld of extractive text summarization.": {
+        "Once the contextual representation of the document is obtained through the encoder, it is passed to the local topic information extraction module, which extracts the topic information of the sentence segment it belongs to.": {},
+        "Therefore, for the PubMed dataset used in this paper, eight section title categories are defined29, including \"introduction\", \"background\", \"case\", \"Method\", \"result\", \"discussion\", \"conclusion\", and \"additional information\".": {}
+      },
+      "Second, for long text data, traditional extractive models often focus on global topic information, which poses challenges in how they capturing and integrating local contextual information within topic segments.": {
+        "First, the transformer language model usually regards the text as a linear sequence, ignoring the inherent hierarchical structure information of the text.": {},
+        "Tis suggests that in long text data, diferent chapters represent diferent topics, and incorporating local topic information allows the model to comprehend the content of the article more deeply, resulting in high-quality summaries.": {}
+      },
+      "To address these issues, we propose a long text extractive summarization model that employs a local topic information extraction module and a text hierarchical extraction module to capture the local topic information and document's hierarchical structure information of the original text.": {
+        "Second, for long text data, traditional extractive models often focus on global topic information, which poses challenges in how they capturing and integrating local contextual information within topic segments.": {
+          "Once the contextual representation of the document is obtained through the encoder, it is passed to the local topic information extraction module, which extracts the topic information of the sentence segment it belongs to.": {}
+        },
+        "The length of the input document in text summarization is longer compared to general natural language processing task, and using just a transformer-based encoder is insufficient for effectively handling long texts and often leads to high computational costs.": {},
+        "Traditional extractive methods usually employ graph-based methods or clustering-based methods for unsupervised summarization8,9 .": {
+          "Text summarization can efectively reduce the information burden of users, enable users to quickly obtain information from redundant information, greatly reduce manpower and material resources.": {}
+        },
+        "In the traditional transformer self-attention mechanism, the calculation is performed by linearly transforming the input word embedding matrix to generate a Query matrix (Query, Q), a Key matrix (Key, K), and a Value matrix (Value, V) of dimension d. The specific calculation process is shown in Formula 2.": {}
+      },
+      "Wang et al.27 proposed the LSTM-Minus method for the first time, and applied it to dependency parsing and achieved good results.": {
+        "The LSTM-Minus method is a novel approach for learning embedding of text segments, utilizing subtraction between LSTM hidden vectors to learn the distributed representation of sentence segments.": {
+          "Initially, a sentence is divided into three segments (prefix, infix and suffix), and the segment from the word $wi$ to the word $wj$ is represented by the hidden vector $hj - hi$ .": {}
+        }
+      },
+      "The LSTM-Minus method is a novel approach for learning embedding of text segments, utilizing subtraction between LSTM hidden vectors to learn the distributed representation of sentence segments.": {
+        "Initially, a sentence is divided into three segments (prefix, infix and suffix), and the segment from the word $wi$ to the word $wj$ is represented by the hidden vector $hj - hi$ .": {
+          "Instead of employing a fxed three-segment approach for text paragraphing, the paper adopts a dynamic method based on the number of sentences to determine paragraph length, thereby calculating the starting and ending positions of each paragraph in the text.": {}
+        },
+        "Diferent from the traditional method based on feature engineering, this method directly learns the abstract semantic representation directly from the original data.": {},
+        "Tis paper mainly focuses on the impact of multiple topic information and the inherent hierarchical structure of long texts on the quality of model-generated summaries.": {}
+      },
+      "Build upon this idea, we applied this method to the field of text summarization to extract the contextual information from local topic segments.": {
+        "In order to address these issues, researchers have started utilizing transformer-based pre-training language model as encoders and representing documents through more intuitive graph structures.": {},
+        "It stacks 12 layers of enhanced transformers as the encoder and predicts scores to select summary sentences.": {}
+      }
+    },
+    "First, the transformer language model usually regards the text as a linear sequence, ignoring the inherent hierarchical structure information of the text.": {
+      "In recent years, the transformer-based language models have achieved remarkable success in the feld of extractive text summarization.": {
+        "Ma et al.24 embedded the topic features extracted by NTM into BERT to generate a vector representation with topic features, thus improving the quality of summaries.": {},
+        "Given the signifcantly longer average length of documents in the ArXiv dataset compared to PubMed, the PEGASUS model's performance on this dataset is slightly lower than its performance on the PubMed dataset.": {},
+        "a more comprehensive representation of the topic ideas in news text, complementing the Transformer encoder and thereby enhancing the quality of the generated summaries.": {}
+      },
+      "This allows the model to effectively learn segment embedding from both external and internal information, thus enhancing its ability to obtain sentence-level information.": {
+        "The sentence-level hierarchical structure information includes the linear position of the paragraph to which the sentence belongs and the linear position representation of the sentence within the paragraph.": {}
+      },
+      "With the rapid development of deep learning, many extractive summarization methods use Recurrent Neural Network (RNN) to capture the relationship between sentences10,11.": {
+        "Tis suggests that our proposed approach, combining local context and hierarchical structure information, can efectively enhance the performance of long-text extractive summarization models.": {}
+      },
+      "In this paper, ROUGE32 (Recall-Oriented Understudy for Gisting Evaluation) score is used to evaluate text summarization models, including ROUGE-L, ROUGE-N, ROUGE-W and ROUGE-S. ROUGE-L is calculated using the longest common subsequence and measures the similarity between the generated summary and the reference summary.": {
+        "ROUGE-N (where N can be 1, 2, 3, or 4) is an evaluation method based on n-gram recall rate.": {},
+        "The fundamental idea is to calculate the co-occurrence information score between the model-generated summary and the manually generated reference summary to assess the similarity between them.": {}
+      },
+      "HIBERT14: Adopting a Transformer-based bidirectional encoder for document encoding and leveraging unlabeled data for pre-training.": {},
+      "a more comprehensive representation of the topic ideas in news text, complementing the Transformer encoder and thereby enhancing the quality of the generated summaries.": {},
+      "To address the challenges posed by the abundance of topics and complex text hierarchy in generating summaries, this paper proposes a long text extractive summarization model that combines local topic information and text hierarchical structure information.": {
+        "Tis suggests that in long text data, diferent chapters represent diferent topics, and incorporating local topic information allows the model to comprehend the content of the article more deeply, resulting in high-quality summaries.": {}
+      }
+    },
+    "$$ROUGE-N = \\frac{\\sum{S \\in \\{\\text{RefSum}\\}} \\sum{gramn \\in S} Count{match}(gramn)}{\\sum{S \\in \\{\\text{RefSum}\\}} \\sum{gramn \\in S} Count(gram_n)}$$ (12)": {
+      "First, the transformer language model usually regards the text as a linear sequence, ignoring the inherent hierarchical structure information of the text.": {
+        "Wang et al.27 proposed the LSTM-Minus method for the first time, and applied it to dependency parsing and achieved good results.": {},
+        "Although the aforementioned methods have succeeded in modeling inter-sentence relationship and extracting global semantics, there is still a problem with extractive text summarization methods based on transformer pre-training language models.": {},
+        "Te encoded features are then input into a decoder for labeling prediction to determine which sentences should be selected for the summary.": {},
+        "The sentence-level hierarchical structure information includes the linear position of the paragraph to which the sentence belongs and the linear position representation of the sentence within the paragraph.": {},
+        "When simultaneously integrating article hierarchical structure information and local topic information into the baseline model, the model leverages both as auxiliary information during summary generation.": {}
+      },
+      "In summary, the aforementioned methods focus on the overall topic information of the entire document, that is, the global information, neglecting the local topic information of individual sections.": {
+        "Tis process involves extracting crucial information and reduce the length of the document while preserving the essential meaning2,3 .": {},
+        "Tis paper mainly focuses on the impact of multiple topic information and the inherent hierarchical structure of long texts on the quality of model-generated summaries.": {}
+      },
+      "In order to address these issues, this paper proposes a long-document extractive summarization model that integrates local topic information and document hierarchy information into current topic segment.": {
+        "With the rapid development of deep learning, many extractive summarization methods use Recurrent Neural Network (RNN) to capture the relationship between sentences10,11.": {},
+        "The content within each section is usually highly relevant to the corresponding section title, as the section title serves as a concise summary of the content of the section.": {}
+      },
+      "Given the signifcantly longer average length of documents in the ArXiv dataset compared to PubMed, the PEGASUS model's performance on this dataset is slightly lower than its performance on the PubMed dataset.": {
+        "where PE represents the position encoding method of BERT, and d represents the vector dimension of the sentence, while \"|\" represents the vector concatenation symbol.": {}
+      },
+      "In this paper, ROUGE32 (Recall-Oriented Understudy for Gisting Evaluation) score is used to evaluate text summarization models, including ROUGE-L, ROUGE-N, ROUGE-W and ROUGE-S. ROUGE-L is calculated using the longest common subsequence and measures the similarity between the generated summary and the reference summary.": {
+        "ROUGE-N (where N can be 1, 2, 3, or 4) is an evaluation method based on n-gram recall rate.": {},
+        "The fundamental idea is to calculate the co-occurrence information score between the model-generated summary and the manually generated reference summary to assess the similarity between them.": {},
+        "Given that the PubMed dataset consists of lengthy texts, this study employed the LEAD-7 method, extracting the initial 7 sentences as summaries; however, the results were not satisfactory.": {}
+      },
+      "According to Table 6, the unsupervised LEDA-3 performs better on the CNN/DM dataset compared to the PubMed and ArXiv datasets.": {
+        "Given that the PubMed dataset consists of lengthy texts, this study employed the LEAD-7 method, extracting the initial 7 sentences as summaries; however, the results were not satisfactory.": {},
+        "Tis suggests that our model outperforms TextRank by considering hierarchical structure information and paragraph-level topic information, while TextRank focuses solely on the similarity between words and sentences.": {}
+      }
+    }
+  }
+}

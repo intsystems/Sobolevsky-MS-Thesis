@@ -1,0 +1,75 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Motivation: A new hierarchical summarization corpus is required in order to research and evaluate automatic multi-document summarization systems.": {
+      "State-of-the-art approaches in automatic multi-document summarization (MDS) are still evaluated on small clusters of ten to twenty short articles.": {
+        "The vast majority of the available datasets cover only newswire text about a single event or entity.": {},
+        "With increasing volume, velocity, and variety of the source documents, it gets extremely difficult to construct suitable evaluation corpora.": {}
+      },
+      "Hierarchical summarization systems could yield a promising solution to tasks that require inclusion of varying facets of a topic in document collections.": {
+        "Currently, multi-document summarization falls short of including varying facets in the source documents. ": {},
+        "One beneficial characteristic of hierarchical structures is that different facets of controversial topics are naturally structured.": {},
+        "The proposed corpus aligns well with such tasks, since a hierarchy contains both salient information typically found in generic reports and opinionated and controversial statements from user comments.": {},
+        "A hierarchical structure of complex topics covers general information about the topic as well as detailed information on each facet discussed in the document collection.": {}
+      },
+      "Methods for automatically creating hierarchical summaries are highly relevant to complex information seeking processes that assist users in gaining an overview and diving into specific facets of a controversial topic.": {
+        "Christensen et al. (2014) propose automatic hierarchical summarization, but they evaluate their system using an existing news dataset without hierarchical structure.": {}
+      }
+    },
+    "Method: The paper presents a new approach for creating hierarchical summarization corpora from large, heterogeneous document collections, consisting of two steps: relevant information extraction and hierarchical organization.": {
+      "For the first step, content selection, the authors use crowdsourcing, which allows them to process large document collections.": {
+        "The authors break down the summarization task into manageable microtasks (HITs) by asking the crowd workers to collect what they consider relevant for a summary rather than to assess or rank the importance of each information at the same time.": {
+          "The authors generate HITs showing seven consecutive sentences from our input data at a time.": {},
+          "In each HIT, the researchers ask the crowd workers to mark all facts, opinions, hypotheses/statements and claims (information nuggets) that they would include in a summary on the overall topic of the document collection.": {}
+        },
+        "They consider only information nuggets for our corpus that have been selected by at least three annotators, remove nuggets shorter than three tokens and merge overlapping ones.": {},
+        "To validate their results, they compare the best annotations of the seven workers according to MACE (Hovy et al., 2013) to an expert annotator.": {},
+        "The optimal task length, payment, and number of annotators os determined in a preliminary study.": {}
+      },
+      "For the second step, the process relies on expert annotators to organize the selected relevant facts into a hierarchy.": {
+        "A hierarchy is a forest and typically consists of multiple facet trees, where each edge connects more general nuggets with more specific ones discussing the same facet.": {},
+        "The authors hire three expert annotators from the field of computational linguistics.": {},
+        "To allow for an efficient annotation, the authors have developed a novel open-source hierarchy annotation tool with a graphical user interface.": {
+          "The novel tool presents a list of information nuggets that still have to be included in the hierarchy, and a working space displaying the current state of the hierarchy.": {},
+          "Information nuggets can be added as new nodes, or into existing nodes to indicate redundant information.": {}
+        },
+        "The resulting hierarchies are analyzed by means of a novel evaluation metric we call hierarchy overlap (HO).": {
+          "Hierarchy overlap is the weighted sum of taxonomy overlap, the superset overlap, and the subset overlap scores.": {},
+          "Since the partitioning of information nuggets into facet trees is the biggest priority, the authors use much smaller coefficients for subset and superset overlap so they do not have major impact, but act as tie breakers to ensure correct information nugget order.": {}
+        },
+        "The proposed comparison metric HO enables the researchers to create a gold standard hierarchy from the manually annotated hierarchies for a given topic cluster.": {
+          "To form the golden standard, the authors consecutively add each information nugget to an empty hierarchy with a greedy strategy in order to maximize the mean HO with all annotated hierarchies.": {},
+          "The resulting hierarchy is improved with a local optimization method: by successively removing each information nugget from HG and inserting it again at the best possible position, again maximizing mean HO.": {},
+          "This process is repeated until there are no further changes.": {},
+          "The authours run each optimization with ten different random seeds and use the result with the highest HO as the gold standard.": {}
+        }
+      }
+    },
+    "Result: A new freely available hierarchical summarization corpus.": {
+      "The basis for the evaluation experiment is the ClueWeb12-based focused retrieval dataset by Habernal et al. (2016).": {
+        "This dataset consists of 49 broad educational topic clusters with about 40–100 English documents per topic cluster.": {},
+        "The documents are highly heterogeneous, including scientific articles, blogs, forums, personal ads, etc.": {},
+        "For their corpus, the authors have selected ten of those broad topic clusters: three large (>125,000 tokens), four medium-sized (>50,000), and three smaller topic clusters (<50,000).": {
+          "This allows to analyze the scalability of the corpus construction approach.": {}
+        }
+      },
+      "The authors conducted extensive evaluation of their corpus on every step of the creation process.": {
+        "Inter-annotator agreement on information extraction, computed using three commonly used metrics, is similar to previous work in summarization.": {
+          "The metrics used are percentage agreement AO, Fleiss’ κ (Fleiss, 1971), and Krippendorff’s αU (Krippendorff, 1995) as implemented in DKPro Agreement (Meyer et al., 2014).": {},
+          "The authors report the agreement for the small, medium-sized, and large topic clusters individually without noticing a clear drop in annotation quality.": {},
+          "This suggests that their crowdsourcing setup scales to large document collections.": {}
+        },
+        "They reach relatively high agreement with an expert annotator in information extraction.": {
+          "This indicates that the crowd workers selected reliable information nuggets.": {}
+        },
+        "Qualitative analysis shows that annotators are able to structure the facets of a topic in different parts of a hierarchy. ": {},
+        "The higher hierarchical overlap between expert hierarchies than between random ones indicates that the expert annotators did agree on substantial parts of the hierarchies.": {}
+      },
+      "The resulting corpus is freely available and can be used to develop and evaluate hierarchical summarization systems.": {},
+      "Tools used for the creation of the corpus are also available in the project's repository.": {
+        "The authors provide the source documents, the original information nuggets from Amazon Mechanical Turk, and the post-processed nuggets that serve as input for the annotation tool.": {},
+        "They provide the Java source code of the hierarchy annotation tool, a runnable jar-file, all manually annotated hierarchies by the three annotators, and the gold standard hierarchies per topic in XML format. ": {},
+        "Based on their annotation tool and HIT design, the authors' approach can be easily reused by other researchers working on similar corpora for other domains or languages.": {}
+      }
+    }
+  }
+}

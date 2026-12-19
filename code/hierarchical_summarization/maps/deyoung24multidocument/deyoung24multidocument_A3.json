@@ -1,0 +1,63 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "Applying this off-the-shelf model to the manually composed summaries accompanying the meta-analyses in our Cochrane set, we observe a macro-average F1 score of 0.577 and 68.6% accuracy, providing a reasonable (if weak) measure for this task.6": {
+      "As a more consequential example, narrative summaries that accompany biomedical systematic reviews of clinical trial results should accurately summarize the potentially conflicting results from individual trials.": {
+        "Multi-document summarization entails producing concise synopses of collections of inputs.": {},
+        "In this paper we ask: To what extent do modern multi-document summarization models implicitly perform this sort of synthesis?": {
+          "Examples of MDS include summarizing news articles (Dang, 2005; Fabbri et al., 2019; Gholipour Ghalandari et al., 2020; Evans et al., 2004), answering questions from multiple sources (Dang, 2006), and producing overviews of scientific literature (Liu et al., 2018; Lu et al., 2020; Molla and Santiago-Mart ´ ´ınez, 2012; Wallace et al., 2021; DeYoung et al., 2021).": {},
+          "Some models specifically designed for these tasks (AceSum, QT, REFLECT) are less sensitive to these perturbations, but offer worse overall performance than an equivalently sized transformer model (compare LED and REFLECT - REFLECT integrates a model with the same base LLM parameters as a portion of its synthesis model).": {}
+        }
+      },
+      "Multi-document summarization entails producing concise synopses of collections of inputs.": {
+        "In this paper we ask: To what extent do modern multi-document summarization models implicitly perform this sort of synthesis?": {},
+        "Examples of MDS include summarizing news articles (Dang, 2005; Fabbri et al., 2019; Gholipour Ghalandari et al., 2020; Evans et al., 2004), answering questions from multiple sources (Dang, 2006), and producing overviews of scientific literature (Liu et al., 2018; Lu et al., 2020; Molla and Santiago-Mart ´ ´ınez, 2012; Wallace et al., 2021; DeYoung et al., 2021).": {},
+        "In standard multi-document summarization, we assume inputs $(Xi, yi)$ ; $Xi = \\{x{i1}, \\dots, x{i|Xi|}\\}$ .": {}
+      },
+      "For some applications, the synopsis should accurately synthesize inputs with respect to a key aspect, e.g., a synopsis of film reviews written about a particular movie should reflect the average critic consensus.": {
+        "For example, $z{ij}$ might reflect the sentiment in critique jof the film indexed by i. Summaries should synthesize this aspect, i.e., the generated summary $\\hat{y}i$ should implicitly convey an aggregated $zi$ which reflects a synthesis or aggregation Gover $Zi = \\{z{i1}, \\dots z{i|Xi|}\\}$ .": {},
+        "(1) Do model summaries $\\hat{y}i$ reflect the anticipated aggregate aspect of interest? That is, how well calibrated is the aspect communicated in the generated summary $(z{i\\hat{y}})$ compared to the expected $z_i$ ? (2) Do these same results apply to other (not solely transformer) MDS architectures? (3) Can we improve the ability of summarization models to synthesize": {},
+        "Some models specifically designed for these tasks (AceSum, QT, REFLECT) are less sensitive to these perturbations, but offer worse overall performance than an equivalently sized transformer model (compare LED and REFLECT - REFLECT integrates a model with the same base LLM parameters as a portion of its synthesis model).": {}
+      },
+      "For the former we probe the degree to which generated meta-review sentiment agrees with the expected aggregate sentiment score; for the latter we evaluate whether the generated summary indicates that the input evidence suggests, on balance, that the intervention under consideration was effective.": {
+        "3. We propose and evaluate a simple, general method of generating a diverse set of output candidates (Vijayakumar et al., 2016) and then selecting from these based on agreement with an expected aggregate measure (based on inputs), with promising results.": {}
+      },
+      "produce (we focus on the general case).": {}
+    },
+    "While the raw text of the SST dataset is in-domain (i.e., movie reviews), the targets themselves are not.5 When applying this fine-tuned g to the movie meta-reviews, we find a reasonably strong correlation between our sentiment estimates and the ''true'' meta-review sentiment (''Tomatometer'' score): The R2 (centered) is 0.696, mean squared error (MSE) is 0.022, and Pearson's r is 0.836 (Figure 2, upper left).6": {
+      "As a more consequential example, narrative summaries that accompany biomedical systematic reviews of clinical trial results should accurately summarize the potentially conflicting results from individual trials.": {
+        "For some applications, the synopsis should accurately synthesize inputs with respect to a key aspect, e.g., a synopsis of film reviews written about a particular movie should reflect the average critic consensus.": {},
+        "We propose a straightforward post-hoc approach to improving the synthesis performed by multi-document summarization models: (1) Generate an explicitly diverse set of output candidates; (2) Select from these as the final output the candidate that best agrees with the expected synthesis result (predicted by external model; Figure 7; Table 11).15": {}
+      },
+      "In this paper we ask: To what extent do modern multi-document summarization models implicitly perform this sort of synthesis?": {
+        "We propose a straightforward post-hoc approach to improving the synthesis performed by multi-document summarization models: (1) Generate an explicitly diverse set of output candidates; (2) Select from these as the final output the candidate that best agrees with the expected synthesis result (predicted by external model; Figure 7; Table 11).15": {}
+      },
+      "These reviews should reflect the mean and range of sentiment implicit in the input critiques: A summary of mostly negative reviews (e.g., Gigli) should communicate that the film was widely panned; a summary of mixed reviews (The Fifth Element) ought to convey that critics disagreed and discuss the main positive and negative attributes.": {
+        "A more consequential example is summarizing the evidence presented in clinical trials.": {}
+      },
+      "We have outlined and investigated the problem of synthesis as related to some summarization tasks.": {
+        "Our methods focus solely on improving performance at single specific task measures, potentially at a cost to other review qualities.": {}
+      },
+      "We proposed and validated a straightforward inference time method to improve model synthesis capabilities by preferentially outputting summary candidates that align with a predicted aggregate measure, and demonstrated empirically that this offers gains in performance.": {
+        "Pretraining methods have some impact as well: T5 and Flan-T5 do not perform identically despite an identical model structure and comparable sizes, and GPT-4 clearly outperforms all models in this case, including the bespoke ones.": {}
+      },
+      "Pretraining methods have some impact as well: T5 and Flan-T5 do not perform identically despite an identical model structure and comparable sizes, and GPT-4 clearly outperforms all models in this case, including the bespoke ones.": {
+        "Our methods focus solely on improving performance at single specific task measures, potentially at a cost to other review qualities.": {}
+      },
+      "We use summary reranking as a means to surface these more-appropriate summaries, but this is solely post-hoc as opposed to controlling for a more suitable generation, or ideally improving base model performance.": {
+        "These gains are primarily limited by the underlying models' behaviors, but potentially bring performance on these single, task-specific metrics, on par to human performance, when the model is capable of providing a response that aligns with the proxy metrics.": {
+          "We proposed and validated a straightforward inference time method to improve model synthesis capabilities by preferentially outputting summary candidates that align with a predicted aggregate measure, and demonstrated empirically that this offers gains in performance.": {}
+        },
+        "Our methods focus solely on improving performance at single specific task measures, potentially at a cost to other review qualities.": {}
+      }
+    },
+    "We then typically train a summarization model with parameters $\\theta$ , to consume $X_i$ and yield": {
+      "In standard multi-document summarization, we assume inputs $(Xi, yi)$ ; $Xi = \\{x{i1}, \\dots, x{i|Xi|}\\}$ .": {},
+      "summaries $\\hat{y}i$ as similar as possible to targets $yi$ .": {}
+    },
+    "of synthesis than models when composing summaries.": {},
+    "16This penalty requires a hyperparameter λ that encodes the relative importance of diversity; we use λ = 0.5.": {
+      "We elide these results here as they were often disfluent.": {},
+      "is a limitation of the approach, but in many settings it may be feasible to identify or construct a model; we were able to do so for both tasks considered here.": {}
+    }
+  }
+}

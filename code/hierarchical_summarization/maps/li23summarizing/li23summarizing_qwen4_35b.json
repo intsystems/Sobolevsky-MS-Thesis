@@ -1,0 +1,120 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "Multi-document summarization is hampered by the fact that existing datasets leave the relationships among source documents implicit, even though such relationships naturally exist and should guide information aggregation.": {
+      "Summarization systems must recognize internal relationships among source texts and effectively aggregate and process information from them in order to produce high-quality summaries.": {
+        "This is particularly difficult in multidocument summarization because the relationships among (semi-)parallel source documents are complex.": {}
+      },
+      "Existing multidocument datasets such as WikiSum, Multi-News, WCEP and Multi-XScience provide no explicit inter-document relationships, which makes it hard to study relationship comprehension for information integration and aggregation in abstractive summarization.": {
+        "Multi-XScience is built from the related work sections of scientific papers and takes a related-work paragraph as the summary of the cited papers' abstracts, but the authors found that less than half of the statements in the summary are grounded by their source documents.": {},
+        "WikiSum and WCEP augment their source documents with retrieved documents, so the sources may only be loosely related to the summary.": {},
+        "In the peer-review domain, meta-review datasets by Shen et al. (2022) and Wu et al. (2022) either consider only official reviews or lack the rich hierarchical conversational structure that PEERSUM features.": {}
+      }
+    },
+    "The authors introduce PEERSUM, a multidocument summarization dataset for automatic meta-review generation, together with RAMMER, a model that injects the dataset's conversational structure and metadata into pre-trained language models.": {
+      "Meta-review generation is formulated as an abstractive multidocument task because a meta-reviewer must comprehend and carefully summarize individual reviews, multi-turn discussions between authors and reviewers, and the paper abstract.": {
+        "From an application perspective, automatically drafting meta-reviews could reduce the workload of meta-reviewers, since meta-reviewing is a highly time-consuming process for many scientific publication venues.": {}
+      },
+      "PEERSUM offers four distinct advantages over existing multidocument datasets: its meta-reviews are largely faithful to the sources despite being highly abstractive, its source documents carry an explicit conversational structure, it marks conflicting information explicitly, and it ships with rich metadata including the paper acceptance outcome.": {
+        "The explicit conflict indicators and the acceptance outcome let PEERSUM serve as a probe for understanding how machines can reason about, aggregate and summarize potentially conflicting opinions, and for assessing the quality of automatically generated meta-reviews.": {}
+      },
+      "Because abstractive multidocument methods that recognize relationships among sources remain underexplored, RAMMER is proposed as a lightweight way to give pre-trained language models this comprehension ability.": {
+        "The most promising existing approaches rely on graph neural networks, but they introduce additional trainable parameters and it is hard to find effective ways of constructing graphs that represent source documents.": {}
+      }
+    },
+    "PEERSUM is constructed from peer-review data scraped from OpenReview for ICLR and NeurIPS, with the meta-review as summary and the reviews, discussions and abstract as source documents.": {
+      "The authors reason that meta-reviewers comply with the official meta-reviewer guidelines, and example meta-reviews confirm that reviewers state they consider the reviews, the authors' responses, the discussion and the paper itself.": {
+        "Private discussion among reviewers and meta-reviewers may influence the meta-review, but reviewers are advised to amend their reviews if such discussion changes their opinion, so the meta-review is expected to be reflective of the observable sources.": {}
+      },
+      "Each sample pairs a meta-review with its source documents, which form an explicit tree-like conversational structure whose average height and width are 3.63 and 5.31 respectively.": {
+        "Seven types of source documents are distinguished: official reviews by assigned reviewers, public reviews by public users, an overall author comment, official responses, public responses, author responses within a thread, and the paper abstract.": {}
+      },
+      "PEERSUM contains 14,993 samples split into 11,995 training, 1,499 validation and 1,499 test instances drawn from ICLR 2018–2022 and NeurIPS 2021–2022.": {
+        "Per-venue statistics show 9,835 ICLR samples and 5,158 NeurIPS samples, with 3.51 and 3.67 official-review threads per cluster, 0.59 and 0.01 author-comment threads, 0.22 and 0.00 public-review threads, and exactly one paper-abstract thread per cluster.": {}
+      },
+      "Each sample also carries metadata consisting of the paper acceptance outcome (accept or reject) plus a rating from 1 to 10 and a confidence from 1 to 5 for every official review.": {}
+    },
+    "Compared with other multidocument datasets, PEERSUM has a moderate number of samples but many and long source documents per sample.": {
+      "PEERSUM lists 15,983 samples with 10.48 documents per sample, 19.66 sentences and 397.32 tokens per document, and summaries of 6.51 sentences and 142.74 tokens.": {
+        "By contrast, WikiSum has 1,655,709 samples with 40 documents of only 2.85 sentences and 54.54 tokens each, Multi-News has 56,216 samples with 2.79 documents of 30.40 sentences and 690.97 tokens, WCEP has 10,200 samples with 63.38 documents of 18.24 sentences and 439.24 tokens, and Multi-XScience has 40,528 samples with 4.45 documents of 7.10 sentences and 172.90 tokens.": {}
+      }
+    },
+    "A notable property of PEERSUM is that its source documents occasionally present conflicting information or viewpoints that the meta-review has to handle.": {
+      "Conflicts are extracted from review ratings, defining a sample as conflicting (CF) when at least one pair of official reviews differs in rating by four or more, otherwise non-conflicting (Non-CF).": {
+        "13.6% of the dataset are CF samples, and example pairs show contradictory sentiments such as one reviewer calling the novelty low while another calls the contribution novel with potentially high impact.": {}
+      }
+    },
+    "Analysis shows that PEERSUM summaries are highly abstractive yet still largely faithful to their source documents.": {
+      "After lemmatisation and stop-word removal, 28.28% of unigrams, 82.31% of bigrams and 92.95% of trigrams in PEERSUM summaries do not appear in the source documents, which is more abstractive than WikiSum (22.75/63.55/79.34), Multi-News (23.49/66.10/82.01) and WCEP (5.25/37.62/65.27), though less than Multi-XScience (44.09/86.54/96.40).": {
+        "Multi-XScience is the most abstractive of all, but its summaries are not always reflective of the content of the source documents.": {}
+      },
+      "Ten volunteers who are PhD students in computer science annotated 60 samples (25 Non-CF and 35 CF) by highlighting text spans in the meta-review that can be semantically anchored to the source documents.": {
+        "Almost 80% of the words (79.67%) in meta-reviews of non-conflicting samples are grounded in the sources, and this drops to 72.74% for the more difficult conflicting samples whose average rating variance is 6.668 versus 0.717 for non-conflicting ones.": {},
+        "The annotation instructions ask annotators to highlight assertions drawn solely from the reviews, discussion and abstract, while excluding statements that rely on the meta-reviewer's own judgement, field expertise, or reading of the full paper beyond the abstract.": {}
+      }
+    },
+    "RAMMER is an encoder-decoder pre-trained language model that generates a meta-review from a cluster of source documents concatenated with a <doc-sep> delimiter marking the start of each document.": {
+      "Its architecture has six components: a relationship-aware sparse encoder, a vanilla Transformer decoder, two regression layers for reviewer confidence and review rating, and two classification layers for source document type and paper acceptance outcome.": {
+        "Full attention is retained within each document, while relationship-aware sparse attention is applied only between documents that are connected in the tree-like hierarchical structure.": {}
+      }
+    },
+    "Relationship-aware sparse attention replaces the Transformer's full attention with sparse attention that follows particular relationships in the conversational structure.": {
+      "Seven relationship matrices are extracted from the tree structure, where an element is one if two documents are connected and zero otherwise.": {
+        "Ancestor-1 captures the parent asymmetric relationship with attention from the parent document towards the current one, and ancestor-all captures the ancestor asymmetric relationship since ancestors provide context.": {},
+        "Descendant-1 captures the child asymmetric relationship with attention from the child towards the current document, and descendant-all captures the descendant asymmetric relationship because concerns are sometimes addressed later in descendant documents.": {},
+        "Siblings captures the symmetric sibling relationship since reviewers or authors use sibling documents to add complementary information, and same-thread captures the symmetric relationship among documents in the same thread which usually discuss the same content.": {},
+        "Document-self captures full self-attention within each individual document so that token representations are learned from a rich within-document context.": {}
+      },
+      "A weighted combination of these matrices masks out connections to unrelated documents and scales the attention weights, with the output of each head computed as a softmax over the scaled query-key product element-wise multiplied by the sum of the relationship matrices.": {
+        "The balancing weight vector beta is small-scale, trainable, initialized uniformly, and differs per head so that different heads can focus on different relationships.": {},
+        "Each document-level relationship matrix is automatically extended to the token level, so that a one between documents makes all token pairs between them attendable.": {}
+      },
+      "Masking is implemented with matrix block multiplication rather than whole attention masking matrices, so attention weights are only computed between documents that share at least one relation, which keeps the model applicable to long source documents without substantially increasing computation.": {}
+    },
+    "A multi-task training objective lets RAMMER exploit the metadata available in PEERSUM alongside the generation loss.": {
+      "The overall loss combines the standard cross-entropy generation loss with mean squared error terms for review confidence and rating and cross-entropy terms for the paper acceptance outcome and source document type, all balanced by tunable weights.": {},
+      "The encoder-side auxiliary tasks operate on the embeddings of the special delimiter tokens: two regression layers with sigmoid activations predict normalized review confidences and ratings, while a classification layer with a softmax predicts the type of each source document.": {},
+      "The single decoder-side auxiliary task predicts the paper acceptance outcome by passing the mean of the last-layer decoder embeddings through an MLP and a cross-entropy loss.": {},
+      "Tuning on the validation partition yields the optimal configuration with generation weight 2, confidence weight 2, rating weight 1, document-type weight 1 and acceptance weight 2, indicating that all metadata help and that reviewer confidence and paper acceptance outcome are the more important features.": {}
+    },
+    "Experiments compare RAMMER against strong abstractive summarization models using both automatic metrics and human evaluation.": {
+      "The baselines span three groups: short single-document models BART and PEGASUS, long single-document models LED and PegasusX, and the multidocument model PRIMERA, all using their large variants with similar parameter counts and default recommended hyperparameters.": {
+        "All models share a maximum output of 512 tokens but differ in input budget, and for each sample the budget is divided by the number of source documents to determine the per-document truncation length.": {},
+        "RAMMER is trained with a batch size of 128 using gradient accumulation and label smoothing of 0.1, and all experiments run on four NVIDIA 80G A100 GPUs.": {}
+      }
+    },
+    "Automatic evaluation uses ROUGE, BERTScore, UniEval and a newly proposed reference-free metric based on predicting the paper acceptance outcome.": {
+      "ROUGE and BERTScore measure lexical overlap using surface word forms and contextual embeddings respectively, while only the consistency and relevance dimensions of UniEval are reported because faithfulness and informativeness matter most for summarization.": {},
+      "The ACC metric fine-tunes a BERT-based classifier on ground truth meta-reviews and their acceptance outcomes, then applies it to generated meta-reviews, on the reasoning that a generated meta-review consistent with the reference should yield the correct predicted outcome.": {}
+    },
+    "Validation results show that RAMMER's ideas work with several backbones but that the LED variant is the strongest choice.": {
+      "Initialized with BART, PRIMERA and LED, RAMMER reaches ROUGE-L of 27.51, 29.30 and 30.31, BERTScore of 15.57, 13.24 and 17.35, and ACC of 0.738, 0.745 and 0.759 respectively, which leads to selecting LED as the backbone.": {}
+    },
+    "On the test set RAMMER consistently outperforms the baselines, and performance on conflicting samples is uniformly worse than on non-conflicting ones.": {
+      "For non-conflicting samples RAMMER attains ROUGE-L 30.39, BERTScore 17.42, UniEval consistency 75.07, relevance 83.84 and ACC 0.768, all significantly better than BART, PEGASUS, PRIMERA, LED and PegasusX.": {},
+      "For conflicting samples RAMMER reaches ROUGE-L 29.19, BERTScore 15.88, UniEval consistency 73.21, relevance 83.15 and ACC 0.724, with ROUGE-L roughly on par with the other models, and on the full test set it scores 30.23, 17.21, 74.82, 83.75 and 0.762.": {},
+      "The larger performance gap on conflicting samples is especially pronounced for ACC and BERTScore, suggesting these two are perhaps the better metrics for judging generated meta-reviews.": {}
+    },
+    "Ablations show that sparse attention and the multi-task objective complement each other, with the metric considered most reliable disagreeing about which contributes more.": {
+      "Removing relationship-aware sparse attention gives 29.67 ROUGE-L, 16.88 BERTScore, 71.36 UniEval consistency, 83.01 relevance and 0.758 ACC, while removing multi-task learning gives 30.27, 17.01, 72.99, 83.57 and 0.749, both below the full model.": {}
+    },
+    "Human evaluation on conflict recognition and resolution reveals that all models, including RAMMER, fail in the vast majority of conflicting cases.": {
+      "Two volunteers first judged 40 randomly selected conflicting samples and found that only 23 ground truth meta-reviews successfully mention or discuss the conflicting information and viewpoints present in the official reviews.": {},
+      "For those 23 samples, RAMMER recognizes conflicts in 8 cases versus 5 for PegasusX, 4 for LED and 3 for PRIMERA, which is relatively encouraging but still leaves most conflicts unrecognised.": {},
+      "Conflict resolution is performed even more poorly, with RAMMER resolving only 3 of 23 cases and PegasusX, LED and PRIMERA managing 5, 4 and 2 respectively, underlining the challenging nature of resolving conflicts in PEERSUM's source documents.": {}
+    },
+    "Meta-review generation is therefore a challenging task and a promising avenue for further research.": {
+      "PEERSUM is unique in offering grounded yet highly abstractive summaries, rich metadata, explicit inter-document structure and explicit conflicting information that summaries must handle.": {},
+      "RAMMER extends Transformer-based encoder-decoder models to capture inter-document relationships through sparse attention and metadata through a multi-task objective, and although designed for meta-review generation, the attention-manipulation idea can be adapted to other tasks whose inputs have inter-document relationships.": {},
+      "Compared with baselines over automatic metrics and human evaluation, RAMMER performs favourably and outperforms most strong baselines consistently, yet it fails to recognise and resolve conflicting information and viewpoints in the vast majority of cases.": {}
+    },
+    "The authors acknowledge three main limitations of this work.": {
+      "Writing a meta-review arguably requires not only summarizing the sources but also the meta-reviewer's wisdom to judge opinions, and although the grounding assessment is encouraging, it is a simple approach that could be improved by decomposing it into more objective subtasks such as explicitly linking meta-review statements to source sentences.": {},
+      "No large language models are included for comparison; closed-source models like ChatGPT are excluded because they may have been trained on OpenReview data, but experimenting with open models such as OPT, LLaMA or Falcon and adapting relationship-aware sparse attention to large autoregressive models would be promising.": {},
+      "Only explicit conversational structure is considered, and since it helps only partially with conflict recognition, incorporating implicit structure such as argument and discourse links remains unexplored even though the methods could readily be adapted to it.": {}
+    },
+    "The appendix provides a real annotated PEERSUM example, the full hyper-parameter settings, the annotation instructions, and sample model outputs.": {
+      "Hyper-parameters differ across models, for example BART uses Adafactor at 3e-5 with a 1,024-token input, PRIMERA uses Adam at 3e-5 with a 4,096-token input and 0.5k warmup, and RAMMER uses Adafactor at 5e-5 with a 4,096-token input, 0.2k warmup, batch size 128 and length penalty 1.0.": {},
+      "Five randomly selected test examples with ground truth meta-reviews and the outputs of PRIMERA, LED, PegasusX and RAMMER show that despite RAMMER's better metric scores the quality of generated meta-reviews still needs improvement, confirming that PEERSUM is a genuinely challenging dataset.": {}
+    }
+  }
+}

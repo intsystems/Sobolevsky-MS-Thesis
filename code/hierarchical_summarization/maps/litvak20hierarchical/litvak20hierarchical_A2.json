@@ -1,0 +1,91 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "This paper reports an approach for summarizing financial texts, which are different from the documents from other domains at least in three parameters: length, structure, and format.": {
+      "With the constantly growing amount of information, the need arises to automatically summarize this written information.": {
+        "For example, summarizing a news article is very different from summarizing a financial earnings report.": {
+          "This paper reports an approach for summarizing financial texts, which are different from the documents from other domains at least in three parameters: length, structure, and format.": {}
+        }
+      },
+      "For example, summarizing a news article is very different from summarizing a financial earnings report.": {
+        "This paper reports an approach for summarizing financial texts, which are different from the documents from other domains at least in three parameters: length, structure, and format.": {}
+      },
+      "There is a growing interest in the application of automatic and computer-aided approaches for extracting, summarising, and analysing both qualitative and quantitative financial data, as a series of FNP and related workshops (El-Haj, 2019; El-Haj et al., 2018) recently demonstrates.": {
+        "The top level of hierarchy provides a general overview and users can navigate the hierarchy to drill down for more details on topics of interest.": {}
+      },
+      "Only few attempts were made to summarize financial reports (Isonuma et al., 2017), which are different from the news articles in at least four parameters: length, structure, format, and lexicon.": {
+        "We developed our own tool that cleaned text before segmenting it to sentences and tokens.": {}
+      },
+      "Financial annual reports in the data of Financial Narrative Summarisation (FNS 2020) shared task1 (El-Haj et al., 2020) are long, have many sections, and are written in \"financial\" language using many special terms, numerical data, and tables.": {
+        "We developed our own tool that cleaned text before segmenting it to sentences and tokens.": {},
+        "It can be seen that RUNNER performs better than POLY (both are unsupervised), and even outperforms MUSE (which is supervised) in one metric (ROUGE-L, Precision), meaning that its summaries are less \"scattered\" and more coherent (and therefore probably more readable) then other summaries.": {}
+      }
+    },
+    "Also, only few of state-of-the-art summarizers consider hierarchical structure of the input documents (Yang and Wang, 2008; Zhang et al., 2019), their key concepts (Ouyang et al., 2009) or topics (Wang et al., 2013; Akhtar, 2017) and build a hierarchical summary (Christensen et al., 2014; Akhtar et al., 2019).": {
+      "Our approach considers these parameters, it is adapted to hierarchical structure of sections, document length, and special \"language\".": {}
+    },
+    "We performed two types of evaluation for our summarization method6 : extrinsic and intrinsic.": {
+      "The approach builds a hierarchical summary, visualized as a tree with summaries under different discourse topics.": {
+        "Extrinsic evaluation can help judge the quality of the summaries based on how they affect the completion of specific task, while intrinsic evaluation estimates the quality of the generated output directly, usually by comparing it to the human-generated content.": {}
+      },
+      "Extrinsic evaluation can help judge the quality of the summaries based on how they affect the completion of specific task, while intrinsic evaluation estimates the quality of the generated output directly, usually by comparing it to the human-generated content.": {
+        "Intrinsic evaluation was performed using ROUGE metrics (Lin, 2004) which work by comparing an automatically produced summary against a set of reference summaries (typically human-produced).": {}
+      }
+    },
+    "The approach was evaluated using extrinsic and intrinsic automated evaluations, which are reported in this paper.": {},
+    "This paper describes a new method for hierarchical summarization of financial reports, based on integrating the discourse structure and topic modeling.": {
+      "In contrast with the previous works on hierarchical summarization, our approach considers the internal hierarchical structure of a document and its topics instead mapping it to a global hierarchy of entire corpus.": {
+        "However, the most advanced seq2seq models (transformers) are very limited in input size and, therefore, are inapplicable to long texts.": {},
+        "4We assume that in a natural topic distribution, that is usually observed in general domains, topics must flow from one paragraph (or sections or cluster of sentences) to another, without mix of topics inside clusters.": {}
+      },
+      "This work is licensed under a Creative Commons Attribution 4.0 International License.": {},
+      "4We assume that in a natural topic distribution, that is usually observed in general domains, topics must flow from one paragraph (or sections or cluster of sentences) to another, without mix of topics inside clusters.": {},
+      "For visualization and interactive user's navigation, the following tree structure of a document is built and present to a user: root represents an entire document and points to its sections, each section is split to major topics inside this section after smoothing, and each topic points to a summary of this particular section focused on the chosen topic.": {
+        "Then, summaries are created by extraction of nucleuses from each topic, in the topics' importance order, until the maximum length limit is reached.": {
+          "As for entire report a summary should not exceed 1000 words according to the shared task instructions, we limit a section summary to 100 words.": {}
+        }
+      },
+      "Hierarchical summarization can help to organize those materials in a hierarchical structure and provide users with interactive navigation to the topics of interest.": {
+        "For visualization and interactive user's navigation, the following tree structure of a document is built and present to a user: root represents an entire document and points to its sections, each section is split to major topics inside this section after smoothing, and each topic points to a summary of this particular section focused on the chosen topic.": {
+          "Visualization is performed in interactive manner, upon a user's request.": {}
+        }
+      },
+      "In future, we intend to apply this method and its extension to educational materials, which also have highly hierarchical structure and an evolving flow of topics in a discourse.": {
+        "Our approach was implemented in Python and run on Intel Pentium Gold G5400 with 16GB memory server with 40GB swap file configured.": {}
+      },
+      "RUNNER's source code is available9 and can be run using the provided instructions10 .": {}
+    },
+    "We decided to utilize clustering as an evaluated task and see how similar the clustering of summaries is to that of the original reports.": {
+      "Our system for hieRarchical sUmmarization fiNaNcial rEpoRts (shortly RUNNER) considers discourse and topic hierarchical structure and builds a hierarchical view of the summarized": {},
+      "RUNNER utilizes two main methods: topic modeling (TM) and discourse parsing (DP).": {
+        "Every EDU is marked as a nucleus (an essence part) or a satellite (a complementary part of the related nucleus), based on the relation that they are connected to.": {}
+      },
+      "We know that all leaf nodes are arranged in the natural sequential order of their texts from right-to-left (top-down) in a discourse tree.": {
+        "We refer topic probabilities p(t|w) for all sentence S words $w \\in S$ as their topic-related importance scores.": {
+          "Discourse parsing of each section.": {}
+        },
+        "Then, the final dominant topic for a \"simple\" sub-tree is calculated as follows: maxt∈T { P n∈leaves NI(n) ∗ scoret,n}. After topic-to-sentence assignment (at previous stage), every leaf node has non-zero value for only one dominant topic, other topics have scoret,n = 0.": {}
+      },
+      "This paper describes a new method for hierarchical summarization of financial reports, based on integrating the discourse structure and topic modeling.": {
+        "We refer topic probabilities p(t|w) for all sentence S words $w \\in S$ as their topic-related importance scores.": {}
+      },
+      "sentence parts) are assigned to topics, we can get unexpected topic distribution where two parts of the same sentence or two adjacent sentences inside the same paragraph and/or belonging to the same discourse relation are assigned to different topics, and transition from one topic to another is not coherent.4 We decided to smooth topic distribution by extrapolating one dominant topic on entire block of adjacent sentences and sentence parts, connected by a direct discourse relation.": {
+        "&lt;sup>3We experimented with 4, 6, and 10 topics, and finally decided to keep 10 topics as best performing value.": {},
+        "The dominant topic is assigned to entire sub-tree (under the \"simple\" node) by summing the topic distribution vectors multiplied by the importance score of their nodes and choosing a topic with a maximal score.": {}
+      },
+      "7mostly, due to a very time-consuming discourse parsing": {}
+    },
+    "Financial reports usually contain a lot of sections, figures, and tables.": {
+      "MUSE is a supervised approach based on a genetic algorithm, it was trained on 30 randomly selected gold standard summaries provided with FNS-2020 dataset.": {
+        "We performed two types of evaluation for our summarization method6 : extrinsic and intrinsic.": {},
+        "Please note that our method is unsupervised and does not require a training set.": {}
+      },
+      "Please note that our method is unsupervised and does not require a training set.": {},
+      "Therefore, we calculated average statistics only for the documents of the test set.": {},
+      "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {},
+      "It can be seen that RUNNER performs better than POLY (both are unsupervised), and even outperforms MUSE (which is supervised) in one metric (ROUGE-L, Precision), meaning that its summaries are less \"scattered\" and more coherent (and therefore probably more readable) then other summaries.": {
+        "| system | R-1 R | R-1 P | R-1 F | R-2 R | R-2 P | R-2 F | R-L R | R-L P | R-L F | | MUSE | 0.483 | 0.413 | 0.433 | 0.311 | 0.198 | 0.234 | 0.486 | 0.381 | 0.419 | | POLY | 0.324 | 0.253 | 0.274 | 0.147 | 0.088 | 0.105 | 0.270 | 0.182 | 0.212 | | RUNNER11 | 0.290 | 0.396 | 0.324 | 0.150 | 0.153 | 0.144 | 0.290 | 0.396 | 0.324 | | RUNNER12 | 0.358 | 0.337 | 0.337 | 0.181 | 0.127 | 0.144 | 0.331 | 0.285 | 0.299 | | RUNNER21 | 0.293 | 0.392 | 0.324 | 0.151 | 0.151 | 0.144 | 0.294 | 0.325 | 0.300 | | RUNNER22 | 0.358 | 0.337 | 0.337 | 0.181 | 0.127 | 0.144 | 0.331 | 0.285 | 0.299 |": {}
+      },
+      "Our approach was implemented in Python and run on Intel Pentium Gold G5400 with 16GB memory server with 40GB swap file configured.": {}
+    }
+  }
+}

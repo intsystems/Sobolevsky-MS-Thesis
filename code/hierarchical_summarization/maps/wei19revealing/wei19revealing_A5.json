@@ -1,0 +1,87 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "Mind-maps are hierarchical diagrams that organize ideas around a central concept and help reveal an article’s semantic structure.": {
+      "The paper identifies relation detection beyond the sentence boundary as the central challenge for recovering an article’s semantic skeleton.": {},
+      "Highlighting the semantic skeleton of an article remains difficult, which motivates a framework that can surface structure instead of only local wording.": {}
+    },
+    "Building the salient-sentence mind-map requires a recursive selection process that ranks sentences by salience and clusters remaining nodes into subgroups.": {
+      "Because the salient-sentence generator must keep the output compact, the proposed method truncates the generated mind-map to the artificial map’s size by removing the least salient nodes.": {
+        "As a hierarchical diagram, a mind-map places major ideas near the central concept and lets other ideas branch outward.": {},
+        "Mind-map generation is motivated by the need to make text knowledge easier to inspect visually.": {},
+        "Upper nodes carry the key concepts in a mind-map, which makes the representation useful for studying, organizing information, and decision-making.": {}
+      },
+      "Mind-maps are described as hierarchical diagrams that place major ideas near a central concept and branch other ideas outward.": {},
+      "Semi-automatic mind-map systems still leave part of the map construction to human effort, which motivates fully automatic generation methods.": {
+        "Mind-maps are useful for studying, organizing information, making decisions, and writing because they place key concepts in upper nodes.": {},
+        "Semi-automatic mind-map systems still require a person to finish part of the construction, so fully automatic generation is proposed to remove that manual burden.": {},
+        "Automatic mind-map methods are introduced as a way to eliminate the reading, comprehension, and writing effort that semi-automatic systems still leave to humans.": {}
+      },
+      "On the experimental side, the authors vary the confidence threshold T to study how the MRDMF’s performance changes.": {
+        "Varying the confidence threshold T lets the authors examine how MRDMF’s performance shifts under different selection strictness levels.": {},
+        "The experimental study uses Fig.  to compare MRDMF performance across threshold settings and identify a suitable confidence cutoff.": {},
+        "The paper treats threshold tuning as a way to balance output quality against the amount of retained structure in MRDMF.": {}
+      }
+    },
+    "Because semantic skeletons are hard to extract from text, the paper targets relations among concepts that extend beyond single sentences.": {
+      "The paper frames semantic skeleton extraction as a challenge of recovering how concepts relate throughout an article.": {},
+      "Detecting governing relations requires linking concepts across sentence boundaries rather than relying on intra-sentence cues alone.": {}
+    },
+    "The proposed framework combines a governing-relation detector with two generators, one for salient sentences and one for key snippets.": {
+      "In the multi-grained generation section, the paper presents separate procedures for the salient-sentence mind-map and the key-snippet mind-map.": {
+        "In the abstract, the framework’s detector is described as using multi-hop self-attention together with gated recurrence to uncover directed semantic relations between sentences.": {},
+        "By combining multi-hop self-attention with a gated recurrence network, the relation detector can infer sentence-level governing links before generation begins.": {},
+        "Algorithm 1 presents the salient-sentence mind-map generator as a dedicated procedure in the multi-grained pipeline.": {}
+      },
+      "The governing-relation detector is criticized for low confidence when each entry in the relation matrix is used in isolation.": {
+        "A recursive procedure then selects the most salient sentences so the mind-map hierarchy can be built step by step.": {
+          "When two sentences are linked asymmetrically, the salient-sentence generator keeps the stronger direction and removes the weaker edge.": {},
+          "Aggregating governing probabilities across the relation matrix gives each sentence a salience score for ranking.": {}
+        },
+        "Because single matrix entries are unreliable, the detector aggregates governing probabilities across rows to score sentence salience.": {
+          "When two sentences form an asymmetric link, the salient-sentence generator removes the edge whose governing probability is smaller than its reverse.": {},
+          "If a directed cycle appears in the sentence graph, the weakest edge is discarded to restore an acyclic structure.": {},
+          "The salience score is obtained by summing a sentence’s governing probabilities over the relevant columns of the matrix.": {}
+        },
+        "For the salient-sentence generator, weak directed edges are pruned when one direction is less probable than the reverse, and cycles are broken by dropping the weakest edge.": {}
+      },
+      "For the salient-sentence generator, salience is computed by aggregating the probabilities that a sentence governs the others.": {
+        "Algorithm 1 lays out the salient-sentence mind-map generator as a separate procedure in the multi-grained framework.": {},
+        "In the paper’s generation pipeline, the salient-sentence stage is paired with a key-snippet stage to produce a multi-grained mind-map.": {},
+        "The salient-sentence generator is presented as a dedicated algorithm rather than an ad hoc ranking rule.": {}
+      },
+      "Recursive clustering with k-means splits the remaining nodes into two groups and identifies root concepts for each subgroup.": {}
+    },
+    "Detecting governing relations relies on a multi-perspective recurrence detector that uses multi-hop self-attention and gated recurrence to infer directed sentence links.": {
+      "The multi-hop attention module is used to surface latent perspectives in the governor sentence before relation inference proceeds.": {
+        "During governed-sentence generation, the gated recurrence module folds each governor perspective into the evidence encoding for the target sentence.": {
+          "The relation detector is motivated by the need to uncover directed semantic links across sentences before generation starts.": {},
+          "By combining multi-hop self-attention with gated recurrence, the detector can surface latent governor perspectives and then encode them as evidence for relation inference.": {},
+          "The authors describe governing-relation detection as an essential prerequisite for mind-map generation.": {}
+        },
+        "In the abstract, the relation detector is described as pairing multi-hop self-attention with gated recurrence to uncover directed semantic links between sentences.": {
+          "Deep semantic association across sentences is identified as the starting point for relation detection.": {}
+        }
+      },
+      "During governed-sentence generation, the gated recurrence module encodes semantic association evidence by folding in each perspective of the governor sentence.": {
+        "The conclusion treats governing-relation detection as a prerequisite for constructing the mind-map hierarchy.": {},
+        "Combining multi-hop attention encoding with gated recurrence interaction, the framework infers directed sentence links before generation begins.": {}
+      },
+      "Governing-relation detection is treated as an essential prerequisite for constructing the mind-map hierarchy.": {},
+      "In the conclusion, the framework is summarized as combining multi-hop attention encoding with gated recurrence interaction to detect directed relationships.": {}
+    },
+    "For a more compact output, the key-snippet generator replaces salient sentences with their highest-scoring key phrases.": {
+      "Because single entries in the relation matrix are unreliable, the salient-sentence generator aggregates governing probabilities across rows to score each sentence.": {
+        "A recursive algorithm selects the most salient sentences so the hierarchy can be built step by step.": {
+          "When two sentences form an asymmetric link, the salient-sentence generator keeps the stronger direction and removes the weaker edge.": {},
+          "The salience score is obtained by aggregating the probabilities that a sentence governs other sentences across the relation matrix rows.": {}
+        },
+        "Computing salience by aggregating governing probabilities across the relation matrix gives each sentence a more reliable score than any single matrix entry.": {},
+        "The authors note that confidence is low when governing relations are inferred from isolated values in the relation matrix.": {}
+      },
+      "At the next stage, k-means splits the remaining nodes into two groups and identifies root concepts for each subgroup recursively.": {}
+    },
+    "On real news data, the framework outperforms parsing-based, similarity-based, and neural baselines, and case studies show that the generated maps expose underlying article structure.": {
+      "The proposed method truncates a generated mind-map to the artificial map’s size by removing the least salient nodes.": {}
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "Automatic mind-map generation is motivated by the challenge of revealing an article’s semantic skeleton and relations that extend beyond single sentences.": {
+      "Highlighting an article’s semantic skeleton remains difficult even when the text is already available in full.": {},
+      "Detecting relations among concepts beyond a single sentence is the central difficulty in automatic mind-map generation.": {}
+    },
+    "Focusing on news articles, the paper proposes a multi-grained framework that first detects pairwise semantic linkages, then builds a hierarchical salient-sentence mind-map, and finally compresses that structure into a key-snippet version.": {
+      "The paper’s abstract restates the core contribution as a multi-grained framework for automatic mind-map generation.": {},
+      "A typical automatic mind-map pipeline combines morphological analysis, syntactic parsing, discourse analysis, and co-reference resolution.": {},
+      "In the experiments, the authors evaluate the Multi-grained Framework together with the Multi-perspective Recurrence Detector (MRDMF).": {
+        "The paper’s conclusion reiterates that the proposed multi-grained framework is designed for automatic mind-map generation.": {}
+      }
+    },
+    "To detect governing relationships between sentences, the model combines multi-hop self-attention with a gated recurrence network that encodes latent semantic perspectives from the governor sentence.": {
+      "At the framework level, relation detection is the first stage before hierarchical mind-map construction and compression.": {
+        "The relation detector is designed to uncover deep semantic associations across sentences before any mind-map structure is built.": {},
+        "Using multi-hop self-attention, the model exposes multiple latent perspectives from the governor sentence for relation detection.": {},
+        "A gated recurrence network then combines those governor perspectives to encode semantic association evidence in the governed sentence.": {}
+      },
+      "The multi-hop attention module is used to expose the latent perspectives of the governor sentence.": {
+        "Multi-grained mind-map generation proceeds by detecting pairwise semantic linkages, then building a hierarchical salient-sentence mind-map, and finally compressing it into a key-snippet mind-map.": {},
+        "The gated recurrence module encodes semantic association evidence in the governed sentence by incorporating each perspective of the governor sentence.": {}
+      },
+      "During governed-sentence generation, the gated recurrence module incorporates each governor perspective to encode semantic association evidence in the governed sentence.": {},
+      "The authors describe governing-relation detection as an essential step for producing the final mind-map structure.": {},
+      "In the conclusion, the framework is said to detect directed relationships through multi-hop attention encoding and gated recurrence interaction.": {}
+    },
+    "For the compressed output, the key-snippet generator replaces salient sentences with their highest-scoring key phrases to produce a more compact mind-map.": {
+      "As a broader motivation, automatic mind-map generation aims to reduce manual effort in reading, comprehension, and writing.": {},
+      "The key-snippet variant keeps the mind-map compact by substituting each salient sentence with its top-ranked key phrase.": {
+        "The paper frames origin verification as a cognitive task that may be learned case by case.": {},
+        "Because the compressed mind-map must stay concise, the key-snippet generator selects the highest-scoring key phrase for each salient sentence.": {}
+      },
+      "In the paper’s comparison of output forms, the key-phrase mind-map is presented as the version that emphasizes critical points of an article.": {
+        "The paper introduces a multi-grained framework for automatic mind-map generation.": {},
+        "By contrast, the key-phrase mind-map highlights the critical points of an article in a more compact form.": {}
+      },
+      "Mind-map compression also aligns the generated structure with the artificial target size by pruning away the least salient nodes.": {
+        "The paper presents two output styles: a readable mind-map built from salient sentences and a compact mind-map built from key phrases.": {},
+        "By contrast, the compressed variant emphasizes critical points while sacrificing some of the sentence-level detail of the full mind-map.": {}
+      }
+    },
+    "Experiments report promising agreement with manual mind-maps, and case studies show that the generated structures expose the underlying semantic organization of articles.": {
+      "In the experimental setup, the overall governing-relationship detector relies on the natural language inference algorithm from Lin et al. (2017).": {},
+      "For relation detection, the paper adopts a pretrained inference procedure rather than a bespoke classifier.": {}
+    },
+    "Comparing MRDMF with MAMG and other baselines highlights the benefit of encoding both sentence perspectives and using gated recurrence for governed-sentence representation.": {
+      "The proposed detector combines multi-hop self-attention with gated recurrence to uncover directed semantic relations among sentences.": {
+        "Deep semantic associations across sentences are the detector’s target, since relation detection must uncover links that are not explicit at the surface level.": {}
+      },
+      "In the conclusion, multi-hop attention is described as exposing the latent perspectives of the governor sentence.": {
+        "The multi-grained framework first detects pairwise semantic linkages among sentences before any mind-map is built.": {},
+        "Generating the hierarchical salient-sentence-based mind-map organizes the detected relations into a sentence hierarchy.": {},
+        "Compressing the salient-sentence mind-map into a key-snippet mind-map yields a shorter representation centered on key phrases.": {},
+        "During governed-sentence generation, MRDMF uses gated recurrence to fold each governor perspective into the governed sentence.": {},
+        "In the conclusion, multi-hop attention is said to uncover the latent perspectives hidden in the governor sentence.": {}
+      },
+      "MAMG is the baseline that models multiple perspectives of a sentence, providing the main comparison point for MRDMF.": {
+        "Another core layer is included in the model structure to support the multi-perspective recurrence detector.": {},
+        "A linear classifier maps the matching vector into two classes and applies softmax for the final relation decision.": {},
+        "Dual LSTM Mind-map Generation is evaluated as a simplified MRDMF variant, so the experiments can isolate the effect of the full recurrence design.": {},
+        "MAMG serves as the main baseline because it models multiple perspectives of a sentence, making it the closest comparator to MRDMF.": {}
+      },
+      "Dual LSTM Mind-map Generation serves as a simplified MRDMF variant in the experiments.": {
+        "MAMG is the closest baseline because it models multiple perspectives of a sentence.": {}
+      },
+      "By contrast, MRDMF uses a gated recurrence module to fold each governor perspective into the governed sentence while encoding semantic association evidence.": {
+        "Governing-relationship detection is treated as a necessary step for constructing the mind-map.": {},
+        "Using multi-hop attention together with gated recurrence, the framework detects directed semantic relations between sentences.": {},
+        "In the conclusion, the authors describe the detector as combining multi-hop attention encoding with gated recurrence interaction.": {}
+      }
+    },
+    "Building the hierarchical salient-sentence mind-map relies on a recursive algorithm that selects the most salient sentence as an ancestor and uses sentence-level properties to determine the governing structure.": {
+      "Generating the salient-sentence-based mind-map requires a recursive selection process that repeatedly chooses the most salient sentence as the ancestor of the remaining sentences.": {
+        "At the sentence level, the salient-sentence-based mind-map uses precursor-derived semantic perspectives to guide how ideas branch outward.": {},
+        "The hierarchical structure is built by repeatedly treating the most salient remaining sentence as the ancestor of the others.": {},
+        "Because the mind-map is recursive, sentence selection continues until the remaining sentences are organized under a single salient ancestor.": {}
+      },
+      "In the salient-sentence-based mind-map, each sentence grows from semantic perspectives inherited from its precursor and then expands into more specific ideas.": {
+        "Recursively selecting the most salient remaining sentence gives the hierarchical mind-map its ancestor–descendant structure.": {}
+      },
+      "For training relation detection, the model uses multi-hop self-attention to encode the latent semantic perspectives mentioned in the precursor sentence.": {},
+      "The salient-sentence mind-map is easier to read because major ideas connect directly to a central concept and other ideas branch outward from it.": {
+        "With the graph structure \\(\\mathbf{G}\\), the SSM generator arranges sentences into a hierarchical mind-map.": {},
+        "In the compressed variant, the KSM generator prunes the salient-sentence mind-map into a key-snippet mind-map.": {}
+      },
+      "The SSM generator arranges sentences into a hierarchy, while the KSM generator prunes that hierarchy down to key snippets.": {
+        "In the experimental setup, the Multi-grained Framework is evaluated together with the Multi-perspective Recurrence Detector (MRDMF).": {},
+        "Truncating the generated mind-map to the artificial target size removes the least salient nodes in Step 3.": {
+          "Because the target mind-map size is artificial, Step 3 trims the generated hierarchy by dropping the least salient nodes.": {},
+          "The pruning stage keeps the mind-map aligned with the desired output size rather than preserving every generated node.": {}
+        }
+      }
+    }
+  }
+}

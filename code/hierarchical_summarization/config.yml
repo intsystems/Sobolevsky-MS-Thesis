@@ -1,0 +1,16 @@
+# Configuration for hierarchical summary generation
+# Note: input file, output file, and quiet mode must be specified via CLI
+
+# Model configuration
+model: "your-model-name"  # Model name to use (e.g., "DeepSeek V3", "gpt-4", "gpt-3.5-turbo")
+
+# File paths
+prompt: "prompts/hierarchical_single.txt"  # Path to the prompt template file
+
+# API configuration (optional)
+api_key: "your-api-key-here"  # OpenAI API key (or use OPENAI_API_KEY environment variable)
+api_base: "https://link_to_your.api"  # Custom API base URL (optional)
+
+# Generation parameters
+temperature: 0.3  # Sampling temperature (0-1, lower = more deterministic)
+max_tokens: 4000  # Maximum tokens in LLM response

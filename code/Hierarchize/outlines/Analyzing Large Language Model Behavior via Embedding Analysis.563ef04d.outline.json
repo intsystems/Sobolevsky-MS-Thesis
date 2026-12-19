@@ -1,0 +1,58 @@
+{
+  "id": "4c13684621df419d99a27864f9f76a47",
+  "text": "Analyzing Large Language Model Behavior via Embedding Analysis",
+  "source": null,
+  "children": [
+    {
+      "id": "7ef5d970c4eb411682f27398d88a4ad7",
+      "text": "ABSTRACT The usage of large language models (LLMs) as a generative artiﬁcial intelligence tool is becoming increasingly widespread, yet there is limited understanding of the mechanisms by which prompts in whole or in part inﬂuence their behavior, capabilities, and limitations.",
+      "source": {
+        "page": 1,
+        "sentence": 7,
+        "original": "ABSTRACT The usage of large language models (LLMs) as a generative artiﬁcial intelligence tool is becoming increasingly widespread, yet there is limited understanding of the mechanisms by which prompts in whole or in part inﬂuence their behavior, capabilities, and limitations."
+      },
+      "children": []
+    },
+    {
+      "id": "c9185edd4330423593411f0c7ff7ddf6",
+      "text": "In this paper, the authors conduct a mathematical and topological analysis of token embeddings – the ﬁrst step in the computational workﬂow of LLMs.",
+      "source": {
+        "page": 1,
+        "sentence": 8,
+        "original": "In this paper, the authors conduct a mathematical and topological analysis of token embeddings – the ﬁrst step in the computational workﬂow of LLMs."
+      },
+      "children": []
+    },
+    {
+      "id": "efbc5a6cf42c4a92bb969bc30e4328e4",
+      "text": "This work shows that the subspace where token embeddings lie is a stratiﬁed manifold with varying local dimension, and in those cases where semantically related tokens are co-located on a submanifold, there are non-trivial implications for model behavior.",
+      "source": {
+        "page": 1,
+        "sentence": 9,
+        "original": "This work shows that the subspace where token embeddings lie is a stratiﬁed manifold with varying local dimension, and in those cases where semantically related tokens are co-located on a submanifold, there are non-trivial implications for model behavior."
+      },
+      "children": [
+        {
+          "id": "0476700cfd4d4f868d78dfffa84bc5de",
+          "text": "These topological and geometric ﬁndings help to explain performance aspects of different LLMs such as why the Llemma model is more likely to overﬁt than the GPT-2 model, yet the latter does worse at mathematical queries than the former.",
+          "source": {
+            "page": 1,
+            "sentence": 10,
+            "original": "These topological and geometric ﬁndings help to explain performance aspects of different LLMs such as why the Llemma model is more likely to overﬁt than the GPT-2 model, yet the latter does worse at mathematical queries than the former."
+          },
+          "children": []
+        },
+        {
+          "id": "8134a96f7c8344b99d49d1aa00a45140",
+          "text": "To the best of the authors’ knowledge, this paper is among the ﬁrst to conduct such research into the topological characterization of the token embedding space and analyze LLM behavior starting from ﬁrst principles.",
+          "source": {
+            "page": 1,
+            "sentence": 11,
+            "original": "To the best of the authors’ knowledge, this paper is among the ﬁrst to conduct such research into the topological characterization of the token embedding space and analyze LLM behavior starting from ﬁrst principles."
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

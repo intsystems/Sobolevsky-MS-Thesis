@@ -1,0 +1,21 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "Traditional multi-document summarization systems struggle to process large document collections and produce disorganized flat outputs that overwhelm users.": {
+      "Existing methods typically handle only ten to fifteen documents and lack mechanisms for personalized exploration or coherent information structuring.": {}
+    },
+    "The proposed hierarchical summarization paradigm organizes information into a navigable tree where users begin with a high-level overview and drill down into specific details.": {
+      "Each non-leaf summary unit links to a child summary that expands on the parent's content with sub-events, background, or reactions.": {},
+      "The system optimizes for salient coverage, minimal redundancy, intra-cluster coherence, and parent-to-child coherence while respecting strict length budgets.": {}
+    },
+    "The SUMMA system implements this paradigm by first performing temporal hierarchical clustering and then generating summaries that align with the cluster structure.": {
+      "Sentences are timestamped and recursively partitioned by identifying news coverage bursts and balancing them with temporal evenness.": {},
+      "The optimal number of clusters at each split is determined using the gap statistic within predefined budget constraints, capping the hierarchy at three levels.": {},
+      "Summary generation employs a beam search algorithm that maximizes an objective function combining salience, redundancy reduction, and discourse-based coherence metrics.": {}
+    },
+    "User studies on ten complex news topics demonstrate that hierarchical summaries significantly outperform timeline and flat multi-document baselines in preference and learning effectiveness.": {
+      "Participants preferred the hierarchical format over ten times more often than flat summaries and three times more often than timelines due to its manageable pacing and navigational flexibility.": {},
+      "Knowledge acquisition assessments revealed that users learned more from hierarchical summaries than from timelines, while achieving comparable information retention to flat summaries.": {},
+      "Automated and manual evaluations confirmed that hierarchical summaries capture primary events early in the structure and maintain strong parent-to-child coherence despite minor lexical alignment challenges.": {}
+    }
+  }
+}

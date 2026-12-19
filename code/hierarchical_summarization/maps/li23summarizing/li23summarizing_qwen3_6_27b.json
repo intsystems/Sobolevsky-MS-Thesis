@@ -1,0 +1,36 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "The PEERSUM dataset establishes a novel multi-document summarization benchmark for automatic meta-review generation.": {
+      "PEERSUM aggregates paper abstracts, official and public reviews, and multi-turn author-reviewer discussions scraped from OpenReview.": {},
+      "The dataset explicitly encodes a tree-like hierarchical conversational structure among seven distinct source document types.": {},
+      "Rich metadata accompanies each sample, including review ratings, reviewer confidence scores, and final paper acceptance outcomes.": {},
+      "Approximately 13.6% of the samples contain explicit rating conflicts between reviewers, requiring summaries to navigate disagreeing viewpoints.": {},
+      "Manual validation confirms that meta-reviews remain highly faithful to source documents despite exhibiting strong abstractive qualities.": {},
+      "The dataset comprises nearly 15,000 samples spanning ICLR and NeurIPS conferences from 2018 to 2022.": {},
+      "Each sample averages over ten source documents with approximately 400 tokens per document and 140 tokens per summary.": {}
+    },
+    "The RAMMER model leverages relationship-aware sparse attention and multi-task learning to capture conversational structures and metadata.": {
+      "Relationship-aware sparse attention replaces standard Transformer attention to enforce structural inductive bias based on document relationships.": {},
+      "Seven specific relationship matrices guide attention flow, including ancestor, descendant, sibling, self-document, and same-thread connections.": {},
+      "Attention weights are scaled and masked using a weighted combination of relationship matrices to restrict cross-document interactions.": {},
+      "Matrix block multiplication optimizes memory consumption by calculating attention only between documents sharing explicit relationships.": {},
+      "A multi-task training objective simultaneously optimizes text generation alongside auxiliary predictions for metadata features.": {},
+      "Encoder auxiliary tasks predict individual review ratings, reviewer confidence levels, and source document types using delimiter token embeddings.": {},
+      "Decoder auxiliary tasks predict the overall paper acceptance outcome using aggregated decoder output embeddings.": {}
+    },
+    "Experimental evaluations demonstrate RAMMER's superior performance on standard metrics while revealing significant challenges in handling conflicting information.": {
+      "Automatic evaluations utilize ROUGE, BERTScore, UniEval, and a novel acceptance outcome consistency metric to assess generation quality.": {},
+      "Baseline comparisons include single-document models like BART and PEGASUS, long-document models like LED and PegasusX, and multi-document models like PRIMERA.": {},
+      "RAMMER consistently outperforms strong baseline models across non-conflicting and conflicting test partitions.": {},
+      "Ablation studies confirm that both sparse attention mechanisms and multi-task objectives provide complementary performance gains.": {},
+      "Human evaluations reveal that current models, including RAMMER, frequently fail to explicitly recognize or adequately resolve conflicting reviewer opinions.": {},
+      "Annotators assess conflict recognition by verifying whether generated meta-reviews explicitly discuss disagreeing viewpoints present in official reviews.": {},
+      "Conflict resolution evaluation measures whether models reconcile opposing opinions in a manner consistent with ground truth meta-reviews.": {}
+    },
+    "The proposed framework offers a lightweight alternative to graph neural networks while highlighting future research directions for implicit structures and larger models.": {
+      "The proposed attention manipulation framework offers a lightweight alternative to graph neural networks for incorporating structural inductive bias.": {},
+      "Future research should explore integrating implicit discourse structures and adapting the architecture for larger autoregressive language models.": {},
+      "The current evaluation methodology relies on surface-level grounding checks that could be refined through more granular statement-to-sentence linking tasks.": {}
+    }
+  }
+}

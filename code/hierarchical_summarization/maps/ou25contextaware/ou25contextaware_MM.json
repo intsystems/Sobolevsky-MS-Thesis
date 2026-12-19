@@ -1,0 +1,64 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization.": {
+    "The paper describes 3 main features of the developed model.": {
+      "The base method is Hierarchical Merging.": {},
+      "It works with very long texts (>100K tokens).": {},
+      "The system was tested on documents in law and narrative domains.": {}
+    },
+    "Traditional hierarchical merging models have two main disadvantages.": {
+      "The recursive merging process can amplify LLM hallucinations.": {},
+      "There is a high risk of factual inaccuracies.": {}
+    },
+    "The method presented in this paper has several problems.": {
+      "The first question concerns how relevant context can be identified.": {},
+      "The second question relates to the use of relevant contexts in the merging process.": {},
+      "Input contexts alone can distract the model from important information.": {}
+    },
+    "The paper introduces a new hierarchical merging pipeline that includes the input context in hierarchical merging for a very long document summary.": {
+      "The authors propose three methods for selecting contexts.": {
+        "The first method is Extract.": {
+          "The main suggestions for forming a summary are selected from the source document.": {}
+        },
+        "The second method is Retrieve.": {
+          "The authors use intermediate summaries as queries to retrieve relevant input contexts.": {}
+        },
+        "The third method is Cite.": {
+          "This method includes generation of intermediate summaries with citations as supporting evidence to input passages.": {}
+        }
+      },
+      "The authors proposed two approaches for incorporating context in the summary and the Incorporate Context (IC) module.": {
+        "- Replace: replacing abstractive summaries with corresponding input contexts.": {},
+        "- Support: using input contexts as supporting evidence.": {},
+        "- Incorporate Context (IC) module: at each level, the IC module takes abstractive summaries and input contexts from the previous level to obtain relevant contexts for the current level.": {}
+      },
+      "The proposed hierarchical merging pipeline offers two approaches for incorporating context (Replace, Support) and this, together with the three context selection methods (Extract, Retrieve, Cite), yields six distinct model combinations: Extract-Replace, Extract-Support, Retrieve Replace, Retrieve-Support, Cite-Replace, and Cite Support.": {}
+    },
+    "Experimental setup: in the paper, the authors talk in detail about datasets, implementation details, metrics and methods for comparison.": {
+      "Experiments are conducted on two long document summarization datasets.": {
+        "The first dataset is Multi-LexSum (U.S. federal court documents).": {},
+        "The second dataset is SuperSummary (a novel book corpus), that the authors constructed using literary works published after 2022.": {}
+      },
+      "Implementation details: the authors used Llama 3.1 and Multi-LexSum.": {
+        "The experimental evaluation was conducted using the Llama 3.1 model family (8B and 70B parameters), which features a context length of 128K tokens. .": {},
+        "The authors use the GPTQ-INT4 quantized 70B model (for inference efficiency).": {},
+        "MemSum was trained with reinforcement learning on Multi-LexSum, SuperSummary was trained on the training split of the BOOKSUM dataset.": {},
+        "The chunk size and maximum merging context length were configured to 8K tokens.": {}
+      },
+      "The authors use two automatic metrics to evaluate the faithfulness of summaries.": {
+        "SummaC is a specialized metric developed for assessing the semantic consistency between generated summaries and input contexts.": {},
+        "AlignScore evaluates the information alignment between generated texts and corresponding source texts through a unified text-to-text alignment function.": {}
+      },
+      "For comparison, the paper considered 2 existing baseline methods: Zero-shot summarization and the original hierarchical merging method (HMerge).": {}
+    },
+    "Results: contextual augmentation consistently outperforms zero-shot and hierarchical merging baselines for the Llama 3.1 model family.": {
+      "For each metric (and dataset) the best performing model is a variant of hierarchical merging with context, and manual analysis confirms this.": {},
+      "Scaling the parameters to 70B gives moderate performance improvements.": {},
+      "Adding more context yields better summaries.": {},
+      "Different distinct model variants produced slightly different results.": {
+        "Extract-Support is the best model.": {},
+        "Replace models show big improvements according to input-based metrics.": {}
+      }
+    },
+    "In the future, the authors would like to learn when to perform context augmentation based on the quality of the intermediate summary and to explore trade-offs between context length and summary quality.": {}
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "We also provide an overview of the existing multi-document objective functions, evaluation metrics and datasets, and discuss some of the most pressing open problems and promising future extensions in MDS research.": {
+      "Multi-document summarization (MDS) is an effective tool for information aggregation that generates an informative and concise summary from a cluster of topic-related documents.": {
+        "Our survey, the first of its kind, systematically overviews the recent deep learning based MDS models.": {},
+        "Authors' addresses: CONGBO MA, The University of Adelaide, congbo.ma@adelaide.edu.au; WEI EMMA ZHANG, The University of Adelaide, wei.e.zhang@adelaide.edu.au; MINGYU GUO, The University of Adelaide, mingyu.guo@adelaide.": {}
+      },
+      "Query-oriented MDS calls for a summary from a set of documents that answers a query.": {
+        "Multi-document summarization (MDS) is an effective tool for information aggregation that generates an informative and concise summary from a cluster of topic-related documents.": {},
+        "Our survey, the first of its kind, systematically overviews the recent deep learning based MDS models.": {},
+        "CCS Concepts: • Computing methodologies → Natural language processing; Machine learning algorithms; Information extraction.": {}
+      },
+      "We propose a novel taxonomy to summarize the design strategies of neural networks and conduct a comprehensive summary of the state-ofthe-art.": {
+        "Multi-document summarization (MDS) is an effective tool for information aggregation that generates an informative and concise summary from a cluster of topic-related documents.": {
+          "We highlight the differences between various objective functions that are rarely discussed in the existing literature.": {}
+        },
+        "In MDS, cross-entropy is the most commonly adopted objective function that bridges the predicted candidate summaries and the golden summaries by treating the golden summaries as strong supervision signals.": {}
+      },
+      "CCS Concepts: • Computing methodologies → Natural language processing; Machine learning algorithms; Information extraction.": {
+        "Authors' addresses: CONGBO MA, The University of Adelaide, congbo.ma@adelaide.edu.au; WEI EMMA ZHANG, The University of Adelaide, wei.e.zhang@adelaide.edu.au; MINGYU GUO, The University of Adelaide, mingyu.guo@adelaide.": {}
+      },
+      "In this article, we have presented the first comprehensive review of the most notable works to date on deep learning based multi-document summarization (MDS).": {
+        "Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page.": {},
+        "We propose a taxonomy for organizing and clustering existing publications and devise the network design strategies based on the state-of-the-art methods.": {}
+      },
+      "High-quality papers were selected from top NLP and AI journals and conferences, include ACL1, EMNLP2, COLING3, NAACL4, AAAI5, ICML6, ICLR7 and IJCAI8.": {
+        "MDS enjoys a wide range of real-world applications, including summarization of news [[43]](#page-28-0), scientific publications [[166]](#page-33-0), emails [22, [170]](#page-33-1), product reviews [[49]](#page-28-1), medical documents [[1]](#page-26-0), lecture feedback [98, [99]](#page-30-1), software project activities [[2]](#page-26-1), and Wikipedia articles generation [[93]](#page-30-2).": {
+          "Therefore, MDS requires models to have stronger capabilities for analyzing the input documents, identifying and merging consistent information.": {}
+        },
+        "In addition, there are plenty of existing evaluation metrics in other natural language processing tasks": {
+          "Nevertheless, the model-based approaches can leverage data more efficiently since they update models upon the prior to the environment.": {}
+        },
+        "Compared to SDS tasks, large-scale MDS datasets, which contain more general scenarios with many downstream tasks, are relatively scarce.": {}
+      },
+      "Word-level, sentence-level or document-level representation is used to generate the downstream summary or select sentences.": {},
+      "that could be potentially adjusted for MDS tasks, such as efficiency, effectiveness and coverage from information retrieval.": {}
+    },
+    "Abstracting with credit is permitted.": {
+      "In this article, we have presented the first comprehensive review of the most notable works to date on deep learning based multi-document summarization (MDS).": {
+        "CCS Concepts: • Computing methodologies → Natural language processing; Machine learning algorithms; Information extraction.": {
+          "These tasks are attracting attention in the natural language processing community; the number of research publications on deep learning based MDS has increased rapidly over the last five years.": {},
+          "&lt;sup>3International Conference on Computational Linguistics": {}
+        },
+        "Section 6 summarizes standard and the variant MDS datasets.": {}
+      },
+      "Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page.": {
+        "Authors' addresses: CONGBO MA, The University of Adelaide, congbo.ma@adelaide.edu.au; WEI EMMA ZHANG, The University of Adelaide, wei.e.zhang@adelaide.edu.au; MINGYU GUO, The University of Adelaide, mingyu.guo@adelaide.": {}
+      },
+      "It is challenging for models to retain the most critical contents of complex input sequences while generating a coherent, non-redundant, factual consistent and grammatically readable summary.": {
+        "More diverse input document types;": {
+          "The aim of MDS is to generate a concise and informative summary Sum from a collection of documents D. D denotes a cluster of topic-related documents $\\{di \\mid i \\in [1, N]\\}$ , where N is the number of documents.": {}
+        }
+      },
+      "Sentence relation graph is able to model hierarchical relations among multi-documents as well [5, 166, [167]](#page-33-7).": {
+        "Most of the graph construction methods utilize sentences as vertexes and the edge between two sentences indicates their sentence-level relations [[5]](#page-26-8).": {},
+        "The blue boxes indicate the neural embeddings processed by neural networks or heuristic-designed approaches, e.g., \"sentence/document\" or \"other\" representation.": {},
+        "To overcome the MDS bottlenecks of insufficient training data, Cao et al. [[18]](#page-27-5) developed a TCSum model incorporating an auxiliary text classification sub-task into MDS to introduce more supervision signals.": {},
+        "However, adopting cross-entropy loss alone may not lead the model to achieve good performance since the supervisory signal for cross-entropy objective is not strong enough by itself to effectively learn good representation.": {}
+      },
+      "The summarization model shares the projected sentence embedding from the classification model, and the TCSum model then chooses the corresponding category based transformation matrices according to classification results to transform the sentence embedding into the summary embedding.": {
+        "Deep neural network (DNN) models learn multiple levels of representation and abstraction from input data and can fit data in a variety of research fields, such as computer vision [[78]](#page-29-2) and natural language process [[35]](#page-27-1).": {},
+        "To account for this variability, Zhang et al. [[178]](#page-34-2) suggested a MV-CNN model that ensembles three individual models to incorporate multi-view learning and CNNs to improve the performance of MDS.": {},
+        "To overcome the MDS bottlenecks of insufficient training data, Cao et al. [[18]](#page-27-5) developed a TCSum model incorporating an auxiliary text classification sub-task into MDS to introduce more supervision signals.": {},
+        "In generating a summary, it is necessary to consider the information fusion of multiple sentences, especially sentence pairs.": {}
+      },
+      "In this section, we have reviewed the state-of-the-art works of deep learning based MDS models according to the neural networks applied.": {
+        "Here, we have generalized the network architectures and summarize them into nine types based on how they generate or fuse semanticrich and syntactic-rich representation to improve MDS model performance (Figure 5); these different architectures can also be used as basic structures or stacked on each other to obtain more diverse design strategies.": {}
+      }
+    },
+    "However, most of the existing summarization survey papers are based on traditional algorithms instead of deep learning based methods or target general text summarization [38, 45, 59, 113, [138]](#page-32-3).": {
+      "We hope this survey provides a panorama for researchers, practitioners and educators to quickly understand and step into the field of deep learning based MDS.": {},
+      "However, at present, there is little multimodal research work based on MDS; this is a promising, but largely under-explored, area where more studies are expected.": {
+        "We also provide an overview of the existing multi-document objective functions, evaluation metrics and datasets, and discuss some of the most pressing open problems and promising future extensions in MDS research.": {}
+      },
+      "We also provide an overview of the existing multi-document objective functions, evaluation metrics and datasets, and discuss some of the most pressing open problems and promising future extensions in MDS research.": {}
+    }
+  }
+}

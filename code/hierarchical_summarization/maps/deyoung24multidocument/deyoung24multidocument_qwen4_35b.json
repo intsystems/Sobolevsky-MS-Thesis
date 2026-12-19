@@ -1,0 +1,126 @@
+{
+  "Do Multi-Document Summarization Models *Synthesize*?": {
+    "Some multi-document summarization applications demand that models aggregate potentially conflicting inputs into an accurate synopsis rather than merely condense them.": {
+      "Meta-reviews of films, such as those on Rotten Tomatoes, should reflect the mean and range of sentiment implicit in the underlying critic reviews, so that a summary of mostly negative reviews (e.g., *Gigli*) communicates that the film was widely panned while a summary of mixed reviews (*The Fifth Element*) conveys that critics disagreed and discusses the main positive and negative attributes.": {},
+      "Narrative summaries accompanying biomedical systematic reviews of clinical trial results are a more consequential case, since individual trials often present conflicting evidence and an ideal summary would appropriately weigh the findings and reflect the evidence on balance.": {},
+      "A central desideratum is that summaries be consistent with the latent property of interest in the inputs, and a corollary is that models should be sensitive to changes in input composition, e.g., removing most negative reviews should raise the sentiment expressed in the summary.": {},
+      "This work is presented as the first to investigate implicit synthesis in summarization and the degree to which modern models are capable of it.": {},
+      "Off-the-shelf neural multi-document summarization models are shown to be somewhat inconsistent and insensitive when it comes to performing synthesis.": {},
+      "A simple, general and effective remedy is proposed: generate an explicitly diverse set of candidate outputs and select the string best aligned with the expected aggregate measure for the inputs, or abstain when no good candidate exists.": {}
+    },
+    "Synthesis is formalized as producing a summary that conveys an aggregate of latent per-document properties.": {
+      "Standard multi-document summarization assumes inputs $X_i$ and targets $y_i$, and trains parameters $\\theta$ to maximize the log-probability of target tokens given the linearized input string $x_i^{\\oplus}$.": {
+        "This objective myopically encourages the model to mimic target tokens, and therefore aligns with standard but flawed automated quality measures like ROUGE that quantify n-gram overlap between targets and outputs.": {}
+      },
+      "Beyond the target text, each constituent input $x_{ij}$ is assumed to carry a latent property $z_{ij}$, such as the sentiment in critique $j$ of film $i$, and the generated summary should implicitly convey an aggregated $z_i = G(Z_i)$.": {
+        "For both film critiques and clinical trial reports, $G$ can reasonably be assumed to be a (weighted) mean over the per-document properties, so summaries should roughly reflect average sentiment and average reported treatment effect respectively.": {}
+      },
+      "Three research questions are posed: whether model summaries reflect the anticipated aggregate aspect of interest, whether the findings extend beyond transformer architectures, and whether synthesis can be improved by explicitly incorporating synthesis targets into decoding.": {},
+      "An inference-time procedure is proposed that preferentially selects output candidates aligning with the expected aggregate property, and this strategy naturally supports cautious summarization in which the model abstains when no candidate reflects the anticipated aggregate measure.": {}
+    },
+    "Two synthesis datasets are studied, each paired with a measurement model that estimates the property of interest in text.": {
+      "Movie reviews and meta-reviews from Rotten Tomatoes provide an opinion synthesis setting.": {
+        "An in-house staffer (often a designated 'top critic') summarizes critic reviews into meta-reviews that synthesize the aggregate reception of a film, and each meta-review carries a numerical 'Tomatometer' score reflecting the fraction of reviews judged positive.": {},
+        "The dataset comprises 9,095 movies with meta-reviews constructed from 244,000 individual reviews.": {},
+        "Sentiment is measured by a measurement model $g$ obtained by fine-tuning BERT on the continuous fine-grained sentiment targets of the SST dataset for three epochs at a learning rate of 5e-5 using HuggingFace, with no hyperparameter tuning.": {
+          "Although SST's raw text is in-domain movie review text, its targets are not, and the authors verified that SST fragments do not overlap the target reviews by manually checking pairs with at least 75% overlap for one quarter of all reviews.": {},
+          "Applied to human meta-reviews, this fine-tuned model correlates reasonably strongly with the true Tomatometer score, with centered $R^2$ of 0.696, mean squared error of 0.022, and Pearson's $r$ of 0.836.": {}
+        },
+        "Split statistics show roughly 7,251/932/912 meta-reviews for train/dev/test, average meta-review length near 32 tokens, about 26.8 inputs per instance averaging 30.6 tokens each, and a target percent positive around 61%.": {}
+      },
+      "Cochrane systematic reviews provide an evidence synthesis setting.": {
+        "The collection comprises roughly 2,600 systematic reviews summarizing a total of 16,500 clinical trials evaluating healthcare interventions, where each review includes a natural language summary and accompanying statistical meta-analysis results.": {},
+        "The natural language summary should accurately convey and contextualize the meta-analysis, so the (lack of) treatment efficacy communicated should generally agree with the direction of the meta-analytic point estimate.": {},
+        "Effects are measured with a coarser classification model, RobotReviewer, which predicts whether a narrative reports a significant treatment effect; applied to the manually written Cochrane summaries it achieves a macro-average F1 of 0.577 and 68.6% accuracy against ground truth derived from whether $p < 0.05$.": {},
+        "An illustrative example shows a Cochrane review whose statistical meta-analysis result ('significant difference') and RobotReviewer finding ('no significant difference') disagree, with RobotReviewer serving as both estimator of $z_{ij}$ and of $G$.": {},
+        "Split statistics show 1,675/360/397 meta-reviews, average meta-review length around 101–111 tokens, about 6.7 inputs per test instance averaging 449 tokens, and roughly 35% of meta-reviews reporting a significant effect; the development set is subset to instances of at most 4k tokens to accommodate T5.": {}
+      },
+      "Both synthesis measures are deliberately isolated from the original datasets so as not to artificially favor human references as in-domain over machine generations.": {}
+    },
+    "A broad suite of summarization models is evaluated, spanning fine-tuned transformers, a large language model, and opinion summarization systems.": {
+      "Transformer models evaluated include Pegasus, Longformer (LED), PRIMERA, T5 and Flan-T5, with PRIMERA designed and pre-trained specifically for multi-document summarization while Pegasus and T5 have been used on multi-document tasks and Longformer on a related one.": {},
+      "Each trainable transformer and dataset received a hyperparameter search over learning rates (1e-4, 1e-5, 1e-6) and training steps (up to 20k), retaining most parameter defaults, with an effective batch size of 16, floating point 16 precision on an NVIDIA RTX-8000 GPU, and the Adam optimizer except for Pegasus which used Adafactor.": {
+        "The best model was selected based on ROUGE-1 performance on the validation set, and gradient accumulation was needed because data size forced only a single instance in memory for some models.": {}
+      },
+      "GPT-4 (-0613) was prompted with a one-shot system and assistant prompt, e.g., instructing it to act as a professional movie critic producing an opinionated summary in its own words, or as a systematic reviewing expert drafting the conclusions section of a review.": {
+        "Prompts were not extensively tuned but were iterated by inspecting outputs over five training instances, moving from asking for a summary of each review to demanding an opinionated summary in the model's own words, and from a full draft review to conclusions only with an in-context example.": {}
+      },
+      "Models from the opinion summarization and content aggregation literature are also considered: PlanSum learns a disentangled sentiment and aspect model to augment an attention-copy LSTM decoder; QT learns quantized embeddings and selects representative input sentences via clustering; AceSum hierarchically pools sentences per input into a T5 decoder with aspect or general codeword tokens; and REFLECT adds a sentence-level extraction phase followed by BART abstraction trained with MLE and with reinforcement learning credit-aware self-criticism.": {
+        "Original hyperparameters were largely retained, with modifications to increase sequence lengths and decrease aspects since these models were developed around aspect summarization.": {}
+      },
+      "HierSumm was excluded for extreme degeneration while decoding, and Hercules was excluded because its software was not adaptable to these tasks.": {}
+    },
+    "Measured against human-written references, most models synthesize imperfectly, with GPT-4 the notable exception.": {
+      "For movie reviews, correlations between sentiment measured in generated outputs and Tomatometer scores are considerably lower than the correlation obtained over human-composed summaries, implying that human authors do a better job of synthesis.": {
+        "GPT-4 attains $R^2$ of 0.808 and Pearson's $r$ of 0.900, exceeding the human reference values of 0.697 and 0.836, which the authors attribute tentatively to differences in output length (133 tokens on average versus 31 for reference summaries).": {},
+        "Among the remaining models, PRIMERA (0.608), Flan-T5-XL (0.611) and QT (0.592) correlate best, while PlanSum (0.245) and AceSum (0.158) correlate poorly.": {}
+      },
+      "For systematic reviews, classification metrics describe how often the effect significance inferred from a summary matches the ground truth from the meta-analysis, and results are qualitatively similar in that human summaries align better with the statistical results than model summaries.": {
+        "GPT-4 again stands out, slightly outperforming human results with an F1 of 0.628 versus 0.577 for references, which may owe to its formulaic generation featuring strong, direct, clear initial statements of treatment effectiveness.": {},
+        "Pegasus reaches an F1 of 0.568 and Flan-T5-Large 0.556, while AceSum and Flan-T5-Small trail on accuracy.": {}
+      }
+    },
+    "Models prove over-sensitive to the ordering of their inputs, which synthesis should be invariant to.": {
+      "To test invariance, the inputs of each instance are permuted one hundred times, a summary is generated for each permutation, and the resulting aspect estimates form an empirical distribution whose spread reveals order sensitivity.": {
+        "As a cost-saving measure, GPT-4 was sampled ten times over one hundred different inputs rather than the full development set, and the experiments cost approximately $500 to run.": {}
+      },
+      "For movie reviews, zero-meaning the inferred sentiments per instance and pooling them into a histogram reveals a relatively wide spread, indicating counter-intuitive sensitivity to ordering where complete invariance would collapse the distribution to zero.": {},
+      "For systematic reviews, the fraction of permutations reporting a significant result is recorded, and entropies over this fraction (which would be zero under invariance) are histogrammed for examples whose meta-analysis indicates a significant effect.": {
+        "QT, PlanSum and GPT-4 show a smaller spread than other models, with QT order-insensitive by construction, PlanSum similarly but not entirely, and GPT-4 owing to its overall quality performance.": {},
+        "Any spread is an undesirable trait, though it may trade off against other metrics of interest.": {}
+      },
+      "Permutations also affect ROUGE-1, as shown by deltas from instance means for both tasks, though this aspect is not explored further.": {}
+    },
+    "Models prove under-sensitive to changes in the composition of their inputs.": {
+      "For movie reviews, films with mixed reviews have 10% to 100% of their positive inputs deleted while retaining negatives, and the reverse is done, after which input sentiment, meta-review sentiment and their correlation are measured.": {
+        "Models are generally undersensitive: rather than a change in meta-review sentiment matching the change in input sentiment (a slope of 1, as observed when fitting a model to human-written summaries), they oscillate between low and high sentiments and require a large change in input distribution to substantially change the sentiment communicated.": {}
+      },
+      "For systematic reviews, a subset of 139 reviews with conflicting evidence is taken, inputs are ordered by weighted effect sizes (inverse variances in fixed effects meta-analysis), and subsets are removed that ought to flip the significance result of a subsequent meta-analysis.": {
+        "Surface-level results show little difference from the earlier ones, but the classification results become substantially noisier, suggesting models pick up some uncertainty from the changed meta-analysis yet fail to capture that the finding itself has changed.": {},
+        "Even if models reflected uncertainty due to the strength of the change, which would be desirable, this would still be incorrect because the finding has changed.": {}
+      },
+      "Both tasks show a substantial drop in performance from the base results, for which the authors speculate causes including memorization of original targets in pre-training or that removing strong positive or negative reviews hampers performance.": {}
+    },
+    "A post-hoc generate-diverse-then-select strategy improves synthesis, and can be made cautious through abstention.": {
+      "The approach first generates an explicitly diverse set of output candidates using Diverse Beam Search, which maintains multiple groups of beams and penalizes producing strings similar to candidates in other groups.": {
+        "The diversity hyperparameter is set to $\\lambda = 0.5$ with 5 groups and 1 beam per group, compared against standard beam search with 5 beams; QT is excluded as extractive and PlanSum because it does not readily support diverse beam search, while AceSum and REFLECT codebases are modified to use the HuggingFace implementation, and GPT-4 samples five responses at temperature 0.6.": {},
+        "An alternative decoding method that constrained beam search so the target attribute stayed within a threshold was tried but produced often disfluent outputs and is elided.": {}
+      },
+      "The second step selects the candidate that best agrees with the expected synthesis result, which requires an external model to estimate the aspect of interest in a given candidate output; this is a limitation, though such a model was feasible to identify or construct for both tasks studied.": {},
+      "Abstention is motivated by the possibility that no candidate aligns with the anticipated aggregate property, and is considered for narrative synopses of evidence where producing a misleading summary of clinical evidence is especially undesirable.": {},
+      "For movie reviews, BERT fine-tuned on IMDB predicts the sentiment of each input, the proportion of positive inputs approximates the target sentiment, and the candidate whose regression-inferred sentiment is closest to that target is selected.": {
+        "This improves synthesis performance on every measure except ROUGE-1, with oracle selection yielding larger gains than approximate selection, and GPT-4 showing the smallest improvement since it was already strong.": {},
+        "Two authors blindly annotated 100 paired instances of PRIMERA generations for sentiment preference, reaching moderate agreement (Cohen's $\\kappa = 0.59$) and a statistically significant preference for the diverse summaries ($p = 0.003$).": {}
+      },
+      "For systematic reviews, RobotReviewer extracts an effect for each input and a majority vote serves as the proxy target, each candidate is classified, and the highest-probability candidate agreeing with the majority vote is selected, with abstention when no viable candidate exists.": {
+        "Movie reviews show a wide range of sentiments while systematic reviews show some improvement but remain biased towards no effect, and both settings improve over standard beam search in correlation with human sentiment and in classification and abstention behavior.": {}
+      },
+      "Repeating the generate-multiple-then-select procedure with the top-5 results from standard beam search yields better overall scores when considering multiple candidates, but the diverse generations produce higher correlations with human sentiment and improved overall classification and abstention behaviors.": {
+        "Both settings show some decay in crude measures of review quality, with small decreases in ROUGE-1 for movie reviews and, for systematic reviews, increases in F1 or accuracy accompanied by higher variability in ROUGE-1 and substantial amounts of abstention.": {}
+      }
+    },
+    "Prior work touches on synthesis but does not probe model responsiveness to input composition in the way done here.": {
+      "Automatic multi-document summarization has long been an active NLP subfield, and related analyses include measuring how many documents are needed to cover a news topic (finding two to four well-chosen documents suffice, while systematic reviews are ill-suited to such minimal covering) and studying how document retrieval behaviors and missing inputs affect performance.": {},
+      "Sentence fusion is a related view of synthesis, but past work assumed the aim is to generate output containing information common to similar sentences, whereas here the output must reflect an aggregate of potentially conflicting evidence or opinions.": {},
+      "Review and opinion summarization systems aggregate reviews into coherent text, and a generate-then-select approach was explored for creating plausible product reviews via a voting mechanism mimicking human preferences rather than accurate syntheses; other work considers personalized or aspect-oriented summaries, sometimes with manual evaluation of whether summaries are supported by inputs rather than agreeing with all inputs, and unsupervised approaches that decode the mean of input representations while reporting sentiment accuracy.": {},
+      "Work on interpreting and analyzing neural NLP models includes probing when summarization models copy versus generate and when they rely on local input versus background language distributions acquired in pre-training, whereas this work goes beyond surface forms to the specific aspect of text synthesis.": {},
+      "Research on factuality notes that neural summarizers hallucinate content unsupported by inputs and that ROUGE does not reliably capture this, motivating automated factuality metrics.": {}
+    },
+    "Existing models partially synthesize but do so imperfectly, and inference-time selection can partially repair this.": {
+      "The aggregation performed by current models is sensitive to input ordering and insufficiently sensitive to perturbations in input composition.": {
+        "Models specifically designed for these tasks (AceSum, QT, REFLECT) are less sensitive to such perturbations but offer worse overall performance than an equivalently sized transformer, as illustrated by comparing LED with REFLECT, which integrates a model with the same base LLM parameters as part of its synthesis model.": {},
+        "Increasing model size within an architecture can lead to fairly substantial improvements, as seen from LED to PRIMERA and from T5 Small to Base and similarly for Flan-T5.": {},
+        "Pretraining methods also matter: T5 and Flan-T5 do not perform identically despite identical model structure and comparable sizes, and GPT-4 clearly outperforms all models including the bespoke ones.": {}
+      },
+      "A straightforward inference-time method that preferentially outputs summary candidates aligning with a predicted aggregate measure yields empirical gains, and can bring performance on these single task-specific metrics on par with human performance when the model is capable of producing an appropriate response.": {},
+      "These gains are primarily limited by the underlying models' behaviors, and the authors hope the work encourages research into summarization models that explicitly optimize to accurately synthesize potentially conflicting evidence.": {
+        "A key open question is why models fail to synthesize, since they clearly learn to produce synthesis-like text yet fail to yield the best option even among their top candidates.": {},
+        "Summary reranking is used only to surface more appropriate summaries post hoc, rather than controlling for more suitable generation or improving base model performance.": {}
+      },
+      "The methods focus solely on single specific task measures and may come at a cost to other review qualities, while users may have auxiliary goals requiring multiple synthesis measures, other quality measures, or a greater or lesser willingness to abstain.": {
+        "Abstention could be a feature beyond systematic reviews, with systems having other specific rules for when to abstain such as toxic language, statements that are challenging to verify, or distance from an overall objective.": {}
+      },
+      "Limitations include analysis restricted to relatively modest model sizes due to GPU memory requirements for training long-sequence summarization models, results reported on only English-language tasks, and a focus on the relatively narrow behavior of synthesizing a single aspect, so models may succeed here while failing in other ways.": {}
+    }
+  }
+}

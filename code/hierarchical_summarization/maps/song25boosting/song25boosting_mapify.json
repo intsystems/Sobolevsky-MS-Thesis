@@ -1,0 +1,392 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks.": {
+    "Abstract and Motivation.": {
+      "Problem setting and limitations of prior approaches.": {
+        "Multi-document summarization (MDS) inputs are long and highly redundant, making encoding with Seq2Seq architectures difficult.": {
+          "Simply concatenating documents flattens the structure and ignores cross-document relations.": {},
+          "Long sequences hinder the model’s ability to locate salient content, often leading to low-quality, repetitive summaries.": {}
+        },
+        "Attention-based Seq2Seq and Hierarchical Transformer methods modestly address cross-document relations.": {
+          "These approaches largely overlook sentence-to-sentence relations.": {},
+          "Relying on attention alone yields limited improvements in modeling rich inter-text relationships.": {}
+        },
+        "There is a need for methods that capture bidirectional, multi-granularity relationships to improve abstractive MDS quality.": {}
+      },
+      "Proposed approach overview.": {
+        "Introduces a hierarchical approach that leverages relations among words, sentences, and documents.": {
+          "Employs Graph Convolutional Networks (GCNs) to explicitly model cross-document and cross-sentence relations.": {},
+          "GCNs propagate neighborhood information to generate high-level hidden features that enrich semantic representations.": {}
+        },
+        "The encoder integrates sentence-level and document-level relation graphs to enhance token, sentence, and document embeddings.": {
+          "Tokens are enriched via sentence and document contexts.": {},
+          "Sentence and document nodes exchange information through dedicated GCN layers.": {}
+        },
+        "Demonstrated improvements over attention-centric baselines on two large MDS datasets.": {
+          "Outperforms Hierarchical Transformer by 3.4/1.64 ROUGE-1/2 F1 on Multi-News and 1.92/1.44 on WikiSum.": {},
+          "Results indicate substantial, consistent gains across strong baselines.": {}
+        }
+      }
+    },
+    "Introduction.": {
+      "Challenges in MDS compared to SDS.": {
+        "MDS requires generating summaries from clusters of documents with similar topics.": {
+          "Flat concatenation ignores hierarchical input structure, increasing the risk of redundancy.": {},
+          "Attending to similar content at multiple decoding steps leads to duplicate text.": {}
+        },
+        "Complete event coverage often requires integrating complementary information scattered across documents.": {
+          "Missing cross-document aggregation causes omission of key details.": {},
+          "Effective MDS must both de-duplicate and comprehensively integrate salient information.": {}
+        }
+      },
+      "Limitations in prior methods and data evolution.": {
+        "Early neural MDS efforts were constrained by data scarcity.": {
+          "Methods treated MDS as SDS via concatenation or appended summaries to inputs.": {},
+          "Long, redundant inputs reduced models’ ability to capture critical information.": {}
+        },
+        "Emergence of large-scale datasets enabled deeper learning for MDS.": {
+          "WikiSum and Multi-News catalyzed attention-based methods for cross-document relations.": {},
+          "Attention alone remains limited in learning rich relational structures.": {}
+        }
+      },
+      "Why graphs for abstractive MDS.": {
+        "Graphs capture correlations among text fragments more flexibly than sequences.": {
+          "Not bound by input order and scale to varied numbers of documents.": {},
+          "Facilitate global propagation of contextual information across texts.": {},
+          "Provide interpretable pathways of information transfer and relation structures.": {}
+        },
+        "Graph characterizations (similarity, discourse) are beneficial in extractive MDS and underexplored in abstractive settings.": {}
+      },
+      "Multi-level relation modeling rationale.": {
+        "Word level: encodes meaning and local syntactic/semantic interactions within a sentence.": {
+          "Captures dependencies and context essential for composing coherent thoughts.": {}
+        },
+        "Sentence level: models inter-sentence relations to grasp document-wide themes and logical flow.": {
+          "Supports understanding topic transitions and coherence.": {}
+        },
+        "Document level: captures cross-document relevance and semantic links.": {
+          "Enables aggregation of dispersed key information into a coherent global view.": {}
+        },
+        "A hierarchical design fuses multi-granularity information, aiding feature extraction, context comprehension, and summary generation.": {}
+      },
+      "Contributions.": {
+        "Proposes a practical method that incorporates explicit graph representations to leverage relations among texts for abstractive MDS.": {},
+        "Develops a hierarchical GCN encoder that makes full use of relation graphs to produce high-quality semantic representations.": {},
+        "Conducts extensive experiments on Multi-News and WikiSum, analyzing GCN internal structure and demonstrating substantial improvements over strong baselines.": {}
+      }
+    },
+    "Related work.": {
+      "Single-document summarization and neural architectures.": {
+        "Seq2Seq frameworks enabled abstractive summarization but suffered from out-of-vocabulary issues.": {
+          "Addressed by hierarchical attention, reinforcement learning objectives, and pointer mechanisms with GNN encodings.": {}
+        },
+        "Transformer-based models improved SDS, handling coreference better than RNNs.": {
+          "However, computational and memory limits persist for very long inputs.": {},
+          "Hierarchical Transformer frameworks aim to reduce redundancy and improve factual consistency.": {}
+        }
+      },
+      "Extractive MDS methods.": {
+        "Graph-based extractive systems leverage discourse relations and sentence centrality.": {
+          "Directed discourse graphs balance coherence and salience.": {},
+          "GNNs capture sentence-wise related features and aggregate them into document or cluster embeddings.": {}
+        },
+        "Redundancy mitigation via enhanced GCN feature learning components.": {
+          "Some reframe MDS as subgraph selection, where sentences are nodes and semantic edges form subgraphs that compose the summary.": {}
+        },
+        "Persistent challenges include coherence and syntactic correctness due to extractive nature.": {}
+      },
+      "Abstractive MDS methods.": {
+        "Transfer from SDS via sentence selection with MMR then abstractive encoding-decoding.": {
+          "Document-level encoders extend SDS models to MDS with limited MDS-specific tuning.": {}
+        },
+        "Large-scale datasets spurred abstractive MDS research.": {
+          "Concatenation-based methods ignore inter-document relations.": {},
+          "Hierarchical attention models capture document structure but often miss sentence relations.": {},
+          "Multi-granularity interaction networks use attention to cross-interact between units but struggle to integrate external relation data.": {}
+        }
+      },
+      "Graph-based abstractive MDS and GNNs.": {
+        "GraphSum augments attention with explicit cross-document graphs, improving performance with attention reweighting.": {},
+        "Sentence relation graphs processed by GCNs generate sentence features for summarization.": {
+          "Prior works often rely on pretrained sentence embeddings from unrelated corpora.": {}
+        },
+        "The present work differs by integrating a Transformer encoder–decoder with hierarchical GCNs.": {
+          "Explicitly utilizes cross-sentence and cross-document relation graphs to enrich word, sentence, and document representations.": {}
+        }
+      }
+    },
+    "Summarization model: HierGCNSum.": {
+      "Architecture overview.": {
+        "Comprises a hierarchical GCN encoder and a decoder.": {
+          "Encoder establishes and updates token, sentence, and document representations.": {}
+        },
+        "Self-attention is applied among tokens within the same sentence.": {
+          "Tokens are enhanced by merging sentence-level context.": {}
+        },
+        "Sentence-level and document-level GCNs capture cross-sentence and cross-document relations.": {
+          "Information propagates through graphs to generate high-level features.": {}
+        },
+        "Decoder generates the abstractive summary from the enriched encoder outputs.": {}
+      },
+      "Graph construction.": {
+        "Builds semantic graphs at sentence and document levels, G = (V, E).": {
+          "Document-level graph.": {
+            "Nodes: TF-IDF vectors representing each document.": {},
+            "Edges: cosine similarity weights between document vectors.": {}
+          },
+          "Sentence-level graphs within each document.": {
+            "Nodes: sentence features.": {},
+            "Edges: similarity weights between sentences.": {}
+          }
+        },
+        "Three graph types explored to encode relations.": {
+          "Similarity graphs based on TF-IDF cosine similarity capture lexical relations.": {},
+          "Topic graphs built with an LDA topic model capture thematic relations.": {},
+          "Discourse graphs use discourse markers, coreferences, and entity links to capture discourse relations.": {}
+        },
+        "Hierarchical graph construction preserves input structure and supports multi-granularity relation modeling.": {}
+      },
+      "Text encoder and positional embeddings.": {
+        "Tokens are embedded into vectors e(i,j,k) with hidden size d.": {
+          "i indexes document, j sentence, k token position within sentence.": {}
+        },
+        "Positional embedding pe(i,j,k) encodes document, sentence, and token positions.": {
+          "pe(i) is document position within the cluster.": {},
+          "pe(j) is sentence position within the document.": {},
+          "pe(k) is token position within the sentence.": {}
+        },
+        "Uses sine and cosine functions for positions, final token representation x0 = e + pe.": {
+          "Enables the Transformer to incorporate hierarchical positional cues absent in standard self-attention.": {}
+        }
+      },
+      "Hierarchical GCN layer mechanics.": {
+        "Encoder is a stack of identical layers, each with a hierarchical GCN sublayer and a feed-forward sublayer.": {},
+        "Token-level update within a sentence.": {
+          "Apply self-attention over tokens in the sentence to obtain contextual token features.": {},
+          "Merge token features with the corresponding sentence representation via a gated Merge function.": {
+            "Merge(a, b) = k*a + (1−k)*b with k = sigmoid(W [a; b]).": {}
+          }
+        },
+        "Sentence-level update within a document.": {
+          "Apply a sentence-level GCN over the sentence graph to propagate inter-sentence information.": {},
+          "Use attention from sentence to its tokens to gather token-level details and merge with document representation.": {},
+          "Fuse original sentence GCN output with the enriched variant via Merge.": {}
+        },
+        "Document-level update across documents.": {
+          "Apply a document-level GCN over the document relation graph to exchange information between documents.": {},
+          "Attend from document representation to its sentences to integrate intra-document content.": {},
+          "Merge GCN output with attention-enhanced document context.": {}
+        },
+        "Cascade design.": {
+          "Sentence-level GCN outputs serve as inputs for document-level GCN nodes.": {},
+          "Enhances cross-level information flow, strengthening context integration across sentences and documents.": {}
+        }
+      },
+      "Document-level GCN formulation.": {
+        "Propagation function Z = f(A, X) aggregates neighbor information to produce high-level features.": {
+          "X ∈ R^{N×F} is node feature matrix, A ∈ R^{N×N} is adjacency matrix, Z ∈ R^{N×O} is output features.": {}
+        },
+        "Layer-wise propagation with activation σ and normalized adjacency.": {
+          "Adds self-loops Ã = A + I and constructs degree matrix D.": {},
+          "Uses normalized adjacency (e.g., D^{-1/2} Ã D^{-1/2}) to stabilize feature scales.": {}
+        },
+        "Multi-layer example.": {
+          "Two-layer GCN with ReLU shows stacked neighbor aggregations.": {},
+          "Final Z provides high-level document feature representations for downstream merging.": {}
+        }
+      },
+      "Feed-forward and residual normalization.": {
+        "For token, sentence, and document representations, a two-layer feed-forward network with ReLU refines features.": {
+          "Residual connections and LayerNorm stabilize training and preserve information.": {}
+        },
+        "Outputs from the hierarchical GCN sublayer are combined with feed-forward outputs to form the layer result.": {}
+      },
+      "Decoder with sparse cross-attention and pointer-generator.": {
+        "Decoder layers contain masked self-attention, encoder–decoder attention, and feed-forward sublayers.": {
+          "Masking ensures each generated word depends only on previously generated outputs.": {}
+        },
+        "Employs a sparse attention mechanism in encoder–decoder attention.": {
+          "Reduces distraction from irrelevant parts of long encoder outputs.": {},
+          "Improves focus on salient regions during generation.": {}
+        },
+        "Pointer-generator mechanism addresses OOV and enables copying from source.": {
+          "Softmax over vocabulary yields generation probability.": {},
+          "Attention distribution provides copy probability over source positions.": {},
+          "A learned gate mixes generation and copy probabilities into the final token distribution.": {}
+        }
+      },
+      "Collaborating with pre-trained language models.": {
+        "Method integrates with PLMs such as BERT to enhance representations.": {
+          "Input pattern: <CLS><first><doc><SEP> ... <CLS><last><doc><SEP>.": {},
+          "Uses CLS token outputs as document representations and feeds them with the document relation graph into GCN.": {}
+        },
+        "Combines PLM semantic priors with hierarchical graph modeling.": {
+          "Retains the benefits of the proposed GCN-based relation encoding while leveraging large-scale pretraining.": {}
+        }
+      }
+    },
+    "Experiments.": {
+      "Datasets and evaluation metrics.": {
+        "Multi-News.": {
+          "Train/validation/test splits: 44,972/5,622/5,622 samples.": {},
+          "Input and summary lengths average 2,103.5 and 263.7 tokens.": {},
+          "Very long documents are split into multiple shorter documents for alignment.": {},
+          "Token count distribution shows many instances exceed 2,000 tokens.": {}
+        },
+        "WikiSum.": {
+          "Treats generating Wikipedia main sections as MDS.": {},
+          "Uses ranked top-40 paragraphs as source inputs.": {},
+          "Average paragraph length 70.1 tokens, target summary 139.4 tokens.": {},
+          "Dataset sizes: 1,579,360 train, 38,144 validation, 38,205 test instances.": {}
+        },
+        "Metrics.": {
+          "ROUGE F1: ROUGE-1 (unigrams), ROUGE-2 (bigrams), ROUGE-L (longest common subsequence).": {},
+          "ROUGE-1/2 assess informativeness, ROUGE-L measures fluency.": {},
+          "Evaluation option settings follow established configurations.": {}
+        }
+      },
+      "Implementation details.": {
+        "Model configuration.": {
+          "6-layer encoder and 6-layer decoder, 8 attention heads per layer.": {},
+          "Embedding and model dimension d = 512, feed-forward hidden size 2048, vocabulary size 32k.": {}
+        },
+        "Training setup.": {
+          "Adam optimizer, learning rate 0.0001, β1 = 0.9, β2 = 0.998, label smoothing 0.1.": {},
+          "Learning rate warmup for first 8,000 steps, dropout 0.1.": {},
+          "Beam search with beam size 5 for decoding.": {},
+          "Trained on one NVIDIA Tesla A30 GPU.": {}
+        },
+        "GCN specifics.": {
+          "One-layer GCN per level in default configuration.": {},
+          "Uses an inverse-degree normalization variant for adjacency, ReLU activation, output dimension 512.": {}
+        }
+      },
+      "Results on Multi-News.": {
+        "Baselines compared.": {
+          "Extractive: Lead, LexRank, TextRank.": {},
+          "Abstractive: HiMAP, PG-BRNN, Flat Transformer (FT), Hierarchical Transformer (HT), GraphSum, MGSum-abs, Highlight-Transformer.": {}
+        },
+        "Performance highlights.": {
+          "HierGCNSum surpasses all baselines on ROUGE-1/2/L.": {
+            "Gains over HT: +3.4 ROUGE-1, +1.64 ROUGE-2, +0.05 ROUGE-L F1.": {}
+          },
+          "GraphSum outperforms HT, indicating the benefit of explicit graph representations.": {},
+          "The hierarchical GCN encoder provides stronger information aggregation than attention-only mechanisms.": {}
+        },
+        "With BERT integration.": {
+          "HierGCNSum+BERT further improves ROUGE-1/2/L over HierGCNSum.": {},
+          "Using BERT to encode documents and supplying CLS-derived document vectors to the GCN leverages pretrained knowledge.": {}
+        },
+        "Generation speed.": {
+          "HT is fastest in summaries/s and tokens/s.": {},
+          "Graph-based models, including HierGCNSum, are slower due to graph construction overhead.": {},
+          "Trade-off favors improved summary quality via relation modeling despite reduced throughput.": {}
+        }
+      },
+      "Results on WikiSum.": {
+        "Comparative outcomes.": {
+          "HierGCNSum outperforms Lead, LexRank, FT, HT, and GraphSum across ROUGE metrics.": {},
+          "HierGCNSum+BERT yields additional improvements on all metrics.": {}
+        },
+        "Observations on dataset characteristics.": {
+          "Higher ROUGE-2/L on WikiSum than Multi-News.": {},
+          "Longer inputs make cross-unit relations more critical, amplifying the benefits of the proposed graph-based modeling.": {}
+        }
+      }
+    },
+    "Analysis and Ablation.": {
+      "Effects of graph types.": {
+        "Tested combinations of document-level and sentence-level graph constructions.": {
+          "Document-level types include similarity, topic, and discourse graphs.": {},
+          "Sentence-level types include similarity, topic, and discourse graphs.": {}
+        },
+        "Best-performing combination.": {
+          "Discourse graph at the document level plus similarity graph at the sentence level achieved the strongest ROUGE performance.": {}
+        },
+        "General trend.": {
+          "Sentence-level similarity graphs consistently deliver strong results across different document-level choices.": {},
+          "Highlights the utility of lexical similarity for fine-grained sentence relations and discourse signals for inter-document links.": {}
+        }
+      },
+      "Number of GCN layers.": {
+        "Varying document-level GCN depth shows performance degradation as layers increase.": {
+          "Each additional GCN layer aggregates broader neighborhoods, risking over-smoothing.": {},
+          "With nearly fully connected relation graphs, a single GCN layer already captures the necessary global context.": {}
+        },
+        "Conclusion on depth.": {
+          "One-layer GCN is optimal in this setting due to graph density and to avoid homogenizing node representations.": {}
+        }
+      },
+      "Matrix normalization choices.": {
+        "Compared two normalization strategies for the adjacency matrix in GCN.": {
+          "Inverse normalization using D^{-1} Ã.": {},
+          "Symmetric normalization using D^{-1/2} Ã D^{-1/2}.": {}
+        },
+        "Results indicate inverse normalization yields slightly better ROUGE scores.": {
+          "Notably +0.35 ROUGE-2 F1 over symmetric in the evaluated setup.": {},
+          "Suggests minor but consistent advantage in this architecture.": {}
+        }
+      },
+      "Ablation of hierarchical components.": {
+        "Removing document-level GCN.": {
+          "ROUGE-1/2 drops by 1.25/0.53, indicating cross-document aggregation is beneficial.": {}
+        },
+        "Removing sentence-level GCN.": {
+          "ROUGE-1/2 drops by 1.44/1.18, showing fine-grained sentence relation modeling is crucial.": {}
+        },
+        "Removing both GCNs.": {
+          "ROUGE-1/2/L reduce by 1.25/1.38/0.82 relative to the full model.": {},
+          "Confirms the overall hierarchical GCN design is important for MDS.": {}
+        },
+        "Comparable scores when one or both GCNs are absent.": {
+          "Due to complementary information exchange across granularities.": {},
+          "MDS requires balanced multi-level representations, leading to similar magnitudes across ablations.": {}
+        }
+      }
+    },
+    "Human Evaluation and Case Study.": {
+      "Human evaluation setup and outcomes.": {
+        "Protocol.": {
+          "Randomly sampled 100 Multi-News test instances.": {},
+          "Compared summaries from HT, GraphSum, and HierGCNSum.": {},
+          "Three graduate annotators ranked summaries on informativeness, conciseness, and fluency and marked the best per aspect.": {}
+        },
+        "Results.": {
+          "HierGCNSum leads across all aspects.": {
+            "Informativeness: 60.": {},
+            "Conciseness: 57.3.": {},
+            "Fluency: 46.7.": {}
+          },
+          "GraphSum ranks second, HT ranks third.": {}
+        },
+        "Interpretation.": {
+          "Graph-based hierarchical modeling improves information coverage and reduces redundancy while maintaining fluency.": {}
+        }
+      },
+      "Case study observations.": {
+        "Example involving a class-action lawsuit over a toy that failed to hatch.": {
+          "HT output exhibits duplicated phrasing.": {},
+          "GraphSum includes some irrelevant details.": {},
+          "HierGCNSum produces a concise, relevant summary with high overlap to the gold reference.": {}
+        },
+        "Qualitative evidence aligns with ROUGE and human evaluation trends.": {
+          "Highlights the model’s ability to integrate dispersed facts and avoid repetition.": {}
+        }
+      }
+    },
+    "Conclusion and Future Work.": {
+      "Key takeaways.": {
+        "HierGCNSum effectively leverages cross-document and cross-sentence relation graphs through a hierarchical GCN encoder.": {
+          "Generates high-level hidden features enriching token, sentence, and document representations.": {}
+        },
+        "Consistently outperforms attention-only baselines on Multi-News and WikiSum.": {
+          "Gains confirmed by both automatic ROUGE metrics and human evaluations.": {}
+        },
+        "Compatible with pre-trained language models to further enhance performance.": {}
+      },
+      "Future directions.": {
+        "Improve scalability of graph-based models on large graphs via pruning and distributed techniques.": {},
+        "Develop methods to boost summary quality while reducing dependence on supervised data in resource-constrained scenarios.": {}
+      }
+    }
+  }
+}

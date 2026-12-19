@@ -1,0 +1,90 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "PEERSUM provides a new benchmark for meta-review generation from scientific papers, pairing source documents with rich metadata such as review ratings, confidence, and acceptance outcomes.": {},
+    "RAMMER is introduced as a relationship-aware meta-review generator that adds sparse attention over conversational structure to a pretrained Transformer backbone.": {
+      "The PEERSUM dataset is designed around meta-reviews of scientific papers, giving RAMMER a benchmark where source documents come with review ratings, confidence scores, and acceptance labels.": {
+        "PEERSUM is presented as a new multi-document summarization dataset for metareview generation.": {},
+        "Extending Transformer-based encoder-decoder models, RAMMER adds sparse attention to capture inter-document relationships and a multi-task objective to use metadata.": {}
+      },
+      "On the evaluation side, the paper compares RAMMER against strong baselines using automatic metrics, human judgments, and an acceptance-prediction metric.": {
+        "The paper also reports human judgments to complement the automatic scores and the acceptance-prediction metric.": {},
+        "ROUGE and BERTScore are used as automatic evaluation metrics, with ROUGE relying on surface word overlap and BERTScore using contextual embeddings.": {}
+      },
+      "Because PEERSUM includes explicit conflict indicators between source documents, the task also tests whether RAMMER can handle disagreement among reviewers when generating a meta-review.": {},
+      "Training RAMMER with a multi-task objective lets the model predict metadata such as document type, review rating, review confidence, and paper acceptance outcome alongside text generation.": {
+        "During optimization, RAMMER tunes the multi-task loss weights on validation data, and the selected setting suggests that reviewer confidence and acceptance outcome matter most.": {}
+      },
+      "During optimization, RAMMER tunes the loss weights on validation data, and the selected setting suggests that reviewer confidence and acceptance outcome contribute especially strongly.": {
+        "On validation data, RAMMER selects loss weights that place especially strong emphasis on reviewer confidence and acceptance outcome.": {},
+        "The authors use metadata prediction as an auxiliary signal to better exploit the information available in PEERSUM.": {}
+      }
+    },
+    "Because the source documents form an explicit hierarchical conversation with cross-references and occasional conflicts, the paper argues that multi-document summarization needs structure-aware modeling.": {
+      "Text summarization systems must recognize relationships among source texts and aggregate information from them to produce high-quality summaries.": {
+        "Studying abstractive multi-document summarization is difficult because existing datasets rarely expose explicit interdocument links for relationship comprehension.": {},
+        "By adding relationship-aware sparse attention, the RAMMER encoder injects hierarchical document structure into a pretrained Transformer as a structural inductive bias.": {}
+      },
+      "To inject hierarchical document relations into a pretrained Transformer, the RAMMER encoder uses relationship-aware sparse attention as a structural inductive bias.": {
+        "For abstractive summarization, recognizing source-text relationships is necessary for information integration and aggregation.": {},
+        "The paper notes that explicit interdocument links are rare in existing MDS datasets, which makes relationship comprehension hard to study.": {},
+        "Because the encoder must respect ancestor-style links between reviews, RAMMER masks attention so earlier documents can guide later ones.": {}
+      },
+      "Multidocument summarization is especially difficult because relationships among semi-parallel source documents are complex.": {},
+      "Existing MDS datasets rarely provide explicit interdocument links, which leaves relationship comprehension hard to study for abstractive summarization.": {}
+    },
+    "In the relationship-aware encoder, sparse attention masks encode ancestor-style document relations so that earlier reviews can provide context for later ones.": {
+      "Because the source documents contain cross-references and occasional conflicts, the model is designed to exploit explicit inter-document structure during summarization.": {
+        "Recognizing relationships among source texts is necessary for summarization systems that must aggregate and process information before generating a high-quality summary.": {
+          "Because source documents can cross-reference one another and even disagree, the model is built to exploit explicit inter-document structure during summarization.": {},
+          "Multidocument summarization is especially difficult because the source documents are only semi-parallel, so their relationships are more complex than in single-document settings.": {}
+        },
+        "Multidocument summarization becomes harder when the source documents are only semi-parallel, since their relationships are more complex than in single-document settings.": {
+          "The paper notes that multidocument summarization is especially challenging because semi-parallel source documents have more complex relationships than single-document inputs.": {}
+        },
+        "The RAMMER objective also includes auxiliary losses for review confidence, review rating, paper acceptance outcome, and source-document type, with a weight α balancing generation against metadata prediction.": {},
+        "During optimization, RAMMER tunes the multi-task loss weights on validation data and finds that reviewer confidence and paper acceptance outcome receive the strongest emphasis.": {}
+      },
+      "To inject hierarchical document structure into the pretrained Transformer, the encoder uses sparse attention as a structural inductive bias rather than unrestricted self-attention.": {},
+      "The relationship-aware sparse attention is built from multiple relation masks, including an ancestor-all mask that lets ancestor documents supply context to the current review.": {},
+      "By combining the relation matrices with weights, RAMMER suppresses attention to source documents that do not participate in any recognized relationship for a given review.": {}
+    },
+    "Leveraging metadata during generation, the model uses multi-task learning to predict document types, review ratings, confidences, and paper acceptance outcomes alongside the summary text.": {
+      "Using the encoder output for review ratings/confidences and document types, RAMMER uses the decoder output to predict the paper acceptance outcome.": {
+        "On the evaluation side, RAMMER is reported to outperform strong baselines on a suite of automatic metrics.": {},
+        "Training RAMMER with a multi-task objective adds auxiliary prediction losses for source-document type, review rating, review confidence, and paper acceptance outcome.": {}
+      },
+      "Because PEERSUM includes review ratings, confidence scores, acceptance labels, and source-document types, RAMMER treats metadata prediction as an auxiliary training signal.": {
+        "Using metadata as supervision is meant to improve the quality of generated meta-reviews by exploiting information already present in PEERSUM.": {},
+        "On validation data, the learned weighting suggests that all metadata signals help final performance, even though confidence and acceptance contribute the most.": {}
+      },
+      "The multi-task objective combines generation loss with separate losses for review confidence, review rating, paper acceptance outcome, and document type prediction, with a weight α balancing the terms.": {
+        "During optimization, RAMMER tunes the multi-task loss weights on validation data, and the selected setting places especially strong emphasis on reviewer confidence and paper acceptance outcome.": {},
+        "The authors note that the multi-task setup is motivated by the goal of better utilizing metadata information during generation.": {}
+      },
+      "On validation data, the tuned loss weights suggest that all metadata help final performance, while reviewer confidence and paper acceptance outcome contribute most strongly.": {
+        "Using the encoder output, RAMMER predicts review ratings, review confidences, and source-document types as auxiliary tasks.": {},
+        "From the decoder representation, RAMMER estimates the paper acceptance outcome rather than deriving that label from the encoder alone.": {},
+        "For each source document, the document-type target is represented as a one-hot vector of the ground-truth class.": {}
+      }
+    },
+    "Experiments on PEERSUM show that RAMMER beats strong baselines on automatic metrics and is also evaluated with human judgments and an acceptance-prediction metric.": {
+      "Complementing the automatic scores, the evaluation also includes human judgments and an acceptance-prediction metric tailored to meta-review quality.": {
+        "Human judgments are reported alongside the automatic scores to assess meta-review quality from a manual perspective.": {},
+        "An acceptance-prediction metric evaluates whether a generated meta-review captures signals relevant to the paper acceptance outcome.": {},
+        "The paper contrasts lexical-overlap metrics with the acceptance-prediction task, showing that evaluation goes beyond n-gram similarity alone.": {},
+        "ROUGE and BERTScore serve as the automatic metrics, with ROUGE based on surface word overlap and BERTScore based on contextual embeddings.": {}
+      }
+    },
+    "Analysis of the dataset and generated summaries shows that PEERSUM meta-reviews are highly abstractive yet largely faithful, even when conflicting reviews make the task harder.": {
+      "The paper frames these analyses as a way to measure both the degree of conflict in the source documents and the abstractiveness of the generated summaries.": {},
+      "To probe summary quality, the authors recruited 10 volunteers to annotate 60 samples and judge abstractiveness and faithfulness manually.": {
+        "The manual study uses 10 volunteers and 60 annotated samples to assess abstractiveness and faithfulness in PEERSUM meta-reviews.": {},
+        "The authors also report that anchored-word overlap falls from 79.67% in Non-CF samples to 72.74% in CF samples, indicating greater abstraction under conflict.": {},
+        "As a qualitative observation, the paper describes the proposed approach as only a small incremental change over prior GNN pre-training work.": {}
+      },
+      "Although conflict lowers the faithfulness rate to 72% in the harder cases, the meta-reviews still remain largely faithful overall.": {},
+      "The dataset analysis reports that conflicting-review cases are harder, with anchored-word overlap dropping from 79.67% in Non-CF samples to 72.74% in CF samples.": {}
+    },
+    "On the input side, RAMMER concatenates all source documents and inserts delimiters so the encoder can distinguish document boundaries.": {}
+  }
+}

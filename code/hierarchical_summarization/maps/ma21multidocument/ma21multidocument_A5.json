@@ -1,0 +1,106 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "The survey positions multi-document summarization as a way to compress clusters of related documents into concise, informative summaries for many real-world domains.": {
+      "Text can be summarized from either one document or multiple documents, so the survey distinguishes single-document summarization from multi-document summarization.": {},
+      "Hybrid MDS settings often mix one or a few long documents with many shorter ones, which makes the input structure more uneven than in standard single-document cases.": {},
+      "Transformer-based architectures are presented as one answer to the modeling problems that arise in deep-learning MDS.": {
+        "The survey notes that Transformer-based MDS models are attractive because they can capture cross-document and in-document relations while supporting good parallel computation.": {},
+        "Compared with RNN-based systems, Transformer models avoid sequential processing bottlenecks, whereas CNN-based systems struggle with sequential data and long-range context.": {},
+        "In the survey’s comparison table, Transformer methods are described as strong performers, but they are also reported to be time-consuming and sensitive to position-encoding issues.": {},
+        "Hybrid deep-learning models are presented as another family that combines the advantages of different neural architectures, though the survey says these systems are computationally intensive.": {}
+      },
+      "Generating a summary requires fusing information across multiple sentences, especially when sentence pairs carry complementary evidence.": {},
+      "Using a Transformer encoder, the model represents both single sentences and sentence pairs to obtain deep contextual embeddings for words and sequences.": {}
+    },
+    "Because earlier surveys focused mainly on traditional algorithms or general summarization, the authors present a first comprehensive review centered on deep learning based multi-document summarization.": {
+      "In most reported cases, deep learning based methods achieve strong performance on multi-document summarization tasks.": {
+        "The authors provide a systematic overview of development trends and summarize the state of the art in deep learning based multi-document summarization.": {},
+        "In the article’s conclusion, the authors describe the work as the first comprehensive review of notable deep learning based multi-document summarization studies.": {}
+      },
+      "With recent gains in computational power and the growth of public datasets, deeper neural networks and more complex architectures have become practical for multi-document summarization.": {},
+      "Deep learning based multi-document summarization has attracted rapidly increasing research attention, as reflected by the sharp rise in publications over the last five years.": {},
+      "The authors also note that deep learning based multi-document summarization models still face unresolved challenges.": {},
+      "Because some non-deep-learning methods emphasize linguistic information more strongly, they can occasionally outperform deep learning based multi-document summarization systems.": {}
+    },
+    "To organize the literature, the paper proposes a taxonomy that groups neural design strategies and compares major model families such as RNNs, CNNs, GNNs, Transformers, and hybrid systems.": {
+      "The survey also separates the literature by objective functions, noting that these training objectives are rarely discussed in prior reviews.": {
+        "The survey also reviews the main objective-function families used in multi-document summarization, alongside evaluation metrics and datasets.": {},
+        "In the conclusion, the authors say the survey is meant to give readers a broad understanding of key MDS issues and to highlight notable advances.": {}
+      },
+      "The paper also covers dialogue summarization as a variant of MDS, where multiple utterances are compressed into a short synopsis.": {
+        "The survey also points out that objective functions differ in ways that prior literature rarely discusses, making training strategy a separate design axis.": {},
+        "To keep the presentation self-contained, the authors include the problem definition and the processing framework of text summarization, along with the similarities and differences between SDS and MDS.": {},
+        "Handling multiple source documents requires MDS models to cope with conflict, duplication, and complementarity, which makes complex information processing more demanding than in single-document summarization.": {},
+        "Dialogue summarization compresses multiple utterances from two or more speakers into a short synopsis that helps readers capture relevant information quickly.": {}
+      },
+      "Because multi-document inputs often contain conflict, duplication, and complementarity, MDS models need stronger mechanisms for handling complex information.": {},
+      "Most Transformer-based MDS models adopt an encoder-decoder architecture, which the survey treats as a common structural pattern.": {
+        "Transformer-based MDS models gained popularity because they sidestep CNN receptive-field limits and RNN parallelization bottlenecks.": {},
+        "In the survey’s discussion, Transformer models are described as the most common choice over the last three years.": {},
+        "Compared with earlier CNN- and RNN-based systems, Transformer-based summarizers are reported to handle long-range context more effectively.": {}
+      },
+      "In recent years, Transformer-based models have become the most common choice because they avoid CNN receptive-field limits and RNN sequential bottlenecks.": {
+        "Most Transformer-based multi-document summarization models adopt an encoder-decoder architecture as their standard structural pattern.": {}
+      }
+    },
+    "Training strategies in deep learning based MDS often rely on multiple objectives and auxiliary tasks when manual annotations are scarce, and the survey highlights these objective-function differences as an important design axis.": {
+      "Sliding multiple CNN filters with different window sizes lets the encoder capture semantic patterns at several granularities in the input documents.": {
+        "A simple CNN-based approach for multi-document summarization is to slide filters of different window sizes over the input documents to build semantic representations.": {
+          "Zhang et al. proposed an MV-CNN ensemble of three individual CNN models to add multi-view learning and improve multi-document summarization performance.": {},
+          "Ensembling several CNN branches helps the model compensate for variability in the source documents by combining complementary views of the input.": {}
+        }
+      },
+      "Ensembling three CNN-based models in an MV-CNN framework adds multi-view learning, which Zhang et al. report as a way to improve multi-document summarization performance.": {},
+      "Using dual-convolutional layers and multiple filter widths, the three-CNN setup extracts distinct saliency scores for sentences.": {
+        "Built on dual-convolutional layers, the three-CNN setup produces distinct saliency scores for sentences.": {
+          "By combining complementary views of the source documents, the three-branch CNN can compensate for variability in multi-document inputs.": {}
+        }
+      },
+      "When manual annotations are scarce, multi-objective training can rely on the input documents themselves, reducing dependence on labeled summaries.": {},
+      "Multi-task objectives introduce auxiliary tasks that constrain the summarization model from different angles and can improve generalization and optimization.": {}
+    },
+    "At the problem-definition level, multi-document summarization differs from single-document summarization because source sets can be heterogeneous and contain conflicts, duplication, and complementarity across documents.": {
+      "Hybrid MDS inputs often combine one or a few long documents with many shorter documents, making the source structure uneven.": {},
+      "Transformer-based architectures are proposed as one way to address the modeling difficulties created by heterogeneous multi-document inputs.": {
+        "Transformer-based multi-document summarization models are attractive because they can model both cross-document and in-document relations while keeping computation parallelizable.": {},
+        "In the survey’s comparison table, Transformer methods are described as strong performers, but the same table also flags time cost and position-encoding sensitivity as drawbacks.": {},
+        "Compared with RNN-based systems, Transformer summarizers avoid sequential-processing bottlenecks, and compared with CNN-based systems, they handle long-range context more effectively.": {},
+        "Most Transformer-based MDS models follow an encoder-decoder structure, which the survey treats as the standard architectural pattern for this family.": {}
+      },
+      "In the survey’s comparison table, Transformer methods are reported to capture cross-document and in-document relations, but they are also described as time-consuming and sensitive to position encoding.": {
+        "In the survey’s comparison table, Transformer methods are described as strong performers because they capture cross-document and in-document relations while keeping computation parallelizable.": {},
+        "Despite those strengths, the same table flags Transformer methods as time-consuming and sensitive to position encoding.": {}
+      }
+    },
+    "Transformer architectures have become the dominant choice in recent years because they overcome CNN receptive-field limits and RNN parallelization bottlenecks while encoding rich contextual representations.": {
+      "The survey’s taxonomy is motivated by the rapid growth of deep learning based multi-document summarization research over the last five years.": {},
+      "Despite strong overall results, deep learning based multi-document summarization models still face unresolved challenges.": {}
+    },
+    "Graph-based encoders model sentence relations explicitly, and graph convolutional networks are used to estimate sentence saliency for extractive summaries.": {
+      "Sentence-level graph construction treats each sentence as a node and uses sentence-to-sentence edges to encode similarity or other relations.": {
+        "Sentence relation graphs can also capture hierarchical relations among multiple documents, not only pairwise sentence similarity.": {},
+        "Most graph construction methods represent sentences as vertices, with edges standing for sentence-level relations.": {},
+        "Using external universal embeddings pretrained on an unrelated corpus lets the sentence semantic relation graph be built without depending solely on task-specific data.": {}
+      },
+      "In graph neural MDS models, relation graphs can be formed over words, sentences, or documents, depending on the granularity of the input.": {
+        "Beyond pairwise links, sentence relation graphs can also represent hierarchical relations across multiple documents.": {},
+        "Sentence-level graph construction is the most common choice, with sentences serving as vertices and edges encoding pairwise sentence relations.": {}
+      },
+      "Built on sentence embeddings, the GCN consumes a sentence relation graph to produce saliency scores for extractive summarization.": {
+        "Yasunage et al. developed a GCN-based extractive model to capture relations between sentences in multi-document summarization.": {},
+        "Defining the graph at sentence granularity, the model treats each sentence as a node and each sentence pair as an edge that encodes their relation.": {
+          "At the graph-construction stage, sentence-level vertices and sentence-to-sentence edges let the model encode similarity or other relations explicitly.": {}
+        },
+        "Feeding sentence embeddings together with the sentence relation graph, the GCN generates saliency estimates for extractive summaries.": {
+          "Sentence-level graph construction lets the GCN encode similarity or other relations explicitly across the input sentences.": {}
+        }
+      },
+      "Using external universal embeddings pretrained on an unrelated corpus, the sentence semantic relation graph can be constructed without relying only on task-specific training data.": {}
+    },
+    "For evaluation and data, the survey reviews ROUGE and other metrics, notes the scarcity of large-scale MDS datasets, and points to DUC and TAC as small benchmarks that are not ideal for training DNN models.": {
+      "Large-scale multi-document summarization datasets remain scarce compared with single-document summarization benchmarks, leaving fewer general-purpose resources for downstream tasks.": {},
+      "The survey also examines ten representative datasets that are commonly used for MDS and related variant tasks.": {},
+      "DUC and TAC are described as the most common MDS benchmarks, but their sample counts are relatively small and therefore less suitable for training deep neural models.": {}
+    }
+  }
+}

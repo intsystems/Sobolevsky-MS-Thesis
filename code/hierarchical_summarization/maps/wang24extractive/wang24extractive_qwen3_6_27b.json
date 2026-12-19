@@ -1,0 +1,20 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information addresses the limitations of transformer-based models that treat text as linear sequences and overlook local contextual details.": {
+    "Existing extractive summarization methods struggle with long documents because they ignore inherent hierarchical structures and focus exclusively on global topic information.": {
+      "Traditional approaches often rely on RNNs or standard transformers, which face computational bottlenecks and fail to capture section-level relationships or local semantic variations.": {},
+      "Scientific papers and long texts contain explicit section headings and paragraph structures that guide human summarization but are typically flattened in current models.": {}
+    },
+    "The proposed model integrates a Longformer encoder with dedicated modules for extracting local topic information and embedding document hierarchy.": {
+      "The Longformer encoder processes long sequences efficiently by replacing standard self-attention with a sliding window mechanism that scales linearly with input length.": {},
+      "A local topic extraction module applies the LSTM-Minus technique to compute segment embeddings by subtracting forward and backward hidden states at dynamically determined paragraph boundaries.": {},
+      "A hierarchical embedding module encodes sentence positions relative to their paragraphs and maps section titles into predefined categories or original strings to capture structural context.": {},
+      "These representations are fused and processed through a two-layer transformer before a sigmoid classifier predicts the binary inclusion probability for each sentence.": {}
+    },
+    "Experimental validation across PubMed, ArXiv, and CNN/DailyMail datasets demonstrates superior performance compared to state-of-the-art extractive and abstractive baselines.": {
+      "The model achieves higher ROUGE-1, ROUGE-2, and ROUGE-L scores on long-document datasets by effectively leveraging structural and local contextual cues.": {},
+      "Ablation studies confirm that both the hierarchical embedding and local topic modules independently and synergistically improve summary quality over a Longformer-only baseline.": {},
+      "Sentence distribution analysis reveals that the proposed approach mitigates the common bias toward extracting only initial sentences, producing a more uniform selection pattern similar to oracle methods.": {}
+    },
+    "The approach shows limited enhancement on short news texts lacking explicit hierarchical structures, indicating a focus for future research on topic-aware comparative graph construction.": {}
+  }
+}

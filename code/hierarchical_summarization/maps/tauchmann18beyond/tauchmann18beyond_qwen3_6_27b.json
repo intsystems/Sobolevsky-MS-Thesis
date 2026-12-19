@@ -1,0 +1,28 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Current automatic summarization systems are limited by small, homogeneous datasets that fail to capture the complexity of large, heterogeneous document collections.": {
+      "Real-world information needs require processing hundreds of diverse documents containing low-redundancy facts and multiple controversial facets.": {},
+      "Manual annotation of such extensive collections is prohibitively time-consuming and prone to annotator fatigue and bias.": {}
+    },
+    "A novel two-stage corpus construction approach extracts relevant content via crowdsourcing and organizes it hierarchically using expert annotators.": {
+      "Crowdsourcing microtasks efficiently identify relevant information nuggets across large, heterogeneous educational topic clusters.": {
+        "Workers annotate seven-sentence segments to extract standalone facts, opinions, or claims that meet strict length and grammatical constraints.": {},
+        "Quality control measures, including multiple annotators per task and expert validation, yield reliable inter-annotator agreement across varying dataset sizes.": {},
+        "A filtered gold standard of frequently selected nuggets provides a manageable foundation for subsequent structural organization.": {}
+      },
+      "Expert annotators structure the extracted nuggets into facet trees using a custom open-source annotation tool.": {
+        "The hierarchy arranges information vertically by decreasing salience and granularity while branching horizontally into distinct topical facets.": {},
+        "This structure naturally separates general overviews from specific viewpoints, effectively capturing controversial or multi-aspect topics.": {}
+      }
+    },
+    "A novel hierarchy overlap metric quantifies structural agreement and enables the automated generation of a gold standard corpus.": {
+      "The hierarchy overlap score modifies traditional taxonomy overlap by incorporating weighted superset and subset overlaps to enforce strict directional ordering.": {},
+      "Expert-annotated hierarchies demonstrate significantly higher overlap scores than random baselines, confirming consistent structural agreement.": {},
+      "An optimization algorithm combines multiple expert hierarchies into a single gold standard by maximizing average overlap across all annotators.": {}
+    },
+    "The resulting multi-faceted corpus provides a comprehensive benchmark for developing and evaluating advanced summarization systems.": {
+      "The hierarchical structure simultaneously supports generic overviews through root nodes and detailed aspect-oriented summaries through individual facet trees.": {},
+      "Researchers can leverage the dataset and accompanying tools to train systems for table-of-contents generation, argumentative structuring, and query-focused summarization.": {}
+    }
+  }
+}

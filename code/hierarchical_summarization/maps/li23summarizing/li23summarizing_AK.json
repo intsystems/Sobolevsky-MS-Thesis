@@ -1,0 +1,44 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation.": {
+    "1. What's the problem being solved?": {
+      "Meta-review generation for scientific papers (one of the tasks of Multi-Document Summarization - MDS) has a number of distinctive features.": {
+        "Input documents have cross-document relationships.": {},
+        "The inputs have a conversational structure.": {},
+        "They constitute multi-turn discussions.": {},
+        "They may also contain conflicts in opinions.": {}
+      },
+      "Current approaches do not provide explicit inter-document relationships among the source documents.": {}
+    },
+    "2. What's proposed?": {
+      "PeerSUM - a dataset for meta-review generation.": {
+        "It contains reviews from ICLR and NeurIPS.": {},
+        "Source documents - reviews, authors' responses and answers to them - are organized in a tree structure.": {},
+        "Finally, the dataset contains meta-reviews as summaries and the final decision on paper acceptance.": {},
+        "This enables conflict recognition among source documents based on review ratings in different official reviews.": {},
+        "Important characteristics are abstractiveness and faithfulness.": {
+          "Abstractiveness is the degree to which a summary contains novel word choices and paraphrases (PeerSUM is highly abstractive)": {},
+          "Faithfulness is the annotators' decision on how true the summary is to the source.": {}
+        }
+      },
+      "RAMMER - a novel model built on an encoder-decoder PLM to automatically generate meta-review from a cluster of source documents.": {
+        "It uses relationship-aware sparse attention.": {
+          "The model extracts seven types of relationships which are represented as matrices.": {},
+          "It then uses a weighted combination of these relationship matrices to scale attention weights.": {}
+        },
+        "RAMMER also employs multi-task learning.": {
+          "The model utilizes metadata information in PEERSUM — review rating, review confidence, paper acceptance outcome and source document type.": {},
+          "We train RAMMER on four auxiliary tasks.": {}
+        }
+      }
+    },
+    "3. Experiments.": {
+      "We compare RAMMER with BART, PEGASUS, LED, PRIMERA and other models.": {},
+      "The metrics are: ROUGE, BERTScore and UniEval (automated).": {},
+      "We also performed human evaluation on conflict recognition.": {}
+    },
+    "4. Future work.": {
+      "One of the limitations is that meta-reviews are not only summaries of key points, but also the reviewer's judging.": {},
+      "A direction of future research is to explore how RAMMER's RSAttn can be adapted for large autoregressive models.": {}
+    }
+  }
+}

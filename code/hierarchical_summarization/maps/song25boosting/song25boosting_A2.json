@@ -1,0 +1,147 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "Attention-based Seq2Seq architectures have slightly improved the cross-document relation modeling for multi-document summarization.": {
+      "The input of the multi-document summarization task is usually long and has high redundancy.": {
+        "Encoding multiple documents is a challenge for the Seq2Seq architecture.": {},
+        "et al. [5] introduced a decoder-only architecture that integrates multiple source documents into an extended text, accommodating longer sequences compared to traditional encoder–decoder models.": {}
+      },
+      "However, these methods ignore the relation between sentences, and there is little improvement that can be achieved through the attention mechanism alone.": {
+        "Encoding multiple documents is a challenge for the Seq2Seq architecture.": {},
+        "By encoding relationships at these three levels, models can learn rich representations that capture the complexities of natural language.": {},
+        "This hierarchical approach enables the model to extract meaningful features, understand context dependencies, and generate better summaries in MDS tasks.": {}
+      },
+      "The way of concatenating multiple documents into a sequence ignores the relation between documents.": {},
+      "However, inputs for multi-document summarization tasks are typically lengthy and redundant.": {
+        "Consequently, relations between texts are crucial to comprehend the context and capture critical information.": {
+          "et al. [5] introduced a decoder-only architecture that integrates multiple source documents into an extended text, accommodating longer sequences compared to traditional encoder–decoder models.": {}
+        }
+      },
+      "In this work, we focus on the cross-text relations and present an effective approach to leveraging the relation data represented by graphs for abstractive MDS.": {
+        "Consequently, relations between texts are crucial to comprehend the context and capture critical information.": {}
+      },
+      "Self-atten is the self-attention mechanism proposed in [37].": {}
+    },
+    "This approach enhances the model's ability to comprehend context and semantic information across different levels, improving MDS performance by delivering and integrating semantic information.": {
+      "This paper proposes a hierarchical approach to leveraging the relation between words, sentences, and documents for abstractive multi-document summarization.": {
+        "Our model employs the Graph Convolutional Networks (GCN) for capturing the cross-document and cross-sentence relations.": {}
+      },
+      "Keywords: Multi-document summarization Hierarchical relation graph Graph convolutional networks": {
+        "In our HierGCNSum, we adopt the one-layer GCN structure with the Inverse method applied to normalize the adjacency matrix.": {}
+      },
+      "Further, given a cluster of documents, our model applies a document-level GCN on the cross-document relation graphs, where each node represents a single preprocessed document and edges represent relationships between documents.": {
+        "That situation requires the model to take into account all salient information, otherwise key information will be missed.": {},
+        "Besides, the sentence-level GCN is applied to leverage the fine-grained cross-sentence relationships within document.": {}
+      },
+      "There remains a need for a new methodology to help machines comprehend cross-document relationships in all directions.": {
+        "The emergence of WikiSum [5] and Multi-News [[7]](#page-9-6) datasets has promoted the development of deep learning based MDS methods.": {},
+        "For example, GraphSum [9] incorporates explicit graph representations into the neural architecture to help capture cross-document relation by augmenting the attention mechanism, which obtains nice results.": {}
+      },
+      "Notably that graph has an inherent advantage in relation modeling.": {},
+      "Given a cluster of documents, the hierarchical GCN encoder establishes and updates the representations of the tokens, sentences, and documents.": {
+        "summarization model.": {}
+      },
+      "We employ the hierarchical GCN that can generate high-level hidden features to enrich the word, sentence, and document representations.": {
+        "Further, given a cluster of documents, our model applies a document-level GCN on the cross-document relation graphs, where each node represents a single preprocessed document and edges represent relationships between documents.": {},
+        "HT [8] extended the Transformer to document-level and proposed a global transformer to capture cross-document relationship.": {}
+      },
+      "where $x{i,j,k} \\in \\mathbb{R}^d$ denotes the representation of the token $t{i,j,k}$ and $x_{i,j} \\in \\mathbb{R}^d$ denotes the representation of the j-th sentence in the i-th document.": {}
+    },
+    "The sentence-level GCN and document-level GCN work in the same way, so we take document-level GCN to elaborate the process of the GCN layer.": {
+      "In recent years, single document summarization (SDS) has obtained great advances with seq2seq models [3].": {
+        "Abstractive methods comprehend the source text and then produce summaries that may contain words and phrases not found in the source documents.": {}
+      },
+      "Compared to SDS, multi-document summarization translates a cluster of documents with a similar topic into summaries.": {
+        "Teaching machines to get core information from multiple source documents is a challenge for MDS.": {},
+        "Previously, few deep learning models were exploited for multidocument summarization due to the lack of available datasets.": {},
+        "As shown in Fig. 1, each source document generates one sentence-level relationship graph and all source documents generate one document relationship graph.": {}
+      },
+      "To cogitate more fine-grained relationships, we incorporate not only cross-document relation graph, but also the crosssentence relation graph.": {
+        "As shown in Fig. 1, each source document generates one sentence-level relationship graph and all source documents generate one document relationship graph.": {},
+        "Additionally, we will explore methods to enhance summary quality while minimizing the dependence on supervised data in resource-constrained settings.": {
+          "In each subfigure of Fig. 4, the effects of cross-sentence relation graph type on summary quality are observed with the type of cross-document relation graph unchanged.": {}
+        }
+      },
+      "Especially, we exploit the GCN [12] to facilitate the flow of information between texts in our": {},
+      "HierGCNSum consists of a hierarchical GCN encoder and a decoder.": {
+        "For convenience, we denote our model as HierGCNSum.": {},
+        "The self-attention mechanism is employed for exchanging information of tokens in the same sentence.": {
+          "Let $e{i,j,k} \\in \\mathbb{R}^d$ be the representation of token $t{i,j,k}(k$ -th token of the j-th sentence in the i-th document), where d is the hidden size of the model.": {}
+        }
+      },
+      "Hierarchical GCN can take full advantage of graph representations such as similarity graph to capture the redundant information and generate better summaries.": {
+        "Cross-document relation graph and crosssentence relation graph serve as input for document-level GCN and sentence-level GCN, respectively.": {
+          "In each subfigure of Fig. 4, the effects of cross-sentence relation graph type on summary quality are observed with the type of cross-document relation graph unchanged.": {}
+        }
+      }
+    },
+    "However, MDS poses a great challenge to the seq2seq architecture because it requires efficient semantic representation of multiple input documents [4].": {
+      "While extractive methods select a subset of words representing the key points from a piece of text and then combine to make a summary.": {},
+      "One of the problems of some existing MDS models which simply concatenate input documents into a flat sequence is that they ignore the hierarchical structure of input.": {
+        "In some cases, the information presented in different input documents is highly similar.": {}
+      },
+      "We use 512-dimensional embeddings as input to the encoder in Eq. (15).": {
+        "Advantageously, our model can also integrate with most popular pre-trained language models such as BERT [13].": {}
+      },
+      "Advantageously, our model can also integrate with most popular pre-trained language models such as BERT [13].": {
+        "This subsection gives a simple way to combine our method with PLMs.": {}
+      },
+      "1. We propose a practical approach to incorporating explicit graph representation and leveraging the relations between texts for abstractive MDS.": {
+        "HT produced the fastest, averaging 1.57 summaries and 263.95 tokens per second.": {}
+      }
+    },
+    "Our proposed method can effectively utilize crossdocument and cross-sentence relation graphs to assist the model to learn richer semantic information in the encoding process.": {
+      "Metrics For evaluation, we use $ROUGE^1$ $F_1$ [39] as metrics.": {
+        "However, the input of the multi-document summarization task is usually long and has high redundancy.": {},
+        "The Inverse method achieves 0.35 points improvement on the ROUGE-2 F1 compared with Symmetric.": {}
+      },
+      "We evaluate our model's performance on the Multi-News and WikiSum datasets, and experimental results show that our model outperforms other strong baselines.": {
+        "Section 4 demonstrates the performance evaluation on the Multi-News dataset.": {}
+      },
+      "2. We develop the hierarchical GCN structure of the encoder to encode multiple input documents.": {
+        "We also analyze the effects of GCN structures and graph types, and verify the effectiveness of individual modules in our model.": {}
+      },
+      "The average input length of the WikiSum dataset is higher than that of Multi-News, and the relationship cross semantic units is more important for the model to understand the content of the article, so our model which incorporates the textual relational graph performs better on WikiSum.": {}
+    },
+    "To cogitate more fine-grained relationships, we incorporate not only cross-document relation graph, but also the crosssentence relation graph.": {
+      "Much work has shown that explicit graph representations are beneficial for multi-document summarization tasks [8,9,36].": {
+        "We construct graphs using three commonly used graph representations: similarity graphs, topic graphs, and discourse graphs.": {}
+      },
+      "The discourse graph is constructed based on discourse markers (e.g., however), co-references, and entity links to capture discourse relations.": {},
+      "The third block shows the performance of our model.": {
+        "To analyze how the graph type benefits summarization, we experiment with similarity graph, topic graph, and discourse graph on the Multi-News test set.": {}
+      },
+      "To analyze how the graph type benefits summarization, we experiment with similarity graph, topic graph, and discourse graph on the Multi-News test set.": {
+        "In Table 7 , We provide sample summaries produced by HT [8], GraphSum [9], and our model from the Multi-News test set.": {}
+      }
+    },
+    "The results confirm that our method brings substantial improvements for abstractive multi-document summarization.": {
+      "We develop a hierarchical GCN summarization model based on the Transformer architecture.": {
+        "Fig. 2 illustrates the model.": {},
+        "HierGCNSum is our model.": {},
+        "The experimental results show that our method brings competitive improvements over several baselines.": {}
+      },
+      "We also analyze the effects of GCN structures and graph types, and verify the effectiveness of individual modules in our model.": {
+        "ROUGE-1 and ROUGE-2 aim to assess the informativeness of the summary, and ROUGE-L evaluates the fluency.": {},
+        "This evaluation mainly focuses on the following 3 aspects: (1) Informative.": {},
+        "The criteria is used to measure whether it delivers the most necessary information of the gold summary.": {},
+        "Our model gets score 60 (Informative), 57.3 (Conciseness), and 46.7 (Fluency) respectively, which leads in 3 aspects.": {},
+        "A highly relevant and concise summary is produced by our model.": {}
+      },
+      "Results on Multi-News To assess the effectiveness of the utilization of cross-sentence and cross-document relations, we contrast our model with the attention-based model and other strong MDS baselines.": {
+        "HierGCNSum is our model.": {}
+      },
+      "Compared to PRIMER [42], the SOTA method for PLMs, the performance of the HierGCNSum has a large gap with PRIMER.": {
+        "The results of LexRank, Lead, FT, PG-BRNN, and HiMAP are cited from [[7]](#page-9-6).": {},
+        "Limited by hardware resources, we combine HierGCNSum with the BERT pre-trained model, i.e., HierGCNSum+BERT.": {},
+        "We also show the performance of HierGCNSum+BERT, which shows that the model combined with the pre-training model BERT improves significantly on all metrics.": {}
+      },
+      "As we can see, the results show that the summary generated by our model has a high overlap with the gold summary.": {
+        "The semantic overlaps between our summary and gold summary are marked by green color.": {}
+      },
+      "We employ the hierarchical GCN that can generate high-level hidden features to enrich the word, sentence, and document representations.": {
+        "Our proposed method can effectively utilize crossdocument and cross-sentence relation graphs to assist the model to learn richer semantic information in the encoding process.": {}
+      }
+    },
+    "In future research, we aim to enhance the scalability of graph-based models for large graphs by implementing pruning and distributed techniques.": {}
+  }
+}

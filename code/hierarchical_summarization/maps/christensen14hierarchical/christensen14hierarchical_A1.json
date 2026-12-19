@@ -1,0 +1,118 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "Because standard multi-document summarization was built for only 10–15 documents, hierarchical summarization is introduced as a way to scale to large, web-sized collections.": {
+      "SUMMA is described as the first implemented hierarchical summarization system for multidocument news articles.": {
+        "For the experiments, the authors selected topics made of related events that unfolded over several months and had at least 300 articles each.": {}
+      },
+      "The explosion of Web documents motivates automated summarization methods that can organize and condense large collections on complex topics.": {
+        "SUMMA operates on a corpus of related news articles rather than on a single document stream.": {
+          "Working over related news articles lets SUMMA summarize a topic collection instead of a single article stream.": {},
+          "For evaluation, the authors report a user study that compares SUMMA with a timeline system and a flat MDS system.": {}
+        },
+        "In a user study, the implemented hierarchical news summarization system was judged against both a timeline system and a flat MDS system.": {
+          "The authors describe SUMMA as the first hierarchical summarization system for multidocument summarization.": {}
+        },
+        "For evaluation, AMT workers compared SUMMA’s output against timelines and flat summaries.": {}
+      },
+      "Each non-leaf summary in the hierarchy is paired with child summaries that elaborate on individual elements of the parent summary.": {
+        "Hierarchical clustering constrains every child cluster to be a subset of its parent cluster, so sentences can only move downward as the tree becomes more specific.": {},
+        "The authors present hierarchical summarization as a navigation aid for large collections, letting readers drill from short overviews into progressively more detailed summaries.": {}
+      },
+      "Hierarchical clustering is defined as a tree structure in which every sentence in a child cluster also belongs to its parent cluster.": {
+        "The methodology combines hierarchical clustering with summary generation, using the clustering structure to organize how summaries are created at each level.": {},
+        "In the experiments, the authors test whether hierarchical summarization can summarize a large, complex topic effectively and help users learn the topic better.": {}
+      },
+      "For news events, the first implementation uses temporal organization because that ordering is usually the most appropriate.": {}
+    },
+    "In experiments on large, multi-month news topics, SUMMA was evaluated for user preference and event recall, and users preferred it strongly over flat MDS and timelines.": {
+      "Because SUMMA is meant to scale beyond the short 10-15 document setting, hierarchical summarization is presented as a better fit for large document collections.": {},
+      "SUMMA’s summaries are organized as a hierarchy of short overviews, with the top level giving a general picture and lower levels letting users drill down for more detail.": {
+        "Because traditional MDS systems were built for only 10-15 documents, hierarchical summarization is presented as a way to handle much larger collections.": {
+          "SUMMA is positioned as a practical response to the limits of traditional MDS systems, which were designed for only 10-15 documents.": {},
+          "Handling much larger document collections is the central motivation for moving beyond flat multidocument summarization.": {}
+        },
+        "Hierarchical summarization is introduced as a new scaling paradigm for large-scale summarization, with SUMMA as the first implemented system.": {},
+        "For large news collections, the hierarchy is explicitly designed to support drill-down exploration rather than a single flat summary.": {
+          "The paper presents SUMMA as the first implemented system for this scaling approach.": {},
+          "At the top level, SUMMA gives a general picture, while lower levels provide progressively more detail for drill-down navigation.": {},
+          "Navigating the hierarchy lets users move from an overview to summaries focused on topics of interest.": {}
+        },
+        "Navigating the hierarchy lets users move from a general overview to more detailed summaries on topics of interest.": {}
+      },
+      "On Amazon Mechanical Turk, SUMMA was preferred ten times as often as flat MDS and three times as often as timelines.": {},
+      "The paper also argues that the explosion of Web documents requires automated methods that can organize and summarize complex topics at scale.": {},
+      "In the first user experiment, the authors measured which system people preferred most, separate from the event-recall test.": {
+        "For the first user experiment, the authors isolated preference judgments from the separate event-recall task.": {
+          "The first user experiment asked participants which system they preferred most, rather than whether they could recall events accurately.": {}
+        },
+        "The study’s first experiment aimed to measure which system users most preferred.": {},
+        "In the conclusion, the authors describe the coherence scores as encouraging for an initial algorithm, while still leaving room for improvement.": {},
+        "Introducing hierarchical summarization, the paper frames the approach as a new paradigm for large-scale summarization that lets users navigate short summaries in a hierarchy.": {
+          "For the initial coherence evaluation, the paper describes the scores as encouraging for a first algorithm, while still leaving room for improvement.": {}
+        }
+      }
+    },
+    "SUMMA is presented as the first implemented hierarchical summarization system, and its output is a navigable tree of short summaries whose top level gives an overview and whose lower levels add detail.": {
+      "Creating the hierarchy also requires a generation stage that turns each clustered group into a summary for that level.": {},
+      "In the experiments, the system was tested on multi-month topics with at least 300 related articles to assess performance on large, complex event collections.": {
+        "The experimental setup used multi-month news topics with at least 300 related articles, making the benchmark large enough to stress-test hierarchical summarization on complex event collections.": {
+          "SUMMA is introduced as the first hierarchical summarization system for multidocument summarization, and the system works over a corpus of related news articles.": {}
+        },
+        "In the conclusion, SUMMA is reported to be effective in a user study that pits the hierarchical news summarizer against both a timeline system and a flat MDS system.": {
+          "SUMMA is introduced as the first hierarchical summarization system for multidocument summarization.": {}
+        },
+        "Operating on a corpus of related news articles lets SUMMA summarize a topic collection rather than a single document stream.": {
+          "For evaluation, the system was tested on multi-month topics with at least 300 related articles, creating a large benchmark of complex event collections.": {},
+          "In the conclusion, the authors report that a user study found SUMMA effective when compared with both a timeline system and a flat MDS system.": {}
+        },
+        "For evaluation, the authors asked AMT workers to compare SUMMA’s output against timelines and flat summaries, providing a direct human preference test.": {}
+      },
+      "For evaluation, the authors used AMT workers to compare SUMMA against timelines and flat summaries.": {
+        "The evaluation focused on large, complex topics, using the hierarchy to see whether it could summarize them effectively.": {}
+      },
+      "SUMMA’s hierarchy is built by hierarchical clustering, and each child cluster remains a subset of its parent cluster so sentences only move downward as the tree becomes more specific.": {
+        "The methodology combines hierarchical clustering with a separate summary-generation stage that turns each clustered group into a summary at that level.": {},
+        "For evaluation, the authors ask whether hierarchical summarization helps users learn a complex topic better, not just whether the summaries are effective.": {}
+      },
+      "The first implementation uses temporal organization because news events are usually best summarized in chronological order.": {}
+    },
+    "Organizing the summary around temporal or other structural principles lets the system group related information coherently across a large topic.": {},
+    "Building the hierarchy requires clustering sentences into nested groups, with the number of clusters chosen by the gap statistic at each level.": {
+      "For evaluation, the authors selected multi-month news topics with at least 300 related articles to test the system on large, complex event collections.": {
+        "Operating on a corpus of related news articles, SUMMA is positioned as the first hierarchical summarization system for multidocument summarization.": {
+          "In the user study, SUMMA’s output was compared against both a timeline system and a flat multidocument summarization baseline.": {},
+          "Reporting the conclusion, the authors say the implemented hierarchical news summarizer was effective in that comparison study.": {}
+        },
+        "The evaluation used Amazon Mechanical Turk workers to compare SUMMA’s output against timelines and flat summaries.": {}
+      },
+      "Hierarchical clustering is constrained so that every child cluster remains a subset of its parent cluster, which makes the tree progressively more specific as it descends.": {
+        "Because the system is built as a hierarchical summarization pipeline, the clustering stage and the summary-creation stage are described in different sections of the paper.": {},
+        "Designed for evaluation rather than training, the study uses large multi-month news topics with at least 300 related articles to stress-test the approach on complex event collections.": {}
+      },
+      "The methodology separates hierarchy construction from summary generation, using the clustering structure first and then producing summaries from each clustered level.": {
+        "The experiments test whether hierarchical summarization can effectively condense a large, complex topic while also helping users learn the topic better.": {}
+      },
+      "Because news events usually unfold over time, the first implementation organizes sentence clusters temporally rather than by another structure.": {}
+    },
+    "To generate each summary, the method enforces coverage, low redundancy, intra-cluster coherence, and parent-to-child coherence.": {},
+    "Representing sentences as nodes in an abstract dependency graph, the coherence model scores positive evidence between a parent sentence and the sentences in its child summary.": {
+      "The coherence objective requires both parent-to-child coherence and coherence within each child summary.": {
+        "The parent sentence must have positive evidence of coherence with the sentences in its child summary.": {}
+      },
+      "Each node in the abstract dependency graph corresponds to a sentence drawn from the dataset.": {
+        "At each hierarchy level, SUMMA clusters the sentences and selects the cluster count with the gap statistic.": {},
+        "For informativeness evaluation, the authors added a manual recall test for important events across systems.": {}
+      },
+      "Minimizing intra-cluster coherence loss means reducing the number of missing references inside a cluster.": {
+        "The coherence objective also separates parent-to-child coherence from coherence within each child summary, treating the two as distinct constraints.": {},
+        "Because each node in the abstract dependency graph corresponds to a sentence from the dataset, missing references inside a cluster can be counted at the sentence level.": {},
+        "In traditional multidocument summarization, focused source documents make highly focused summaries easier to produce, so intra-cluster coherence is less problematic there.": {}
+      },
+      "Positive coherence evidence is computed from the sum of positive edge weights linking the parent sentence to child sentences in the graph.": {
+        "The coherence objective also requires each parent sentence to remain coherent with the sentences in its child summary.": {}
+      },
+      "In traditional multidocument summarization, focused source documents make highly focused summaries easier to produce.": {}
+    },
+    "The authors conclude that hierarchical summarization is a promising large-scale paradigm, although the first algorithm still leaves room for better coherence.": {}
+  }
+}

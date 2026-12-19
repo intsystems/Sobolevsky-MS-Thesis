@@ -1,0 +1,95 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey": {
+    "Multi-document summarization (MDS) is an effective tool for information aggregation that generates an informative and concise summary from a cluster of topic-related documents.": {
+      "Text summarization is a key natural language processing (NLP) tasks that automatically converts a text, or a collection of texts within the same topic, into a concise summary that contains key semantic information which can be beneficial for many downstream applications such as creating news digests, search engine, and report generation [[123]](#page-31-1).": {
+        "Text can be summarized from one or several documents, resulting in single document summarization (SDS) and multi-document summarization (MDS).": {
+          "Authors' addresses: CONGBO MA, The University of Adelaide, congbo.ma@adelaide.edu.au; WEI EMMA ZHANG, The University of Adelaide, wei.e.zhang@adelaide.edu.au; MINGYU GUO, The University of Adelaide, mingyu.guo@adelaide.": {},
+          "Organization of the Survey.": {},
+          "Before we dive into the details of existing deep learning based techniques, we start by defining SDS and MDS, and introducing the concepts used un both methods.": {}
+        }
+      },
+      "Text can be summarized from one or several documents, resulting in single document summarization (SDS) and multi-document summarization (MDS).": {},
+      "It is challenging for models to retain the most critical contents of complex input sequences while generating a coherent, non-redundant, factual consistent and grammatically readable summary.": {
+        "Furthermore, conflict, duplication, and complementarity among multiple source documents require MDS models to have stronger abilities to handle complex information.": {}
+      },
+      "Therefore, MDS requires models to have stronger capabilities for analyzing the input documents, identifying and merging consistent information.": {}
+    },
+    "Therefore, SDS and MDS could share some indices to evaluate the performance of summarization models such as Recall-Oriented Understudy for Gisting Evaluation (ROUGE, see Section 5), and objective functions to guide model optimization.": {
+      "Our survey, the first of its kind, systematically overviews the recent deep learning based MDS models.": {
+        "Most of the Transformer based models follow an encoder-decoder structure.": {},
+        "However, deep learning based MDS models face some challenges.": {}
+      },
+      "We highlight the differences between various objective functions that are rarely discussed in the existing literature.": {},
+      "The prosperity of deep learning for summarization in both academia and industry requires a comprehensive review of current publications for researchers to better understand the process and research progress.": {
+        "We highlight the differences between various objective functions that are rarely discussed in the existing literature.": {},
+        "Both industry and academia have embraced deep learning to solve complex tasks due to its capability of capturing highly nonlinear relations of data.": {},
+        "Architecture design strategies play a critical role in deep learning based models, and many architectures have been applied to variants MDS tasks.": {}
+      },
+      "We propose a categorization scheme to organize current research and provide a comprehensive review for deep learning based MDS techniques, including deep learning based models, objective functions, benchmark datasets and evaluation metrics.": {},
+      "We hope this survey provides readers with a comprehensive understanding of the key aspects of the MDS tasks, clarifies the most notable advances, and sheds light on future studies.": {
+        "RNN based models have been used in MDS tasks since 2015.": {},
+        "We also provide an overview of the existing multi-document objective functions, evaluation metrics and datasets, and discuss some of the most pressing open problems and promising future extensions in MDS research.": {
+          "Recall-Oriented Understudy for Gisting Evaluation (ROUGE) [91] is a collection of evaluation indicators that is one of the most essential metrics for many natural language processing tasks, including machine translation and text summarization.": {}
+        }
+      },
+      "We also provide an overview of the existing multi-document objective functions, evaluation metrics and datasets, and discuss some of the most pressing open problems and promising future extensions in MDS research.": {
+        "19http://trecrts.github.io/": {},
+        "We hope this survey provides readers with a comprehensive understanding of the key aspects of the MDS tasks, clarifies the most notable advances, and sheds light on future studies.": {}
+      }
+    },
+    "Therefore, deep learning based methods demonstrate outstanding performance in MDS tasks in most cases [20, 82, 90, 94, [97]](#page-30-7).": {
+      "We propose a novel taxonomy to summarize the design strategies of neural networks and conduct a comprehensive summary of the state-ofthe-art.": {
+        "With recently dramatic improvements in computational power and the release of increasing numbers of public datasets, neural networks with deeper layers and more complex structures have been applied in MDS [89, [94]](#page-30-6), accelerating the development of text summarization with more powerful and robust models.": {},
+        "In this section, we first introduce our novel taxonomy that generalizes nine neural network design strategies (Section 3.1).": {}
+      },
+      "In this era of rapidly advancing technology, the exponential increase of data availability makes analyzing and understanding text files a tedious, labor-intensive, and time-consuming task [63, [117]](#page-31-0).": {
+        "With recently dramatic improvements in computational power and the release of increasing numbers of public datasets, neural networks with deeper layers and more complex structures have been applied in MDS [89, [94]](#page-30-6), accelerating the development of text summarization with more powerful and robust models.": {
+          "The need to process this abundance of text data rapidly and efficiently calls for new, effective text summarization techniques.": {}
+        }
+      },
+      "The need to process this abundance of text data rapidly and efficiently calls for new, effective text summarization techniques.": {
+        "Sentences with the top- scores are fed into another PG network to generate a concise summary.": {}
+      },
+      "However, most of the existing summarization survey papers are based on traditional algorithms instead of deep learning based methods or target general text summarization [38, 45, 59, 113, [138]](#page-32-3).": {
+        "We believe that this is one possible reason that some nondeep learning based MDS methods sometimes show better performance than deep learning based methods [20, 97] as non-deep learning based methods pay more attention to linguistic information.": {}
+      },
+      "&lt;sup>4Annual Conference of the North American Chapter of the Association for Computational Linguistics.": {}
+    },
+    "MDS enjoys a wide range of real-world applications, including summarization of news [[43]](#page-28-0), scientific publications [[166]](#page-33-0), emails [22, [170]](#page-33-1), product reviews [[49]](#page-28-1), medical documents [[1]](#page-26-0), lecture feedback [98, [99]](#page-30-1), software project activities [[2]](#page-26-1), and Wikipedia articles generation [[93]](#page-30-2).": {
+      "Actually, MDS techniques are beneficial for a variety of practical applications, including generating Wikipedia articles, summarizing news, scientific papers, and product reviews, and individuals, industries have a huge demand for compressing multiple related documents into highquality summaries.": {}
+    },
+    "Existing methods using traditional algorithms are based on: term frequency-inverse document frequency (TF-IDF) [10, [127]](#page-31-2), clustering [51, [154]](#page-33-3), graphs [101, [153]](#page-33-4) and latent semantic analysis [7, [58]](#page-28-3).": {
+      "Massive application requirements and rapidly growing online data have promoted the development of MDS.": {}
+    },
+    "The major keywords we used include multi-documentation summarization, summarization, extractive summarization, abstractive summarization, deep learning and neural networks.": {
+      "Existing SDS and MDS methods share the summarization construction types, learning strategies, evaluation indexes and objective functions.": {},
+      "| | | Construction | | Document-level | | Comparison of | | | Methods | Works | Types | | Relationship | | DL based techniques | | | | | Ext | Abs | Hyb | FC | HC | Pros and Cons | | | MeanSum [30] | | √ | | √ | | | | | Zhang et al. [171] | | √ | | ✓ | | Pros: Can capture sequential | | | STDS [181] | √ | | | | ✓ | relations and syntactic/semantic | | | ParaFuse_doc [111] | | ✓ | | | ✓ | information from word | | RNN | R2N2 [19] | ✓ | | | √ | | sequences | | IXININ | CondaSum [3] | | | ✓ | | ✓ | Cons: Not easy to parallel | | | C-Attention [89] | | √ | | √ | | computing; Highly depending | | | Wang et al.[157] | | ✓ | | ✓ | | on results from the | | | RL-MMR [102] | ✓ | | | ✓ | | previous steps | | | Coavoux et al.[32] | | ✓ | | √ | | | | | MV-CNN [178] | ✓ | | | ✓ | | | | | TCSum [18] | √ | | | √ | | Pros: Good parallel computing; | | CNN | CNNLM [168] | ✓ | | | √ | | Cons: Not good at processing | | | PriorSum [20] | ✓ | | | ✓ | | sequential data | | | Angelidis et al.[4] | ✓ | | | √ | | | | | Yasunaga et al.[167] | ✓ | | | | ✓ | Pros: Can capture cross-document | | GNN | SemSentSum [5] | √ | | | | ✓ | and in-document relations | | GNN | Scisummnet [166] | √ | | | | ✓ | Cons: Inefficient when | | | HDSG [155] | √ | | | | ✓ | dealing with large graphs | | PG | PG-MMR [83] | | ✓ | | √ | | Pros: Low redundancy | | | Hi-MAP [43] | | √ | | √ | | Cons: Hard to train | | | HT [94] | | ✓ | | | ✓ | Pros: Good performance; Good | | | MGSum [71] | √ | ✓ | | | ✓ | parallel computing; Can capture | | Transformer | FewSum [16] | √ | √ | | ✓ | | cross-document and | | | GraphSum [90] | | ✓ | | | ✓ | in-document relations | | | Bart-Long [122] | | √ | | | ✓ | Cons: Time-consuming; Problems | | | WikiSum [93] | | | ✓ | √ | | with position encoding | | Deep Hybid Model | Cho et al.[28] | √ | | | ✓ | | Pros: Combines the advantages | | | GT-SingPairMix [82] | | √ | | ✓ | | of different DL models | | | HNet [141] | ✓ | | | ✓ | | Cons: Computationally intensive |": {
+        "However, applying the SDS model directly on MDS tasks is difficult to handle much higher redundancy [[102]](#page-30-9).": {},
+        "Dialogue summarization aims to provide a succinct synopsis from multiple textual utterances of two or more participants, which could help quickly capture relevant information without having to listen to long and convoluted dialogues [[92]](#page-30-14).": {
+          "Transformer based architectures [[150]](#page-32-10) is one solution to solve these problems.": {
+            "PG networks + Transformer.": {}
+          }
+        }
+      },
+      "PEGASUS [[172]](#page-33-9) is a pre-trained Transformer-based encoder-decoder model with gap-sentences generation (GSG) specifically designed for abstractive summarization.": {},
+      "In generating a summary, it is necessary to consider the information fusion of multiple sentences, especially sentence pairs.": {
+        "The models that adopt multi-task objectives explicitly define multiple auxiliary tasks to assist the main summarization task for better generalization, and provide various constraints from different angles that lead to better model optimization.": {},
+        "However, the datasets of MDS combining with text classification, question answering, or other language tasks have seldom been proposed in the MDS research community, but these datasets are essential and widely employed in industrial applications.": {}
+      },
+      "By using multiple objectives, model optimization could be conducted with the input documents themselves if the manual annotation is scarce.": {
+        "The models that adopt multi-task objectives explicitly define multiple auxiliary tasks to assist the main summarization task for better generalization, and provide various constraints from different angles that lead to better model optimization.": {}
+      }
+    },
+    "In generating a summary, it is necessary to consider the information fusion of multiple sentences, especially sentence pairs.": {
+      "These models first build a relation graph based on input documents, where nodes can be words, sentences or documents, and edges capture the similarity among them.": {
+        "Flat Transformer.": {}
+      },
+      "This method joint-scores single sentence and sentence pairs to filter representative from the original documents.": {},
+      "This paper uses a Transformer based model to encode both single sentence and sentence pairs indiscriminately to obtain the deep contextual representation of words and sequences.": {}
+    },
+    "Compared to SDS tasks, large-scale MDS datasets, which contain more general scenarios with many downstream tasks, are relatively scarce.": {
+      "In this section, we present our investigation on the 10 most representative datasets commonly used for MDS and its variant tasks.": {},
+      "RTS is a track at the Text Retrieval Conference (TREC) which provides several RTS datasets19.": {}
+    }
+  }
+}

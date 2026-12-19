@@ -1,0 +1,78 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "What are the desiderata of multi-document synthesis?": {
+      "Multi-document summarization entails producing concise synopses of collections of inputs.": {
+        "Multi-document summarization (MDS) models aim to distill inputs into concise synopses that preserve key content.": {},
+        "In some applications models must synthesize inputs—i.e., aggregate potentially conflicting information—to yield an accurate synopsis (Figure 1).": {}
+      },
+      "Consider the meta-reviews of movies featured on Rotten Tomatoes,1 which provide a consensus view of individual critic opinions.": {
+        "Individual trials will often present conflicting evidence about whether or not a particular health intervention is effective.": {},
+        "What are the desiderata of multi-document synthesis?": {}
+      },
+      "Individual trials will often present conflicting evidence about whether or not a particular health intervention is effective.": {},
+      "An ideal summary would appropriately weigh the findings presented in individual studies and reflect the evidence on balance.": {}
+    },
+    "We find that existing models partially perform synthesis, but imperfectly: Even the best performing models are over-sensitive to changes in input ordering and under-sensitive to changes in input compositions (e.g., ratio of positive to negative reviews).": {
+      "In this paper we ask: To what extent do modern multi-document summarization models implicitly perform this sort of synthesis?": {
+        "We have outlined and investigated the problem of synthesis as related to some summarization tasks.": {}
+      },
+      "evaluate if models are sensitive to input ordering with respect to the synthesized aspect of interest $(z{i\\hat{y}})$ .": {
+        "We find that existing models partially perform synthesis, but imperfectly: Even the best performing models are over-sensitive to changes in input ordering and under-sensitive to changes in input compositions (e.g., ratio of positive to negative reviews).": {}
+      },
+      "These reviews should reflect the mean and range of sentiment implicit in the input critiques: A summary of mostly negative reviews (e.g., Gigli) should communicate that the film was widely panned; a summary of mixed reviews (The Fifth Element) ought to convey that critics disagreed and discuss the main positive and negative attributes.": {},
+      "For each such permutation $\\tilde{X}i$ (and associated $\\tilde{x}i^\\oplus$ ), we generate a summary $\\hat{y}i$ and estimate of the resultant aspect $\\tilde{z}{i\\hat{y}}$ , using the corresponding measurement model.": {
+        "We take movies with mixed reviews, and delete 10%, 20%, 30%, . . . , 100% of the positive inputs, retaining the negative inputs; we then repeat the process but instead remove negative inputs.": {}
+      }
+    },
+    "9In larger Flan-T5 models we experimented with both optimizers; differences in ROUGE1 performance were small.": {
+      "Pretraining methods have some impact as well: T5 and Flan-T5 do not perform identically despite an identical model structure and comparable sizes, and GPT-4 clearly outperforms all models in this case, including the bespoke ones.": {
+        "We run experiments over opinion and evidence synthesis datasets using a suite of summarization models, from fine-tuned transformers to GPT-4.": {},
+        "We have made an effort to fine-tune several popular summarization models, but limited our analysis to models of relatively modest size (due to the GPU memory required to train long sequence summarization models).": {}
+      },
+      "While the raw text of the SST dataset is in-domain (i.e., movie reviews), the targets themselves are not.5 When applying this fine-tuned g to the movie meta-reviews, we find a reasonably strong correlation between our sentiment estimates and the ''true'' meta-review sentiment (''Tomatometer'' score): The R2 (centered) is 0.696, mean squared error (MSE) is 0.022, and Pearson's r is 0.836 (Figure 2, upper left).6": {
+        "12For movie reviews, where targets can appear similar to inputs in length and content, as opposed to systematic reviews (for which we do not evaluate QT), where the target prose differs substantially from its inputs.": {
+          "Both settings have some decay in overall (crude) measures of review quality—Tables 7, 8 show small decreases in ROUGE-1 score; furthermore the diverse beam search results produce overall higher quality results (R2, PCC), but how larger changes in ROUGE1 compared to a standard beam search method.": {}
+        }
+      },
+      "We evaluate a suite of transformer (Vaswani et al., 2017) summarization models: Pegasus (Zhang et al., 2020), Longformer (Beltagy et al., 2020), PRIMERA (Xiao et al., 2022), T5 (Raffel et al., 2020) and Flan-T5 (Chung et al., 2022), and GPT-4 (OpenAI, 2023).": {
+        "Beyond transformers, we consider models from the opinion summarization and content aggregation literature: PlanSum (Amplayo et al., 2020), QT (Angelidis et al., 2021), AceSum (Amplayo et al., 2021), and REFLECT (Song et al., 2022).11 PlanSum (Amplayo et al., 2020) learns a (disentangled) sentiment and aspect model, and augments an LSTM equipped with an attention-copy mechanism (Bahdanau et al., 2014; Vinyals et al., 2015) with this information as a decoder.": {},
+        "Some models specifically designed for these tasks (AceSum, QT, REFLECT) are less sensitive to these perturbations, but offer worse overall performance than an equivalently sized transformer model (compare LED and REFLECT - REFLECT integrates a model with the same base LLM parameters as a portion of its synthesis model).": {}
+      },
+      "Though not explicitly designed as multi-document summarization models, both Pegasus (Zhang et al., 2020) and T5 (Amplayo et al., 2021) have been used on multi-document tasks, while Longformer has been used for a related multi-document summarization task (DeYoung et al., 2021).": {},
+      "We showed that existing models are partially able to synthesize implicitly, but do so imperfectly: the aggregation they perform is sensitive to input ordering, and they are not as sensitive to perturbations in the composition of inputs as one would hope.": {
+        "Beyond transformers, we consider models from the opinion summarization and content aggregation literature: PlanSum (Amplayo et al., 2020), QT (Angelidis et al., 2021), AceSum (Amplayo et al., 2021), and REFLECT (Song et al., 2022).11 PlanSum (Amplayo et al., 2020) learns a (disentangled) sentiment and aspect model, and augments an LSTM equipped with an attention-copy mechanism (Bahdanau et al., 2014; Vinyals et al., 2015) with this information as a decoder.": {}
+      },
+      "8Flan-T5-Large and -XL used BF16 for speed.": {},
+      "12For movie reviews, where targets can appear similar to inputs in length and content, as opposed to systematic reviews (for which we do not evaluate QT), where the target prose differs substantially from its inputs.": {}
+    },
+    "This dataset comprises roughly 2,600 systematic reviews summarizing a total of 16,500 clinical trials evaluating interventions in healthcare (Tables 1, 2).": {
+      "We run experiments over opinion and evidence synthesis datasets using a suite of summarization models, from fine-tuned transformers to GPT-4.": {
+        "We expect summarization models to produce outputs consistent with inputs (Kryscinski et al., 2020; Nan et al., 2021b), e.g., discussing the same types of entities (Nan et al., 2021a) and allowing one to answer questions similar in a way that is consistent with individual inputs (Wang et al., 2020; Scialom et al., 2021).": {}
+      },
+      "A more consequential example is summarizing the evidence presented in clinical trials.": {},
+      "In both cases considered here summaries of film critiques and synopses of clinical trials evidence—G can reasonably be assumed to be a (weighted) mean, $G(Zi)$ = $\\frac{1}{|Xi|}\\sum{j=1}^{|Xi|} lpha{ij} z_{ij}.$ That is, summaries should roughly reflect the average sentiment and reported treatment effect in the cases of movie reviews and clinical trial reports, respectively.": {
+        "For systematic reviews, we used the system prompt You are a systematic reviewing expert.": {}
+      },
+      "We hope this work encourages additional research into summarization models that explicitly optimize to accurately synthesize potentially conflicting evidence.": {
+        "We first take a subset of the reviews that have conflicting evidence (139 unique reviews).": {}
+      }
+    },
+    "In standard multi-document summarization, we assume inputs $(Xi, yi)$ ; $Xi = \\{x{i1}, \\dots, x{i|Xi|}\\}$ .": {
+      "1. To the best of our knowledge, this is the first work to investigate implicit synthesis in summarization, and the degree to which modern models are capable of this.2": {},
+      "2. We show that \"off-the-shelf\" neural MDS models are somewhat inconsistent and insensitive with respect to performing synthesis in summarization.": {
+        "1. To the best of our knowledge, this is the first work to investigate implicit synthesis in summarization, and the degree to which modern models are capable of this.2": {}
+      },
+      "3. We propose and evaluate a simple, general method of generating a diverse set of output candidates (Vijayakumar et al., 2016) and then selecting from these based on agreement with an expected aggregate measure (based on inputs), with promising results.": {}
+    },
+    "Furthermore, increasing model size within an architecture can lead to fairly substantial improvements (LED to PRIMERA, T5 Small to Base, similarly for Flan-T5).": {
+      "Some models specifically designed for these tasks (AceSum, QT, REFLECT) are less sensitive to these perturbations, but offer worse overall performance than an equivalently sized transformer model (compare LED and REFLECT - REFLECT integrates a model with the same base LLM parameters as a portion of its synthesis model).": {},
+      "Pretraining methods have some impact as well: T5 and Flan-T5 do not perform identically despite an identical model structure and comparable sizes, and GPT-4 clearly outperforms all models in this case, including the bespoke ones.": {
+        "Furthermore, increasing model size within an architecture can lead to fairly substantial improvements (LED to PRIMERA, T5 Small to Base, similarly for Flan-T5).": {}
+      }
+    },
+    "We proposed and validated a straightforward inference time method to improve model synthesis capabilities by preferentially outputting summary candidates that align with a predicted aggregate measure, and demonstrated empirically that this offers gains in performance.": {
+      "These gains are primarily limited by the underlying models' behaviors, but potentially bring performance on these single, task-specific metrics, on par to human performance, when the model is capable of providing a response that aligns with the proxy metrics.": {}
+    },
+    "Our methods focus solely on improving performance at single specific task measures, potentially at a cost to other review qualities.": {}
+  }
+}

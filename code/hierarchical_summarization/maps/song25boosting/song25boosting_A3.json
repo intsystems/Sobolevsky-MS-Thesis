@@ -1,0 +1,98 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "The input of the multi-document summarization task is usually long and has high redundancy.": {
+      "Attention-based Seq2Seq architectures have slightly improved the cross-document relation modeling for multi-document summarization.": {
+        "The development of Multi-Document Summarization (MDS) techniques is required to efficiently process rich textual data and to improve summarization by utilizing the large amount of available information [[1]](#page-9-0).": {
+          "Some multi-document summarization methods simply concatenate multiple documents as a single document summarization task.": {
+            "Encoding multiple documents is a challenge for the Seq2Seq architecture.": {},
+            "The way of concatenating multiple documents into a sequence ignores the relation between documents.": {}
+          }
+        },
+        "Encoding multiple documents is a challenge for the Seq2Seq architecture.": {},
+        "Keywords: Multi-document summarization Hierarchical relation graph Graph convolutional networks": {}
+      },
+      "The way of concatenating multiple documents into a sequence ignores the relation between documents.": {
+        "Our proposed method can effectively utilize crossdocument and cross-sentence relation graphs to assist the model to learn richer semantic information in the encoding process.": {}
+      },
+      "That situation requires the model to take into account all salient information, otherwise key information will be missed.": {
+        "Some multi-document summarization methods simply concatenate multiple documents as a single document summarization task.": {},
+        "There remains a need for a new methodology to help machines comprehend cross-document relationships in all directions.": {},
+        "Li Yang: Writing – review & editing, Supervision, Project administration, Conceptualization.": {},
+        "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.": {}
+      },
+      "Graph characterizations, for instance, similarity graph [[10]](#page-9-9) established on lexical similarity and discourse graph [[11]](#page-9-10) that represents discourse relations, have attracted increasing attention and improved the performance of models in extractive MDS approaches.": {
+        "With our hierarchical network structure, the representations of tokens can also be enriched by the representations of sentences and documents.": {},
+        "Hierarchical GCN can take full advantage of graph representations such as similarity graph to capture the redundant information and generate better summaries.": {}
+      },
+      "Limited by hardware resources, we combine HierGCNSum with the BERT pre-trained model, i.e., HierGCNSum+BERT.": {
+        "Advantageously, our model can also integrate with most popular pre-trained language models such as BERT [13].": {},
+        "In our HierGCNSum, we adopt the one-layer GCN structure with the Inverse method applied to normalize the adjacency matrix.": {},
+        "To analyze how the graph type benefits summarization, we experiment with similarity graph, topic graph, and discourse graph on the Multi-News test set.": {}
+      },
+      "We also construct the sentence-level graph inside each document, where nodes and edges are the sentence features and similarity weights between sentences.": {
+        "In Section 4.4.1, we compare the effects of these three methods on sentence-level and document-level graph representations, respectively, in order to explore the optimal combination of sentence-level and document-level graph representations.": {}
+      }
+    },
+    "1. We propose a practical approach to incorporating explicit graph representation and leveraging the relations between texts for abstractive MDS.": {
+      "In recent years, single document summarization (SDS) has obtained great advances with seq2seq models [3].": {
+        "Our proposed method can effectively utilize crossdocument and cross-sentence relation graphs to assist the model to learn richer semantic information in the encoding process.": {
+          "Teaching machines to get core information from multiple source documents is a challenge for MDS.": {
+            "Encoding multiple documents is a challenge for the Seq2Seq architecture.": {},
+            "In this work, we focus on the cross-text relations and present an effective approach to leveraging the relation data represented by graphs for abstractive MDS.": {}
+          },
+          "To evaluate the effect of the HierGCNSum model structure on the quality of abstractive summary, we compare it to the SOTA approach for graph-based summarization model: GraphSum.": {}
+        },
+        "Each layer has three sub-layers: masked self-attention layer, encoder–decoder attention layer, and feed-forward layer.": {},
+        "Along with the advance of the pre-trained language models (PLMs), the architecture of \"Pre-training + Finetune\" tends to be a new paradigm of Natural Language Processing.": {},
+        "In addition to the automatic evaluation, we carry out a human evaluation to further evaluate the quality of the produced summaries.": {}
+      },
+      "There remains a need for a new methodology to help machines comprehend cross-document relationships in all directions.": {
+        "However, MDS poses a great challenge to the seq2seq architecture because it requires efficient semantic representation of multiple input documents [4].": {}
+      },
+      "We evaluate our model's performance on the Multi-News and WikiSum datasets, and experimental results show that our model outperforms other strong baselines.": {
+        "Section 3 illustrates our MDS method in detail.": {},
+        "Results on Multi-News To assess the effectiveness of the utilization of cross-sentence and cross-document relations, we contrast our model with the attention-based model and other strong MDS baselines.": {},
+        "HierGCNSum is our model.": {}
+      },
+      "After obtaining the text representations by the text encoder, we incorporate the explicit graph to facilitate the model to capture the implicit semantic relations across the text input.": {
+        "Section 3 illustrates our MDS method in detail.": {}
+      },
+      "Firstly, the GCN model facilitates complementary information exchange and integration across different granularities, leading to consistent scores in ablation experiments.": {
+        "Secondly, MDS tasks require balanced information representation at each granularity, hence the performance of GCN-based models is similar across different granularities.": {},
+        "The model corresponding to the summary marked ''best'' received one score.": {},
+        "A highly relevant and concise summary is produced by our model.": {}
+      }
+    },
+    "The ROUGE results of LexRank, TextRank, HiMAP, PG-BRNN, and FT follow [7].": {
+      "In this work, we focus on the cross-text relations and present an effective approach to leveraging the relation data represented by graphs for abstractive MDS.": {
+        "There exist two principal methodologies for document summarization: abstractive and extractive.": {},
+        "This framework enhances the performance of MDS tasks by utilizing the pre-trained semantic knowledge embedded in BERT from a substantial corpus.": {}
+      },
+      "Metrics For evaluation, we use $ROUGE^1$ $F_1$ [39] as metrics.": {
+        "ROUGE measures the overlap of unigrams (R-1), bigrams (ROUGE-2), and the longest common subsequence (ROUGE-L).": {},
+        "First, we remove the document-level GCN module and use only sentence-level GCN to investigate the impact of the component on the exchange of information between sentences.": {}
+      },
+      "HierGCNSum is our model.": {
+        "Metrics For evaluation, we use $ROUGE^1$ $F_1$ [39] as metrics.": {}
+      },
+      "To evaluate the effect of the HierGCNSum model structure on the quality of abstractive summary, we compare it to the SOTA approach for graph-based summarization model: GraphSum.": {
+        "This framework enhances the performance of MDS tasks by utilizing the pre-trained semantic knowledge embedded in BERT from a substantial corpus.": {},
+        "The ROUGE-2/L scores of HierGCNSum on WikiSum is higher than that on Multi-News for the following reason.": {}
+      },
+      "We also show the performance of HierGCNSum+BERT, which shows that the model combined with the pre-training model BERT improves significantly on all metrics.": {
+        "The ROUGE-2/L scores of HierGCNSum on WikiSum is higher than that on Multi-News for the following reason.": {}
+      }
+    },
+    "Along with the advance of the pre-trained language models (PLMs), the architecture of \"Pre-training + Finetune\" tends to be a new paradigm of Natural Language Processing.": {
+      "Let $H^{(l)} \\in \\mathbb{R}^{n \\times d}$ denote the activation matrix, where d is the hidden size of the model, n is the amount of input documents, l denotes the l-th GCN layer.": {},
+      "where $Wp \\in \\mathbb{R}^{d{vocab} \\times d}$ , $d{vocab}$ is the size of vocabulary, $bp \\in \\mathbb{R}^{d{vocab}}$ , $W{\\eta1}, W{\\eta2} \\in \\mathbb{R}^{1 \\times d}$ , $b{\\eta} \\in \\mathbb{R}$ , $\\eta \\in [0,1]$ . $\\sigma$ is the sigmoid function.": {
+        "p is the final distribution over the vocabulary.": {}
+      }
+    },
+    "Li Yang: Writing – review & editing, Supervision, Project administration, Conceptualization.": {
+      "Yingjie Song: Writing – review & editing, Writing – original draft.": {},
+      "Wenming Luo: Writing – original draft, Methodology. Xiong Xiao: Writing – review & editing.": {},
+      "Zhuo Tang: Resources, Project administration, Funding acquisition.": {}
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "5c587073d75342cb92893f953ad45f6c",
+  "text": "Revisiting Hierarchical Summarization in the Era of LLMs",
+  "source": null,
+  "children": [
+    {
+      "id": "3d83bc2fcdf849bda2d6ab2611948f31",
+      "text": "Hierarchical summarization is a way of organizing information from key points to more specific details, allowing one to delve into a topic to any desired extent and only dive into more details where needed.",
+      "source": {
+        "page": 1,
+        "sentence": 3,
+        "original": "Hierarchical summarization is a way of organizing information from key points to more specific details, allowing one to delve into a topic to any desired extent and only dive into more details where needed."
+      },
+      "children": [
+        {
+          "id": "86d9121890c24cc08e71447349947afa",
+          "text": "This method, however, didn’t get much attention in scientific literature, possibly due to the lack of quality datasets and proper evaluation metrics for the task.",
+          "source": {
+            "page": 1,
+            "sentence": 4,
+            "original": "This method, however, didn’t get much attention in scientific literature, possibly due to the lack of quality datasets and proper evaluation metrics for the task."
+          },
+          "children": []
+        },
+        {
+          "id": "18a29c595a0a4b7099055bac7fdf5242",
+          "text": "We also propose several evaluation methods designed specifically for hierarchical summarization.",
+          "source": {
+            "page": 1,
+            "sentence": 6,
+            "original": "We also propose several evaluation methods designed specifically for hierarchical summarization."
+          },
+          "children": [
+            {
+              "id": "dfffe2db5c5f40bcb339a6080dc01953",
+              "text": "Their user study confirmed that such a representation of news information was in fact preferred by a large percentage of users and improved knowledge acquisition and retention.",
+              "source": {
+                "page": 1,
+                "sentence": 18,
+                "original": "Their user study confirmed that such a representation of news information was in fact preferred by a large percentage of users and improved knowledge acquisition and retention."
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1045 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey.": {
+    "Introduction and Survey Scope.": {
+      "Motivation and significance of multi-document summarization.": {
+        "Multi-document summarization is presented as an information aggregation tool that produces an informative and concise summary from a cluster of topic-related documents.": {
+          "The survey situates the task in the context of rapidly increasing data availability, where analyzing and understanding text has become tedious, labor-intensive, and time-consuming.": {},
+          "Text summarization is framed as a core NLP task that transforms a text or a collection of texts on the same topic into a compact summary containing key semantic information.": {},
+          "The output of summarization is valuable for downstream applications such as news digests, search engines, and report generation.": {}
+        },
+        "The paper distinguishes single-document summarization from multi-document summarization.": {
+          "SDS is simpler but may fail to produce comprehensive summaries because it does not adequately exploit related or more recent documents.": {},
+          "MDS can generate more comprehensive and accurate summaries by using documents written at different times and from different perspectives.": {},
+          "The increased benefit of MDS is accompanied by greater complexity because it must resolve diverse and redundant information across sources.": {}
+        },
+        "The paper emphasizes the technical difficulty of MDS.": {
+          "Excessively long input documents can degrade model performance.": {},
+          "Models must retain the most critical contents while generating summaries that are coherent, non-redundant, factually consistent, and grammatically readable.": {},
+          "MDS therefore requires stronger capabilities for document analysis, information identification, and information merging.": {}
+        }
+      },
+      "Applications, deep learning relevance, and need for a survey.": {
+        "The survey identifies a wide range of MDS applications.": {
+          "News summarization.": {},
+          "Scientific publication summarization.": {},
+          "Email summarization.": {},
+          "Product review summarization.": {},
+          "Medical document summarization.": {},
+          "Lecture feedback summarization.": {},
+          "Software project activity summarization.": {},
+          "Wikipedia article generation.": {}
+        },
+        "Industry relevance is highlighted through Xiaomingbot.": {
+          "The system summarizes multiple news sources into one article.": {},
+          "It can also translate output into multiple languages.": {},
+          "This example is used to illustrate industrial demand for MDS.": {}
+        },
+        "Traditional MDS methods are summarized as relying on TF-IDF, clustering, graphs, and latent semantic analysis.": {
+          "Many earlier systems depended on manually crafted features.": {},
+          "Examples include sentence position, sentence length, proper noun, cue-phrase, biased word, sentence-to-sentence cohesion, and sentence-to-centroid cohesion features.": {}
+        },
+        "Deep learning is motivated as a natural shift for MDS.": {
+          "It has succeeded in computer vision, NLP, and multimodal learning.": {},
+          "It captures highly nonlinear relationships in data.": {},
+          "It reduces dependence on manual feature extraction and linguistic pre-knowledge.": {},
+          "It has shown strong performance in MDS and benefited from better computational power and more public datasets.": {}
+        },
+        "The survey positions itself as the first comprehensive review of deep learning based MDS.": {
+          "Existing surveys mostly focus on traditional algorithms or general summarization rather than deep learning based MDS.": {},
+          "The survey proposes a taxonomy, reviews state of the art, discusses objective functions, datasets, and evaluation metrics, and points out future directions.": {}
+        }
+      },
+      "Contributions, paper selection, and organization.": {
+        "The survey claims three main contributions.": {
+          "It proposes a categorization scheme for deep learning based MDS techniques.": {
+            "The scheme covers models, objective functions, benchmark datasets, and evaluation metrics.": {}
+          },
+          "It reviews development trends and summarizes the state of the art.": {
+            "It also identifies nine network design strategies from existing models.": {}
+          },
+          "It discusses open issues and future research directions.": {
+            "Potential solutions are proposed for some of these directions.": {}
+          }
+        },
+        "Paper selection process.": {
+          "Google Scholar was used as the main search.": {},
+          "Representative work from 2015 to 2021 was selected.": {},
+          "The selection focused on high-quality papers from top NLP and AI venues such as ACL, EMNLP, COLING, NAACL, AAAI, ICML, ICLR, and IJCAI.": {},
+          "Search keywords included multi-document summarization, summarization, extractive summarization, abstractive summarization, deep learning, neural networks.": {}
+        },
+        "Survey organization follows six aspects.": {
+          "From SDS to MDS.": {},
+          "Architecture design strategies.": {},
+          "Deep learning based models.": {},
+          "Objective functions.": {},
+          "Evaluation metrics.": {},
+          "Datasets.": {}
+        },
+        "Later sections are mapped clearly.": {
+          "Section 2 covers definitions, processing framework, and SDS–MDS similarities and differences.": {},
+          "Section 3 introduces architecture strategies, model families, and variant tasks.": {},
+          "Section 4 discusses objective functions.": {},
+          "Section 5 covers evaluation metrics.": {},
+          "Section 6 reviews datasets.": {},
+          "Section 7 presents future directions.": {},
+          "Section 8 concludes.": {}
+        }
+      }
+    },
+    "From Single to Multi-Document Summarization.": {
+      "Problem definition and processing framework.": {
+        "The aim of MDS is to generate a concise and informative summary from a collection of documents.": {
+          "The document set is defined as a cluster of topic-related documents.": {},
+          "Each document contains multiple sentences.": {},
+          "The standard target summary is referred to as the golden summary or reference summary.": {},
+          "Most golden summaries are currently written by experts.": {}
+        },
+        "The paper presents a general processing framework for text summarization.": {
+          "Input documents are first preprocessed.": {
+            "Typical operations include sentence segmentation, tokenization of non-alphabetic characters, and punctuation removal.": {}
+          },
+          "MDS models then need an appropriate document concatenation strategy.": {
+            "This is important for capturing cross-document relations.": {}
+          },
+          "A deep learning model generates semantic-rich representations.": {},
+          "Different types of representations are fused for downstream sentence selection or word generation.": {},
+          "The final output is a concise and informative summary.": {}
+        },
+        "The framework highlights specific differences between SDS and MDS.": {
+          "Concatenation is a more critical issue for MDS because multiple sources must be combined.": {},
+          "Representation fusion is more challenging because information comes from different documents.": {},
+          "The summary must deal with conflict, duplication, and complementarity across inputs.": {}
+        },
+        "The survey formulates four core research questions for MDS.": {
+          "How to capture both cross-document and in-document relations.": {},
+          "How to extract or generate salient information in a larger search space containing conflicting, duplicate, and complementary content.": {},
+          "How to best fuse deep learning representations with external knowledge.": {},
+          "How to comprehensively evaluate MDS model performance.": {}
+        }
+      },
+      "Similarities between SDS and MDS.": {
+        "SDS and MDS share the same broad goal.": {
+          "Both seek to compress document content into a short and informative summary.": {}
+        },
+        "They also share summarization construction types.": {
+          "Extractive summarization selects salient snippets from source documents.": {
+            "Its major components are sentence ranking and sentence selection.": {}
+          },
+          "Abstractive summarization generates summaries that are succinct and coherent.": {
+            "It allows models to generate new words and sentences from the corpus pool.": {}
+          },
+          "Hybrid summarization combines extractive and abstractive approaches.": {
+            "It is designed to exploit the strengths of both paradigms.": {}
+          }
+        },
+        "The paper identifies two broad learning strategies common to both SDS and MDS.": {
+          "Improving end-to-end architecture design to enhance generalization performance.": {},
+          "Leveraging external knowledge or auxiliary tasks to support summary selection or generation.": {}
+        },
+        "SDS and MDS also share optimization and evaluation logic.": {
+          "Both aim to minimize the distance between machine-generated summaries and golden summaries.": {},
+          "Both can use evaluation indices such as ROUGE.": {},
+          "Both can rely on related objective functions to guide optimization.": {}
+        }
+      },
+      "Differences between SDS and MDS.": {
+        "The survey identifies five main differences.": {
+          "More diverse input document types.": {},
+          "Insufficient methods to capture cross-document relations.": {},
+          "High redundancy and contradiction across input documents.": {},
+          "Larger search space with insufficient training data.": {},
+          "Lack of evaluation metrics specifically designed for MDS.": {}
+        },
+        "Input diversity is a defining distinction.": {
+          "Many short sources.": {
+            "Example: product review summarization from large numbers of brief reviews.": {}
+          },
+          "Few long sources.": {
+            "Example: summarizing groups of news articles or generating Wikipedia-style articles from several web pages.": {}
+          },
+          "Hybrid sources.": {
+            "Example: one or a few long news articles combined with many shorter reader comments.": {},
+            "Example: scientific summarization using one long paper and several short citations.": {}
+          }
+        },
+        "Unlike SDS, MDS must explicitly model relationships among documents.": {
+          "Multiple documents often contain contradictory, redundant, and complementary information.": {},
+          "Effective MDS models need algorithms that identify and handle these relations to produce comprehensive summaries.": {}
+        },
+        "The larger search space in MDS creates further learning difficulty.": {
+          "MDS requires choosing salient information from a broader set of candidate content.": {},
+          "Available MDS training data are generally smaller than SDS training data.": {},
+          "This makes it harder for deep learning models to learn adequate representations.": {}
+        },
+        "Existing evaluation metrics are not tailored to MDS.": {
+          "SDS-style metrics do not assess how well generated summaries reflect relationships among multiple inputs.": {}
+        }
+      },
+      "Concatenation methods and hybrid processing in MDS.": {
+        "Two common document concatenation strategies are described.": {
+          "Flat concatenation.": {
+            "All input documents are spanned and processed as one flat sequence.": {},
+            "This effectively converts MDS into an SDS-like task to some extent.": {},
+            "It requires strong long-sequence processing ability.": {}
+          },
+          "Hierarchical concatenation.": {
+            "It preserves cross-document relations better than flat concatenation.": {},
+            "The survey notes that many existing deep learning methods do not fully exploit this hierarchy.": {}
+          }
+        },
+        "Hierarchical concatenation appears in two representative forms.": {
+          "Document-level condensing.": {
+            "Each document is summarized or represented separately.": {},
+            "These intermediate summaries or representations are later fused.": {},
+            "Models using this approach are usually two-stage systems.": {}
+          },
+          "Word-level or sentence-level processing inside the document cluster.": {
+            "Sentences may be grouped or linked directly across documents.": {},
+            "Clustering and graph-based methods are common.": {}
+          }
+        },
+        "Clustering and graph methods are used to reduce redundancy and model relations.": {
+          "Clustering can improve information coverage and reduce repetition in generated summaries.": {},
+          "Sentence relation graphs model hierarchical relations across documents.": {
+            "Sentences often serve as graph vertices.": {},
+            "Edges encode sentence-level relations.": {}
+          },
+          "Example graph types include cosine similarity graphs, discourse graphs, semantic graphs, and heterogeneous graphs.": {},
+          "These graph structures can serve as external knowledge for MDS models.": {}
+        },
+        "Hybrid summarization is particularly useful in MDS.": {
+          "Two-stage models are common.": {
+            "Extractive-abstractive.": {},
+            "Abstractive-abstractive.": {}
+          },
+          "The first stage condenses source documents substantially.": {},
+          "The second stage uses an abstractive model to generate the final summary.": {}
+        },
+        "The survey stresses that direct application of SDS models is inadequate for MDS.": {
+          "MDS must handle higher redundancy and contradiction.": {},
+          "Final summaries must be complete, coherent, and internally consistent.": {}
+        }
+      }
+    },
+    "Deep Learning Based Multi-Document Summarization Methods.": {
+      "Architecture design strategies.": {
+        "The survey generalizes nine network design strategies for MDS.": {
+          "These strategies are summarized according to how they generate or fuse semantic-rich and syntactic-rich representations.": {},
+          "The strategies can be used individually as basic structures or stacked together.": {}
+        },
+        "Naive networks.": {
+          "Concatenated documents are fed into a deep neural model.": {},
+          "Word-, sentence-, or document-level representations are extracted.": {},
+          "These representations are used for summary generation or sentence selection.": {},
+          "This is described as the foundational and simplest design.": {}
+        },
+        "Ensemble networks.": {
+          "Multiple learning algorithms are combined to outperform individual ones.": {},
+          "Different network paths or operations generate diverse representations.": {},
+          "The representations are fused to strengthen model expressiveness.": {},
+          "Majority vote or average score can determine final output.": {}
+        },
+        "Auxiliary task networks.": {
+          "Summarization is coupled with other tasks such as classification or reconstruction.": {},
+          "These tasks provide complementary representations and stronger supervision.": {},
+          "Parameter sharing is used for joint optimization.": {}
+        },
+        "Reconstruction networks.": {
+          "These follow an unsupervised paradigm.": {},
+          "They help address the scarcity of annotated golden summaries.": {},
+          "They constrain generated summaries to remain within the natural language domain.": {}
+        },
+        "Fusion networks.": {
+          "Neural representations are fused with handcrafted features.": {},
+          "Handcrafted features provide prior knowledge that can facilitate optimization.": {}
+        },
+        "Graph neural networks.": {
+          "These construct graph structures over source documents.": {},
+          "Graphs may encode word-, sentence-, or document-level information.": {},
+          "The goal is to capture cross-document relations.": {}
+        },
+        "Encoder-decoder structures.": {
+          "Encoders produce latent word, sentence, or document representations.": {},
+          "Decoders synthesize local and global information from these latent representations to generate summaries.": {}
+        },
+        "Pre-trained language models.": {
+          "They learn contextualized representations from large corpora by predicting masked or contextual text.": {},
+          "They can be fine-tuned for downstream MDS tasks.": {},
+          "Transfer learning helps model training.": {}
+        },
+        "Hierarchical networks.": {
+          "One network captures low-level representation.": {},
+          "Another cascaded network captures higher-level representation.": {},
+          "This supports more efficient modeling of abstract and semantic features.": {}
+        }
+      },
+      "Recurrent neural network based models.": {
+        "RNNs are introduced as strong models for sequential data.": {
+          "They capture sequential relations and syntactic and semantic information from word sequences.": {},
+          "Their hidden state depends on both current input and previous hidden states.": {},
+          "Vanilla RNNs suffer from gradient explosion and vanishing, motivating variants such as LSTM, GRU, and Bi-LSTM.": {}
+        },
+        "Early RNN-based MDS work includes several distinct approaches.": {
+          "R2N2 converts sentence ranking into a hierarchical regression process.": {
+            "It uses manually extracted word and sentence features.": {},
+            "It estimates the importance of sentences and constituents in the parsing tree.": {}
+          },
+          "STDS uses a hierarchical RNN and subtopic information.": {
+            "It learns sentence, document, and topic embeddings.": {},
+            "Reader comments are treated as auxiliary documents.": {},
+            "Soft clustering combines comments and sentence representations to form subtopic representations.": {}
+          },
+          "A GRU-based encoder-decoder was used for multi-review summarization.": {
+            "It minimizes diversity of opinions while reflecting dominant views.": {}
+          }
+        },
+        "Reinforcement and hybrid RNN-based models are also discussed.": {
+          "RL-MMR combines neural sequence learning with maximal marginal relevance.": {
+            "Soft attention helps explore the search space.": {}
+          },
+          "CondaSum uses a two-stage opinion summarization framework.": {
+            "A Bi-LSTM auto-encoder learns word- and document-level representations.": {},
+            "An LSTM decoder with attention and copy mechanism generates the summary.": {}
+          }
+        },
+        "Unsupervised RNN-based methods address data scarcity.": {
+          "One framework extracts salient sentence vectors and reconstructs input sentence vectors.": {
+            "Cascaded attention retains relevant embeddings.": {},
+            "An L1 sparsity constraint penalizes trivial information.": {}
+          },
+          "MeanSum formalizes review summarization as two closed loops with an LSTM-based architecture.": {},
+          "Aspect-based abstractive summarization with standard LSTM layers shows that clustering can reward diversity and handle contradiction.": {}
+        }
+      },
+      "Convolutional neural network based models.": {
+        "CNNs are described as effective feature extractors after text vectorization.": {
+          "Convolution kernels scan word or sentence embeddings to extract important information.": {},
+          "Pooling operations can capture increasingly complex features.": {},
+          "In MDS, CNNs are mostly used for semantic and syntactic representation learning.": {}
+        },
+        "Several representative CNN-based MDS models are reviewed.": {
+          "PriorSum uses filters with different window widths and two-layer max-over-time pooling.": {
+            "It captures latent document representation.": {},
+            "The model aims to learn document-independent features beyond standard CNN output.": {}
+          },
+          "HNet also uses distinct CNN filters and max-over-time pooling for salient feature generation.": {},
+          "A DPP-combined model uses different filter sizes to extract low-level features.": {},
+          "NNLM is an unsupervised CNN-based model.": {
+            "It uses one convolution layer and one max-pooling layer.": {},
+            "It predicts the next word from averaged sentence and context representations.": {},
+            "It aims to reduce redundancy in sentence selection.": {}
+          },
+          "CNNs have also been used to encode product reviews for aspect-based opinion summarization.": {}
+        },
+        "CNN ensembles and auxiliary-task CNN models are also important.": {
+          "MV-CNN ensembles three CNN-based views.": {
+            "Each branch uses dual convolutional layers and multiple filter sizes.": {},
+            "The system captures different saliency scores for sentences.": {}
+          },
+          "TCSum integrates text classification as an auxiliary task.": {
+            "A CNN descriptor projects documents into distributed representations and predicts categories.": {},
+            "The summarization model shares sentence embeddings with the classification model.": {},
+            "Category-based transformation matrices convert sentence embeddings into summary embeddings.": {}
+          }
+        },
+        "The paper notes practical limitations of CNNs.": {
+          "They process data efficiently in parallel.": {},
+          "They struggle to model long-distance relations due to fixed receptive fields.": {},
+          "Hierarchical CNN structures can enlarge the receptive field.": {},
+          "Long input articles remain difficult for naive CNN architectures.": {}
+        }
+      },
+      "Graph neural network based models.": {
+        "GNNs are motivated by the relational structure natural language.": {
+          "Text contains strong semantic and syntactic relationships among vocabularies and phrases.": {},
+          "Graph representations can model these relations more naturally than pure sequences.": {},
+          "Graph convolutional networks and graph attention networks are the most common forms.": {}
+        },
+        "The general GNN pipeline for MDS includes several steps.": {
+          "A relation graph is built over words, sentences, or documents.": {},
+          "Edges capture similarity or relational information.": {},
+          "Source are separately encoded by another deep model.": {},
+          "GNN layers then refine these embeddings using the graph structure.": {}
+        },
+        "Sentence-centric GNN models dominate the reviewed literature.": {
+          "Graph-based Neural MDS treats each sentence as a node.": {
+            "Edges represent sentence relations.": {},
+            "Graphs can be built from cosine similarity, approximate discourse, or personalized discourse relations.": {},
+            "Sentence relation graphs and sentence embeddings are combined in a GCN.": {},
+            "A document-level GRU produces cluster embeddings.": {}
+          },
+          "SemSentSum also constructs sentence graphs.": {
+            "It uses external universal embeddings trained on unrelated corpora.": {},
+            "An edge removal mechanism prunes weak sentence similarities.": {},
+            "The resulting graph and sentence embeddings are fed into a GCN for saliency estimation.": {}
+          },
+          "ScisummNet adapts a GCN model to scientific summarization.": {
+            "Inputs include a paper abstract and citation contexts from citing papers.": {},
+            "Citation count is included as an authority feature.": {},
+            "A cosine similarity graph supports salience estimation.": {}
+          }
+        },
+        "Heterogeneous graph modeling broadens graph scope.": {
+          "HeterDoc-SUM Graph includes word, sentence, and document nodes.": {},
+          "Sentence and document nodes are connected through shared word nodes.": {},
+          "Word nodes serve as bridges for sentence-sentence, document-document, and sentence-document relations.": {},
+          "TF-IDF weights are used for word-sentence and word-document edges.": {},
+          "Graph attention updates are performed iteratively and bi-directionally across levels.": {}
+        },
+        "The survey highlights both benefits and limits of GNNs.": {
+          "They are strong at capturing cross-document and in-document relations.": {},
+          "Existing models have mainly focused on sentence relationships.": {},
+          "Large graph processing can be inefficient.": {}
+        }
+      },
+      "Pointer-generator networks based models.": {
+        "Pointer-generator networks are introduced as a response to factual errors and high redundancy in summarization.": {
+          "They combine Seq2Seq models with pointer networks.": {},
+          "This creates a unified probability distribution that allows the model either to copy from source texts or generate new words.": {},
+          "Coverage mechanisms reduce repeated phrase selection.": {}
+        },
+        "Maximal Marginal Relevance is closely connected to PG-based MDS.": {
+          "MMR selects salient sentences while considering both importance and redundancy.": {},
+          "It adds sentences incrementally until a length threshold is reached.": {},
+          "The redundancy term discourages overlap with already selected content.": {}
+        },
+        "Hi-MAP integrates PG networks with MMR for abstractive MDS.": {
+          "It is a hierarchical MMR-attention pointer-generator model.": {},
+          "MMR scores modify attention weights.": {},
+          "This emphasizes important sentences while filtering redundant information.": {}
+        },
+        "PG-MMR follows a similar general idea with a different implementation.": {
+          "ROUGE-L Recall and ROUGE-L Precision are used to compute importance and redundancy.": {},
+          "To address lack of MDS training data, the system uses a support vector regression model pre-trained on SDS data.": {},
+          "Sentence scoring considers sentence length, relative and absolute position, sentence-document similarity, and PG-based sentence quality.": {},
+          "Top-scoring sentences are passed to another PG network to generate the summary.": {}
+        },
+        "The summary assessment in the survey characterizes PG networks as low-redundancy models.": {
+          "Their main challenge is training difficulty.": {}
+        }
+      },
+      "Transformer based models.": {
+        "Transformer models are introduced to overcome limitations of CNNs and RNNs.": {
+          "CNNs are weak on long sequential relationships.": {},
+          "RNNs are difficult to parallelize and struggle with long-range retention.": {},
+          "Transformers use self-attention, support parallelization, and preserve longer-range dependencies.": {}
+        },
+        "Flat Transformer approaches.": {
+          "WikiSum applies a Transformer to generate Wikipedia articles from a topic and references.": {
+            "The authors argue that standard encoder-decoder sequence transduction struggles with long inputs.": {},
+            "The model first selects top-K tokens and then uses a decoder-only Transformer.": {},
+            "Training concatenates extractive-stage results with golden summaries.": {}
+          },
+          "MGSum introduces a multi-granularity interaction network.": {
+            "It unifies extractive and abstractive MDS.": {},
+            "Words, sentences, and documents form three granular semantic levels linked by a hierarchical relation graph.": {},
+            "Self-attention captures same-granularity relations.": {},
+            "Sentence-level representations support extractive summarization.": {},
+            "Word-level representations support abstractive generation.": {},
+            "Fusion gates and sparse attention are used to integrate and focus representation.": {}
+          },
+          "Few-shot learning for MDS is explored with a Transformer conditional language model and a plug-in network.": {
+            "The goal is to overcome overfitting and poor generation under naive fine-tuning.": {}
+          }
+        },
+        "Hierarchical Transformer approaches.": {
+          "HT encodes multiple input documents hierarchically rather than through simple flat concatenation.": {
+            "A logistic regression model selects top-K paragraphs.": {},
+            "A local Transformer layer encodes paragraph-level contextual features.": {},
+            "A global Transformer mixes these contextual features across paragraphs.": {},
+            "Inter-paragraph and graph-informed attention mechanisms are included.": {}
+          },
+          "GraphSum extends HT with graph-informed self-attention.": {
+            "Graph structure is incorporated directly into Transformer encoding.": {},
+            "A Gaussian function controls the influence of graph representations.": {}
+          },
+          "Bart-Long addresses quadratic memory cost.": {
+            "It replaces full self-attention with local and global attention.": {},
+            "Dual encoders process truncated concatenated documents and linearized graph information.": {}
+          }
+        },
+        "Pre-trained language models for MDS.": {
+          "Pre-trained Transformers on large corpora can improve downstream summarization.": {},
+          "They may be trained on non-summarization or SDS data to address MDS data scarcity.": {},
+          "Models such as BERT and RoBERTa work well on short sequences.": {},
+          "In hierarchical architectures, low-level token encoders can be replaced with pre-trained models.": {
+            "The output of the [CLS] token can feed into higher-level Transformer layers.": {}
+          },
+          "Longformer-style attention can scale memory linearly for document-scale sequences.": {},
+          "Another solution is multi-layer Transformer block scaling for long documents.": {},
+          "PEGASUS is highlighted as a summarization-oriented pre-trained encoder-decoder model.": {
+            "It uses gap-sentence generation rather than random masking.": {},
+            "This objective aligns well with abstractive summarization.": {}
+          }
+        }
+      },
+      "Deep hybrid models and method-level discussion.": {
+        "The survey reviews several hybrid model compositions.": {
+          "CNN + LSTM + Capsule Networks.": {
+            "A DPP-based model uses CNNs to extract low-level pairwise sentence features.": {},
+            "Capsule networks identify redundancy by modeling spatial and orientational relationships.": {},
+            "LSTM reconstructs pairwise sentences and reconstruction loss is added.": {}
+          },
+          "CNN + Bi-LSTM + MLP.": {
+            "HNet captures both document-dependent and document-independent information.": {},
+            "CNN filters learn phrase-level representations.": {},
+            "Full binary trees are built from these features.": {},
+            "A Bi-LSTM tree indexer captures time-serial and compositional features.": {},
+            "An MLP with ReLU transforms leaf nodes.": {}
+          },
+          "Pointer-generator + Transformer.": {
+            "A two-stage method scores both single sentences and sentence pairs.": {},
+            "It is motivated by the observation that most summary sentences fuse one or two source sentences.": {},
+            "High-scoring units are compressed and rewritten by a PG network.": {},
+            "A Transformer encodes singletons and sentence pairs uniformly.": {}
+          }
+        },
+        "The paper also summarizes method families at a high level.": {
+          "RNNs capture sequential relations and syntactic-semantic information but are hard to parallelize.": {},
+          "CNNs parallelize well but are weaker on sequential data.": {},
+          "GNNs capture document relations well but may be inefficient on large graphs.": {},
+          "PG models reduce redundancy but are hard to train.": {},
+          "Transformers show strong performance, parallelizability, and relational modeling, but can be time-consuming and face position encoding issues.": {},
+          "Deep hybrid models combine strengths of several architectures but are computationally intensive.": {}
+        },
+        "The overall discussion stresses current challenges of deep learning based MDS.": {
+          "These systems need more data, more annotation effort, and more computing resources than non-deep-learning methods.": {},
+          "They often lack explicit linguistic knowledge.": {},
+          "Some non-deep-learning methods can still outperform deep approaches partly because they exploit linguistic information more directly.": {}
+        }
+      }
+    },
+    "Variants of Multi-Document Summarization.": {
+      "Query-oriented summarization.": {
+        "Query-oriented MDS generates a summary from a set of documents in response to a user query.": {
+          "It addresses realistic scenarios in which users only want information relevant to a specific need.": {},
+          "It combines information retrieval techniques with MDS.": {},
+          "Summarized content is selected according to the given query.": {}
+        },
+        "The survey notes concrete modeling approaches.": {
+          "One method incorporates the query by prepending it to the top-ranked document during encoding.": {},
+          "Another method introduces a dedicated query encoder.": {
+            "Query embeddings are integrated into the MDS model.": {},
+            "Documents are ranked by importance with respect to the query.": {}
+          }
+        }
+      },
+      "Dialogue summarization.": {
+        "Dialogue summarization produces concise synopses from multiple textual utterances made by two or more participants.": {
+          "It aims to help readers quickly understand long and convoluted dialogues.": {},
+          "Domains mentioned include meetings, email threads, medical dialogues, customer service, and media interviews.": {}
+        },
+        "The survey identifies seven challenge categories for dialogue summarization.": {
+          "Informal language use.": {},
+          "Multiple participants.": {},
+          "Multiple turns.": {},
+          "Referral and coreference.": {},
+          "Repetition and interruption.": {},
+          "Negations and rhetorical questions.": {},
+          "Role and language change.": {}
+        },
+        "The paper notes that directly applying MDS to dialogue can ignore dialogue flow.": {
+          "Human annotations have been used to capture dialogue logic.": {},
+          "Summary sketches can identify speaker interaction and corresponding utterances by turn.": {},
+          "Multi-view sequence-to-sequence architectures can encode dialogue structure and combine multiple views in the decoder.": {}
+        }
+      },
+      "Stream summarization.": {
+        "Stream summarization handles continuously growing document streams such as social media or real-time event feeds.": {
+          "Temporal summarization and real-time summarization are treated as forms of stream document summarization.": {}
+        },
+        "The task is defined by dynamic constraints.": {
+          "It must consider historical dependencies.": {},
+          "It must also manage future uncertainty in the stream.": {}
+        },
+        "The survey describes deep learning approaches.": {
+          "Deep reinforcement learning has been used to address relevance, redundancy, and timeliness simultaneously.": {},
+          "Real-time summarization has also been formulated as a sequential decision-making problem.": {
+            "One example uses an LSTM layer plus three fully connected layers.": {},
+            "The model optimizes long-term reward.": {}
+          }
+        }
+      }
+    },
+    "Objective Functions.": {
+      "Cross-entropy objective.": {
+        "Cross-entropy is the most common objective in reviewed MDS models.": {
+          "It measures the distance between predicted summary distributions and target distributions.": {},
+          "In summarization, it compares machine-generated outputs against golden summaries.": {}
+        },
+        "The survey notes a distinctive feature of summarization cross-entropy.": {
+          "The target score and predicted estimation can be computed in different ways compared with standard classification tasks.": {},
+          "ROUGE often provides the ground-truth scoring signal.": {
+            "Examples include ROUGE-1.": {},
+            "ROUGE-2.": {},
+            "A normalized average of ROUGE-1 and ROUGE-2.": {}
+          }
+        },
+        "Cross-entropy is used in several models across the literature.": {
+          "It is adopted in models such as those by Cao et al., Zhang et al., Wang et al., Yasunaga et al., and others cited in the survey.": {}
+        },
+        "In the later discussion, the survey argues that cross-entropy alone may not be sufficient.": {
+          "The supervisory signal is sometimes too weak to learn high-quality representations by itself.": {},
+          "Additional objectives are often needed to complement it.": {}
+        }
+      },
+      "Reconstructive objective.": {
+        "Reconstructive objectives train representation learners by reconstructing input vectors in an unsupervised way.": {
+          "The model includes an encoder and decoder.": {},
+          "Reconstruction loss measures the distance between source inputs and reconstructed outputs.": {}
+        },
+        "The survey presents several forms of reconstructive usage.": {
+          "MeanSum uses reconstruction loss to constrain generated text to remain in the natural language domain.": {
+            "Reviews are reconstructed token by token.": {}
+          },
+          "A reconstruction cycle loss variant is also described.": {
+            "Reviews are encoded into a latent space.": {},
+            "A summary is generated from the latent representation.": {},
+            "The summary is then decoded back into reconstructed reviews, forming a second loop.": {}
+          },
+          "Another unsupervised framework reconstructs condensed output vectors into original sentence vectors using L2 distance.": {
+            "An L1 regularizer enforces sparsity.": {}
+          },
+          "A bi-directional GRU encoder-decoder reconstructs both news and comment sentences in sequence form.": {},
+          "Reconstruction is also used in a two-stage Wikipedia generation model to cope with long input documents.": {}
+        },
+        "Variational auto-encoder variants are mentioned.": {
+          "One model uses three reconstructive losses to handle news and comments separately along with a VAE lower bound.": {},
+          "Another uses latent vectors from a VAE for reconstructing reviews conditioned on other reviews.": {}
+        },
+        "Reconstruction is positioned as especially important when annotations are limited.": {
+          "It allows optimization from the input documents themselves.": {},
+          "It gives an unsupervised complement to supervised summary learning.": {}
+        }
+      },
+      "Redundancy and max-margin objectives.": {
+        "Redundancy objectives aim to minimize overlap between semantic units in a generated summary.": {
+          "Semantic units may be phrases, sentences, topics, or documents.": {},
+          "The similarity function measures overlap and is penalized.": {},
+          "The broader purpose is to maximize information coverage.": {}
+        },
+        "Several uses of redundancy loss are reviewed.": {
+          "Phrase pairs with similar meanings can be penalized.": {},
+          "Sentence generation can be constrained so that a sentence appears only once.": {},
+          "Overlaps between subtopics can be minimized to reduce output redundancy.": {},
+          "Diversity between different sentences can be explicitly estimated.": {}
+        },
+        "Max-margin objectives are used to improve representation learning.": {
+          "They force scoring functions on two inputs to be separated by a predefined margin.": {},
+          "In one model, randomly sampled sentence pairs with different salience scores are constrained so the more salient sentence scores higher by at least the margin.": {},
+          "Another work proposes two margin-based losses.": {
+            "A triplet loss that pulls golden summaries semantically closer to the source documents than machine-generated summaries.": {},
+            "A pairwise margin loss based on differing ROUGE rankings among candidate summaries.": {}
+          }
+        },
+        "These objectives are used to shape model behavior more directly than cross-entropy alone.": {
+          "Redundancy objectives suppress repeated content.": {},
+          "Max-margin objectives enforce clearer ranking and semantic separation.": {}
+        }
+      },
+      "Multi-task and other objectives.": {
+        "Multi-task objectives introduce auxiliary tasks because summarization supervision alone may be insufficient.": {
+          "The general form combines MDS loss with another task loss.": {},
+          "Auxiliary tasks provide stronger supervision and can improve generalization.": {}
+        },
+        "Examples of multi-task objectives in the survey.": {
+          "Aspect-based opinion summarization assumes aspect-relevant words support both aspect reconstruction and domain prediction.": {},
+          "TCSum combines text classification with summarization.": {
+            "CNN-based classification predicts document categories with cross-entropy.": {},
+            "The summarization and classification models share parameters and pooled document vectors.": {}
+          },
+          "Another model jointly optimizes a language modeling objective with polarity classification loss and aspect classification loss.": {}
+        },
+        "Other objective designs reviewed in the survey include.": {
+          "Linear regression over sentence saliency estimated from ROUGE-2 scores.": {},
+          "A PageRank-inspired prestige objective that sums squared prestige vectors.": {},
+          "A consensus objective used with ensemble CNN models to minimize disagreement among classifiers.": {},
+          "A likelihood objective plus an encoding-space contrastive objective that brings output closer to gold summaries and farther from random negatives.": {},
+          "Similarity objectives based on average cosine distance between summaries and reviews.": {},
+          "An early cosine objective that operates in latent space using averaged cell states and hidden states.": {}
+        },
+        "The discussion synthesizes the objective-function landscape.": {
+          "Cross-entropy dominates current practice.": {},
+          "Reconstruction offers an unsupervised perspective.": {},
+          "Redundancy control is essential in MDS.": {},
+          "Max-margin encourages step-wise improvement in representation quality.": {},
+          "Multi-task learning introduces helpful constraints from different angles.": {},
+          "Combining objectives can better compensate for limited annotation and weak supervision.": {}
+        }
+      }
+    },
+    "Evaluation Metrics.": {
+      "ROUGE and its variants.": {
+        "ROUGE is presented as the most essential and most widely used evaluation metric family in summarization.": {
+          "It compares machine-generated summaries with human-written references.": {},
+          "It is used broadly in both summarization and machine translation.": {}
+        },
+        "ROUGE-N measures n-gram overlap recall.": {
+          "It computes the number of matching n-grams between generated and reference summaries.": {},
+          "The denominator is usually the total number of n-grams in the reference summary.": {},
+          "ROUGE-1 and ROUGE-2 are the most common practical variants.": {
+            "ROUGE-1 measures unigram overlap.": {},
+            "ROUGE-2 measures bigram overlap.": {}
+          },
+          "Precision can also be defined by changing the denominator, but ROUGE-N is primarily recall-oriented.": {}
+        },
+        "ROUGE-L is based on longest common subsequence.": {
+          "It captures sentence-level similarity through longest matching sequences.": {},
+          "It is formulated as an LCS-based F-measure using LCS precision and LCS recall.": {},
+          "It has the advantage of adaptively determining matched sequences rather than requiring explicit n-gram length selection.": {}
+        },
+        "Additional ROUGE-based variants are reviewed.": {
+          "ROUGE-W weights consecutive matches to better reflect semantic similarity.": {},
+          "ROUGE-S uses skip-bigram co-occurrence.": {},
+          "ROUGE-SU extends ROUGE-S by adding unigram-based information through begin-of-sentence tokens.": {},
+          "ROUGE-WE extends ROUGE into word embedding space to measure pairwise summary distances semantically.": {}
+        },
+        "The paper also notes the Jackknifing procedure for multiple references.": {
+          "M best scores are computed over sets of M-1 reference summaries.": {},
+          "Final ROUGE is obtained by averaging those scores.": {},
+          "This can be applied to ROUGE-N, ROUGE-L, ROUGE-W, and ROUGE-S.": {}
+        }
+      },
+      "Other evaluation metrics.": {
+        "The survey divides non-ROUGE metrics into lexical matching and semantic matching metrics.": {},
+        "Lexical matching metrics.": {
+          "BLEU.": {
+            "A precision-based vocabulary-overlap metric.": {},
+            "Contrasts with ROUGE’s emphasis on recall.": {}
+          },
+          "Perplexity.": {
+            "Evaluates language model quality by negative log probability of word appearance.": {},
+            "Lower perplexity indicates better grammatical quality.": {}
+          },
+          "Pyramid.": {
+            "Uses manually extracted Summarization Content Units.": {},
+            "SCUs are ordered by importance into a pyramid.": {},
+            "Summary quality is scored according to how many important SCUs are present.": {},
+            "It correlates strongly with human judgment but requires professional annotation.": {}
+          },
+          "Responsiveness.": {
+            "Directly rates content selection and linguistic quality.": {},
+            "It can be computed without reference summaries.": {}
+          },
+          "Data statistics.": {
+            "Extractive fragment coverage measures how many summary words come from source texts.": {},
+            "Extractive fragment density measures average length of extractive spans.": {},
+            "Compression ratio compares source and summary lengths.": {}
+          }
+        },
+        "Semantic matching metrics.": {
+          "METEOR.": {
+            "Improves on BLEU by allowing non-exact matches.": {},
+            "It uses WordNet and word-form variation.": {}
+          },
+          "SUPERT.": {
+            "An unsupervised MDS metric.": {},
+            "It compares machine-generated summaries with pseudo-reference summaries.": {},
+            "It uses contextualized embeddings and soft token alignment.": {},
+            "It does not rely on human-written golden summaries.": {}
+          },
+          "Preferences based metric.": {
+            "Uses pairwise sentence preferences from annotators rather than reference summaries.": {},
+            "Annotation is argued to be easier and faster than writing full summaries.": {}
+          },
+          "BERTScore.": {
+            "Computes token-level similarity with BERT embeddings.": {},
+            "Measures soft overlap between candidate and reference texts.": {}
+          },
+          "MoverScore.": {
+            "Uses contextualized embeddings and earth mover distance.": {},
+            "It is designed to better align with human judgment.": {}
+          },
+          "Importance.": {
+            "Combines redundancy, relevance, and informativeness.": {},
+            "A good summary should be low in redundancy and high in the other two aspects.": {}
+          },
+          "Human evaluation.": {
+            "Human annotators rate dimensions such as informativeness, fluency, conciseness, readability, and relevance.": {},
+            "These ratings are usually averaged across evaluated summary pairs.": {}
+          }
+        }
+      },
+      "Comparative discussion of metrics.": {
+        "The survey provides an explicit comparison of metric advantages and disadvantages.": {
+          "ROUGE is widely used, intuitive, and easy to compute.": {
+            "Its weakness is inability to measure semantic similarity well because it depends on exact lexical matching.": {}
+          },
+          "BLEU is intuitive and easy to compute and correlates reasonably with human judgments.": {
+            "It also fails to capture semantics and has issues for languages lacking clear word boundaries.": {}
+          },
+          "Perplexity is intuitive and easy to compute.": {
+            "It is sensitive to certain symbols and words.": {}
+          },
+          "Pyramid correlates strongly with human judgments.": {
+            "It requires manual SCU extraction and can be biased.": {}
+          },
+          "Responsiveness captures content and linguistic quality and does not require references.": {
+            "It is not widely adopted.": {}
+          },
+          "Data statistics can quantify density and coverage.": {
+            "They do not measure semantic similarity.": {}
+          },
+          "METEOR captures non-exact matching better.": {
+            "It can be sensitive to summary length.": {}
+          },
+          "SUPERT and other semantic metrics better capture meaning.": {
+            "They remain less widely adopted.": {}
+          },
+          "Preference-based metrics and human evaluation need human annotation.": {},
+          "BERTScore and MoverScore offer more semantic assessment but demand high computation.": {},
+          "Importance is theoretically grounded but non-trivial to implement.": {}
+        },
+        "The overall position of the survey is clear.": {
+          "ROUGE remains dominant in MDS research.": {},
+          "ROUGE-1, ROUGE-2, and ROUGE-L are the standard choices.": {},
+          "Other metrics are currently used mostly as supplements.": {},
+          "There is still room to adapt metrics from other NLP or IR tasks to MDS.": {}
+        }
+      }
+    },
+    "Datasets.": {
+      "Standard and representative MDS datasets.": {
+        "The survey reviews ten representative datasets for MDS and its variants.": {
+          "It emphasizes that large-scale MDS datasets are relatively scarce compared with SDS datasets.": {}
+        },
+        "DUC and TAC.": {
+          "DUC ran official text summarization competitions from 2001 to 2007.": {},
+          "TAC continued this line from 2008 onward.": {},
+          "Both are drawn from the news domain and cover topics such as politics, natural disasters, and biography.": {},
+          "They provide only relatively small datasets with hundreds of documents and human-annotated summaries.": {},
+          "The news format creates positional bias because the first sentence often carries the most information.": {},
+          "These datasets are considered inadequate for training large deep neural models.": {}
+        },
+        "OPOSUM.": {
+          "Contains multiple Amazon reviews from six product domains.": {},
+          "Includes not only reviews and summaries but also domain and polarity labels.": {},
+          "Those additional labels can serve as auxiliary supervision signals.": {}
+        },
+        "WikiSum.": {
+          "Targets abstractive MDS.": {},
+          "Source documents are Wikipedia citations or top Google search results for a theme.": {},
+          "Golden summaries are actual Wikipedia articles.": {},
+          "Later cleaning removed unavailable URLs and duplicates.": {}
+        },
+        "Multi-News.": {
+          "A relatively large-scale news dataset.": {},
+          "Includes over 56,000 article-summary pairs.": {},
+          "Provides trace-back links to original documents.": {},
+          "The authors compare it with prior datasets in terms of coverage, density, and compression.": {},
+          "It contains various sequence arrangement styles.": {}
+        },
+        "Opinosis.": {
+          "Contains reviews from TripAdvisor, Amazon, and Edmunds.": {},
+          "Covers 51 topic clusters.": {},
+          "Each topic has about 100 sentences on average.": {},
+          "Five professional summaries are provided per cluster.": {}
+        },
+        "Rotten Tomatoes.": {
+          "Contains reviews for 3,731 movies.": {},
+          "Includes professional critics and user comments.": {},
+          "Each movie has a one-sentence summary written by professional editors.": {}
+        },
+        "Yelp.": {
+          "Built from the Yelp Dataset Challenge.": {},
+          "Contains large numbers of customer reviews with five-star ratings.": {},
+          "The authors used Amazon Mechanical Turk to create 100 manual summaries for evaluation.": {},
+          "Every eight input reviews are summarized into one golden summary.": {}
+        }
+      },
+      "Scientific, event-centric, and variant-task datasets.": {
+        "Scisumm.": {
+          "A manually annotated corpus for scientific document summarization.": {},
+          "Each input cluster contains a reference paper and citation sentences from papers citing it.": {},
+          "The 1,000 most cited ACL Anthology papers are used as references.": {},
+          "About 15 citation sentences per paper remain after cleaning.": {},
+          "One golden summary per cluster is produced by NLP Ph.D. students or comparable professionals.": {}
+        },
+        "WCEP.": {
+          "Based on the Wikipedia Current Events Portal.": {},
+          "Contains human-written summaries of recent news events.": {},
+          "Similar articles are retrieved from the Common Crawl News dataset to expand document clusters.": {},
+          "It is described as aligning well with industrial use cases.": {}
+        },
+        "Multi-XScience.": {
+          "Built from Arxiv and Microsoft Academic Graph data.": {},
+          "Suitable for abstractive MDS of scientific articles.": {},
+          "It has fewer positional and extractive biases than WikiSum and Multi-News.": {},
+          "This reduces the risk that models simply learn to copy from favored positions.": {}
+        },
+        "Datasets for MDS variants are also listed.": {
+          "Query-oriented MDS datasets.": {
+            "Debatepedia.": {},
+            "AQUAMUSE.": {},
+            "QBSUM.": {}
+          },
+          "Dialogue summarization datasets.": {
+            "DIALOGSUM.": {},
+            "AMI.": {},
+            "MEDIASUM.": {},
+            "QMSum.": {}
+          },
+          "Real-time summarization resources.": {
+            "TREC RTS datasets.": {}
+          },
+          "Tweet Contextualization track.": {
+            "Derived from INEX question answering.": {},
+            "It moved toward more NLP-oriented and MDS-related tasks.": {}
+          }
+        }
+      },
+      "Dataset-level discussion.": {
+        "The survey compares datasets by cluster count, number of documents, number and length of summaries, and topic domain.": {},
+        "Domain distribution is uneven.": {
+          "News accounts for the majority of MDS datasets.": {},
+          "Scientific papers and Wikipedia are much less represented.": {}
+        },
+        "Historical pattern of use.": {
+          "Early MDS research mainly relied on DUC and TAC.": {},
+          "These datasets are now viewed as too small for deep learning.": {}
+        },
+        "Large-scale datasets have only recently become available.": {
+          "WikiSum.": {},
+          "Multi-News.": {},
+          "WCEP.": {}
+        },
+        "The paper identifies important dataset problems.": {
+          "Small scale for training deep models.": {},
+          "Positional and extractive biases, especially in news.": {},
+          "Lack of diversity across application scenarios.": {}
+        },
+        "The survey frames recent dataset development as part of the broader rise of data-driven MDS methods.": {}
+      }
+    },
+    "Future Research Directions and Open Issues.": {
+      "Capturing relations, improving data, and better evaluation.": {
+        "Capturing cross-document relations is identified as a central challenge.": {
+          "Many existing models still rely on simple flat concatenation and ignore relations among documents.": {},
+          "MDS inputs contain redundancy, complementarity, and contradiction.": {},
+          "Better relation modeling could improve salience detection, coherence, and redundancy reduction.": {},
+          "Graph-based models are highlighted as a promising direction.": {
+            "Existing results show benefits from graph neural networks and graph-informed Transformers.": {}
+          },
+          "The survey suggests integrating different graph structures or linguistic knowledge into attention mechanisms.": {}
+        },
+        "Creating more high-quality datasets is another major need.": {
+          "DUC and TAC remain too small for deep neural training.": {},
+          "Some larger datasets exist, but more effort is still required.": {},
+          "Desired datasets should have richer document diversity and less positional and extractive bias.": {},
+          "The paper especially calls for datasets in underrepresented applications.": {
+            "Medical records.": {},
+            "Dialogue.": {},
+            "Email.": {},
+            "Code.": {}
+          }
+        },
+        "Software project activities.": {
+          "Legal documents.": {},
+          "Multimodal data.": {}
+        },
+        "Large cross-task datasets are also needed to support multi-task learning.": {
+          "The paper notes that combined datasets for summarization plus classification or question answering are rarely proposed despite industrial importance.": {}
+        },
+        "Evaluation metrics specifically designed for MDS are still lacking.": {
+          "New metrics should assess how summaries reflect relations among input documents.": {},
+          "They should measure how well redundancy is reduced.": {},
+          "They should judge whether contradictory information is reasonably handled.": {},
+          "ROUGE is useful but overly lexical.": {},
+          "Improvements using WordNet or pre-trained language models exist, but comprehensive semantic evaluation remains difficult.": {},
+          "Unsupervised evaluation is identified as a promising frontier.": {}
+        }
+      },
+      "Learning paradigms and model development.": {
+        "Reinforcement learning is proposed as a promising future direction.": {
+          "Summarization can be formulated as sequential decision making.": {},
+          "Deep reinforcement learning has made progress in SDS.": {},
+          "Adapting it to MDS is difficult because of larger state and action spaces and the higher levels of redundancy and contradiction.": {},
+          "Existing work mostly uses model-free reinforcement learning.": {
+            "These approaches rely on trial-and-error and have low sample efficiency.": {}
+          },
+          "The paper suggests that model-based, data-efficient reinforcement learning could be explored for MDS.": {}
+        },
+        "Pre-trained language models are another major opportunity.": {
+          "They help when labeled corpora are limited.": {},
+          "They can improve generalization and accelerate convergence.": {},
+          "The survey notes promising results from several reviewed MDS papers using pre-trained LMs.": {},
+          "It lists widely relevant models such as BERT, GPT-2, GPT-3, XLNet, ALBERT, and T5.": {},
+          "Because MDS requires long-sequence processing, long-context models such as Longformer, REFORMER, and Big Bird are especially promising.": {},
+          "Summarization-specific pre-training objectives are also underexplored.": {
+            "PEGASUS-style gap sentence generation is cited as more suitable than generic masked language modeling.": {}
+          },
+          "The survey also notes that pre-trained LMs are mostly used in encoders.": {
+            "Their use in decoders for better cross-document relation modeling is suggested as a worthwhile direction.": {}
+          }
+        },
+        "Explainable deep learning for MDS is also needed.": {
+          "Deep models are described as black boxes with high nonlinearity.": {},
+          "Explainable models could reveal how candidate summaries are generated.": {},
+          "This would help determine whether the model has learned condensed, coherent, and unbiased summary generation.": {},
+          "Attention-based interpretability is mentioned as especially relevant.": {},
+          "The survey notes that explainability has been studied more broadly in NLP but remains scarce in MDS.": {}
+        }
+      },
+      "Robustness and multi-modality.": {
+        "Adversarial attack and defense is presented as an underexplored topic for MDS.": {
+          "Adversarial examples are modified inputs designed to fool neural models.": {},
+          "Their study helps both diagnose robustness and improve it.": {},
+          "The idea originated in computer vision and later expanded to NLP.": {},
+          "The survey notes substantial attack research in NLP generally but limited work for MDS.": {},
+          "It suggests adapting and extending adversarial methods to state-of-the-art MDS models.": {}
+        },
+        "Multi-modality is another large opportunity.": {
+          "Existing multimodal summarization has mostly relied on non-deep-learning techniques.": {},
+          "Deep learning has already shown success in multimodal tasks such as visual language navigation and visual question answering.": {},
+          "The survey lists several multimodal MDS application settings.": {
+            "Text + image.": {
+              "Summaries containing both pictures and text for documents with images.": {},
+              "This could improve user satisfaction.": {}
+            },
+            "Text + video.": {
+              "Generating concise text summaries from videos and subtitles.": {},
+              "Movie synopsis is given as an example.": {}
+            },
+            "Text + audio.": {
+              "Producing short previews of audio recordings.": {}
+            }
+          },
+          "Deep learning is described as especially suitable because it captures nonlinear relationships across modalities.": {},
+          "Existing MDS models still focus almost exclusively on text.": {},
+          "Larger multimodal architectures such as UNITER and VisualBERT are pointed out as deserving more attention.": {},
+          "The paper concludes that multimodal MDS is promising but largely underexplored.": {}
+        }
+      }
+    },
+    "Conclusion.": {
+      "Overall synthesis of the survey.": {
+        "The article presents itself as the first comprehensive review of deep learning based multi-document summarization.": {},
+        "It proposes a taxonomy for organizing the literature.": {
+          "The taxonomy includes transition from SDS to MDS, architecture design strategies, deep learning model families, objective functions, evaluation metrics, and datasets.": {}
+        },
+        "It devises network design strategies from the reviewed state of the art.": {
+          "Nine strategies are generalized across the literature.": {}
+        },
+        "It also provides an overview of supporting components of the field.": {
+          "Objective functions used for optimization.": {},
+          "Evaluation metrics used for assessment.": {},
+          "Datasets used for training and benchmarking.": {}
+        },
+        "The survey closes by emphasizing open problems and promising future directions.": {
+          "Cross-document relation modeling.": {},
+          "Better datasets.": {},
+          "Better evaluation metrics.": {},
+          "Reinforcement learning.": {},
+          "Pre-trained language models.": {},
+          "Explainability.": {},
+          "Adversarial robustness.": {},
+          "Multi-modality.": {}
+        },
+        "The stated goal of the paper is to give readers a comprehensive understanding of key aspects of MDS.": {
+          "It aims to clarify major advances.": {},
+          "It also aims to illuminate future study directions in this research area.": {}
+        }
+      }
+    }
+  }
+}

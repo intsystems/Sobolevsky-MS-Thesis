@@ -1,0 +1,62 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "To introduce the structural inductive bias into pre-trained language models, we introduce RAMMER (Relationship-aware Multi-task Meta-review Generator), a model that uses sparse attention based on the conversational structure and a multi-task training objective that predicts metadata features (e.g., review ratings).": {
+      "We present PEERSUM, a novel dataset for generating meta-reviews of scientific papers.": {
+        "We introduce PEERSUM, an MDS dataset for metareview generation.": {},
+        "In terms of modelling, we propose RAMMER, an approach that extends Transformer-based pre-trained encoderdecoder models to capture inter-document relationships (through the sparse attention) and metadata information (through the multi-task objective).": {}
+      },
+      "These source documents have rich inter-document relationships with an explicit hierarchical conversational structure, cross-references and (occasionally) conflicting information.": {
+        "Text summarization systems need to recognize internal relationships among source texts and effectively aggregate and process information from them to generate high-quality summaries (El-Kassas et al., 2021).": {
+          "It is particularly challenging in multidocument summarization (MDS) due to the complexity of the relationships among (semi-)parallel source documents (Ma et al., 2020).": {}
+        },
+        "where $\\alpha$ is used to balance different objectives, $\\mathcal{L}g$ the standard cross-entropy loss for text generation based on the reference meta-review, $\\{\\mathcal{L}c, \\mathcal{L}r\\}$ the mean squared error for predicting the review confidence and review rating respectively, and $\\{\\mathcal{L}o, \\mathcal{L}_a\\}$ the cross-entropy loss for predicting the paper acceptance outcome and the source document type respectively.": {}
+      },
+      "To further improve the quality of generated meta-reviews by utilising the metadata information, RAMMER is trained with a multi-task objective to additionally predict source document types, review ratings/confidences and the paper acceptance outcome.": {
+        "Our experimental results show that RAMMER outperforms other strong baseline models in terms of a suite of automatic evaluation metrics.": {}
+      },
+      "Our experimental results show that RAMMER outperforms other strong baseline models in terms of a suite of automatic evaluation metrics.": {
+        "(3) the source documents occasionally feature conflicts which the meta-review needs to handle as reviewers may have disagreement on reviewing a scientific paper, and we explicitly provide indicators of conflict relationships along with the dataset; and (4) it has a rich set of metadata, such as review rating/confidence and paper acceptance outcome the latter which can be used for assessing the quality of automatically generated meta-reviews.": {},
+        "We next present some analyses to understand the degree of conflicts in the source documents, and abstractiveness and faithfulness in the summaries.": {}
+      },
+      "Text summarization systems need to recognize internal relationships among source texts and effectively aggregate and process information from them to generate high-quality summaries (El-Kassas et al., 2021).": {},
+      "P1 S1: The approach proposed in the paper seems to be a small incremental change on top of the previous GNN pre-train work.": {
+        "(3) the source documents occasionally feature conflicts which the meta-review needs to handle as reviewers may have disagreement on reviewing a scientific paper, and we explicitly provide indicators of conflict relationships along with the dataset; and (4) it has a rich set of metadata, such as review rating/confidence and paper acceptance outcome the latter which can be used for assessing the quality of automatically generated meta-reviews.": {},
+        "It also features some metadata for each sample: (1) paper acceptance outcome (accept or reject); and (2) a rating (1–10) and confidence (1–5) for each official review.": {},
+        "We see that PEERSUM summaries are highly abstractive, particularly for bigrams and trigrams.": {}
+      },
+      "We conduct experiments to compare the performance of RAMMER with a number of baseline models over automatic evaluation metrics including the proposed evaluation metric based on predicting the paper acceptance outcome and human evaluation.": {
+        "We tune RAMMER's α (Section 4.2) using the validation partition and the optimal configuration is: αg = 2, αc = 2, αr = 1, αo = 1, αa = 2, indicating that all metadata benefit the final performance and the reviewer confidence and paper acceptance outcome are the more important features.": {},
+        "ROUGE and BERTScore measure the lexical overlap between the generated and ground truth summary, but the former uses surface word forms and latter contextual embeddings.": {}
+      },
+      "The input to RAMMER is the concatenation of all source documents ( $\\mathcal{D}$ ) and we insert a delimiter to denote the start of each document.": {
+        "To explicitly incorporate hierarchical relationships among source documents into the pretrained Transformer model, we propose an encoder with relationship-aware sparse attention (RSAttn), which improves the summarization performance with the introduction of structural inductive bias.": {},
+        "Next, we use a weighted combination of these relationship matrices to mask out connections to those source documents not included in any relationships for each source document and scale the attention weights.": {}
+      },
+      "R2, ancestor-all which captures the ancestor asymmetric relationship as the ancestor documents would provide context for the current one;": {},
+      "To utilise metadata information in PEERSUM — review rating, review confidence, paper acceptance outcome and source document type (Section 3.1) —": {
+        "We use the output embeddings from the encoder to predict review ratings/confidences and source document types, and the output embeddings from the decoder to predict the paper acceptance outcome.": {},
+        "where Oj is the one-hot embedding of the ground truth document type of the j-th source document.": {}
+      },
+      "PEERSUM is unique in that the summaries (meta-reviews) are grounded in the source documents despite being highly abstractive, it has a rich set of metadata and explicit inter-document structure, and it features explicit conflicting information in source documents that the summaries have to handle.": {}
+    },
+    "However, existing MDS datasets do not provide explicit interdocument relationships among the source documents (Liu et al., 2018; Fabbri et al., 2019; Ghalandari et al., 2020; Lu et al., 2020) although interdocument relationships may also exist in nature and should be considered in methodology (Fabbri": {
+      "Text summarization systems need to recognize internal relationships among source texts and effectively aggregate and process information from them to generate high-quality summaries (El-Kassas et al., 2021).": {
+        "This makes it hard to research interdocument relationship comprehension for information integration and aggregation in abstractive text summarization.": {},
+        "To explicitly incorporate hierarchical relationships among source documents into the pretrained Transformer model, we propose an encoder with relationship-aware sparse attention (RSAttn), which improves the summarization performance with the introduction of structural inductive bias.": {}
+      },
+      "It is particularly challenging in multidocument summarization (MDS) due to the complexity of the relationships among (semi-)parallel source documents (Ma et al., 2020).": {}
+    },
+    "Although this percentage drops to 72% when we are looking at the more difficult cases with conflicting reviews (second row), our analysis reveals that the meta-reviews are by and large faithful, indicating that they function as a good summary of the reviews, discussions and the paper abstract.": {
+      "It also features some metadata for each sample: (1) paper acceptance outcome (accept or reject); and (2) a rating (1–10) and confidence (1–5) for each official review.": {
+        "We next present some analyses to understand the degree of conflicts in the source documents, and abstractiveness and faithfulness in the summaries.": {}
+      },
+      "We recruit 10 volunteers to annotate 60 samples (25 Non-CF": {
+        "P1 S1: The approach proposed in the paper seems to be a small incremental change on top of the previous GNN pre-train work.": {}
+      },
+      "P1 S1: The approach proposed in the paper seems to be a small incremental change on top of the previous GNN pre-train work.": {},
+      "Although this percentage drops to 72% when we are looking at the more difficult cases with conflicting reviews (second row), our analysis reveals that the meta-reviews are by and large faithful, indicating that they function as a good summary of the reviews, discussions and the paper abstract.": {},
+      "| Data | #Samples | MeanVariance | AnchoredWords (%) | | | Non-CF 25 | | 0.717 | 79.67% | | | CF | 35 | 6.668 | 72.74% | |": {}
+    },
+    "We now describe RAMMER, a meta-review generation model that captures the conversational structure in the source documents (Section 4.1) and uses a multi-task objective to leverage metadata information (Section 4.2).": {}
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "Motivated by the limits of generic summarizers on long texts, RUNNER targets financial reports with a hierarchical representation instead of a flat corpus-level hierarchy.": {
+      "Unlike news articles, financial earnings reports require a different summarization strategy, since financial texts differ from other domains in length, structure, and format.": {},
+      "At the top of the hierarchy, RUNNER provides a general overview that users can drill into for more detailed topics of interest.": {
+        "Growing interest in automatic financial text analysis has motivated work on extracting, summarising, and analysing both qualitative and quantitative report data.": {}
+      },
+      "Financial annual reports are especially hard to summarize because they are long, split into many sections, and packed with specialized financial language, numbers, and tables.": {
+        "Before sentence segmentation, RUNNER applies a custom cleaning step to the report text.": {}
+      },
+      "In intrinsic evaluation, RUNNER is reported to outperform POLY and to beat supervised MUSE on ROUGE-L precision, suggesting more coherent and readable summaries.": {}
+    },
+    "Financial reports pose a summarization challenge because they are long, sectioned, and filled with domain-specific language, numbers, and tables.": {
+      "For evaluation, the paper reports both extrinsic and intrinsic measures rather than relying on a single test.": {},
+      "MUSE serves as a supervised baseline based on a genetic algorithm and was trained on 30 gold-standard summaries from FNS-2020.": {
+        "The paper evaluates the summarization method with both extrinsic and intrinsic measures.": {},
+        "Because the approach is unsupervised, RUNNER does not require any training set.": {}
+      },
+      "Average statistics are computed only over the test documents, since the method does not use a training set.": {},
+      "The experiments use four RUNNER variants, formed by combining two node-importance strategies with two summarization strategies, and benchmark them against MUSE and POLY.": {},
+      "On intrinsic ROUGE results, RUNNER outperforms POLY and also exceeds MUSE on ROUGE-L precision, indicating less scattered and more coherent summaries.": {
+        "Because ROUGE-L precision is highest for MUSE but RUNNER still improves over POLY, the results point to a tradeoff between supervised optimization and the coherence gains of RUNNER.": {},
+        "The ROUGE table shows that RUNNER11 and RUNNER21 achieve the highest ROUGE-1 precision among the RUNNER variants, while RUNNER12 and RUNNER22 tie for the best ROUGE-1 recall and F1 within the family.": {}
+      }
+    },
+    "Built as a tree, the generated summary lets users navigate from the whole report to sections and then to topic-focused section summaries.": {
+      "Adapted to the hierarchical structure of sections, RUNNER also accounts for document length and the special financial-report language used in the corpus.": {},
+      "Only a few summarizers in prior work exploit hierarchical input structure, key concepts, or topics when building a hierarchical summary.": {},
+      "For visualization and interactive navigation, RUNNER generates the tree on demand when a user requests it rather than presenting a fixed static display.": {}
+    },
+    "Because the system is unsupervised, RUNNER does not need a training set and is evaluated only on the test documents.": {
+      "Prior summarizers rarely exploit hierarchical input structure, key concepts, or topics when constructing a hierarchical summary.": {}
+    },
+    "Looking ahead, the authors propose extending the hierarchical summarization approach to other highly structured materials such as educational texts.": {
+      "Because hierarchical summarization is meant for structured materials, the paper frames it as a browsing aid that helps users drill down from an overview to finer-grained topics of interest.": {},
+      "In future work, the authors suggest adapting the approach to materials whose discourse organization and topic progression resemble financial reports.": {}
+    },
+    "Combining topic modeling with discourse parsing, the method assigns topics within discourse structure and then smooths topic transitions across adjacent sentence blocks.": {
+      "Because natural topic flow is assumed within a document, RUNNER smooths topic assignments so adjacent sentence blocks do not mix unrelated topics.": {
+        "Hierarchical visualization gives users a way to drill down from a document overview to section-level detail and then to topic-specific summaries.": {},
+        "For visualization and interactive navigation, RUNNER builds a tree in which the root is the whole document, sections are intermediate nodes, and each topic links to a section summary focused on that topic.": {},
+        "After smoothing, each section is split into major topics rather than leaving the document as a flat sequence of sentences.": {},
+        "The authors describe the tree structure as a navigation aid, not just a summarization output, because it supports interactive browsing of the report.": {}
+      },
+      "For each topic, RUNNER extracts the topic nucleus in importance order until the section summary reaches the length limit.": {
+        "Extracting topic nucleuses in importance order means RUNNER prioritizes the most salient content from each topic before the length budget is exhausted.": {
+          "The section summary is capped at 100 words to keep the report-level output within the shared-task limit of 1000 words.": {},
+          "Following the shared-task constraint, RUNNER allocates only a short budget to each section so the overall report summary stays concise.": {}
+        },
+        "The section summary is capped at 100 words, following the shared-task instruction that the full report summary should stay within 1000 words.": {}
+      },
+      "The resulting document tree supports interactive navigation from the root document node to sections and then to topic-focused section summaries.": {},
+      "Hierarchical summarization is presented as a way to organize structured materials and help users browse topics of interest.": {
+        "For visualization and interactive navigation, RUNNER builds a document tree whose root is the whole document, whose intermediate nodes are sections, and whose leaves point to topic-focused section summaries.": {
+          "The tree structure is meant as a browsing aid, letting users drill down from a document overview to section-level detail and then to topic-specific summaries.": {},
+          "Upon a user's request, RUNNER generates the visualization interactively instead of presenting a fixed static display.": {}
+        },
+        "After smoothing, each section is split into major topics instead of remaining a flat sentence sequence.": {},
+        "Upon a user's request, the visualization is generated interactively rather than as a fixed static display.": {},
+        "At the top of the hierarchy, RUNNER gives users a broad overview that can be drilled into for finer-grained topics of interest.": {}
+      },
+      "In future work, the authors plan to adapt the method to educational materials with similarly hierarchical discourse and evolving topics.": {
+        "Implemented in Python, the system was run on an Intel Pentium Gold G5400 server with 16GB of memory and a 40GB swap file.": {},
+        "The authors note that the method could be extended to educational texts, where discourse is similarly hierarchical and topic flow changes over time.": {}
+      }
+    },
+    "In experiments, RUNNER is compared with MUSE and POLY across four system variants using both extrinsic clustering and intrinsic ROUGE evaluation.": {
+      "In the experiments, the authors report both evaluation types rather than relying on a single metric family.": {
+        "Extrinsic evaluation judges RUNNER by downstream task impact, whereas intrinsic evaluation scores the generated summary directly against human references.": {}
+      },
+      "The paper distinguishes extrinsic evaluation, which measures downstream task impact, from intrinsic evaluation, which scores the generated summary directly against human references.": {
+        "For downstream assessment, extrinsic evaluation judges summary quality by how well the summaries support completion of a specific task.": {},
+        "Intrinsic evaluation in the paper relies on ROUGE, which compares an automatically produced summary with human reference summaries.": {}
+      },
+      "Using ROUGE for intrinsic assessment, RUNNER is compared against reference summaries with standard overlap-based metrics.": {
+        "For intrinsic assessment, the paper treats the automatically generated summary as the candidate output and compares it directly with human-produced references.": {},
+        "By contrast with extrinsic evaluation, ROUGE measures summary quality without checking downstream task performance.": {},
+        "ROUGE-1, ROUGE-2, and ROUGE-L are the overlap metrics used to score RUNNER against the reference summaries.": {}
+      }
+    },
+    "On intrinsic metrics, RUNNER beats POLY and even surpasses supervised MUSE on ROUGE-L precision, suggesting more coherent summaries.": {}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "Automatic mind-map generation requires detecting directed semantic relations across sentences rather than relying on intra-sentence parsing or shallow similarity.": {
+      "Traditional syntactic parsers isolate local subjects and objects but miss broader contextual links across different sentences.": {},
+      "Similarity-based algorithms compute unidirectional lexical overlaps but cannot establish the directed hierarchical dependencies required for mind-maps.": {}
+    },
+    "A multi-grained framework transforms raw text into hierarchical mind-maps through governing relationship detection, salient-sentence organization, and key-phrase compression.": {
+      "The governing relationship detector classifies sentence pairs by estimating conditional probabilities that one sentence semantically governs another.": {},
+      "A recursive clustering algorithm selects the most salient sentence as a hierarchical root, splits remaining sentences into two groups, and repeats the process until a confidence threshold is met.": {},
+      "Key phrases are extracted from the structured sentences using an importance scoring algorithm, with duplicate prevention ensuring concise node labels.": {}
+    },
+    "A novel neural detector leverages multi-hop self-attention and gated recurrence to capture deep cross-sentence semantic associations.": {
+      "Multi-hop self-attention computes weighted sums of hidden states to represent distinct semantic angles within the governing sentence.": {},
+      "A modified recurrent module updates its memory state by attending to each governing perspective, capturing implicit relational evidence from the governed sentence.": {},
+      "The model processes word embeddings through bidirectional LSTMs before passing contextual representations to the interaction and aggregation layers.": {}
+    },
+    "Experimental validation on news articles demonstrates superior performance over parsing, similarity, and baseline neural methods.": {
+      "The model is trained on a large-scale corpus constructed by aligning news highlights with their corresponding paragraph sentences using TF-IDF matching.": {},
+      "Performance is measured using a recall-based subgraph matching metric that compares generated edges against manually annotated mind-maps.": {},
+      "The proposed framework achieves the highest similarity scores against human-generated maps, particularly excelling in capturing implicit directed relations.": {},
+      "Case studies reveal that sentence-based maps preserve complete semantics for readability, while phrase-based maps efficiently highlight core concepts.": {},
+      "The approach currently struggles with argumentative texts where balancing opinion statements and supporting evidence requires more nuanced salience weighting.": {}
+    }
+  }
+}

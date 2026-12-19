@@ -1,0 +1,53 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization.": {
+    "1. Motivation.": {
+      "Current multi-document summarization (MDS) systems are inadequate for large document collections.": {},
+      "To solve this issue, we present a new MDS system called SUMMA.": {
+        "It summarizes document collections on a complex topic.": {},
+        "It mimics how we learn from experts.": {},
+        "We go from general information to details if needed.": {},
+        "The hierarchy can be organized by time, entities, location or events.": {},
+        "The system may select different organization criteria for different parts of the hierarchy.": {},
+        "Parent-to-child links enable efficient navigation.": {}
+      }
+    },
+    "2. Hierarchical summarization.": {
+      "A hierarchical summary H of a document collection D is a set of summaries X organized into a hierarchy.": {},
+      "Each summary should maximize coverage of salient information.": {},
+      "It should also minimize redundancy and be coherent.": {},
+      "This type of summary can fit any user's needs (they can read the exact part of the information they instead of the whole summary).": {},
+      "The number of sentences in a node is equal to the number of child clusters.": {}
+    },
+    "3. The algorithm.": {
+      "Salience of every sentence is calculated based on ROUGE scores.": {},
+      "We exclude redunant sentences using a pre-trained linear classifier.": {},
+      "We use the approximate discourse graph (ADG) to measure coherence between clusters.": {},
+      "The objective function should balance salience and coherence.": {},
+      "Redundancy and the summary budget are hard constraints and coherence and salience are soft constraints.": {},
+      "The objective function is maximized using a two-level nested search algorithm (otherwise it's an NP-hard task).": {}
+    },
+    "4. Hierarchical clustering.": {
+      "The input is the source documents, the output - a tree of clusters for summarization.": {},
+      "Before clustering, we arrange the source documents by timestamps.": {
+        "For news summarization, clusters are split across time.": {}
+      },
+      "A recursive clustering algorithm automatically chooses the appropriate number of clusters at each split.": {},
+      "At each point we solve the equation for the burstiness and evenness of the clusters.": {},
+      "The maximum and minimum numbers of clusters are functions of the budget (number of sentences) of the summary.": {}
+    },
+    "5. Experiments and Evaluation.": {
+      "The metric is user preference (SUMMA vs baseline approaches).": {},
+      "SUMMA is preferred 76% and 92% of the time over each baseline respectively.": {},
+      "Next, we measured how much a user has learned from a summary.": {
+        "AMT workers wrote descriptions of the topic after reading a summary from SUMMA or from a baseline.": {},
+        "Other users evaluate them.": {}
+      },
+      "Users preferred SUMMA 2 times more often than baselines.": {}
+    },
+    "6. Conclusion.": {
+      "In future work, we will investigate dynamic clustering best suited for input data.": {},
+      "We also intend to scale the system.": {},
+      "The approach can be transferred to other domains.": {}
+    }
+  }
+}

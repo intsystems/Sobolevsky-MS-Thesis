@@ -1,0 +1,24 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization": {
+    "GraphRAG combines retrieval-augmented generation (RAG) and query-focused summarization (QFS) to enable global sensemaking over large text corpora.": {
+      "GraphRAG addresses the limitations of conventional RAG, which fails on global questions requiring understanding of entire text corpora.": {
+        "Conventional RAG retrieves relevant information from external sources but struggles with global questions like 'What are the main themes in the dataset?'": {},
+        "Prior QFS methods do not scale to the quantities of text indexed by typical RAG systems.": {}
+      },
+      "GraphRAG uses a graph-based approach to build a hierarchical index of the corpus, enabling scalable global sensemaking.": {
+        "The approach constructs a knowledge graph from source documents, where nodes represent entities and edges represent relationships.": {},
+        "Community detection partitions the graph into groups of related entities, and LLMs generate summaries for each community.": {},
+        "Community summaries are used to generate partial responses to queries, which are then combined into a final global answer.": {}
+      },
+      "GraphRAG outperforms conventional RAG in comprehensiveness and diversity of answers for global sensemaking questions.": {
+        "Evaluations show GraphRAG achieves higher win rates (72-83%) for comprehensiveness and (62-82%) for diversity compared to vector RAG.": {},
+        "GraphRAG also reduces token usage significantly, with root-level summaries requiring 97% fewer tokens than source text summarization.": {}
+      }
+    },
+    "The paper introduces a novel adaptive benchmarking approach to evaluate global sensemaking capabilities.": {
+      "An LLM generates diverse global sensemaking questions based on corpus-specific use cases and hypothetical user personas.": {},
+      "Another LLM judges the answers of competing RAG systems using criteria like comprehensiveness, diversity, empowerment, and directness.": {}
+    },
+    "GraphRAG is implemented as open-source software and integrates with popular libraries like LangChain, LlamaIndex, NebulaGraph, and Neo4J.": {}
+  }
+}

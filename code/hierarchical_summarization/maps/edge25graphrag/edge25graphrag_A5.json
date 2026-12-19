@@ -1,0 +1,140 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization": {
+    "RAG works well for localized questions, but global sensemaking queries over an entire corpus require query-focused summarization rather than simple record retrieval.": {
+      "On million-token datasets, GraphRAG improves both comprehensiveness and diversity relative to conventional RAG baselines.": {
+        "On the podcast-transcript benchmark, root-level GraphRAG stays efficient for iterative question answering while still beating vector RAG on comprehensiveness and diversity.": {},
+        "Across both datasets, the experiment reports no statistically significant differences among the global search variants or between global search and TS for comprehensiveness and diversity.": {}
+      },
+      "Vector RAG remains effective only when a query can be answered from a small, localized set of records.": {
+        "Splitting the corpus into text chunks is the first preprocessing step in the GraphRAG workflow.": {
+          "After chunking, GraphRAG extracts entities and relationships from the text to build a knowledge graph.": {},
+          "At query time, GraphRAG maps community summaries to partial answers in parallel before reducing them into one global response.": {},
+          "On million-token corpora, GraphRAG shows better comprehensiveness and diversity than vector RAG.": {},
+          "Compared with graph-free map-reduce source-text summarization, GraphRAG also performs favorably in the initial evaluations.": {}
+        },
+        "Initial evaluations report stronger comprehensiveness and diversity than vector RAG, along with favorable results against graph-free map-reduce source-text summarization.": {}
+      },
+      "Sensemaking queries break conventional RAG because they demand global understanding of the entire dataset, not just retrieval from nearby passages.": {},
+      "Given an interconnected corpus, an LLM can turn the text into a summary that directly answers a sensemaking query.": {
+        "The map-reduce design lets GraphRAG answer a sensemaking query by aggregating evidence from multiple communities rather than retrieving a single local passage.": {},
+        "For interconnected corpora, GraphRAG relies on community summaries because the relevant concepts are distributed across the text.": {},
+        "GraphRAG’s query-time reduction step combines the partial answers from community summaries into one final global response.": {},
+        "During the map stage, community summaries are used independently and in parallel to produce partial answers for the query.": {}
+      },
+      "GraphRAG uses map-reduce over community summaries, first generating partial answers in parallel and then combining them into a final global response.": {
+        "For sensemaking queries over interconnected corpora, GraphRAG relies on query-focused summarization because relevant concepts are distributed across the text rather than concentrated in one passage.": {},
+        "In the reduce stage, GraphRAG combines the partial answers from community summaries into one final global response.": {}
+      }
+    },
+    "To bridge that gap, GraphRAG combines knowledge-graph construction with query-focused summarization so large private text corpora can support broader human sensemaking.": {
+      "Because global questions span an entire corpus, GraphRAG pairs graph construction with query-focused summarization instead of relying on local retrieval alone.": {
+        "The authors note that GraphRAG is meant to mitigate a specific failure mode of vector RAG, where sampled facts can be mistaken for a global summary on broad corpus-level questions.": {
+          "RAG fails on global corpus questions because the task is really query-focused summarization rather than explicit retrieval.": {},
+          "Compared with vector RAG, GraphRAG is presented as a way to reduce the risk that sampled facts will be mistaken for a corpus-wide summary.": {}
+        },
+        "For global sensemaking over private text corpora, GraphRAG is presented as a way to scale query answering with both question generality and source-text volume.": {
+          "For global corpus questions, GraphRAG is positioned to reduce downstream errors by answering with query-focused summaries rather than treating retrieved snippets as a complete global view.": {},
+          "The authors frame GraphRAG as a mitigation for a vector-RAG failure mode in which sampled facts are mistaken for a corpus-wide summary on broad questions.": {},
+          "Compared with conventional vector RAG, GraphRAG is described as better suited to questions whose answers must be synthesized from distributed evidence across the whole corpus.": {},
+          "On broad sensemaking tasks, the method aims to avoid the false confidence that can arise when a few retrieved facts are presented as if they captured the entire dataset.": {}
+        }
+      },
+      "For global sensemaking over private text corpora, the approach is designed to scale with both question generality and source-text volume.": {
+        "Given an interconnected corpus, GraphRAG can answer a sensemaking query by having an LLM generate a summary from distributed concepts.": {},
+        "Empowerment comparisons found mixed results when global approaches were tested against vector RAG and when GraphRAG was compared with source-text summarization.": {}
+      },
+      "On million-token datasets, GraphRAG delivers stronger comprehensiveness and diversity than a conventional vector RAG baseline.": {},
+      "GraphRAG first uses an LLM to extract a knowledge graph whose nodes are corpus entities and whose edges encode relationships among them.": {},
+      "Compared with graph-free map-reduce summarization, GraphRAG also shows favorable initial evaluation results.": {}
+    },
+    "On two roughly million-token datasets, GraphRAG outperforms conventional vector RAG on comprehensiveness and diversity, while also comparing favorably with graph-free map-reduce summarization.": {
+      "GraphRAG is designed to support human sensemaking over entire private text corpora, not just answer isolated retrieval queries.": {
+        "By combining knowledge graph generation with query-focused summarization, GraphRAG is positioned to reduce the risk that a few retrieved facts will be mistaken for a corpus-wide summary.": {
+          "On broad corpus questions, the method aims to avoid false confidence by synthesizing query-focused summaries instead of treating retrieved snippets as a global view.": {},
+          "The authors frame GraphRAG as better suited to sensemaking over distributed evidence, where relevant concepts are spread across the corpus rather than concentrated in one passage.": {},
+          "Compared with vector RAG, GraphRAG is presented as a mitigation for the failure mode where a handful of retrieved facts are mistaken for a complete corpus-wide summary.": {}
+        },
+        "For broad sensemaking over private text corpora, GraphRAG is intended to scale with both question generality and source-text volume.": {
+          "Compared with vector RAG, GraphRAG is meant to reduce the risk that a few retrieved facts are mistaken for a corpus-wide summary on broad questions.": {}
+        }
+      },
+      "On broad sensemaking tasks, the method is intended to scale with both question generality and source-text volume.": {
+        "On million-token corpora, GraphRAG shows substantial gains over conventional vector RAG in the comprehensiveness and diversity of generated answers.": {},
+        "Given an interconnected corpus, GraphRAG is framed as a query-focused summarizer that can answer a sensemaking question from distributed concepts.": {},
+        "Empowerment comparisons, however, are less decisive, with mixed results for both global approaches against vector RAG and GraphRAG against source-text summarization.": {},
+        "Initial evaluations also place GraphRAG ahead of a graph-free map-reduce summarization baseline, suggesting the graph structure adds value beyond simple aggregation.": {}
+      },
+      "The authors note that GraphRAG can mitigate a vector-RAG failure mode in which sampled facts are mistaken for a complete corpus-wide summary.": {
+        "By combining knowledge graph generation with query-focused summarization, GraphRAG is positioned to support human sensemaking over entire text corpora.": {}
+      }
+    },
+    "Using an LLM, the pipeline first extracts an entity graph from source documents and then groups related entities into hierarchical communities with community-level summaries.": {
+      "Hierarchical community detection is used to recursively split each detected community into smaller sub-communities until the leaves can no longer be partitioned.": {
+        "For a given community level, GraphRAG generates the global answer to a user query by first producing partial responses from community summaries and then summarizing those partial responses into one final answer.": {},
+        "The evaluation criterion called Directness measures how specifically and clearly a global answer addresses the question.": {}
+      },
+      "The resulting community summaries serve as global descriptions and insights over the corpus, not just local entity groupings.": {
+        "During the map stage, the community summaries are applied independently and in parallel so the system can assemble evidence from multiple communities at once.": {},
+        "In the reduce stage, GraphRAG combines the partial answers into a single global answer for the user query.": {},
+        "The map-reduce design lets GraphRAG answer broad sensemaking questions by aggregating distributed evidence rather than retrieving one local passage.": {}
+      },
+      "For query answering, GraphRAG applies a map-reduce scheme in which community summaries produce parallel partial answers that are then merged into one final global response.": {
+        "The community summaries are intended to provide global descriptions and insights over the corpus, not merely local entity groupings.": {},
+        "Because relevant concepts are distributed across the text, GraphRAG uses community summaries to aggregate evidence from multiple communities instead of relying on a single passage.": {},
+        "During the map stage, GraphRAG applies each community summary independently and in parallel to produce partial answers for the query.": {},
+        "In the reduce stage, GraphRAG merges the partial answers from community summaries into one final global answer.": {}
+      },
+      "At each community level, the pipeline asks an LLM to summarize the element summaries inside that community, provided they still fit within the context-window token limit.": {}
+    },
+    "At query time, community summaries are mapped to partial answers in parallel and then reduced into a final global response.": {
+      "GraphRAG uses the map stage to turn each community summary into a partial answer independently and in parallel.": {
+        "For broad sensemaking questions, the map-reduce design lets GraphRAG assemble evidence from multiple communities before producing one final answer.": {},
+        "During query answering, GraphRAG first generates partial responses from community summaries and then merges those partial responses into a single global answer.": {}
+      },
+      "In the reduce stage, the partial answers are merged and summarized into one final global response for the user.": {},
+      "Because community summaries already capture corpus-level context, GraphRAG can assemble evidence from multiple communities instead of relying on a single retrieved passage.": {
+        "The community summaries are meant to supply corpus-wide descriptions and insights rather than only local entity groupings.": {},
+        "In the reduce stage, GraphRAG merges the partial answers into one final global response for the user query.": {},
+        "For broad sensemaking questions, the map-reduce design lets GraphRAG assemble evidence from multiple communities instead of retrieving a single local passage.": {}
+      },
+      "For a given community level, GraphRAG generates the global answer by following the same community-summary-to-answer procedure across the hierarchy.": {}
+    },
+    "For repeated global queries, root-level community summaries offer a cheaper index than vector RAG and remain competitive with other global methods.": {
+      "On iterative sensemaking workloads, root-level GraphRAG remains efficient even with a modest performance drop versus other global methods.": {
+        "Across million-token datasets, GraphRAG still improves the comprehensiveness and diversity of answers compared with conventional vector RAG.": {},
+        "On iterative sensemaking workloads, root-level GraphRAG stays efficient even though performance drops modestly versus other global methods.": {},
+        "In the authors' broader evaluation, global search conditions did not differ significantly from one another on comprehensiveness or diversity.": {}
+      },
+      "Compared with a conventional vector RAG baseline, GraphRAG still improves the comprehensiveness and diversity of answers on global sensemaking questions.": {
+        "Across the two evaluated datasets, global search conditions did not differ significantly from one another on comprehensiveness or diversity.": {}
+      },
+      "For broad corpus questions, vector RAG remains limited because it works best when the answer is localized within a small set of records.": {
+        "To start, the corpus documents are split into text chunks before later graph-based processing.": {
+          "Chunking prepares the corpus for downstream graph construction by turning long documents into manageable text units.": {},
+          "For later retrieval and summarization steps, the pipeline first normalizes source documents into chunks rather than operating on whole documents.": {}
+        }
+      },
+      "Against a graph-free map-reduce summarization approach, GraphRAG shows favorable initial evaluation results, suggesting the graph index adds value beyond simple aggregation.": {
+        "Against a graph-free map-reduce summarization baseline, GraphRAG shows favorable initial results, indicating that the graph index contributes beyond simple aggregation.": {}
+      },
+      "For repeated global queries over the same dataset, root-level community summaries act as a reusable index that cuts token cost relative to vector RAG.": {}
+    },
+    "In discussion, the authors note that the current evaluation is limited to two corpora of about one million tokens and suggest extending roll-up and drill-down use of the community hierarchy.": {
+      "Extending the hierarchy beyond the current setting could let GraphRAG apply roll-up and drill-down reasoning more broadly across community levels.": {},
+      "The authors also note that the benchmark questions are sensemaking prompts tailored to corpus-specific use cases rather than generic retrieval queries.": {},
+      "Using an LLM-as-a-judge setup, the evaluation scores candidate answers with criteria such as Directness instead of relying on ground-truth labels.": {},
+      "The evaluation protocol uses two real-world corpora, each with roughly one million tokens, so the reported results reflect only a limited slice of the intended scale.": {
+        "For each dataset, the benchmark generates 125 test questions by setting K = M = N = 5.": {}
+      },
+      "On repeated global queries, root-level community summaries are described as a reusable index that can lower token cost relative to vector RAG.": {}
+    },
+    "For evaluation, the authors generate corpus-specific global sensemaking questions with an LLM and judge competing RAG systems with predefined criteria.": {
+      "To support questions with no ground-truth answer, the authors adapt the LLM-as-a-judge method for broad corpus-level themes and issues.": {},
+      "Using two LLMs, the evaluation pipeline first generates diverse global sensemaking questions from corpus-specific use cases and then scores candidate answers with predefined criteria.": {},
+      "On two representative real-world text datasets, the authors compare GraphRAG against vector RAG with this judge-based protocol.": {
+        "The evaluation pipeline uses one LLM to generate diverse global sensemaking questions from corpus-specific use cases before a second LLM scores candidate answers with predefined criteria.": {},
+        "To handle questions without ground-truth answers, the authors adapt an LLM-as-a-judge protocol for broad corpus-level themes and issues.": {}
+      }
+    }
+  }
+}

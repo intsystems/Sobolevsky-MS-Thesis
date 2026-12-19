@@ -1,0 +1,115 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "The explosion of documents on the Web makes automated organization and summarization of large collections necessary, but existing multi-document summarization does not scale to them.": {
+      "Existing multi-document summarization systems are designed for short, unstructured summaries of 10-15 documents, typically with a 665-byte budget as used in DUC evaluations.": {},
+      "When applied to data sets ten times larger and proportionately longer summaries, such systems either cannot run on the large input or produce a disorganized summary that is difficult to understand.": {},
+      "Hierarchical summarization instead mimics how someone with a general interest in a complex topic would learn about it from an expert, who first provides an overview and then more specific information about various aspects.": {},
+      "Three novel characteristics define the paradigm: the summary is hierarchically organized along one or more principles such as time, location, entities, or events; each non-leaf summary is associated with child summaries that give details of individual elements such as sentences; and a user navigates by clicking an element of a parent summary to view its associated child summary.": {},
+      "For the topic of the 1998 embassy bombings, a top-level sentence might mention that the US retaliated by striking Afghanistan and Sudan, and clicking it reveals a more detailed summary of the missile strikes, from which selecting another sentence yields further detail about the US' options.": {},
+      "Two strengths follow for large-scale summarization: the information presented at the start is small and grows only as the user directs it, so the user is not overwhelmed, and each user directs his or her own experience by exploring only the section of interest.": {},
+      "The parent-to-child links provide the means for a user to navigate, drilling down for more details on topics of interest.": {},
+      "The contributions are the formalization of the novel task of hierarchical summarization, the SUMMA system that operates on news corpora and summarizes over an order of magnitude more documents than traditional systems while producing summaries an order of magnitude larger, and a user study demonstrating the value of hierarchical summaries over timelines and flat multi-document summaries for learning about a complex topic.": {}
+    },
+    "Hierarchical summarization is formalized as a set of summaries organized into a hierarchy over a document collection.": {
+      "The input is a set of related documents D together with a budget b for each summary within the hierarchy, expressed in bytes, words, or sentences, and the output is a hierarchical summary H.": {},
+      "A hierarchical summary H of a document collection D is a set of summaries X organized into a hierarchy, where the top summary X1 represents all of D and each summary Xi consists of summary units xi,j that point to a child summary, except at the leaf nodes.": {},
+      "A child summary adds more detail to the information in its parent summary unit, and may include sub-events or background and reactions to the event or topic in the parent.": {},
+      "A well-constructed hierarchical summary should maximize coverage of salient information, minimize redundancy, and exhibit both intra-cluster coherence and parent-to-child coherence.": {},
+      "Several organizing principles are possible, and some fit particular document collections better than others, so a system may use different organization for different portions of the hierarchy, such as location or prominent entity first and date at the next level.": {}
+    },
+    "SUMMA, the first implemented hierarchical summarization system, decomposes the problem into hierarchical clustering and summarizing over that clustering.": {
+      "The additional difficulties over ordinary multi-document summarization are inducing a hierarchical structure, processing an order of magnitude bigger input, generating a much larger output, and enforcing coherence between parent and child summaries.": {},
+      "Temporal organization is chosen for this first implementation because it is generally the most appropriate for news events, while dynamically selecting the best organizing principle for each level is left to future work.": {},
+      "A hierarchical clustering is a tree in which, if cluster gp is the parent of cluster gc, then each sentence in gc is also in gp, which organizes information into manageable, semantically related sections and induces a hierarchical structure over the input.": {},
+      "The hierarchical summary follows the structure of the clustering: each node has an associated flat summary of the sentences in that cluster, and the number of sentences in a flat summary equals the number of child clusters of the node, since the user clicks a sentence to reach the child summary.": {},
+      "Neither agglomerative nor divisive clustering is suitable because both assume a binary split at each node, whereas the number of clusters at each split should be what is most natural for the input data, so a recursive algorithm automatically chooses the appropriate number of clusters.": {},
+      "Before clustering, all sentences are timestamped using SUTime to normalize temporal references, sentences are parsed with the Stanford parser, and simple heuristics determine whether the timestamps refer to the root verb, with the article date used when no timestamp is given.": {
+        "Temporal clustering identifies the best dates at which to split a cluster into subclusters by looking for bursts of activity.": {
+          "News tends to be bursty, with many articles on a topic appearing at once and then tapering out, so keyword-searched New York Times coverage of the 1998 embassy bombings shows spikes corresponding to the bombing on the 7th and the US missile retaliation on the 20th.": {},
+          "Ideal splits occur just before each spike in coverage, but when there is little differentiation in news coverage, clusters evenly spaced across time are preferred.": {},
+          "Clusters C are therefore chosen to maximize B(C) plus alpha times E(C), where B(C) is the burstiness of the set of clusters, E(C) is their evenness, and alpha is a tradeoff parameter set by grid search over a development set.": {},
+          "The burst of a cluster is the average number of sentences published on the first and second date of the cluster minus the number published the day before the cluster's first date.": {},
+          "Evenness is measured as the size of the smallest cluster, counted in the number of dates it contains.": {},
+          "Hierarchical clustering is performed top-down, solving this objective at each point.": {}
+        },
+        "Because the number of clusters for a topic cannot be known in advance, bounds are derived from the budget and then the gap statistic selects the number.": {
+          "If too many clusters are used for the given budget the sentences become too short, and if too few are used the budget is underused, so the maximum and minimum numbers of clusters are set as functions of the budget b and the average sentence length savg such that kmax times savg is at most b and kmin times savg is at least b/2.": {},
+          "At each level the algorithm clusters repeatedly with k varying from the minimum to the maximum and returns the k that maximizes the gap statistic, defined as the expectation under a reference sample of the log of the cluster score minus the log of the observed cluster score.": {},
+          "Ideally the maximum depth would depend on the number of sentences in each cluster, but the implementation fixes the maximum depth at three, which works well for datasets of about 300 articles.": {}
+        }
+      }
+    },
+    "Once sentences are clustered, the structure dictates the number of summaries and the number of sentences in each, and selection is driven by salience, redundancy, and two forms of coherence.": {
+      "Salience is the value of each sentence to the topic from which the documents are drawn, and the salience of a summary is the sum of the saliences of its individual sentences.": {
+        "Individual saliences are computed with a linear regression classifier trained on ROUGE scores over the DUC'03 dataset, following previous multi-document summarization research, which favors sentences mentioning nouns or verbs that occur frequently in the cluster.": {},
+        "Preliminary experiments revealed that reaction sentences were often scored higher than action sentences, because a sentence about President Clinton vowing to track down the perpetrators scored higher than the sentence reporting that bombs exploded outside the embassies, since the former covers more important words.": {},
+        "To correct this, only words identified in the main clause, heuristically detected via the parse tree, are used to compute salience scores.": {}
+      },
+      "Redundant sentences are identified with a linear regression classifier trained on a manually labeled subset of DUC'03 sentences, using features such as shared noun counts, sentence length, TF*IDF cosine similarity, timestamp difference, and the number of shared Open IE tuples.": {},
+      "Coherence is measured with the approximate discourse graph, in which each node is a sentence and a positively weighted edge from si to sj indicates that sj may follow si coherently, for example through continued mention of an event or entity or a coreference link, while a negative edge indicates an unfulfilled discourse cue or co-reference mention.": {
+        "Parent-to-child coherence sums the positive edge weights in the discourse graph from the parent sentence of a cluster to each sentence in its child summary, because a user navigating from a parent sentence to an unrelated child summary would be confused.": {},
+        "Intra-cluster coherence is measured by minimizing missing references, that is, coreference mentions or discourse cues for which none of the sentences read before, either in an ancestor summary or in the current summary, contain an antecedent.": {},
+        "Because a cluster summary may span hundreds of documents and a wide range of information, a summary can be acceptable even with limited positive evidence of coherence, as long as there is no negative evidence, which allows reasonable summaries for events spanning two weeks such as one sentence on the embassy bombs followed by one on the missile strikes.": {}
+      },
+      "The objective function combines these estimates, treating redundancy and the maximum summary length as hard constraints and coherence and salience as soft constraints, with tradeoff parameters beta and gamma set on a development set.": {},
+      "The objective also requires that sentences be drawn from the cluster they represent and that the number of sentences in the summary for each non-leaf cluster equal the number of its child clusters.": {},
+      "Optimizing the objective is NP-hard, so a beam search over the space of partial hierarchical summaries with a beam of size ten approximates a solution.": {
+        "A sentence's contribution depends on its individual salience, on coherence based on sentences visible along the user path down the hierarchy to it, and on coherence based on its parent sentence and its child summary.": {},
+        "Because most contributions depend on the path from the root, the partial summary is built incrementally by adding sentences top-down in the hierarchy and from first to last within a cluster summary.": {},
+        "To account for parent-to-child coherence, each candidate sentence's best child summary is estimated jointly but not fixed, and since computing the best child summary is also intractable it is approximated by a local search over the child cluster.": {},
+        "The overall procedure is a two-level nested search, with beam search in the outer loop over partial summaries and hill climbing with random restarts in the inner loop to pick the best sentence to add.": {}
+      }
+    },
+    "Experiments on ten large news topics compare SUMMA with a timeline system and a flat multi-document summarization system along preference, learning, informativeness, and hierarchical coherence.": {
+      "The evaluation asks whether users prefer hierarchical summaries for topic exploration, whether they are more effective for learning about complex events, how informative the summaries are, and how coherent the hierarchical structure is.": {},
+      "The two baselines represent the main NLP approaches to large-scale summarization: an algorithm for creating timelines over sentences and a state-of-the-art flat multi-document summarization system, each given the same budget of over ten times the traditional 665-byte budget.": {},
+      "Ten topics were used, covering the death of Pope John Paul II and the 2005 Papal Conclave, Bush v. Gore, the Tulip Revolution, Daniel Pearl's kidnapping, the Lockerbie bombing handover of suspects, the Kargil War, NATO's bombing of Yugoslavia in 1999, Pinochet's arrest in London, the 2005 London bombings, and the crash and investigation of SwissAir Flight 111.": {},
+      "Topics were chosen to contain related events unfolding over several months, prominent enough to be reported in at least 300 articles, and between five and fifteen years old so that evaluators had relatively less pre-existing knowledge.": {},
+      "Articles were drawn from the Gigaword corpus, taking the 300 documents that best matched a keyword search for each topic.": {},
+      "In the user preference study, Amazon Mechanical Turk workers were assigned two topics each in a paired design, completed a qualification task requiring a short summary of a news article, and were screened for spam, with five workers viewing each topic-system pair.": {
+        "Workers preferred SUMMA over timelines 76% to 24%, and over flat multi-document summaries 92% to 8%.": {},
+        "Those who preferred the hierarchical summaries valued the big-picture overview followed by the ability to drill down, and some said it was easier to remember information when presented with the overview first, with typical comments that one could gather and absorb information at one's own pace and that the format was easier to follow and understand.": {},
+        "Users who preferred timelines usually remarked on the familiarity of the format, while flat summaries were complained of as disjointed, confusing, and very frustrating to read.": {},
+        "Previous work has shown that Amazon Mechanical Turk ratings correlate highly with expert summary ratings, supporting the use of this evaluation method.": {}
+      },
+      "Knowledge acquisition was assessed by following the methodology of asking users to write a paragraph summarizing what they learned, rather than by predefined questions, because free exploration makes fixed questions unsuitable.": {
+        "Workers spent three minutes reading a timeline or summary and then wrote a description of what they had learned without seeing the summary, and five descriptions were collected for each topic-system combination.": {},
+        "Other Amazon Mechanical Turk workers then compared pairs of descriptions, each presented alongside a corresponding Wikipedia article and with the descriptions randomly ordered to remove bias, and four workers evaluated each pair.": {},
+        "Descriptions written by workers using SUMMA were preferred over those from timelines 58% to 25% with 17% indifferent, and over those from flat multi-document summarization 40% to 38% with 22% indifferent.": {},
+        "Preference for or indifference toward timelines was most common when a topic was not dominated by a few major events but consisted of a series of similarly important events, as in the Kargil War compared with the Daniel Pearl kidnapping, because sentences are harder to arrange hierarchically in such cases.": {},
+        "Flat summaries nearly matched SUMMA in judged learning because, although disjointed, they included salient information well and tended to place the most salient sentences near the start, so descriptions from both systems generally covered the most salient information.": {}
+      },
+      "Informativeness was first assessed automatically with ROUGE-1 against Wikipedia articles as the gold standard, which serves as a rough measure of coverage of the entire summary since there is no good translation of ROUGE for hierarchical output.": {
+        "SUMMA scored 0.25 precision, 0.67 recall, and 0.31 F1, timelines 0.28, 0.65, and 0.33, and flat multi-document summarization 0.30, 0.64, and 0.34, with none of the differences significant, indicating similar coverage of the Wikipedia articles.": {}
+      },
+      "A manual evaluation gathered finer-grained information by measuring the recall of important events.": {
+        "Because reading 300 articles per topic is impractical, Amazon Mechanical Turk workers read a Wikipedia article on the topic and identified the three most important and five most important secondary events, with responses from ten workers per topic aggregated to select the three most common primary and five most common secondary events.": {},
+        "One of the authors then manually identified the presence of these events in the hierarchical summaries, the timelines, and the flat summaries.": {},
+        "SUMMA recalled 96% of primary and 76% of secondary events, timelines 74% and 53%, and flat summaries 93% and 64%, with the differences against timelines significant in both cases and those against flat summaries not significant.": {},
+        "Flat summaries were quite redundant, which contributed to their slightly lower event recall, while timelines were both incoherent and reported less important facts.": {},
+        "An analysis of at which level events appeared showed that 63% of primary and 27% of secondary events were present at level 1, 81% and 51% by level 2, and 96% and 76% by level 3, so more important information is placed at higher levels.": {},
+        "Recognizing primary events is relatively simple because they are repeated frequently, whereas identifying important secondary events often requires external knowledge.": {}
+      },
+      "Hierarchical coherence was graded by one of the authors on the DUC'04 one-to-five scale, rating how much each non-leaf sentence was coherent with its child summary.": {
+        "Level 1 sentences scored 3.8 and level 2 sentences 3.4.": {},
+        "At the top level, the parent sentence generally represented the most important event in the cluster and the child summary usually expressed details or reactions to it, while lower scores often resulted from too few lexical connections or a lack of theme, making summaries read as a series of disparate sentences rather than as human writing.": {},
+        "At the second level the problems were more basic, with the parent sentence occasionally expressing a less important fact that the child summary did not expand on, or more commonly the child summary not being focused enough.": {},
+        "Two algorithmic problems underlie these results: summarizing sentences are rare, making good parent sentences hard to find, and it is difficult to judge whether two sentences are on the same topic, so for a parent about a Swissair plane crashing off Nova Scotia a surface-similar sentence about an unscheduled landing appears to be a better child than the factually apt confirmation that all passengers died.": {},
+        "Despite the scope for improvement, these coherence scores are encouraging for a first algorithm for the task.": {}
+      }
+    },
+    "Related work shows that flat summaries and timelines, the traditional approaches to large-scale summarization, require users to sort through potentially overwhelming information and produce static output that shows the same information to users with different interests.": {
+      "Traditional multi-document summarization has focused on three-to-six sentence summaries covering 10-15 documents, with most extractive research aiming to maximize coverage while reducing redundancy, including a state-of-the-art submodular sentence selection system and a coherent multi-document algorithm that does not scale to larger output.": {},
+      "Structured summary research identifies major aspects of a topic but does not compile content to describe them, relying instead on pre-existing labeled paragraphs, with aspects found from a training corpus of articles in the same domain, an entity-aspect LDA model, or Wikipedia templates of related topics, and these methods assume a common structure for all topics in a category and allow no more than two levels.": {},
+      "Timeline generation research has emphasized the relationship with summarization by balancing coherence and diversity, using inter-date and intra-date sentence dependencies, or using sentence similarity, while other work identifies important dates primarily through bursts of news.": {},
+      "Timelines do not generalize to other domains, long timelines can be overwhelming, short timelines have low information content, and there is no method for personalized exploration.": {},
+      "Document thread research seeks to identify relationships between documents at the document level rather than to summarize collections of information, including formalizing characteristics of a good chain of articles, probabilistically extracting diverse threads, and finding coherent maps of intersecting threads.": {},
+      "Work on summarization and hierarchies has produced hierarchical summaries of single documents relying on their inherent structure, hierarchies of words or phrases used to organize documents, exploitation of document hierarchy structure to prioritize more general information, and drawing sentences from different parts of the hierarchy to gain coverage.": {}
+    },
+    "The paradigm of hierarchical summarization is introduced along with SUMMA, an implemented hierarchical news summarization system whose effectiveness is demonstrated in a user study against a timeline system and a flat multi-document summarization system.": {
+      "Compared with timelines, users learned more with SUMMA in twice as many cases and SUMMA was preferred more than three times as often, while compared with flat summaries users overwhelmingly preferred SUMMA and learned just as much.": {},
+      "Future work will investigate dynamically selecting the organizing principle best suited to the data at each level of the hierarchy, whether by entity, location, event, or date.": {},
+      "The system will also be scaled to even larger document collections, joint clustering and summarization will be explored, and hierarchical summarization will be studied in other domains.": {}
+    }
+  }
+}

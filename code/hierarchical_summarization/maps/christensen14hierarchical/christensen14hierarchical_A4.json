@@ -1,0 +1,88 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "The paper motivates hierarchical summarization as a way to handle large document collections that ordinary multi-document summarization cannot scale to.": {
+      "Existing multi-document summarization methods are built for short summaries of only 10–15 documents, which leaves larger collections outside their intended operating range.": {},
+      "Looking ahead, the paper proposes extending the system to even larger document collections and combining clustering with summarization.": {
+        "Multi-document summarization systems were originally built for short, unstructured summaries of only 10–15 documents, so larger collections fall outside their intended operating range.": {},
+        "On much larger inputs, ordinary MDS systems can fail to run or produce disorganized output that is difficult to understand.": {},
+        "Scaling to collections ten times larger also implies proportionately longer summaries, not merely more input documents.": {},
+        "The authors plan to explore joint clustering and summarization as a way to extend the system beyond its current setting.": {}
+      },
+      "On much larger inputs, MDS systems either fail to run or generate disorganized output that is hard to understand.": {},
+      "The authors note that scaling to collections ten times larger also requires proportionately longer summaries, not just more input documents.": {}
+    },
+    "Introducing SUMMA as the first implemented hierarchical summarization system, the authors organize output into a stack of short summaries that lets readers drill from an overview to details.": {
+      "The paper frames hierarchical summarization as a new large-scale summarization task rather than a minor variant of flat multi-document summarization.": {},
+      "On the Web-scale news collections studied in the paper, automated summarization is needed to organize many documents around a complex topic.": {},
+      "Because readers should learn a complex topic the way they would from an expert, the hierarchy is designed to present an overview first and finer details afterward.": {},
+      "Users preferred hierarchical summaries over flat summaries by a wide margin, and the study reports that they learned just as much from them.": {},
+      "Future versions of SUMMA may choose different organizing principles at different hierarchy levels, such as location, entity, event, or date.": {
+        "Future versions of SUMMA may switch the organizing principle across levels, using location, entity, event, or date depending on which structure best fits the data.": {},
+        "The hierarchy can begin with one grouping criterion and then refine the next level with a different one, such as moving from location or entity to date.": {},
+        "At the summary-node level, each ADG node corresponds to a sentence drawn from the source dataset.": {},
+        "In the current implementation, SUMMA uses temporal clustering as the organizing principle for the hierarchy.": {}
+      }
+    },
+    "Because the target corpus is news, SUMMA clusters sentences temporally and can also organize summaries by other principles such as location, entities, or events.": {
+      "SUMMA chooses the number of clusters from the summary budget by constraining cluster counts with the average sentence length, so the hierarchy stays within length limits.": {
+        "SUMMA produces a hierarchy of short summaries, with the top level giving a broad overview and lower levels exposing finer details on demand.": {},
+        "Because the hierarchy is meant to stay concise, SUMMA ties the maximum and minimum cluster counts to the average sentence length under the summary budget.": {},
+        "At the cluster-selection stage, the system enforces bounds kmax·savg ≤ b and kmin·savg ≥ b/2 so the resulting groups fit the available length budget.": {}
+      },
+      "Navigating the hierarchy is designed to be interactive: a reader can click a parent summary element to open the corresponding child summary.": {
+        "The hierarchy is organized around one or more grouping principles, including time, location, entities, and events.": {},
+        "A reader can drill down interactively by clicking a parent summary element to reveal its child summary.": {}
+      },
+      "Because hierarchical summaries may cover hundreds of documents, SUMMA must keep parent and child summaries coherent across a wide range of information.": {
+        "Minimizing missing references is SUMMA's way of measuring intra-cluster coherence inside a cluster summary.": {}
+      },
+      "Measuring intra-cluster coherence in SUMMA focuses on reducing missing references inside a cluster summary.": {
+        "Parent-to-child coherence in SUMMA requires the parent sentence to bear a clear relation to the child summary, or readers may become confused when navigating downward.": {},
+        "For a child summary to be acceptable, the parent sentence must have positive evidence of coherence with the sentences it introduces.": {},
+        "Estimating parent-to-child coherence means comparing the parent sentence against each sentence in the child summary rather than treating the child summary as a single opaque unit.": {}
+      }
+    },
+    "Choosing the hierarchy requires a cluster-count heuristic tied to the summary budget, since the number of clusters is not known in advance.": {
+      "At the cluster-selection stage, SUMMA constrains the maximum and minimum number of clusters with the average sentence length so the hierarchy stays within the summary budget.": {
+        "The resulting grouping rule keeps each cluster summary within length limits while still leaving room for a short hierarchy of summaries.": {},
+        "The cluster-count heuristic sets kmax and kmin from the budget b and the average sentence length savg, using the inequalities kmax·savg ≤ b and kmin·savg ≥ b/2.": {},
+        "Because the number of clusters is unknown beforehand, SUMMA derives cluster bounds from sentence length rather than fixing a cluster count in advance.": {},
+        "At the cluster-selection stage, the hierarchy stays concise by tying cluster counts directly to the available summary budget.": {}
+      }
+    },
+    "To make navigation useful, the system enforces both parent-to-child coherence and coherence within each summary using an approximate discourse graph.": {
+      "Because the hierarchy must stay navigable, SUMMA checks coherence both between a parent summary and its child summary and inside each individual summary.": {
+        "SUMMA also tries to preserve coverage of salient information, so coherence is optimized alongside content selection.": {},
+        "Using the approximate discourse graph from Christensen et al. (2013), the coherence model compares sentence-level structure rather than treating a child summary as opaque.": {},
+        "Minimizing missing references is SUMMA's practical criterion for intra-cluster coherence inside a cluster summary.": {}
+      },
+      "The authors rely on the approximate discourse graph proposed by Christensen et al. (2013) as the mechanism for measuring coherence.": {
+        "SUMMA also optimizes for coverage of salient information, so coherence is not the only objective in the ranking function.": {},
+        "Requiring two coherence checks, the system evaluates both parent-to-child coherence and coherence within each summary.": {}
+      },
+      "SUMMA also aims to preserve coverage of salient information, not coherence alone.": {},
+      "The approximate discourse graph treats each sentence in the dataset as a node, giving the coherence model a sentence-level structure to compare against.": {
+        "Built from the Christensen et al. (2013) approximate discourse graph, the coherence measure uses that graph as its underlying basis.": {}
+      },
+      "Having estimated salience, redundancy, and the two coherence terms, the system folds them into one objective function for ranking candidate hierarchical summaries.": {}
+    },
+    "Combining salience, redundancy, and coherence, the model scores candidate hierarchical summaries with a single objective function.": {
+      "Users preferred SUMMA over both flat multi-document summaries and timelines, and the paper reports stronger learning outcomes for the hierarchical format.": {
+        "The abstract reports that SUMMA was preferred ten times as often as flat MDS and three times as often as timelines in the Mechanical Turk evaluation.": {},
+        "Event recall is reported as the share of events mentioned in the generated or human-written summaries.": {}
+      },
+      "Hierarchical clustering by time is the first stage of SUMMA's implementation, and the resulting clusters become the units that later get summarized.": {
+        "The paper also notes that the DUC evaluation setting uses summaries capped at 665 bytes over 10 documents.": {},
+        "In SUMMA's implementation, hierarchical clustering by time is only the first stage; the later stage turns each cluster into a summary unit.": {},
+        "Methodologically, the system is split into two parts: Section 3 handles hierarchical clustering, and Section 4 builds summaries from that clustering.": {},
+        "When news coverage shows little differentiation, SUMMA prefers clusters that are evenly spaced across time instead of tightly localized ones.": {}
+      },
+      "At the coherence level, SUMMA uses an approximate discourse graph to compare sentence structure and reduce missing references inside cluster summaries.": {
+        "In the DUC setting, the summaries are constrained to 665 bytes while covering 10 documents.": {}
+      },
+      "In the evaluation, AMT workers read a timeline or summary for three minutes and then wrote what they had learned, providing a knowledge-acquisition test.": {}
+    },
+    "In user studies, hierarchical summaries were strongly preferred over flat multi-document summaries and timelines, while supporting comparable or better learning.": {},
+    "Looking ahead, the authors plan to scale hierarchical summarization to even larger collections and to explore joint clustering and summarization.": {}
+  }
+}

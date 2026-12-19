@@ -1,0 +1,30 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "Financial reports demand specialized summarization techniques because of their substantial length, rigid formatting, and domain-specific terminology.": {
+      "Standard sequence-to-sequence models cannot process the extensive input sizes typical of annual reports.": {},
+      "Previous hierarchical summarizers generally map documents to a global corpus hierarchy instead of preserving internal document structures.": {},
+      "Financial narratives differ from general news articles across four key dimensions: length, structure, format, and lexicon.": {}
+    },
+    "The RUNNER system constructs hierarchical summaries by combining discourse parsing with topic modeling to reflect document-specific architectures.": {
+      "Text preprocessing eliminates conversion artifacts by discarding lines with low text-to-number ratios and filtering non-Unicode characters.": {},
+      "Section segmentation locates document boundaries through heuristic rules regarding capitalization and word count, then validates candidates against a standard list of report titles.": {},
+      "Discourse parsing utilizes the CODRA framework to decompose sentences into elementary discourse units and categorizes them as essential nuclei or supplementary satellites.": {},
+      "Topic modeling applies Latent Dirichlet Allocation to extract ten dominant themes across the entire dataset.": {},
+      "Topic assignment determines dominant themes for each discourse leaf by aggregating normalized word probabilities.": {},
+      "Topic distribution smoothing propagates dominant themes across adjacent discourse nodes using a weighted impact factor that prioritizes tree depth, rightward position, and nuclear status.": {},
+      "Summarization extracts essential nuclei through greedy ranking strategies that either prioritize topic importance or individual nucleus scores until predefined length constraints are satisfied.": {},
+      "Interactive visualization generates a navigable HTML tree that connects the complete document to section summaries and topic-focused excerpts.": {}
+    },
+    "Experimental evaluations confirm that RUNNER generates coherent summaries which retain critical information while drastically accelerating downstream clustering operations.": {
+      "The assessment utilizes the FNS 2020 dataset containing truncated UK annual reports processed through an entirely unsupervised pipeline.": {},
+      "Extrinsic measurement evaluates clustering quality by comparing K-means outcomes on original reports against those derived from generated summaries.": {},
+      "RUNNER achieves competitive clustering metrics while reducing computational time by a factor of sixteen relative to full-document analysis.": {},
+      "Intrinsic measurement employs ROUGE metrics to compare automatic outputs against human-generated reference summaries.": {},
+      "The system surpasses unsupervised baselines and matches supervised approaches in precision, demonstrating highly coherent and focused summary generation.": {}
+    },
+    "Future developments will adapt this hierarchical summarization framework to additional structured domains such as educational materials.": {
+      "The publicly available source code provides comprehensive instructions for reproducing the complete summarization pipeline.": {},
+      "Extending the methodology to educational content will capitalize on its ability to organize evolving topic flows into interactive navigational structures.": {}
+    }
+  }
+}

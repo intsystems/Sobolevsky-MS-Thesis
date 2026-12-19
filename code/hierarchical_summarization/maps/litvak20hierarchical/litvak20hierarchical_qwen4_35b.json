@@ -1,0 +1,101 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "Financial reports differ from other document genres in ways that make their summarization a distinct problem": {
+      "Text summarization has evolved over several decades, from the first work of Luhn (1958) and simple, straightforward extractive unsupervised approaches to abstractive supervised methods that rely on deep learning language models (Liu, 2019)": {},
+      "The most advanced seq2seq transformer models are very limited in input size and are therefore inapplicable to long texts": {},
+      "Only a few state-of-the-art summarizers take into account the hierarchical structure of input documents (Yang and Wang, 2008; Zhang et al., 2019), their key concepts (Ouyang et al., 2009) or their topics (Wang et al., 2013; Akhtar, 2017), and build a hierarchical summary (Christensen et al., 2014; Akhtar et al., 2019)": {},
+      "A hierarchical summary usually provides a general overview at its top level, allowing users to navigate the hierarchy and drill down for more details on topics of interest, and is typically built per document collection": {},
+      "There is a growing interest in automatic and computer-aided extraction, summarization and analysis of qualitative and quantitative financial data, as demonstrated by a series of FNP and related workshops (El-Haj, 2019; El-Haj et al., 2018)": {},
+      "Summarization work in the financial domain is usually limited to financial news (Filippova et al., 2009; Yang and Wang, 2003; de Oliveira et al., 2002; Baralis et al., 2016; Zhang et al., 2018), which is not very different from general news in length and format": {},
+      "Only few attempts were made to summarize financial reports (Isonuma et al., 2017), which differ from news articles in at least four parameters: length, structure, format, and lexicon": {},
+      "Financial annual reports in the Financial Narrative Summarisation (FNS 2020) shared task data (El-Haj et al., 2020) are long, contain many sections, and are written in a 'financial' language with many special terms, numerical data and tables": {}
+    },
+    "RUNNER (hieRarchical sUmmarization fiNaNcial rEpoRts) produces a hierarchical view of a summarized report through an interactive user interface": {
+      "Unlike previous works on hierarchical summarization, RUNNER considers the internal hierarchical structure of a single document and its topics instead of mapping the document to a global hierarchy of an entire corpus": {},
+      "The methodology combines two main methods, topic modeling (TM) and discourse parsing (DP), in a pipeline of consecutive steps": {
+        "Text preprocessing is carried out by a custom tool that cleans the text before segmenting it into sentences and tokens": {
+          "Because the FNS-2020 text files were obtained by converting PDF files to plain text, they contain a lot of 'noise' left from broken tables and meta-data such as section and page numbers": {},
+          "Noise is removed by measuring the ratio between text and numbers and the ratio between the number of words and whitespaces, and lines whose ratio is less than 0.4 are removed": {},
+          "Regular expressions are then applied to find and mark entities such as URLs, phone numbers, dates, times and emails, and finally non-Unicode characters are filtered out": {}
+        },
+        "Section segmentation identifies section headers and splits a document into sections using heuristic rules": {
+          "The heuristics require that each title appears in a separate line, does not end with a period mark, and contains only a few (up to 5) words, each of which either starts with a capital letter or is written entirely in upper case": {},
+          "Candidate titles are compared against a list of 13 manually edited titles that appear in almost every report of the FNS-2020 dataset, such as 'chairman statement', 'chief executive officer CEO review', 'governance statement', 'remuneration report', 'business review', 'financial review', 'highlights', 'auditors report', 'risk management' and 'corporate social responsibility CSR disclosures'": {},
+          "A candidate whose Jaccard similarity to one of the listed titles exceeds 0.4 is accepted as a title, and the text body between two consecutive titles is marked as a section": {}
+        },
+        "Discourse parsing is applied to each section with the CODRA parser (Joty et al., 2015)": {
+          "CODRA performs a two-part process in which a discourse segmenter creates a segmentation analysis on the sentence level and produces Elementary Discourse Units (EDUs), and a discourse parser identifies relations between parts of sentences and between sentences at both the sentence and document level": {},
+          "The rhetorical analysis starts by breaking the text into EDUs, and since EDUs do not span multiple sentences, the segmentation task finds EDUs inside sentence boundaries, so that most sentences are split into EDUs according to the authors' observations": {},
+          "Every EDU is marked either as a nucleus, representing the essential part, or as a satellite, representing the complementary part related to a nucleus, while internal nodes of the resulting discourse tree represent inter-sentence relations such as elaboration or same-unit": {},
+          "Leaf nodes of the discourse tree stand for a sentence or a part of a sentence": {}
+        },
+        "Topic modeling is performed with the Latent Dirichlet Allocation model (Blei et al., 2003) applied to all files of the FNS-2020 dataset with a predefined number of topics": {
+          "The authors experimented with 4, 6 and 10 topics and finally kept 10 as the best performing value, since after reviewing the word clusters representing the topics they most probably correspond to key information from the different sections of a financial report": {}
+        },
+        "Topic-to-text assignment maps each sentence or sentence part, represented by a leaf node of the discourse tree, to one of the topics obtained by LDA": {
+          "Topic probabilities p(t|w) for all words w of a sentence S are treated as topic-related importance scores": {},
+          "The dominant topic of a sentence is extracted as the topic with the maximal normalized sum of topic probabilities over all its words, i.e. max over t in T of the sum of p(t|w) for w in S divided by the number of words": {}
+        },
+        "Topic distribution smoothing is introduced because single-text topic assignment can yield an incoherent distribution in which two parts of the same sentence, or two adjacent sentences inside the same paragraph or connected by the same discourse relation, are assigned to different topics": {
+          "The authors assume that in a natural topic distribution, as usually observed in general domains, topics flow from one paragraph, section or cluster of sentences to another without a mix of topics inside clusters": {},
+          "Smoothing extrapolates one dominant topic over an entire block of adjacent sentences and sentence parts connected by a direct discourse relation, so that 'random' noise is left out": {},
+          "Nodes with at least one leaf node are denoted 'simple', and all leaves in such a node's sub-tree are finally assigned to a single dominant topic": {},
+          "Since leaf nodes are arranged in the natural sequential order of their texts from right to left (top down) in a discourse tree, the authors assume that important information comes first, so that upper right nodes and nuclei propagate their topics to their siblings": {},
+          "The final impact factor of a node is computed as NI(n) = sum over i = 1..3 of w_i × f_i(n), where f1 is a relative depth feature rd(n) = (h(t)+1−d(n))/(h(t)+1) with h(t) the tree height and d(n) the node depth, f2 is a position feature equal to 1 if the node is on the right and 0 otherwise, f3 is a discourse label feature equal to 1 if the node is a nucleus and 0 otherwise, and the weights are w1 = 0.5, w2 = 0.3 and w3 = 0.2": {},
+          "Given that after topic-to-sentence assignment every leaf has a non-zero value for only one dominant topic, the final dominant topic of a 'simple' sub-tree is computed as the maximum over topics of the sum over leaves of NI(n) multiplied by the node's topic score": {}
+        },
+        "A second strategy of topic assignment was also experimented with, in which leaves are not assigned a dominant topic but instead keep vectors of topic weights whose components are the normalized sums of topic probabilities over sentence words": {
+          "Under this strategy the dominant topic of an entire sub-tree under a 'simple' node is obtained by summing the topic distribution vectors multiplied by the importance scores of their nodes and choosing the topic with the maximal score, i.e. the maximum over t in T of the sum over leaves of v^n × NI(n)": {}
+        }
+      },
+      "Summarization of the entire report and of each individual section is performed by two different greedy strategies": {
+        "In the first strategy all topics are ranked by their importance TI(t), defined as the normalized sum of their probabilities for all document or section words, and summaries are created by extracting nucleuses from each topic in order of topic importance until the maximum length limit is reached": {},
+        "Since a report summary should not exceed 1000 words according to the shared task instructions, a section summary is limited to 100 words": {},
+        "In the second strategy all nucleuses are ranked by their own importance, computed for a nucleus m represented by a node n as NI(n) × TI(dt), where dt is the dominant topic assigned to m, and summaries are built by greedy extraction of nucleuses in importance order until the maximum length limit is reached": {}
+      },
+      "Hierarchical visualization is delivered as an interactive HTML file that gathers the data of all pipeline stages for browsing": {
+        "The file contains the original text, the processed XML text after cleaning and section segmentation, the discourse trees of all sections, the sentences and nodes with their assigned topics after smoothing, the final hierarchical tree with the section summaries, and a general report summary": {},
+        "The presented tree structure has the entire document as its root pointing to its sections, each section is split into the major topics identified after smoothing, and each topic points to a summary of that section focused on the chosen topic": {},
+        "Visualization is performed interactively upon a user's request, and a demo video demonstrates all interactive options provided by the system": {}
+      }
+    },
+    "The approach was evaluated on the FNS 2020 dataset using both extrinsic and intrinsic automated evaluations": {
+      "Extrinsic evaluation judges the quality of summaries by how they affect the completion of a specific task, while intrinsic evaluation estimates the quality of the generated output directly, usually by comparing it to human-generated content": {},
+      "Only the general summaries were evaluated, due to limitations of the gold standard summaries provided with the test set": {
+        "The FNS 2020 shared task aims to demonstrate the value and challenges of applying automatic text summarization to English financial narrative disclosures": {},
+        "Its dataset was extracted from UK annual reports published in PDF format, which are lengthy documents of around 80 pages on average, some spanning more than 250 pages, while the summary length should not exceed 1000 words": {},
+        "The training set contains 3,000 annual reports with 3–4 human-generated summaries each as gold standard, and a test set of 500 files was provided for evaluation": {},
+        "To address time limitations and the processing of long files, mostly because discourse parsing is very time-consuming, the project reduced the length of the original files to 15000 characters so that each file could be processed within a feasible limit of at most 20 minutes": {},
+        "Since the proposed method is unsupervised and requires no training set, average statistics were calculated only for the documents of the test set, which comprises 500 documents with an average of 63583.7 words, 40 sentences, 5.3 sections and 13452.6 words per section": {}
+      },
+      "Four variations of the approach, denoted RUNNERij, combine two strategies for node importance calculation (i ∈ {1, 2}) with two strategies for summarization (j ∈ {1, 2})": {
+        "The baselines are MUSE (Litvak et al., 2010), a supervised approach based on a genetic algorithm that was trained on 30 randomly selected gold standard summaries provided with the FNS-2020 dataset, and POLY (Litvak and Vanetik, 2013), an unsupervised approach based on linear programming applied with the Maximal Weighted Term Sum (OBJ1) objective function": {}
+      },
+      "Extrinsic evaluation uses clustering to judge how similar the clustering of summaries is to the clustering of the original reports": {
+        "K-means (Lloyd, 1982) was applied both to the original reports and to their summaries, with corpus vectorization by tf-idf and Principal Component Analysis (Pearson, 1901) as preprocessing for dimensionality reduction, and the number of clusters set to three": {},
+        "Seven clustering quality metrics were compared: the Davies-Bouldin index (DBI), the Dunn index (DI), the Silhouette coefficient (SC), inter-cluster distance (inter-CD), intra-cluster distance (intra-CD), maximum radius (MR) and average radius (AR)": {},
+        "Algorithms producing clusters with high intra-cluster similarity and low inter-cluster similarity have a low DBI and are therefore considered best, high DI values, defined as the ratio between minimal inter-cluster distance and maximal intra-cluster distance, are more desirable, and objects with a high SC value are considered well clustered while low values may indicate outliers": {},
+        "Precision, Recall and Purity were additionally measured for all clusters of summaries, assuming that the clusters of reports constitute the ground truth": {},
+        "Clustering of the reports gains better scores than clustering of the summaries in most metrics, yet the smaller intra-cluster similarity and radius indicate that clusters of summaries are smaller and more distant from each other, and the SC score of MUSE shows that its summary clusters may contain fewer outsiders": {},
+        "RUNNER achieves second-best scores for several of the ten metrics, which suggests that it succeeds in keeping the most representative information and filtering out the redundant one in its summaries": {},
+        "Most importantly, despite the close results, clustering of the summaries took 16 times less time than clustering of the entire reports, 2 versus 33 seconds for the whole test set of 500 documents": {}
+      },
+      "Intrinsic evaluation applies the ROUGE metrics (Lin, 2004), which compare an automatically produced summary against a set of typically human-produced reference summaries": {
+        "ROUGE-1, ROUGE-2 and ROUGE-L were applied, reporting recall, precision and F-measure for each": {},
+        "RUNNER performs better than the unsupervised POLY and even outperforms the supervised MUSE in one metric (ROUGE-L precision), which indicates that its summaries are less 'scattered' and more coherent, and therefore probably more readable, than those of the other systems": {},
+        "Comparative results against the other systems participating in the FNS 2020 shared task are listed in the appendix tables for ROUGE-1, ROUGE-2, ROUGE-L and ROUGE-SU4, where the submitted SCE-SUMMARY (RUNNER) system obtains an F-measure of 0.297 for ROUGE-1, 0.138 for ROUGE-2, 0.223 for ROUGE-L and 0.158 for ROUGE-SU4, placing it below the leading systems such as SRIB2020-SYSTEM3 and SRIB2020-SYSTEM2": {},
+        "Only one variation of RUNNER, the one closest to RUNNER11, was submitted to the task evaluations, and since the code was significantly updated afterwards the reported scores are not the same": {}
+      },
+      "The implementation and runtime environment rely on established open-source tools": {
+        "LDA was computed with the Python gensim package, while tf-idf vectorization and K-means clustering were performed with the Python sklearn package": {},
+        "ROUGE was run using the ROUGE 2.0 Java package (Ganesan, 2018)": {},
+        "The approach was implemented in Python and run on an Intel Pentium Gold G5400 server with 16GB memory and a configured 40GB swap file": {}
+      }
+    },
+    "The paper concludes with a new method for hierarchical summarization of financial reports based on integrating discourse structure and topic modeling": {
+      "The authors intend to apply this method and its extension to educational materials, which also have a highly hierarchical structure and an evolving flow of topics in a discourse": {},
+      "Hierarchical summarization can help organize such materials into a hierarchical structure and provide users with interactive navigation to the topics of interest": {},
+      "RUNNER's source code is publicly available and can be run using the provided instructions": {}
+    }
+  }
+}

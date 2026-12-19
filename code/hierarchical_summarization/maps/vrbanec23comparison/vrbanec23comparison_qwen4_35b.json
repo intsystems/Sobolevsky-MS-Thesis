@@ -1,0 +1,95 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning—The key for semantic similarity detection": {
+    "Concealed paraphrase plagiarism is a persistent academic problem that current detection software cannot solve.": {
+      "Plagiarism means taking someone else's intellectual or artistic work without clearly indicating actual authorship, and in academia it is considered one of the most significant violations of academic honesty.": {
+        "The term originates from the Latin words plagiare (to steal) and plagere (to kidnap).": {},
+        "In the academic community plagiarism is the act of using someone else's words, concepts or structure without giving credit to the original author.": {},
+        "Academic plagiarism detection is crucial for journal editors, reviewers, mentors and professors, and has been a steadily growing problem at all academic levels for decades.": {}
+      },
+      "Open access to scientific publications supports the struggle by making more published articles available for comparison by similarity or anti-plagiarism software.": {},
+      "Plagiarists are aware that their documents may be checked and therefore become more cautious, plagiarizing in a concealed manner with different paraphrasing techniques.": {
+        "Paraphrasing plagiarisms can be made using synonyms, similar words, phrases with the same meanings, multiple translations, inserting or deleting text, and word reordering.": {},
+        "In recent years online re-writing systems equipped with artificial intelligence have been used, where it is unlikely that paraphrases can be detected by any software.": {}
+      },
+      "Existing software is designed mainly to detect word co-occurrences and slight modifications, or, if advanced, to use query expansion on lexical resources such as WordNet, and therefore cannot detect most concealed plagiarism.": {},
+      "Machine paraphrasing is rapidly developing, and although human experts are still able to detect paraphrasing, the task has become increasingly complex because paraphrasing methods are ever more sophisticated.": {},
+      "According to annual Pan competition results on plagiarism detection, accuracy is statistically only about one third of the correct detection of simulated paraphrases.": {}
+    },
+    "Deep learning embeddings implicitly encode text semantics and therefore offer a way past the restrictions of existing tools.": {
+      "Deep learning models are language representation models in the form of vectors, called embeddings, that represent words or whole texts and are produced by training neural networks on large document corpora.": {},
+      "Those embeddings implicitly contain the semantics of the texts from which they were created, and this semantic meaning potentially allows overcoming the restrictions of existing software.": {},
+      "Earlier work by the authors determined all kinds of approaches against plagiarism, produced a complete taxonomy of academic plagiarism and its methods, and confirmed that deep learning models can effectively detect text semantic similarity.": {},
+      "It was then logically presumed, and had to be proven, that any similarity or distance measure paired with deep learning model embeddings would gain similar semantic similarity detection effectiveness.": {},
+      "The hypothesis confirmed in this study is that some deep learning models perform better paraphrase detection than any statistical method, and that deep learning models are the future of paraphrase detection.": {}
+    },
+    "Prior approaches to semantic similarity and plagiarism detection have relied mostly on knowledge bases, lexical resources and classical machine learning.": {
+      "Although the idea of using the semantic potential of deep learning models is not new, only a small number of documented studies address their use in plagiarism detection.": {},
+      "Ontology-based methods using WordNet and Wikipedia have been applied to resolve synonymy and hyponymy/hypernymy problems.": {
+        "Tsatsaronis et al. presented a semantic approach based on WordNet and Wikipedia as knowledge bases, Fernando and Stevenson used WordNet in a paraphrase identification algorithm, and Shenoy et al. learned ontologies from documents in OWL and applied ontology mapping.": {},
+        "Al-Shamery and Gheni treated finding synonyms over WordNet as proof of semantic plagiarism, and Alzahrani and Salim combined shingling with the Jaccard coefficient and a fuzzy WordNet-based similarity computed at sentence granularity.": {},
+        "Marsi and Krahmer combined morphological and syntactic analysis with WordNet and machine learning from examples, while Czerski et al. combined sentence hashing with synonym replacement using WordNet, a thesaurus and an 'IS A' ontology and reduction of texts to lemmas.": {}
+      },
+      "Other lines of research used stylometry, citation patterns, graph representations, natural language processing and multi-feature machine learning.": {
+        "Zu Eissen and Stein applied intrinsic stylometric analysis using five categories of features covering character statistics, sentence syntax, part-of-speech classes, closed-class word sets and structural features reflecting text organization.": {},
+        "Gipp et al. used citation patterns within scientific documents, Osman et al. used graph representation, Chong et al. analysed text structure with NLP techniques, and Kong et al. fused lexicon, syntax, semantics and structure features in a Logical Regression model to detect high obfuscation plagiarism.": {},
+        "Gharavi et al. proposed a two-phase deep learning method for Persian plagiarism detection, and Charlet and Damnati combined the Word2Vec model trained on English Wikipedia with Soft Cosine Similarity.": {},
+        "Mihalcea et al. measured semantic similarity with two corpus-based and six knowledge-based word similarity measures, and Mohammad and Hirst used ontology-based and distributional measures while facing significant research problems.": {}
+      },
+      "Reported results on standard corpora provide reference points for the present comparison.": {
+        "Li et al. reached 86.2% accuracy and 90.1% F1 with supervised training for paraphrase identification on the MSRP corpus, while Mihalcea et al. had determined 83% to be an upper bound for automatic paraphrase recognition on MSRP because it equals exact agreement between human judges.": {},
+        "Kasnesis et al. obtained 89.81% F1 with a fine-tuned BERT model in an unsupervised setting, and Corbeil and Ghadivel achieved 85.8%–91.5% F1 using three BERT models and XLNET on MSRP.": {},
+        "Alvi et al. reported 90.6% F1 for identifying word reorderings and 80.2% for synonymous substitutions using ConceptNet Numberbatch embeddings on the CS corpus, and Ilyas et al. reached 94.8% F1 with Word2Vec and WEKA classifiers.": {},
+        "Zouhir et al. worked on a small 500-document part of the Webis corpus, manually building 18 plagiarized query documents and using Cosine similarity, Jaccard's coefficient and Levenshtein distance.": {}
+      },
+      "Laser Embeddings support 93 languages and provide equal or similar vectors for the same word from different languages, which is interesting because translations are often misused for paraphrasing, although Zubarev and Sochenkov concluded that BERT is better for paraphrase detection.": {},
+      "Transformer-based language models differ in architecture and training, which determines their suitability for paraphrase detection.": {
+        "BERT is trained with a masked language modelling task and a next sentence prediction task to capture bidirectional context, whereas standard unidirectional language models are often sub-optimal for sentence-level tasks.": {},
+        "RoBERTa uses larger batch sizes, longer training times, a dynamic masking scheme and removes the next sentence prediction task, improving performance on a wide range of tasks compared with BERT.": {},
+        "DistilBERT is a smaller, distilled, faster and more memory-efficient version of BERT that reduces the number of layers and the hidden state size while maintaining similar performance.": {},
+        "GPT is trained only on a language modelling task with a decoder-only architecture, making it unidirectional and designed for text generation and completion, so it is not useful for paraphrase detection like the BERT family.": {}
+      }
+    },
+    "The study compares 60 unsupervised methods on five paraphrase corpora in order to identify the most effective approach.": {
+      "The aim is not to improve state-of-the-art paraphrase detection results but to compare unsupervised approaches and measures under one uniform methodology, identify the relatively best method, and use that information to formalize the methodology of unsupervised paraphrase identification.": {},
+      "The study is described as the penultimate stage of the authors' many years of effort with detecting paraphrasing forms of plagiarism.": {},
+      "Five contributions are summarized: extensive experiments ranking 60 methods on five corpora; detailed analysis of four deep learning model families and 149 pre-trained language models; analysis of five similarity and distance measures; definition of complexity in O notation and implementation times for all 60 methods; and the design and public release of a new paraphrase corpus.": {},
+      "The primary questions answered are which deep learning models should be used further and whether cosine similarity is the appropriate measure to pair with deep learning embeddings.": {},
+      "Results are evaluated with the standard measures Accuracy, Precision, Recall and F1, confirmed with t-test and Matthews Correlation Coefficient.": {},
+      "The article is organized into motivation and context, related work, materials and methods, results, and discussion and conclusions, with supplementary appendices containing complete result tables and a legend of abbreviations.": {},
+      "Six paraphrase corpora were prepared and used, four publicly available and annotated ones plus two created by the authors.": {
+        "The public corpora are Clough and Stevenson (CS), the Microsoft Research Paraphrase Corpus (MSRP), Webis-11 and Paraphrase for Plagiarism Including Negatives examples (P4PIN).": {},
+        "The VMEN corpus consists of 200 texts: 100 short English abstracts of scientific articles downloaded from the Croatian portal Hrcak together with a manually created paraphrased version of each.": {},
+        "A small corpus of 10 news documents was constructed earlier and used only for determining and tuning hyperparameters and speeding up programming.": {},
+        "Both new corpora are publicly available online for further use.": {},
+        "The corpora differ in every aspect such as number of texts, number of words, mean text length, variance and outliers, and all are highly unbalanced so their random baselines are much lower than 50%.": {},
+        "Key numerical features include MSRP with 10,948 texts averaging 19.29 words, P4PIN with 6708 texts averaging 44.58 words, CS with 100 texts averaging 214.4 words, VMEN with 200 texts averaging 276 words, and Webis with 15,718 texts including 335 empty files averaging 320.34 words.": {},
+        "Outlier texts caused high memory consumption and overlong experiments, so their endings were cut using a threshold defined as the maximum of a sigma activator and the mean plus two standard deviations, applied only to texts longer than 1000 words.": {},
+        "The reduced versions of VMEN and Webis have exactly 1000 words as maximum text length, and these reduced corpora were used instead of the originals.": {}
+      },
+      "The first phase contrasted a statistical control group with a deep learning group.": {
+        "The statistical baseline comprised Tf-Idf, Latent Semantic Indexing, Latent Dirichlet Allocation, Hierarchical Dirichlet Process, Random Projections, LogEntropy, Jaccard, Levenshtein and Greedy Word Tilling, the last being a renamed version of modified or Scored Greedy String Tilling.": {},
+        "The deep learning group comprised Word2Vec in two variants, Doc2Vec in four variants, FastText, GloVe in two variants, USE, ELMo, Laser Embeddings, BERT and RoBERTa.": {},
+        "Cosine and Soft Cosine served as similarity measures, while Manhattan, Euclidean and Word Mover's Distance served as distance measures.": {}
+      },
+      "Text preprocessing deviated from common natural language processing practice in several deliberate ways.": {
+        "After parsing texts from various formats, languages and codings, numbers and stop words were kept, texts were converted to lower case and tokenized with the nltk tokeniser, and single-character words were retained because these choices produced better results.": {},
+        "For USE, ELMo, BERT and Laser, unmodified plain text including punctuation was used, as this was the best approach for those models.": {}
+      },
+      "Hyperparameters and programme settings were established on the small 10-documents corpus by maximising F1 confirmed by MCC.": {},
+      "Experiments were implemented in original Python code together with public libraries such as gensim, scipy, numpy, math, itertools, multiprocessing, matplotlib, nltk, pickle and sklearn.": {},
+      "Embeddings for Word2Vec, Doc2Vec, GloVe and FastText were obtained by training neural networks on the corpora input, while embeddings for USE, ELMo, BERT and Laser were downloaded as pre-trained models.": {},
+      "Models were deliberately not fine-tuned because that would be counterproductive given the idea that paraphrase detection must work over any set of texts or in any domain.": {},
+      "Non-binary annotations of the CS corpus were transformed into binary form to keep the methodology uniform with MSRP, Webis and P4PIN.": {},
+      "Distances were converted into similarities by the simplest complementary formula S = 1 − D, because alternative conversions such as S = 1/(1 + D) and an angular form gave the same results.": {},
+      "The optimal number of dimensions for each model was computed as the product of the base-2 logarithms of the number of unique words and the number of non-empty documents in the corpus.": {},
+      "Where models produced only word vectors, document vectors were built as the normalized mean of the non-normalized word vectors, which proved most effective among the combination methods tried.": {},
+      "Datasets were split 80% for training and 20% for testing, and for the small CS and VMEN corpora five cycles of cross-validation were run whose results were averaged, with thresholds obtained on training data applied to test data.": {},
+      "All experiments ran on modest computers, two laptops and two PCs with GNU/Linux Debian 9–11, using only CPU cores because of a lack of support for Cuda drivers.": {}
+    },
+    "Evaluation relied on standard machine learning metrics computed with scikit-learn and t-tests with scipy.": {
+      "Specificity measures the proportion of true negatives among all actual negative instances.": {},
+      "Accuracy measures the proportion of correct predictions among all predictions but may be inappropriate when the class distribution is imbalanced.": {},
+      "Precision measures the proportion of true positives among all predicted positive instances, and recall the proportion of true positives among all": {}
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Automatic summarization has largely been evaluated on small news-style collections, leaving large heterogeneous document sets underexplored.": {
+      "Saving annotation time, the corpus-building process is designed for large multi-faceted collections rather than a few predefined facets.": {
+        "The paper releases the hierarchical summarization annotation tool as open-source software to help others build new corpora.": {},
+        "Alongside the tool release, the authors document the crowdsourcing setup in detail so the corpus-building workflow can be reproduced.": {}
+      },
+      "The authors also release detailed crowdsourcing instructions and an open-source hierarchical annotation tool to support new summarization corpora.": {
+        "By varying tree depth, the hierarchical summarization framework lets annotators control both summary length and the amount of detail exposed to readers.": {},
+        "Open-sourcing the annotation tool gives other researchers a reusable system for building hierarchical summarization corpora.": {},
+        "Detailed crowdsourcing guidance is included so the corpus-construction workflow can be replicated more easily across new datasets.": {}
+      }
+    },
+    "Because readers need overviews that still expose specific facets, the paper motivates hierarchical summaries that move from general issues to deeper aspect-level detail.": {
+      "Large heterogeneous collections matter because important facts and arguments may appear in only a few documents and disappear from generic summaries.": {
+        "In the abstract, the authors frame the work as a new approach for building hierarchical summarization corpora from large, heterogeneous document collections.": {},
+        "Methods for automatically creating hierarchical summaries are especially useful for complex information seeking, where users need both an overview and access to specific facets of a controversial topic.": {},
+        "The corpus is intended for several summarization tasks, including table-of-contents generation, information exploration, argumentative structuring, generic summarization, and query-based summarization.": {}
+      },
+      "Broad topic clusters are sampled at multiple scales, including large, medium-sized, and smaller collections, to reflect the range of document volumes the corpus must handle.": {},
+      "Crowdsourcing asks workers to mark facts, opinions, hypotheses, statements, and claims as information nuggets they would include in a summary of the overall topic.": {
+        "Framing the annotation unit against prior work, the paper says its notion of an information nugget is close to earlier nugget and semantic content unit definitions.": {},
+        "The crowd workers are instructed to keep only nuggets that are at least three words long and no longer than one sentence.": {}
+      },
+      "After nugget collection, the annotation process groups the selected content into hierarchies and supports both vertical salience ordering and horizontal facet branching.": {
+        "The corpus repository includes the source documents together with both the original Amazon Mechanical Turk nuggets and the post-processed nuggets used by the annotation tool.": {},
+        "A new annotation workflow is introduced to support the hierarchical ordering of nuggets during corpus construction.": {},
+        "For assessing the resulting structures, the paper defines hierarchy overlap as a novel evaluation metric.": {}
+      },
+      "The resulting hierarchical summaries serve two roles at once: root branches provide a generic overview, while individual trees capture aspect-oriented summaries for specific facets.": {
+        "Structuring nodes vertically by descending salience and granularity, the annotation workflow also allows new facet trees to branch off when a different facet of the topic appears.": {},
+        "The corpus-construction approach enables large document collections to be summarized in a structured way, rather than as a flat list of nuggets.": {},
+        "Viewed from the hierarchy itself, the root nodes and main branches act as a generic summary, while each individual tree concentrates on one specific facet.": {}
+      }
+    },
+    "To address that gap, the authors introduce a corpus-construction approach for large, heterogeneous collections by organizing important information hierarchically.": {
+      "Figure 1 summarizes the main steps of the corpus-construction approach, giving the overall pipeline a concrete procedural outline.": {},
+      "The corpus-construction workflow includes a content-selection stage that takes heterogeneous source documents as input and frames nugget selection as a crowdsourcing task.": {}
+    },
+    "Using crowdsourcing for content selection, the method collects information nuggets from broad topic clusters spanning dozens of English documents per cluster.": {
+      "To support future corpus building, the authors release detailed crowdsourcing instructions together with an open-source annotation tool for hierarchical summarization.": {},
+      "The paper also documents the corpus-construction pipeline step by step, with Figure 1 summarizing the main stages of the approach.": {},
+      "The content-selection stage takes heterogeneous source documents as input before workers mark the nuggets that matter for the overall topic.": {},
+      "Framing nugget selection as a crowdsourcing task, the authors use the resulting annotations to analyze how important information is distributed across the corpus.": {}
+    },
+    "After nugget collection, expert annotation and an open-source tool arrange the content into vertical and facet-based hierarchies.": {
+      "Figure 1 summarizes the main stages of the corpus-construction pipeline and gives the approach a concrete procedural outline.": {}
+    },
+    "By controlling tree depth, the framework can tune summary length and level of detail for different use cases.": {},
+    "For evaluating the resulting structures, the paper defines hierarchy overlap, a metric that combines order, superset overlap, and subset overlap.": {}
+  }
+}

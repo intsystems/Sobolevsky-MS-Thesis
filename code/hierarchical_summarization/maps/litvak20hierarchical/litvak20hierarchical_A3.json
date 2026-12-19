@@ -1,0 +1,83 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "This paper reports an approach for summarizing financial texts, which are different from the documents from other domains at least in three parameters: length, structure, and format.": {
+      "With the constantly growing amount of information, the need arises to automatically summarize this written information.": {
+        "Hierarchical summarization can help to organize those materials in a hierarchical structure and provide users with interactive navigation to the topics of interest.": {
+          "For example, summarizing a news article is very different from summarizing a financial earnings report.": {}
+        },
+        "In contrast with the previous works on hierarchical summarization, our approach considers the internal hierarchical structure of a document and its topics instead mapping it to a global hierarchy of entire corpus.": {},
+        "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {}
+      },
+      "For example, summarizing a news article is very different from summarizing a financial earnings report.": {
+        "Since then, the summarization approaches evolved from simple and straightforward extractive unsupervised approaches to abstractive supervised methods, using deep learning language models (Liu, 2019).": {}
+      },
+      "Also, only few of state-of-the-art summarizers consider hierarchical structure of the input documents (Yang and Wang, 2008; Zhang et al., 2019), their key concepts (Ouyang et al., 2009) or topics (Wang et al., 2013; Akhtar, 2017) and build a hierarchical summary (Christensen et al., 2014; Akhtar et al., 2019).": {},
+      "In contrast with the previous works on hierarchical summarization, our approach considers the internal hierarchical structure of a document and its topics instead mapping it to a global hierarchy of entire corpus.": {
+        "Text preprocessing, that includes text cleaning, sentence splitting and tokenization.": {}
+      },
+      "This paper describes a new method for hierarchical summarization of financial reports, based on integrating the discourse structure and topic modeling.": {}
+    },
+    "This paper describes a new method for hierarchical summarization of financial reports, based on integrating the discourse structure and topic modeling.": {
+      "With the constantly growing amount of information, the need arises to automatically summarize this written information.": {
+        "In future, we intend to apply this method and its extension to educational materials, which also have highly hierarchical structure and an evolving flow of topics in a discourse.": {}
+      },
+      "For example, summarizing a news article is very different from summarizing a financial earnings report.": {
+        "This paper reports an approach for summarizing financial texts, which are different from the documents from other domains at least in three parameters: length, structure, and format.": {}
+      },
+      "This paper reports an approach for summarizing financial texts, which are different from the documents from other domains at least in three parameters: length, structure, and format.": {
+        "Financial annual reports in the data of Financial Narrative Summarisation (FNS 2020) shared task1 (El-Haj et al., 2020) are long, have many sections, and are written in \"financial\" language using many special terms, numerical data, and tables.": {},
+        "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {}
+      },
+      "Hierarchical summarization can help to organize those materials in a hierarchical structure and provide users with interactive navigation to the topics of interest.": {
+        "Since then, the summarization approaches evolved from simple and straightforward extractive unsupervised approaches to abstractive supervised methods, using deep learning language models (Liu, 2019).": {},
+        "In future, we intend to apply this method and its extension to educational materials, which also have highly hierarchical structure and an evolving flow of topics in a discourse.": {}
+      },
+      "In future, we intend to apply this method and its extension to educational materials, which also have highly hierarchical structure and an evolving flow of topics in a discourse.": {}
+    },
+    "Text preprocessing, that includes text cleaning, sentence splitting and tokenization.": {
+      "Then, regular expressions were applied to find and mark such entities as URL, phone number, date, time, email.": {
+        "We developed our own tool that cleaned text before segmenting it to sentences and tokens.": {},
+        "Internal (relation) nodes represent different inter-sentence relations: elaboration, same-unit, etc.": {}
+      },
+      "Then, summaries are created by extraction of nucleuses from each topic, in the topics' importance order, until the maximum length limit is reached.": {
+        "Section segmentation, where section headers are identified and a document is segmented into sections.": {},
+        "We performed two types of evaluation for our summarization method6 : extrinsic and intrinsic.": {},
+        "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {}
+      },
+      "For topic modeling we applied Latent Dirichlet Allocation (LDA) model (Blei et al., 2003).": {
+        "&lt;sup>2Titles that appear in almost every report in FNS-2020 dataset, such as: 'chairman statement', 'chief executive officer CEO review', 'chief executive officer CEO report', 'governance statement', 'remuneration report', 'business review', 'financial review', 'operating review', 'highlights', 'auditors report', 'risk management', 'chairman governance introduction', 'corporate social responsibility CSR disclosures'.": {}
+      },
+      "Please note that our method is unsupervised and does not require a training set.": {
+        "&lt;sup>3We experimented with 4, 6, and 10 topics, and finally decided to keep 10 topics as best performing value.": {}
+      },
+      "We also measured Precision, Recall, and Purity for all clusters of summaries, assuming that clusters of reports are ground truth.": {
+        "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {},
+        "We decided to utilize clustering as an evaluated task and see how similar the clustering of summaries is to that of the original reports.": {}
+      }
+    },
+    "The section titles were extracted following the heuristic rules saying that (1) each title appears in a separate line, (2) does not end with period mark, and (3) contains only few (up to 5) words with (4) each word either starting with capital case letter or containing only upper case letters.": {
+      "Therefore, we calculated average statistics only for the documents of the test set.": {
+        "Please note that our method is unsupervised and does not require a training set.": {},
+        "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {}
+      },
+      "Please note that our method is unsupervised and does not require a training set.": {
+        "Therefore, we calculated average statistics only for the documents of the test set.": {}
+      },
+      "| # documents | avg words | avg sentences | avg sections | avg words/section | | 500 | 63583.7 | 40 | 5.3 | 13452.6 |": {
+        "We evaluate four variations of our approach (denoted by RUNNERij ), which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}), and compare their results with two baseline methods—MUSE (Litvak et al., 2010) and POLY (Litvak and Vanetik, 2013).": {}
+      }
+    },
+    "Intrinsic evaluation was performed using ROUGE metrics (Lin, 2004) which work by comparing an automatically produced summary against a set of reference summaries (typically human-produced).": {
+      "It can be seen that RUNNER performs better than POLY (both are unsupervised), and even outperforms MUSE (which is supervised) in one metric (ROUGE-L, Precision), meaning that its summaries are less \"scattered\" and more coherent (and therefore probably more readable) then other summaries.": {}
+    },
+    "It can be seen that RUNNER performs better than POLY (both are unsupervised), and even outperforms MUSE (which is supervised) in one metric (ROUGE-L, Precision), meaning that its summaries are less \"scattered\" and more coherent (and therefore probably more readable) then other summaries.": {
+      "The comparative results with other systems participating in the FNS 2020 shared task can be seen in Appendix, Tables 4-7.8": {
+        "For LDA, we used the Python gensim4 package.": {}
+      },
+      "Our approach was implemented in Python and run on Intel Pentium Gold G5400 with 16GB memory server with 40GB swap file configured.": {
+        "| system | R-1 R | R-1 P | R-1 F | R-2 R | R-2 P | R-2 F | R-L R | R-L P | R-L F | | MUSE | 0.483 | 0.413 | 0.433 | 0.311 | 0.198 | 0.234 | 0.486 | 0.381 | 0.419 | | POLY | 0.324 | 0.253 | 0.274 | 0.147 | 0.088 | 0.105 | 0.270 | 0.182 | 0.212 | | RUNNER11 | 0.290 | 0.396 | 0.324 | 0.150 | 0.153 | 0.144 | 0.290 | 0.396 | 0.324 | | RUNNER12 | 0.358 | 0.337 | 0.337 | 0.181 | 0.127 | 0.144 | 0.331 | 0.285 | 0.299 | | RUNNER21 | 0.293 | 0.392 | 0.324 | 0.151 | 0.151 | 0.144 | 0.294 | 0.325 | 0.300 | | RUNNER22 | 0.358 | 0.337 | 0.337 | 0.181 | 0.127 | 0.144 | 0.331 | 0.285 | 0.299 |": {}
+      },
+      "| system | R-1 R | R-1 P | R-1 F | R-2 R | R-2 P | R-2 F | R-L R | R-L P | R-L F | | MUSE | 0.483 | 0.413 | 0.433 | 0.311 | 0.198 | 0.234 | 0.486 | 0.381 | 0.419 | | POLY | 0.324 | 0.253 | 0.274 | 0.147 | 0.088 | 0.105 | 0.270 | 0.182 | 0.212 | | RUNNER11 | 0.290 | 0.396 | 0.324 | 0.150 | 0.153 | 0.144 | 0.290 | 0.396 | 0.324 | | RUNNER12 | 0.358 | 0.337 | 0.337 | 0.181 | 0.127 | 0.144 | 0.331 | 0.285 | 0.299 | | RUNNER21 | 0.293 | 0.392 | 0.324 | 0.151 | 0.151 | 0.144 | 0.294 | 0.325 | 0.300 | | RUNNER22 | 0.358 | 0.337 | 0.337 | 0.181 | 0.127 | 0.144 | 0.331 | 0.285 | 0.299 |": {}
+    }
+  }
+}

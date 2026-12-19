@@ -1,0 +1,63 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "Motivation: In many applications, a multi-document summary must synthesize the inputs, i.e. aggregate potentially conflicting information with respect to a latent property, yet it is unknown to what extent modern summarization models perform such synthesis implicitly.": {
+      "Multi-document summarization (MDS) models distill collections of inputs into concise synopses and are normally only expected to be consistent with the individual inputs.": {
+        "The standard supervised objective maximizes target-token log-probabilities, which aligns with flawed n-gram overlap metrics such as ROUGE and does not explicitly encourage synthesis.": {}
+      },
+      "In some settings, however, the summary should reflect an aggregate over conflicting inputs.": {
+        "Rotten Tomatoes meta-reviews should reflect the mean and range of sentiment expressed in the individual critic reviews.": {},
+        "More consequentially, narrative summaries accompanying biomedical systematic reviews should weigh conflicting clinical-trial findings and reflect the evidence on balance.": {}
+      },
+      "Formally, each input carries a latent property z_ij (e.g. the sentiment of one critique), and the generated summary should implicitly convey the aggregate z_i = G(Z_i); in both tasks considered, G can reasonably be assumed to be a (weighted) mean.": {
+        "This implies two testable desiderata: the synthesized aspect should be invariant to the ordering of the inputs and sensitive to changes in their composition (e.g. the ratio of positive to negative re views).": {}
+      },
+      "To the authors' knowledge, this is the first work to investigate implicit synthesis in summarization: whether summaries reflect the expected aggregate, whether this holds across architectures, and whether synthesis can be improved at inference time.": {}
+    },
+    "Method: Synthesis is probed on two datasets with a measurable latent aspect, using a suite of summarization models and external measurement models; a simple generate-diverse-then-select decoding procedure is proposed to improve synthesis.": {
+      "Two datasets pair multi-document inputs with human synthesis targets.": {
+        "Movie reviews: 9,095 Rotten Tomatoes meta-reviews built from 244,000 critic reviews, each with a Tomatometer score (the fraction of positive reviews) that serves as the target aggregate.": {
+          "Sentiment is measured with a BERT model fine-tuned on continuous SST targets; on human meta-reviews it correlates well with the Tomatometer score (R**2 = 0.696, Pearson's r = 0.836).": {}
+        },
+        "Systematic reviews: ~2,600 Cochrane reviews summarizing ~16,500 clinical trials, where the ground truth is whether the statistical meta-analysis shows a significant effect (p < 0.05).": {
+          "Effects are measured with RobotReviewer, which classifies whether a text reports a significant result; on human summaries it reaches macro-F1 = 0.577 and 68.6% accuracy - a reasonable, if weak, measure.": {}
+        }
+      },
+      "A broad suite of models is evaluated.": {
+        "Fine-tuned transformers - Pegasus, Longformer (LED), PRIMERA, T5 and Flan-T5 - are trained with Adam (Pegasus with Adafactor) over several learning rates for up to 20k steps, selecting the best checkpoint by ROUGE-1 on validation.": {},
+        "GPT-4 is used with task-specific one-shot prompts (a movie-critic persona and a systematic-reviewing-expert persona) without extensive prompt tuning.": {},
+        "Specialized opinion-summarization and aggregation models are also included: PlanSum, the extractive QT, AceSum and REFLECT.": {}
+      },
+      "Three probes test the synthesis desiderata.": {
+        "Calibration: the aspect inferred from generated summaries is compared with the reference aggregate - correlations (R**2, Pearson's r) with the Tomatometer for movies and classification metrics (F1, accuracy) against the meta-analysis for systematic reviews.": {},
+        "Order sensitivity: the inputs of each instance are permuted 100 times and the spread of the aspect measured over the resulting summaries is examined; a perfect synthesizer would show zero spread.": {},
+        "Composition sensitivity: positive or negative reviews are removed step by step (10%…100%), or trial subsets are removed so that the meta-analysis flips its significance, and the output is checked for the expected change.": {}
+      },
+      "The proposed improvement is a post-hoc generate-then-select procedure.": {
+        "Diverse Beam Search (5 groups, λ = 0.5) generates an explicitly diverse set of candidate outputs for each input; for GPT-4, five responses are sampled with temperature 0.6.": {},
+        "An external model predicts the expected aggregate from the inputs (mean sentiment of an IMDB-tuned BERT for movies; a RobotReviewer majority vote over the input trials for reviews), and the candidate that best matches this prediction is selected.": {},
+        "When no candidate matches the expected aggregate, the model can abstain from answering, i.e. act as a cautious.": {}
+      }
+    },
+    "Result: Existing models synthesize only partially - they are over-sensitive to input ordering and under-sensitive to input composition - while the generate-diverse-then- select procedure brings synthesis close to human level at a small cost in ROUGE-1.": {
+      "Calibration: except for GPT-4, the sentiment or effect conveyed by model summaries agrees with the reference aggregate considerably worse than human-written summaries do.": {
+        "For movies, human references reach R**2 = 0.697 / r = 0.836, all fine-tuned models fall below (e.g. PRIMERA R**2 = 0.608), while GPT-4 reaches R**2 = 0.808 / r = 0.900 - possibly owing to its much longer outputs (~133 vs 31 tokens).": {},
+        "For systematic reviews the picture is similar, but GPT-4 slightly outperforms the human reference on F1 (0.628 vs 0.577), perhaps due to its formulaic, direct opening statements of treatment effectiveness.": {}
+      },
+      "Order sensitivity: permuting the inputs noticeably changes the aspect conveyed by the outputs - a counter-intuitive sensitivity, since a critics' consensus should not depend on reading order.": {
+        "On systematic reviews, QT (order-insensitive by construction), PlanSum and GPT-4 show a smaller spread than the other models.": {}
+      },
+      "Composition sensitivity: models are under-sensitive - they require a large change in the input distribution to substantially change the conveyed sentiment, whereas human summaries track input composition with a slope near 1.": {
+        "When trial subsets are removed so that the meta-analysis flips, classification becomes substantially noisier: models seem to pick up the uncertainty but fail to report the changed finding.": {},
+        "The authors speculate that this may indicate memorization of the original targets during pre- training, or that removing strong reviews hampers performance.": {}
+      },
+      "The proposed selection procedure improves synthesis on very measure except ROUGE-1.": {
+        "For movies, approximate selection lifts, e.g., PRIMERA from R**2 = 0.608 to 0.749 and GPT-4 to R**2 = 0.814 / r = 0.924, comparable to or better than the human references; oracle selection goes higher still.": {},
+        "A blind annotation of 100 paired PRIMERA outputs by two authors shows a statistically significant preference for the diverse-then-selected summaries (p = 0.003, Cohen's κ = 0.59).": {},
+        "For systematic reviews, F1 and accuracy improve whenever a summary is returned, but at the price of substantial abstention rates (up to ~45% of instances).": {},
+        "Selecting among diverse-beam-search candidates yields better calibration than selecting among standard beam-search candidates, at a slightly larger cost in ROUGE-1.": {}
+      },
+      "Overall, model scale and pre-training matter: larger models within an architecture improve synthesis T5 and Flan-T5 differ despite identical structure, and GPT-4 clearly utperforms all models, including the bespoke ones.": {},
+      "Limitations: the fix is purely post-hoc rather than improving the base model, it targets a single aspect at a time, and the study covers only modest-size fine-tuned models and English-language tasks.": {}
+    }
+  }
+}

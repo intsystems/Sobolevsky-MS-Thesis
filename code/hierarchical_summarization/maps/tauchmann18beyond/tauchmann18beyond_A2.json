@@ -1,0 +1,105 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Such a summary would ideally present the most general issues of a given topic and allow for more in-depth information on specific aspects within said topic.": {
+      "Automatic summarization has so far focused on datasets of ten to twenty rather short documents, typically news articles.": {
+        "In some respects, the current setup is not even very realistic, as the vast majority of the available datasets cover only newswire text about a single event or entity (Nenkova, 2005).": {}
+      },
+      "However, each facet should also branch off and discuss the most important symptoms for affirming or excluding a diagnosis in one branch, as well as different procedures, their advantages and disadvantages, and evidence for their effectiveness in other treatment-specific branches.": {
+        "But automatic systems could in theory analyze hundreds of documents from a wide range of sources and provide an overview to the interested reader.": {},
+        "Such a summary would ideally present the most general issues of a given topic and allow for more in-depth information on specific aspects within said topic.": {}
+      },
+      "Although query-focused or aspect-oriented summaries yield a frequency-agnostic notion of importance, the resulting summarization corpora cover only a small fraction of the collection's content, which makes the annotation less cost-efficient.": {
+        "This yields a bias in the resulting summary, as the annotators will gradually shift their notion of what is important – especially in heterogeneous low-redundancy texts where frequency of occurrence is not a good indicator for importance.": {}
+      },
+      "The resulting hierarchical summaries can be viewed from two perspectives: The root nodes and main branches of each tree in the hierarchy can be considered a generic summary, while each individual tree focuses on a specific facet discussed in the document collection yielding multiple aspect-oriented summaries.": {
+        "Although query-focused or aspect-oriented summaries yield a frequency-agnostic notion of importance, the resulting summarization corpora cover only a small fraction of the collection's content, which makes the annotation less cost-efficient.": {},
+        "Methods for automatically creating such hierarchical summaries are highly relevant to complex information seeking processes that assist users in gaining an overview and diving into specific facets of a controversial topic.": {},
+        "However, we require new hierarchical summarization corpora in or-": {}
+      }
+    },
+    "In this paper, we present a new approach for creating hierarchical summarization corpora from large, heterogeneous document collections.": {
+      "For the first step, content selection, we use crowdsourcing, which allows us to process large document collections.": {
+        "We first extract relevant content using crowdsourcing and then ask trained annotators to order the relevant information hierarchically.": {}
+      },
+      "We first extract relevant content using crowdsourcing and then ask trained annotators to order the relevant information hierarchically.": {},
+      "In large heterogeneous document collections, there are important facts and arguments that appear only in few of the available documents and are therefore missed by generic summary strategies and absent from both automatic and reference summaries.": {
+        "Keywords: hierarchical summarization, large corpora, heterogeneous sources, crowdsourcing, aspect-oriented summarization": {
+          "1,": {},
+          "der to research and evaluate automatic systems.": {}
+        },
+        "We introduced a novel approach to construct hierarchical summarization corpora, which enables us to summarize information from large document collections in a structured way.": {}
+      },
+      "In this work, we propose a novel approach to create summarization corpora for large document collections by structuring the important information hierarchically.": {},
+      "We particularly focus on controversial topics from the educational domain, such as alternative ADHD treatments.": {
+        "Furthermore, we provide detailed information on our crowdsourcing setup and we publish the novel annotation tool for hierarchical summarization as open-source software in order to foster the creation of new summarization corpora.2": {},
+        "| Topic clusters | Doc.": {
+          "In the topic cluster on alternative ADHD treatments, for example, the annotators have decided to distinguish different kinds of treatments and collected claims and evidence which confirm or refute their effectiveness.": {}
+        }
+      },
+      "We introduced a novel approach to construct hierarchical summarization corpora, which enables us to summarize information from large document collections in a structured way.": {}
+    },
+    "We would expect this kind of information in a generic summary about the topic.": {
+      "This yields tree structures covering the specific facets discussed in a document collection.": {},
+      "A particular advantage of this approach is that we can summarize all facets discussed in a document collection by summarizing each tree of the hierarchy individually.": {
+        "This yields tree structures covering the specific facets discussed in a document collection.": {},
+        "We would expect this kind of information in a generic summary about the topic.": {},
+        "Alternatively, the user may structure nodes both vertically by descending salience and granularity and horizontally in new facet trees if they discuss a new facet of the overall topic.": {}
+      },
+      "Our approach is suitable to create such corpora for large, heterogeneous datasets of over 100,000 tokens spanning multiple genres (e.g., scientific articles, blogs, forum posts).": {
+        "Our key idea is to first collect the most relevant information independent of the actual use for the summary and then identify redundancy, granularity, and facet by organizing the collected information bottom-up into a hierarchy.": {}
+      },
+      "This will save much time when creating large multi-faceted summarization corpora compared to summarizing documents for a few predefined facets, as it has been done, for example, for TAC 2010.": {
+        "A particular advantage of this approach is that we can summarize all facets discussed in a document collection by summarizing each tree of the hierarchy individually.": {}
+      }
+    },
+    "Furthermore, we provide detailed information on our crowdsourcing setup and we publish the novel annotation tool for hierarchical summarization as open-source software in order to foster the creation of new summarization corpora.2": {
+      "Automatically created summaries are most useful if they allow readers to save time when reading long and/or many documents from a large number of sources.": {
+        "In large heterogeneous document collections, there are important facts and arguments that appear only in few of the available documents and are therefore missed by generic summary strategies and absent from both automatic and reference summaries.": {},
+        "With increasing volume, velocity, and variety of the source documents, it gets, however, extremely difficult to construct suitable evaluation corpora.": {}
+      },
+      "With increasing volume, velocity, and variety of the source documents, it gets, however, extremely difficult to construct suitable evaluation corpora.": {
+        "Assuming a reading speed of 228 ± 30 words per minute for English (Trauzettel-Klosinski and Dietz, 2012), it already takes more than seven hours (excluding breaks) to read a document collection with 100,000 words.": {}
+      },
+      "Within our corpus repository, we provide the source documents, the original information nuggets from Amazon Mechanical Turk, and the post-processed nuggets that serve as input for the annotation tool.": {
+        "We are not aware of any other dataset which can be used to evaluate all steps of such a system.": {}
+      }
+    },
+    "A hierarchical structure of this and similarly complex topics therefore covers general information about the topic as well as detailed information on each facet discussed in the document collection.": {
+      "For the three largest topic clusters, the annotators created hierarchies that contain 10 to 30 facet trees with an average depth of five levels.": {
+        "It is hardly possible for an individual annotator to stay equally concentrated for that many hours.": {},
+        "After collecting the information nuggets through a crowdsourcing approach, we structure them into hierarchies.": {}
+      },
+      "While the hierarchical structure qualifies as a useful summary in itself, our data additionally allows us to generate textual summaries based on different parts of the hierarchy.": {
+        "This topic also serves as a running example throughout the paper, as it may be viewed from many different facets (or points of view), including ADHD prevalence, risk groups, diagnosis, nutrition treatment, herbal treatment, hypnosis, and music therapy.": {},
+        "A particular advantage of this approach is that we can summarize all facets discussed in a document collection by summarizing each tree of the hierarchy individually.": {}
+      },
+      "Each tree of this hierarchy covers a different facet discussed in the document collection, including general definitions, specific facts, and opinions.": {
+        "The crowd workers marked 68,220 information nuggets in total.": {
+          "This indicates that the crowd workers selected reliable information nuggets.": {}
+        },
+        "There is no shared root node, so the hierarchy typically consists of multiple facet trees.": {},
+        "Information nuggets can be added as new nodes, or into existing nodes to indicate redundant information.": {}
+      },
+      "We propose a new annotation process and a tool supporting this process.": {
+        "For the second step, we rely on expert annotators and provide them with clear guidelines and a novel opensource annotation tool enabling the hierarchical organization of the content.": {
+          "To create such a hierarchy, an annotator needs to find the globally best position within the current facet trees or start a new one.": {}
+        }
+      },
+      "We select only workers with an acceptance rate of at least 98 %, we manually check annotations, reject work that does not meet our standards, and block workers where necessary.": {}
+    },
+    "In this section, we describe the content selection step, including the heterogeneous sources we use as input data, our methodology to frame the selection of important information nuggets as a crowdsourcing task, and the analysis of the resulting data.": {
+      "| Tokens | | Concerns about religious classes | 87 | 7,654 | 210,211 | | School punishment policy | 89 | 6,409 | 149,268 | | Parents of kids doing drugs | 78 | 6,183 | 125,584 | | Children's obesity | 90 | 3,916 | 90,963 | | Sleep problems in preschools | 86 | 3,119 | 65,216 | | Student loans | 95 | 2,346 | 54,434 | | Discipline in elementary school | 83 | 2,586 | 53,592 | | Alternative ADHD treatments | 57 | 1,475 | 28,281 | | Kids with depressions | 39 | 1,209 | 21,644 | | Cellphone use in schools | 61 | 902 | 21,384 | | Total | 786 | 38,304 | 820,577 |": {}
+    },
+    "The proposed comparison metric HO enables us to create a gold standard hierarchy $HG$ from the three manually annotated hierarchies $H1$ , $H2$ , and $H3$ for a given topic cluster.": {
+      "We analyze the resulting hierarchies by means of a novel evaluation metric we call hierarchy overlap.": {
+        "Therefore, we propose our new modification called the hierarchy overlap": {}
+      },
+      "However, in this metric, the order of the nodes is not important, as the metric should also compare ontologies with symmetric relations (e.g., similar-to).": {
+        "The averaged similarity between two hierarchies is the sum of the taxonomy overlap of all nuggets, normalized by the number of nuggets:": {},
+        "The semantic cotopy of nugget X in hierarchy H1 consists of all nuggets contained in sub- or supernodes of X, {A, B, C, D, E}. The semantic cotopy of nugget X in H2 is exactly the same set.": {}
+      },
+      "In our corpus repository, we provide the Java source code of the hierarchy annotation tool, a runnable jar-file, all manually annotated hierarchies by the three annotators, and the gold standard hierarchies per topic in XML format.": {}
+    },
+    "Based on our annotation tool and HIT design, our approach can be easily reused by other researchers working on similar corpora for other domains or languages.": {}
+  }
+}

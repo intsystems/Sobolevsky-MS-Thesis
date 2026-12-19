@@ -1,0 +1,26 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "Multi-document summarization struggles with lengthy, redundant inputs and flat sequence processing that ignores hierarchical textual relations.": {
+      "Traditional sequence-to-sequence and attention-based models often generate duplicate content or miss critical information by failing to model cross-document and cross-sentence dependencies effectively.": {},
+      "Graph-based representations offer a robust alternative by capturing structural correlations and facilitating global information propagation across text units.": {}
+    },
+    "The proposed HierGCNSum architecture integrates explicit relation graphs with a hierarchical Graph Convolutional Network encoder to enrich semantic representations at multiple granularities.": {
+      "The encoder constructs document-level and sentence-level semantic graphs based on similarity, topic, or discourse relations to preserve the hierarchical structure of the input.": {},
+      "A hierarchical GCN layer propagates information across these graphs, aggregating neighborhood features to generate high-level hidden representations for tokens, sentences, and documents.": {},
+      "The decoder utilizes a sparse attention mechanism and a pointer-generator network to produce fluent, abstractive summaries while mitigating out-of-vocabulary issues.": {}
+    },
+    "Extensive experiments on the Multi-News and WikiSum datasets demonstrate that HierGCNSum significantly outperforms existing extractive and abstractive baselines.": {
+      "The model achieves superior ROUGE-1, ROUGE-2, and ROUGE-L scores compared to attention-based and graph-augmented transformers.": {},
+      "Human evaluations confirm that the generated summaries excel in informativeness, conciseness, and fluency relative to competing methods.": {}
+    },
+    "Detailed architectural analysis identifies optimal configurations for graph types, GCN depth, and matrix normalization to maximize summarization quality.": {
+      "Combining discourse graphs for document-level relations and similarity graphs for sentence-level relations yields the highest performance across metrics.": {},
+      "Employing a single-layer GCN prevents information oversmoothing that typically degrades performance in deeper graph networks.": {},
+      "Inverse degree matrix normalization slightly outperforms symmetric normalization in maintaining feature scale and improving ROUGE-2 scores.": {}
+    },
+    "Integrating pre-trained language models like BERT into the HierGCNSum framework further enhances summarization performance by leveraging external semantic knowledge.": {
+      "BERT replaces the token-level encoder to provide robust initial document representations that feed into the GCN modules.": {},
+      "This hybrid approach consistently boosts all evaluation metrics, proving that structural graph optimization complements pre-trained language model capabilities.": {}
+    }
+  }
+}

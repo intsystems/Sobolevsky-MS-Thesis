@@ -1,0 +1,31 @@
+You are a researcher, and your job is to analyze the attached scientific paper and make a hierarchical summary of it. You are an expert, but you cannot use any information or facts outside the paper – no hallucinations! However, you can paraphrase words and sentences while preserving the meaning.
+A hierarchical summary must meet the following requirements: 
+1. Completeness - a hierarchical summary, expanded to any depth, is an exhaustive summary of all relevant information from the document. In this case, the root of each subtree in the hierarchy is a summary of the entire subtree.
+2. Non-redundancy - the information in the summary is not duplicated.
+3. Coherence - a hierarchical summary, expanded to an arbitrary depth, reads like a coherent text when traversing the hierarchy depth-first.
+
+Use the following algorithm:
+1. Step one: select the main body of the paper, without such sections as "acknowledgements" or "references"
+2. Step two: identify the title of the paper. It will be the root node of the hierarchical summary
+3. Step three: find key points that explain the main ideas of the paper. Formulate each key point in one sentence and connect them to the root node.
+4. Repeat step 3 for each node from the previous steps until the hierarchical summary is done. The depth of the summary is not limited – the main goal is to make sure that up to any depth, the summary is complete, coherent and non-redundant.
+
+Write the resulting summary in a hierarchical structure. The root node is the paper's title, the next level - the most salient concepts, ideas and propositions.
+
+After that review your summary and rewrite sentences if needed to make a summary which could be read as coherent text. Every node must be a complete sentence. Don't use "The paper reports" too often (not more than in 25% nodes) - make a narrative, not a report.
+IMPORTANT: you are not limited in the number of levels - the main task is to ensure holistic immersion into the material of the paper - level by level.
+
+Output ONLY valid JSON: keys = node texts, values = {} for leaf nodes or a dict containing the child subtree.
+Example: 
+{
+    "Root": {
+        "Child 1": {
+            "Grandchild 1": {},
+            "Grandchild2 ": {}
+        }, 
+        "Child 2": {}
+    }
+}
+IMPORTANT: Make sure the JSON format is correct, with proper delimiters and structure! Make sure to put punctuation marks at the end of each sentence.
+
+Here is the paper:

@@ -1,0 +1,48 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "The task is to explore multi-document synthesis.": {
+      "There are several quality criteria for multi-document synthesis.": {
+        "Summaries produced by models should be consistent with the input data.": {},
+        "Models have to take into account the sentiment of the input data.": {}
+      },
+      "We use various datasets with contradictory opinions for testing (the models need to synthesize an overall summary).": {
+        "One dataset contains movie reviews (Rotten Tomatoes).": {},
+        "Another one contains biomedic systematic reviews (clinic trials from the Cochrane Collaboration).": {}
+      },
+      "We evaluate a variety of multi-document summarization models.": {
+        "The transformer-based models are: Pegasus, Longformer, PRIMERA, T5, Flan-T5 and GPT-4.": {},
+        "The models (except for GPT-4) were fine-tuned using the Adam optimizer, except for Pegasus, which was fine-tuned using Adafactor.": {},
+        "For GPT-4, we used a system prompt.": {},
+        "Besides transformers, we evaluate models from opinion summarization and content aggregation: PlanSum, QT, AceSum and REFLECT.": {}
+      },
+      "To measure quality of summaries, we use a variety of metrics.": {
+        "For Movie reviews: statistical correlation coefficients (R^2, Pearson's) and ROUGE-1.": {},
+        "For Biomedical reviews: macro-averaged F1 scores and accuracy.": {}
+      }
+    },
+    "We perform a variety of experiments to investigate several research questions.": {
+      "1. Do summarization models synthesize?": {
+        "For movie reviews, GPT-4 outperforms all the models and even human scores.": {},
+        "For biomedical reviews, the results are similar, but GPT-4 outperforms other models and humans in two metrics of three.": {}
+      },
+      "2. How sensitive are models to input ordering?": {
+        "For movie reviews, we discovered counter-intuitive sensitivity to ordering for all models.": {},
+        "For biomedical reviews, QT, PlanSum, and GPT-4 all have a smaller spread than the other models, but it still exists.": {}
+      },
+      "3. How sensitive are models to input composition (e.g. if we increase the ratio of positive to negative reviews in an input set)?": {
+        "For movie reviews, models tend to have trouble changing their sentiment, and require a large change in input distribution to substantially change the sentiment communicated in the output": {},
+        "For biomedical reviews, the result is similar.": {},
+        "Overall, this may indicate memorization of original targets in pre-training, or maybe removing strong (positive or negative) reviews hampers performance.": {}
+      }
+    },
+    "We propose an approach for improving synthesis in summarization.": {
+      "One model summarizes inputs and provides several candidate summaries.": {},
+      "The other one extracts sentiments from the inputs and aggregates the expected sentiment.": {},
+      "Finally, the model selects the candidate summary that agrees the most with the predicted sentiment using argmax.": {},
+      "Evaluation shows promising results.": {
+        "For movie reviews, this improves model synthesis performance.": {},
+        "for biomedical reviews, the same holds true.": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "Multi-document summarization aims to distill collections of inputs into concise synopses that preserve key content and remain consistent with the source material.": {
+      "On the benchmark suite, the authors evaluate opinion and evidence-synthesis datasets with models ranging from fine-tuned transformers to GPT-4.": {},
+      "Because multi-document summaries should stay faithful to their sources, the paper emphasizes outputs that discuss the same entities and support similar questions as the inputs.": {},
+      "In clinical-trial settings, summarizing evidence becomes especially consequential because the synthesis can affect high-stakes decisions.": {},
+      "The authors argue that future summarization systems should explicitly optimize for accurate synthesis of potentially conflicting evidence.": {}
+    },
+    "Framed around Rotten Tomatoes meta-reviews and clinical-trial evidence, the paper asks what the desiderata of multi-document synthesis are and whether modern models can meet them.": {
+      "The authors frame the central question as what desiderata multi-document synthesis should satisfy.": {
+        "Multi-document summarization models are expected to compress several source documents into a short synopsis while keeping the important content intact.": {},
+        "When source documents disagree, multi-document synthesis must combine conflicting claims into a single accurate summary rather than merely repeat overlapping facts.": {}
+      },
+      "The paper highlights that multi-document synthesis must reconcile conflicting evidence rather than merely compress repeated content.": {},
+      "Using Rotten Tomatoes meta-reviews as an example, the authors show that a good synthesis should capture a consensus view across individual opinions.": {
+        "Clinical-trial synthesis must reconcile studies that disagree about whether a health intervention works.": {}
+      },
+      "In clinical-trial summaries, the desired output should weigh study findings on balance and reflect the evidence overall.": {}
+    },
+    "The experiments evaluate a suite of summarizers, ranging from fine-tuned transformers such as Pegasus, Longformer, PRIMERA, T5, and Flan-T5 to GPT-4 and opinion-summarization baselines.": {
+      "The paper asks whether modern multi-document summarizers implicitly perform synthesis rather than simple compression.": {
+        "Across the evaluated systems, the strongest models still change noticeably when the source order changes, showing over-sensitivity to ordering.": {},
+        "Because the input mix matters, the best summarizers also fail to adjust enough when the composition of opinions shifts, such as the ratio of positive to negative reviews.": {}
+      },
+      "Across the evaluated systems, even strong models remain brittle: summary quality shifts with input order and fails to track changes in the mix of source opinions.": {},
+      "In the conclusion, the authors describe synthesis as a problem they have outlined and investigated for several summarization tasks.": {}
+    },
+    "Across the benchmark suite, existing models only partially synthesize inputs and remain brittle to input ordering while underreacting to changes in input composition.": {
+      "The experiments span opinion and evidence-synthesis datasets, with systems ranging from fine-tuned transformers to GPT-4.": {},
+      "The authors hope the study motivates future summarizers that explicitly optimize for accurate synthesis of conflicting evidence.": {}
+    },
+    "In applications with conflicting inputs, synthesis requires aggregating evidence and weighing individual findings to produce an accurate overall judgment.": {},
+    "To improve synthesis at inference time, the authors generate diverse candidate summaries and rerank them using agreement with a predicted aggregate measure.": {
+      "For fair comparison with standard beam search, the reranking setup uses five groups with one beam per group.": {
+        "For fair comparison with standard beam search, the reranking procedure keeps five groups with one beam in each group.": {}
+      },
+      "Sampling five GPT-4 responses at temperature 0.6 provides the diverse candidate pool used before reranking.": {
+        "Sampling GPT-4 at temperature 0.6 yields the diverse candidate pool that reranking scores before selecting a final summary.": {}
+      }
+    },
+    "On movie-review synthesis, generated summaries correlate with sentiment far less than human-written meta-reviews, although GPT-4 performs best among the tested systems.": {
+      "The authors note that the study has several limitations.": {},
+      "Focusing on synthesis of a single aspect leaves open whether multi-document models fail in other behaviors as well.": {}
+    },
+    "Despite being post-hoc, summary reranking yields gains, but the authors note that the improvement is constrained by the base models and limited to a narrow notion of synthesis.": {
+      "The authors describe the improvement as tied to a narrow notion of synthesis, since the reranker mainly favors summaries that align with the predicted aggregate measure rather than broader generation quality.": {},
+      "In the conclusion, the paper frames summary reranking as a practical inference-time trick for surfacing more appropriate summaries without changing training.": {},
+      "Because the method is post-hoc, summary reranking cannot fix weaknesses in the underlying generator and instead only reorders candidates it already produced.": {},
+      "On the reported benchmarks, the reranking approach can push single-task proxy scores close to human performance when the model happens to produce a candidate that matches the proxy metric.": {}
+    }
+  }
+}

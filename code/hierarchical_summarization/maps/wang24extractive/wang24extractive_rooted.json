@@ -1,0 +1,138 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "Transformer encoders have improved extractive summarization, but long documents still challenge models that miss local topic cues and hierarchical structure.": {
+      "Longformer serves as the encoder because the paper targets long text corpora and needs better long-document encoding than a standard transformer pretraining model.": {
+        "A local topic information extraction module is introduced to capture the topic information of each sentence segment in the source document.": {},
+        "A text hierarchical extraction module is paired with the topic module so the model can represent the document's hierarchical structure information.": {},
+        "On the evaluation side, the experiments report ROUGE scores on three large public datasets.": {},
+        "The paper motivates the design by arguing that long documents contain abundant topics and complex hierarchy, so summarization needs both local topic cues and structural information.": {}
+      },
+      "Paragraph segments are divided according to their positions, and the model computes topic information for each segment.": {
+        "To capture document organization, the model adds a text hierarchical extraction module alongside the local topic module.": {},
+        "On the evaluation side, the experiments use ROUGE on three large public datasets to measure summarization quality.": {},
+        "Because long documents contain many topics, the design aims to combine local topic cues with hierarchical structure information during summarization.": {}
+      },
+      "A hierarchical-structure extraction module helps the model understand the source text more deeply and improves summary quality.": {
+        "To address long-document complexity, the paper adds a local topic information extraction module alongside the hierarchical module so the model can capture both topic cues and document structure.": {},
+        "Built to handle abundant topics and nested text organization, the proposed summarizer combines local topic information with hierarchical structure information during extraction.": {},
+        "The hierarchical-structure extraction module is paired with sentence-level and document-level organization encoding, which is intended to deepen understanding of the source text.": {},
+        "In the abstract, the authors frame the hierarchical module as a way to improve summary quality by better representing the original document's structure.": {}
+      },
+      "After encoding, the document representation is sent to a local topic information module that extracts the topic of the sentence segment it belongs to.": {
+        "The model also includes a hierarchical-structure module that encodes sentence-level and document-level organization to deepen text understanding.": {},
+        "In the introduction, the authors describe the architecture as a text encoder paired with modules for local topic extraction and hierarchical structure embedding.": {},
+        "Built on Longformer, the encoder is chosen to better handle long documents than a standard Transformer pretraining model.": {},
+        "At the method level, the local topic extractor operates on each sentence segment to recover the segment’s topic information.": {}
+      },
+      "In ablation analysis, combining article hierarchy information with local topic information lets the baseline use both cues as auxiliary signals during summary generation.": {
+        "Because the corpus contains long documents, the encoder is built on Longformer to encode extended inputs more effectively than a standard Transformer pretraining model.": {},
+        "The hierarchical-structure extraction module improves the model's understanding of the source text and raises summary quality in ablation analysis.": {},
+        "On CNN/Daily Mail, the model beats TextRank by using hierarchical structure information together with paragraph-level topic information instead of only word- and sentence-similarity cues.": {},
+        "The baseline without document-structure cues tends to overselect the first ten sentences and ignore later content.": {},
+        "By explicitly adding local topic information and article hierarchy information, the model learns PubMed's internal structure more meaningfully and relies less on sentence position.": {}
+      }
+    },
+    "To handle those long-text weaknesses, the paper proposes a Longformer-based extractive model that combines local topic extraction with document-level hierarchy modeling.": {
+      "In the local topic module, the topic segment representation is computed by subtracting the hidden vector at the segment start from the hidden vector at the segment end.": {
+        "Forming each topic cue from the start and end hidden states gives the local topic module a compact boundary-based representation of the segment context.": {},
+        "The segment-level topic cue is computed by subtracting the beginning hidden vector from the ending hidden vector for each topic span.": {},
+        "Because long documents discuss many topics, the local topic module is meant to recover segment-level context around each sentence rather than rely on sentence position alone.": {},
+        "At the method level, the topic segment representation is built from the hidden vectors at the segment boundaries, which keeps the local topic signal concise.": {}
+      },
+      "Built on Longformer, the encoder is chosen to better process extended inputs than a standard Transformer pretraining model.": {
+        "Longformer is selected because the paper needs an encoder that can process extended inputs more effectively than a standard Transformer pretraining model.": {},
+        "The architecture pairs the encoder with modules for local topic extraction and hierarchical structure embedding.": {},
+        "In the method description, the proposed model is framed as a long-document extractive summarizer that integrates local contextual information with document-level hierarchical information.": {}
+      },
+      "To capture document organization, the summarizer also incorporates hierarchical structure information from the source text.": {
+        "The hierarchical module encodes sentence-level and document-level organization so the summarizer can understand the source text more deeply.": {},
+        "On CNN/Daily Mail, hierarchical structure information together with paragraph-level topic information lets the model beat TextRank.": {},
+        "At the method level, the paper pairs the hierarchy extractor with the local topic module to combine structural cues with segment-level context.": {},
+        "In ablation analysis, adding article hierarchy information helps the baseline rely less on sentence position and more on document structure.": {}
+      },
+      "Because long documents discuss many topics, the model adds local topic cues to recover the segment-level context around each sentence.": {
+        "The segment-level topic cue is formed from the boundary hidden states of each topic span, giving the model a compact representation of the local context around a sentence.": {}
+      }
+    },
+    "Experiments on PubMed, ArXiv, and CNN/Daily Mail use ROUGE metrics to compare the proposed system against strong extractive and abstractive baselines.": {
+      "ROUGE-L, ROUGE-N, ROUGE-W, and ROUGE-S are all used as evaluation metrics for text summarization quality.": {
+        "Across three large public datasets, the paper uses ROUGE scores as the experimental evaluation index for the summarization model.": {
+          "ROUGE-L evaluates a generated summary by computing the longest common subsequence against the reference summary.": {},
+          "Defined as an n-gram recall metric, ROUGE-N can be set to 1, 2, 3, or 4 to score overlap at different granularities.": {},
+          "ROUGE-W and ROUGE-S are reported together with ROUGE-L and ROUGE-N as complementary summarization metrics.": {}
+        },
+        "ROUGE-L is computed with the longest common subsequence, which measures similarity between a generated summary and the reference summary.": {
+          "Defined as an n-gram recall measure, ROUGE-N complements ROUGE-L by evaluating overlap at the n-gram level rather than through longest common subsequences.": {}
+        },
+        "ROUGE-N is defined as an n-gram recall metric and can be instantiated with n set to 1, 2, 3, or 4.": {
+          "ROUGE-L measures summary quality through the longest common subsequence between a generated summary and the reference summary.": {},
+          "ROUGE-W and ROUGE-S are included alongside ROUGE-L and ROUGE-N as evaluation metrics for text summarization quality.": {}
+        }
+      },
+      "Across three large public datasets, the paper reports ROUGE-based evaluation of the summarization model.": {
+        "On the experimental side, the model is evaluated on three large public datasets.": {
+          "ROUGE-L, ROUGE-N, ROUGE-W, and ROUGE-S are the metrics used to score the generated summaries against reference summaries.": {},
+          "Measured with longest common subsequence overlap, ROUGE-L captures how similar a generated summary is to the gold summary.": {},
+          "Defined as an n-gram recall metric, ROUGE-N evaluates overlap at granularities from unigrams through 4-grams.": {}
+        },
+        "The authors describe ROUGE as the experimental evaluation index for comparing summarization quality.": {},
+        "ROUGE-N is used as an n-gram recall metric in the evaluation suite, with n set to 1, 2, 3, or 4.": {
+          "ROUGE-L is also reported in the evaluation suite, using longest common subsequence overlap between the generated summary and the reference summary.": {},
+          "Defined as an n-gram recall measure, ROUGE-N can be instantiated with n equal to 1, 2, 3, or 4 to score overlap at different granularities.": {}
+        },
+        "Alongside ROUGE-L and ROUGE-N, the paper also reports ROUGE-W and ROUGE-S as complementary summarization metrics.": {
+          "Across the evaluation suite, ROUGE serves as the experimental index for comparing summarization quality on the paper's datasets.": {}
+        }
+      },
+      "Defined as an n-gram recall measure, ROUGE-N can be instantiated with N equal to 1, 2, 3, or 4.": {
+        "ROUGE-N measures summarization quality by n-gram recall against the reference summary, with n set to 1, 2, 3, or 4.": {}
+      }
+    },
+    "Across the reported benchmarks, the proposed model achieves stronger ROUGE scores than most competing methods and remains competitive with PEGASUS.": {
+      "On PubMed, the proposed model outperforms most extractive baselines while staying close to PEGASUS on ROUGE-1, ROUGE-2, and ROUGE-L.": {
+        "With deep learning extractive summarizers increasingly using recurrent networks, the paper situates its design against earlier RNN-based sentence-relation models.": {
+          "For long scientific papers, the model is designed to balance local topic cues with document-level structural cues instead of relying on sentence order alone.": {},
+          "Earlier RNN-based extractive summarizers are cited as the main prior approach for modeling sentence relations in deep-learning summarization.": {}
+        },
+        "At the document level, the model prioritizes both local topic information and overall structural information when processing long scientific papers.": {
+          "Because long scientific papers contain many distinct sections, the model adds local topic cues to recover segment-level context around each sentence.": {},
+          "For long scientific papers, balancing topic cues with structural cues is presented as a way to avoid relying on sentence order alone.": {},
+          "The paper contrasts this design with earlier RNN-based extractive summarizers that modeled sentence relations in deep-learning summarization.": {}
+        }
+      },
+      "Across CNN/Daily Mail, the hierarchical design also beats TextRank and several strong extractive systems, suggesting that the gains are not limited to PubMed.": {}
+    },
+    "Within the method, the encoder first builds contextual sentence representations and then passes them to a module that extracts the topic information of each sentence segment.": {
+      "Because long documents contain many topics, the encoder is paired with a local topic module to recover segment-level context around each sentence.": {
+        "Long-document summarization needs more than a standard Transformer encoder, since long inputs are costly to process and often exceed what a plain encoder handles well.": {},
+        "Built for extended inputs, the encoder uses Longformer so the model can process long documents more effectively than a standard Transformer pretraining model.": {},
+        "The paper also emphasizes that long documents contain abundant topics, so local topic cues are added to recover segment-level context around each sentence.": {},
+        "At the same time, the design targets the hierarchical structure of long texts, because document organization influences summary quality alongside topic information.": {}
+      },
+      "At the method level, the local topic module forms each segment cue from boundary hidden states, giving the model a compact representation of the segment context.": {}
+    },
+    "Section titles on PubMed are normalized into eight predefined categories so the model can exploit explicit document structure during summarization.": {
+      "Because long documents contain explicit headings and nested organization, the paper argues that summarization models should recognize hierarchical structure rather than ignore it.": {},
+      "For PubMed, section titles that share meaning are merged under one category, so \"Method\" and \"Methodology\" both map to the Method label.": {
+        "PubMed section titles that do not fit any predefined label are kept unchanged instead of being forced into a normalized category.": {}
+      },
+      "Defining eight title categories on PubMed gives the summarizer a compact set of structural cues, including introduction, background, case, Method, result, discussion, conclusion, and additional information.": {},
+      "When a PubMed section title does not match any predefined label, the model keeps the original title instead of forcing a normalization.": {}
+    },
+    "By combining local context with hierarchical information, the model is designed to reduce the baseline bias toward early sentences and improve sentence selection.": {
+      "On PubMed, the proposed model outperforms most extractive baselines and remains competitive with PEGASUS in ROUGE-1, ROUGE-2, and ROUGE-L.": {
+        "The PubMed comparison table shows that the proposed model reaches 46.49 ROUGE-1, 20.52 ROUGE-2, and 42.06 ROUGE-L.": {},
+        "Compared with BigBird PEGASUS, the model trades a small drop in ROUGE-2 and ROUGE-L for a slight gain in ROUGE-1 on PubMed.": {},
+        "Using Longformer as the text encoder helps the extractive summarizer cope with BERT-style length limits on long documents.": {},
+        "In the conclusion, the authors present the PubMed results as evidence that the model is effective for long-text extractive summarization.": {}
+      },
+      "Across CNN/Daily Mail, the model also exceeds TextRank and several strong extractive systems, showing that the hierarchical design transfers beyond PubMed.": {
+        "On PubMed, the proposed model reaches 46.49 ROUGE-1, 20.52 ROUGE-2, and 42.06 ROUGE-L, outperforming most extractive baselines.": {},
+        "Compared with BigBird PEGASUS on PubMed, the model gains a small ROUGE-1 advantage while trailing slightly on ROUGE-2 and ROUGE-L.": {}
+      },
+      "In the conclusion, comparative experiments on PubMed are presented as evidence that the model is effective for long-text extractive summarization.": {},
+      "The authors report that the Longformer-based encoder helps the extractive summarizer handle long inputs better than a standard BERT-style encoder.": {}
+    },
+    "The authors also note a remaining limitation in hierarchical-information extraction and suggest future work that uses comparative graphs to better match real summaries.": {}
+  }
+}

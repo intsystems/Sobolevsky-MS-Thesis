@@ -1,0 +1,159 @@
+{
+  "Multi-document Summarization via Deep Learning Techniques: A Survey.": {
+    "This paper surveys recent publications on deep learning methods for multi-document summarization (MDS) and classifies neural based MDS techniques into diverse categories thoroughly and systematically.": {
+      "Text summarization is a key natural language processing (NLP) task.": {},
+      "The number of deep learning MDS publications rapidly increased in the recent years.": {},
+      "For the survey, we selected papers between 2015 and 2021 from Google Scholar and conferences.": {},
+      "The key contributions of the survey are three-fold: categorization, systematization and open issue discussion.": {
+        "We introduce a categorization scheme to organize current research and provide a comprehensive review for deep learning based MDS techniques.": {},
+        "We provide a systematic overview and summary of the state-of-the-art.": {},
+        "Discussion the open issues of deep learning based multi-document summarization and identify the future research directions of this field.": {}
+      }
+    },
+    "Single-document summarization (SDS) in a simpler task than MDS, but SDS have some similarities with MDS.": {
+      "Similarities: SDS and MDS methods share the summarization construction types, learning strategies, evaluation indexes and objective functions.": {},
+      "The key difference is the number of input documents.": {
+        "The presence of multiple source documents entails a number of distinctive MDS features.": {
+          "- More diverse input document types;": {},
+          "- Insufficient methods to capture cross-document relations;": {},
+          "- High redundancy and contradiction across input documents;": {},
+          "- Larger searching space but lack of sufficient training data;": {},
+          "- Lack of evaluation metrics specifically designed for MDS.": {}
+        },
+        "For MDS, we need to concatenate input documents, which can be done using two common methods: flat or hierarchical concatenation.": {
+          "Flat concatenation implies that all input documents are processed as a flat sequence.": {},
+          "Hierarchical concatenation is able to preserve cross-document relations and could be done using two methods.": {}
+        }
+      }
+    },
+    "Architecture design strategies of deep learning models play a critical role to the effectiveness of summarization.": {
+      "Summarization pipeline architectures are classified into nine types based on how they generate or fuse semantic-rich and syntactic-rich representation to improve MDS model performance.": {
+        "- Naive networks.": {
+          "Multiple concatenated documents are input through DNN based models to extract features.": {},
+          "Naive networks represent the most naive model that lays the foundation for other strategies.": {}
+        },
+        "- Ensemble networks.": {
+          "Ensemble networks based methods leverage multiple learning algorithms to obtain better performance than individual algorithms.": {},
+          "Ensemble networks feed input documents to multiple paths with different network structure or operations.": {},
+          "Later on, the representations from different networks are fused to enhance model expression capability.": {}
+        },
+        "- Auxiliary task networks.": {
+          "Auxiliary task networks employ different tasks in the summarization models": {},
+          "Text classification, text reconstruction or other auxiliary tasks serve as complementary representation learners to obtain advanced features.": {},
+          "Meanwhile, auxiliary task networks also provide researchers with a solution to use appropriate data from other tasks.": {}
+        },
+        "- Reconstruction networks.": {
+          "Reconstruction networks optimize models from an unsupervised learning paradigm.": {},
+          "This allows summarization models to overcome the limitation of insufficient annotated golden summaries.": {}
+        },
+        "- Fusion networks.": {
+          "Fusion networks fuse representations generated from neural networks and hand-crafted features.": {},
+          "These hand-crafted features contain adequate prior knowledge that facilitates the optimization of summarization models.": {}
+        },
+        "- Graph neural networks.": {
+          "Graph neural networks capture cross-document relations, crucial and beneficial for multi-document model training, by constructing graph structures based on the source documents, including word, sentence, or document-level information.": {}
+        },
+        "- Encoder-decoder models.": {
+          "Encoder-decoder models embed source documents into hidden representations, i.e. word, sentence and document representations.": {},
+          "These representations, containing compressed semantic and syntactic information, are passed to the decoder, which processes the latent embeddings to synthesize local and global semantic/syntactic information to produce the final summaries.": {}
+        },
+        "- Pre-trained language models.": {
+          "Pre-trained language models obtain contextualized text representations by predicting words or phrases based on their context using large amounts of the corpus, which can be further fine-tuned for downstream task adaption. ": {}
+        },
+        "- Hierarchical networks.": {
+          "Hierarchical networks concatenate documents as inputs to feed them into the first DNN-based model to capture low-level representations.": {},
+          "Another DNN-based model is cascaded to generate high-level representations based on the previous ones.": {}
+        }
+      },
+      "Models are also classified by the architecture types.": {
+        "Recurrent neural network based models work with word/sentence sequences and used as the base models in many approaches.": {
+          "The most useful are LSTM, Bi-LSTM and GRU.": {}
+        },
+        "Convolutional neural networks (CNNs) scan through word/sentence embeddings and use convolution kernels to extract important information from input data objects.": {
+          "CNNs can be used for semantic and syntactic feature representation.": {},
+          "However, CNN layers struggle to capture long-distance relations while processing sequential data due to the limitation of the fixed-sized convolutional kernels.": {}
+        },
+        "Graph neural networks can model strong relations between entities semantically and syntactically.": {
+          "These models first build a relation graph based on input documents, where nodes can be words, sentences or documents, and edges capture the similarity among them.": {}
+        },
+        "Pointer-generator (PG) networks are proposed to overcome the problems of factual errors and high redundancy in the summarization tasks and combine sequence-to-sequence (Seq2Seq) model with pointer networks to obtain a unified probability distribution allowing vocabularies to be selected from source texts or generated by machines.": {},
+        "The Transformer models based on the self-attention mechanism have achieved promising results in MDS tasks.": {
+          "Transformers in MDS tasks can be classified into Flat Transformers, Hierarchical Transformers and Pre-trained Language Models.": {}
+        },
+        "Deep Hybrid Models are pipelines with several types of architectures.": {
+          "- CNN + LSTM + Capsule networks;": {},
+          "- CNN + Bi-LSTM + Multi-layer Perceptron (MLP)": {},
+          "- PG networks + Transformer.": {}
+        }
+      },
+      "For MDS models, objective functions play an important role by guiding the model to achieve specific purposes.": {
+        "Cross-entropy is the most commonly adopted objective function in MDS that bridges predicted candidate summaries and golden summaries by treating golden summaries as strong supervision signals.": {
+          "The predicted score of the generated summary is usually calculated by ROUGE.": {}
+        },
+        "Reconstructive objectives calculate the distance between source documents and their reconstructive outputs.": {},
+        "Redundancy is an important objective to minimize the overlap between semantic units in a machine-generated summary.": {
+          "It is calculated as a similarity function measuring the overlap between different x_i and x_j , which can be phrases, sentences, topics or documents.": {}
+        },
+        "Max Margin Objectives (MMO) are also used to empower MDS models to learn better representations.": {
+          "MMO forces function 𝑓(x_i; 𝜃) and function 𝑓(x_j; 𝜃) to be separated by a predefined margin 𝛾.": {}
+        },
+        "Multi-task objectives are the sum of two or more objectives to seek various supervision signals.": {}
+      }
+    },
+    "Well-defined evaluation metrics are crucial for MDS research.": {
+      "Recall-Oriented Understudy for Gisting Evaluation (ROUGE) is one of the most essential metrics for summarization tasks.": {
+        "ROUGE is a collection of evaluation indicators.": {},
+        "- ROUGE-N (ROUGE with n-gram co-occurrence statistics).": {},
+        "- ROUGE-L (ROUGE with Longest Common Subsequence).": {},
+        "- ROUGE-W is proposed to weight consecutive matches to better measure semantic similarities between two texts.": {},
+        "- ROUGE-S allows the bigram to skip arbitrary words.": {}
+      },
+      "Other evaluation metrics could be divided into two groups: lexical matching metrics and semantic matching metrics.": {
+        "Lexical Matching Metrics (including ROUGE) match words, sentences or n-grams in golden (reference) summaries and machine-generated ones.": {
+          "Such metrics include BLEU, Pyramid, Perplexity, Responsiveness and Data statistics.": {}
+        },
+        "Semantic Matching Metrics try to calculate the similarity in meaning between reference and generated summaries.": {
+          "These metrics include METEOR, SUPERT, BERTScore, Moverscore, Importance and the Preferences-based metric.": {},
+          "Human evaluation stands separately, where annotators evaluate the quality of machine-generated summaries by rating Informativeness, Fluency, Conciseness, Readability and Relevance.": {}
+        }
+      }
+    },
+    "The paper presents 10 most representative datasets commonly used for MDS.": {
+      "The main areas covered by the MDS datasets are news (60%), scientific papers (10%) and Wikipedia (10%).": {},
+      "DUC & TAC (Document Understanding Conference, Text Analysis Conference) datasets are from the news domain.": {},
+      "OPOSUM collects multiple reviews of six product domains from Amazon.": {},
+      "WikiSum targets abstractive MDS of Wikipedia articles.": {
+        "For a specific Wikipedia theme, the documents cited in Wikipedia articles or the top-10 Google search results (using the Wikipedia theme as query) are seen as the source documents.": {},
+        "Golden summaries are the real Wikipedia articles.": {}
+      },
+      "Multi-News is a large-scale dataset in the news domain.": {
+        "The articles and human-written summaries are all from the newser.com.": {}
+      },
+      "The Opinosis dataset contains reviews of 51 topic clusters collected from TripAdvisor, Amazon, and Edmunds.": {},
+      "The Rotten Tomatoes dataset consists of collected reviews of 3,731 movies from the Rotten Tomato website.": {},
+      "Yelp is based on the Yelp Dataset Challenge, and it includes multiple customer reviews with five-star ratings.": {},
+      "The Scisumm dataset is a large, manually annotated corpus for scientific document summarization.": {
+        "The input documents include a scientific publication, called the reference paper, and multiple sentences from literature that cites this reference paper.": {}
+      },
+      "The Wikipedia Current Events Portal dataset (WCEP) contains human-written summaries of recent news events.": {},
+      "The source data of Multi-XScience are from Arxiv and Microsoft academic graphs, and this dataset is suitable for abstractive MDS.": {}
+    },
+    "There are several critical fields of future research in MDS.": {
+      "Discovering cross-document relations, which can assist models in extracting salient information, improve coherence and reduce redundancy of summaries.": {
+        "Most approaches use graph networks.": {}
+      },
+      "Creating more high-quality datasets is critical to develop MDS tasks.": {},
+      "There are no evaluation metrics specifically designed for MDS models – SDS and MDS models share the same evaluation metrics.": {
+        "ROUGE metrics struggle to accurately measure the semantic similarity between a golden and generated summary because ROUGE-based evaluation metrics only consider vocabulary-level distances.": {}
+      },
+      "Data-efficient reinforcement learning for MDS could potentially be explored in the future.": {},
+      "Using pre-training on large-scale corpora of texts for MDS tasks can enhance the generalization ability of models and accelerate convergence of networks.": {},
+      "Understanding the detailed transformation inside the models it is extremely challenging for model building.": {},
+      "Combining MDS with multi-modality has a range of applications.": {
+        "- Text + image: this kind of multi-modal summary can improve the satisfaction of users.": {},
+        "- Text + video: based on a video and its subtitles, generating a concise text summary that describes the main context of video.": {},
+        "- Text + audio: generating short summaries of audio files that people could quickly preview without actually listening to the entire audio recording.": {}
+      }
+    }
+  }
+}

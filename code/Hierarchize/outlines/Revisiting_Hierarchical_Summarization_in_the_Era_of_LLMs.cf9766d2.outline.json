@@ -1,0 +1,38 @@
+{
+  "id": "42c30903d6d54ec9b27b388b45f4abb7",
+  "text": "Revisiting Hierarchical Summarization in the Era of LLMs",
+  "source": null,
+  "children": [
+    {
+      "id": "9fd872bb891c4de4932c186ac6e56c0b",
+      "text": "Hierarchical summarization is a way of organizing information from key points to more specific details, allowing one to delve into a topic to any desired extent and only dive into more details where needed.",
+      "source": {
+        "page": 1,
+        "sentence": 3,
+        "original": "Hierarchical summarization is a way of organizing information from key points to more specific details, allowing one to delve into a topic to any desired extent and only dive into more details where needed."
+      },
+      "children": [
+        {
+          "id": "f40d15f80fb844af8e8403e39bb745cf",
+          "text": "However, this method has received very limited attention, possibly due to the lack of quality natural language processing (NLP) methods, datasets, and proper evaluation metrics.",
+          "source": {
+            "page": 1,
+            "sentence": 19,
+            "original": "However, this method has received very limited attention, possibly due to the lack of quality natural language processing (NLP) methods, datasets, and proper evaluation metrics."
+          },
+          "children": []
+        },
+        {
+          "id": "ee4a4e38c8204de9b71fc4a44643b710",
+          "text": "Their user study confirmed that such a representation of news information was in fact preferred by a large percentage of users and improved knowledge acquisition and retention.",
+          "source": {
+            "page": 1,
+            "sentence": 18,
+            "original": "Their user study confirmed that such a representation of news information was in fact preferred by a large percentage of users and improved knowledge acquisition and retention."
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+\documentclass[aspectratio=169]{beamer}
+\beamertemplatenavigationsymbolsempty
+\usecolortheme{beaver}
+\setbeamercolor{enumerate item}{fg=darkred}
+\setbeamercolor{enumerate subitem}{fg=darkred}
+\setbeamercolor{enumerate subsubitem}{fg=darkred}
+\setbeamertemplate{blocks}[rounded=true, shadow=true]
+\setbeamertemplate{footline}[page number]
+%
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage{amssymb,amsfonts,amsmath,mathtext}
+\usepackage{booktabs,graphicx}
+\usepackage{subfig}
+\usepackage[all]{xy}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{hhline}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{truncate}
+\graphicspath{ {fig/} {../fig/} }
+
+\newcommand\argmin{\mathop{\arg\min}}
+\newtheorem{Th}{Теорема}
+\newcommand{\E}{\mathbb{E}}
+
+\floatname{algorithm}{Алгоритм}
+\algrenewcommand\algorithmicrequire{\textbf{Вход:}}
+\algrenewcommand\algorithmicensure{\textbf{Выход:}}
+\algrenewcommand\algorithmicwhile{\textbf{пока}}
+\algrenewcommand\algorithmicdo{}
+\algrenewcommand\algorithmicreturn{\textbf{возвратить}}
+\algnotext{EndWhile}
+
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{hsred}{RGB}{153,30,38}
+\definecolor{hsgray}{RGB}{82,82,82}
+\setbeamercolor{block title}{fg=hsred,bg=hsred!10}
+\tikzset{
+  hsnode/.style={draw=hsgray,rounded corners=2pt,fill=white,
+    minimum height=7mm,inner xsep=4pt,inner ysep=2pt,
+    font=\small,align=center},
+  hsroot/.style={hsnode,draw=hsred,fill=hsred!9,very thick},
+  hsleaf/.style={hsnode,minimum width=8mm},
+  hsedge/.style={draw=hsgray,semithick},
+  hscaption/.style={font=\small,text=hsgray,align=center}
+}
+\newcommand{\Merge}{\operatorname{Merge}}
+\newcommand{\Flat}{\operatorname{Flat}}
+\newcommand{\Delete}{\operatorname{Delete}}
+% Hierarchical list: each row is esentially single-line and truncated to its available width.
+\newcommand{\HSline}[3]{\par\noindent\hspace*{#1em}%
+  \makebox[1.15em][l]{\textcolor{hsred}{\(#2\)}}%
+  \truncate[\ldots]{\dimexpr\linewidth-#1em-1.15em\relax}{#3}}
+
+\title[\hbox to 56mm]{Автоматическая иерархическая суммаризация текстов научных документов}
+\author[Федор Соболевский]{Федор Александрович Соболевский \\ \small Научный руководитель~--- д.\,ф.-м.\,н. Воронцов Константин Вячеславович}
+\institute{Московский физико-технический институт}
+\date{2026}
+
+
+\begin{document}
+
+\maketitle
+
+% 1
+\begin{frame}[t]{Иерархическая сводка}
+\raggedright
+\textbf{Иерархическая сводка}~--- представление документа в виде \textit{текстовой иерархии} с названием документа в корне.
+Дочерние вершины раскрывают содержание родительских; их можно сворачивать и раскрывать.
+
+\vspace{1mm}
+\noindent
+\begin{minipage}[t]{0.485\linewidth}
+  \raggedright
+  \fontsize{7}{8}\selectfont
+  \setlength{\parskip}{0pt}
+  \noindent\textbf{\truncate[\ldots]{\linewidth}{Hierarchical Summarization: Scaling Up Multi-Document Summarization.}}
+  \HSline{1.2}{\triangleright}{Current MDS systems are inadequate for large, complex document collections.}
+  \HSline{1.2}{\triangleright}{A new approach to scaling up MDS is hierarchical summarization.}
+  \HSline{1.2}{\triangleright}{SUMMA is the first hierarchical summarization system.}
+  \HSline{1.2}{\triangleright}{Users prefer hierarchical summaries and acquire at least as much knowledge.}
+  \par
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+  \raggedright
+  \fontsize{6}{7}\selectfont
+  \setlength{\parskip}{0pt}
+  \noindent\textbf{\truncate[\ldots]{\linewidth}{Hierarchical Summarization: Scaling Up Multi-Document Summarization.}}
+  \HSline{1.2}{\triangledown}{Current MDS systems are inadequate for large, complex document collections.}
+  \HSline{2.9}{\cdot}{Web document growth requires automated organization and summarization.}
+  \HSline{2.9}{\cdot}{Existing systems do not scale to larger inputs and longer summaries.}
+  \HSline{2.9}{\cdot}{Static summaries give different readers the same information.}
+  \HSline{1.2}{\triangledown}{A new approach to scaling up MDS is hierarchical summarization.}
+  \HSline{2.9}{\cdot}{It organizes a set of summaries into a hierarchy.}
+  \HSline{2.9}{\cdot}{Information proceeds from general overviews to specific details.}
+  \HSline{2.9}{\cdot}{Readers can explore topics according to their interests.}
+  \HSline{1.2}{\triangledown}{SUMMA is the first hierarchical summarization system.}
+  \HSline{2.9}{\cdot}{It operates on a collection of related news articles.}
+  \HSline{2.9}{\cdot}{It performs hierarchical clustering and summarization over the clusters.}
+  \HSline{2.9}{\cdot}{It handles over ten times as many documents as traditional MDS systems.}
+  \HSline{1.2}{\triangledown}{Users prefer hierarchical summaries and acquire at least as much knowledge.}
+  \HSline{2.9}{\cdot}{An AMT evaluation compared the output of SUMMA and other formats.}
+  \HSline{2.9}{\cdot}{The baselines were timelines and flat MDS summaries.}
+  \HSline{2.9}{\cdot}{SUMMA was evaluated on ten news topics.}
+  \HSline{2.9}{\cdot}{Users preferred it three times as often as timelines and over ten times as often as flat MDS.}
+  \HSline{2.9}{\cdot}{Hierarchical summaries achieved state-of-the-art knowledge acquisition.}
+  \par
+\end{minipage}
+
+\vspace{1mm}
+\centering
+{\scriptsize Пример: сокращённая сводка научной статьи.}
+\end{frame}
+
+
+% 2
+\begin{frame}{Требования к иерархической сводке}
+\raggedright
+\textbf{\alert{Полнота.}}
+Любая допустимая развёртка должна охватывать все основные темы документа,
+а полностью развёрнутая сводка~--- содержать все существенные подробности.
+
+\vspace{5mm}
+\textbf{\alert{Краткость.}}
+Информация должна быть представлена в максимально краткой форме без ущерба
+полноте и связности. Дополнительные подробности раскрываются только по запросу пользователя.
+
+\vspace{5mm}
+\textbf{\alert{Связность.}}
+Дочерние вершины должны раскрывать содержание родительских,
+а сводка при любом допустимом развёртывании должна связно читаться
+в порядке обхода в глубину.
+
+\vspace{4mm}
+\small Дополнительное требование: утверждения сводки согласованы с исходным документом.
+\end{frame}
+
+
+% 3
+\begin{frame}{Обозначения и информационное покрытие}
+\raggedright
+\small
+
+Пусть \(D=(s_1,\ldots,s_n)\) --- документ, а его иерархическая сводка
+\(T=(V,E,r,\ell)\) --- упорядоченное корневое дерево,
+где \(\ell(v)\) --- текст вершины \(v\), \(\ell(r)=t_D\).
+
+\vspace{2mm}
+
+\(\mathcal U(T)\) --- множество допустимых развёрток сводки; $U_{\min}=\{r\}\cup\operatorname{children}(r)$.
+
+Обозначим текстовые фрагменты развёртки и её длину через
+\[
+ X_U=\{\ell(v):v\in U\setminus\{r\}\},
+ \qquad L(T,U)=\sum_{v\in U\setminus\{r\}}L(\ell(v)).
+\]
+
+Пусть \(\mathcal F_D=\{f_1,\ldots,f_m\}\)~--- информационные
+единицы документа с весами \(w_i>0\), \(\sum_i w_i=1\),
+а \(\mathcal F_D^0\subseteq\mathcal F_D\)~--- его основные идеи.
+Через \(A(X)\) обозначим информационные единицы, выраженные в \(X\).
+
+\[
+ I_D(X)=\sum_{f_i\in A(X)}w_i,
+ \qquad
+ C(T,U)=I_D(X_U),
+ \qquad
+ C_0(T,U)=
+ \frac{\sum\limits_{f_i\in A(X_U)\cap\mathcal F_D^0}w_i}
+      {\sum\limits_{f_i\in\mathcal F_D^0}w_i}.
+\]
+
+\end{frame}
+
+
+% 4
+\begin{frame}{Постановка задачи}
+\raggedright
+Задача оптимизации:
+\[
+ \boxed{
+ \min_{T\in\Omega(D)} J(T),\quad
+ J(T)=\lambda_1 L(T,V)+
+ \frac{1}{|\mathcal{U}(T)|}\sum\limits_{U\in\mathcal{U}(T)}\left[
+ \lambda_2 L(T,U)+\lambda_3(1-C(T,U))
+ \right]
+ }
+\]
+
+\(\Omega(D)\)~--- множество\textit{ допустимых} сводок, удовлетворяющих ограничениям:
+
+\begin{align*}
+ C_0(T,U_{\min})&\geq\tau_0,
+ &&\text{тематическая полнота},\\
+ C(T,V)&\geq\tau,
+ &&\text{информационная полнота},\\
+ \forall(u,v)\in E \quad e(\ell(u),\ell(v))&\geq\eta,
+ && \text{последовательное раскрытие информации}\\
+ \forall U\in\mathcal U(T) \quad C_{\mathrm{seq}}(T,U)&\geq\gamma,
+ && \text{связность}\\
+ \forall v\in V \quad D&\models\ell(v),
+ && \text{согласованность с документом}\,\, D.
+\end{align*}
+
+\end{frame}
+
+% 5
+\begin{frame}{Жадный алгоритм: отбор предложений}
+\raggedright
+Начальное решение \(T_0=\Flat(D)\): все предложения документа
+в исходном порядке являются непосредственными потомками корня.
+
+\begin{Th}[Допустимость начального решения]
+\raggedright
+Если предложения документа подтверждаются исходным текстом,
+в совокупности покрывают \(\mathcal F_D\) и связны в исходном порядке,
+то \(T_0\in\Omega(D)\).
+\end{Th}
+\vspace{3mm}
+
+\small
+Для текущего множества предложений \(X\) определим
+информационные потери на единицу удаляемого текста:
+\[
+  \rho(s\mid X)=
+  \frac{I_D(X)-I_D(X\setminus\{s\})}{L(s)}.
+\]
+Удаляются предложения с наименьшей \(\rho\) среди допустимых кандидатов:
+\[
+ \mathcal R(T)=\{s\in X:
+ \Delete(T,s)\in\Omega(D),\
+ J(\Delete(T,s))<J(T)\}.
+\]
+\end{frame}
+
+% 6
+\begin{frame}{Жадный алгоритм: объединение кластеров}
+\raggedright
+\small
+\(C_i,C_j\) содержат исходные предложения; \(x_1,x_2\) --- корни их поддеревьев.
+\[
+ d(C_i,C_j)=\frac{1}{|C_i||C_j|}
+         \sum_{s\in C_i}\sum_{t\in C_j}d(s,t).
+\]
+\vspace{-2mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.83cm]
+  \node[hsroot] (p) at (2.65,2.25) {\(p\)};
+  \node[hsnode] (a) at (1.35,1.18) {\(x_1\)};
+  \node[hsnode] (b) at (3.95,1.18) {\(x_2\)};
+  \node[hsleaf] (a1) at (0.78,0) {\(a_1\)};
+  \node[hsleaf] (a2) at (1.92,0) {\(a_2\)};
+  \node[hsleaf] (b1) at (3.38,0) {\(b_1\)};
+  \node[hsleaf] (b2) at (4.52,0) {\(b_2\)};
+  \draw[hsedge] (p) -- (a);
+  \draw[hsedge] (p) -- (b);
+  \draw[hsedge] (a) -- (a1);
+  \draw[hsedge] (a) -- (a2);
+  \draw[hsedge] (b) -- (b1);
+  \draw[hsedge] (b) -- (b2);
+  \node[hscaption] at (2.65,-0.8) {Новый родитель \(p\)};
+
+  \node[hsroot] (c) at (9.12,2.25) {\(x_1\)};
+  \node[hsleaf] (c1) at (7.2,1.18) {\(a_1\)};
+  \node[hsleaf] (c2) at (8.48,1.18) {\(a_2\)};
+  \node[hsnode] (d) at (10.65,1.18) {\(x_2\)};
+  \node[hsleaf] (d1) at (10.05,0) {\(b_1\)};
+  \node[hsleaf] (d2) at (11.25,0) {\(b_2\)};
+  \draw[hsedge] (c) -- (c1);
+  \draw[hsedge] (c) -- (c2);
+  \draw[hsedge,hsred,very thick] (c) -- (d);
+  \draw[hsedge] (d) -- (d1);
+  \draw[hsedge] (d) -- (d2);
+  \node[hscaption] at (9.12,-0.8) {Повторный выбор \(x_1\)};
+\end{tikzpicture}
+\end{center}
+\vspace{-2mm}
+\(\Merge(T,\mathcal C,C_i,C_j)\) формирует конечное множество пар
+\((T',\mathcal C')\): выбор или синтез подтверждаемого родителя,
+устранение избыточности и упорядочивание поддеревьев.
+В \(\mathcal C'\) кластеры \(C_i,C_j\) заменяются их объединением.
+
+\[
+ \mathcal Q_{ij}=
+ \{(T',\mathcal C')\in\Merge(T,\mathcal C,C_i,C_j):
+ T'\in\Omega(D),\ J(T')<J(T)\}.
+\]
+\end{frame}
+
+% 7
+\begin{frame}{Итоговый алгоритм}
+\raggedright
+\small
+\begin{algorithm}[H]
+\caption{Жадная иерархическая суммаризация}
+\begin{algorithmic}[1]
+\Require \(D=(s_1,\ldots,s_n)\), \(\Flat(D)\in\Omega(D)\)
+\Ensure Допустимая сводка \(T\)
+\State \(T\gets\Flat(D)\), \(X\gets\{s_1,\ldots,s_n\}\)
+\While{\(\mathcal R(T)\neq\varnothing\)}
+  \State \(s^*\gets\argmin_{s\in\mathcal R(T)}\rho(s\mid X)\)
+  \State \(T\gets\Delete(T,s^*)\), \(X\gets X\setminus\{s^*\}\)
+\EndWhile
+\State \(\mathcal C\gets\{\{s\}:s\in X\}\)
+\While{существует пара \(i<j\) с \(\mathcal Q_{ij}\neq\varnothing\)}
+  \State \((i^*,j^*)\gets\argmin_{i<j:\,\mathcal Q_{ij}\neq\varnothing}d(C_i,C_j)\)
+  \State \((T,\mathcal C)\gets\argmin_{(T',\mathcal C')\in\mathcal Q_{i^*j^*}}J(T')\)
+\EndWhile
+\State \Return \(T\)
+\end{algorithmic}
+\end{algorithm}
+
+Множества \(\mathcal R(T)\) и \(\mathcal Q_{ij}\) пересчитываются после каждого принятого шага.
+\end{frame}
+
+% 8
+\begin{frame}{Теоретические свойства алгоритма}
+\raggedright
+\begin{Th}[Допустимость и монотонность]
+\raggedright
+Если \(T_0\in\Omega(D)\), то для каждой принятой сводки \(T_i\)
+\[
+  T_i\in\Omega(D),\qquad
+  J(T_{i+1})<J(T_i)
+\]
+при существовании следующего шага.
+\end{Th}
+
+\vspace{1.5mm}
+\begin{Th}[Завершение]
+\raggedright
+При конечном числе кандидатов на каждое объединение
+и \(\tau_0>0\) алгоритм завершается после не более \(n-1\)
+принятых операций удаления и попарного объединения.
+\end{Th}
+
+\vspace{1.5mm}
+Гарантируется допустимость возвращаемой сводки при допустимом \(T_0\).
+Глобальная оптимальность \textbf{не гарантируется}.
+\end{frame}
+
+
+\begin{frame}{Практические результаты}
+
+\begin{enumerate}
+    \item Собрана коллекция эталонных иерархических сводок научных статей.
+    \item Реализованы метрики для сравнения методов иерархической суммаризации.
+    \item Проведено сравнение базовых методов решения задачи.
+    \item Разработан интерфейс Hierarchize для эффективного построения иерархических сводок экспертами в режиме «drag-'n-drop».
+\end{enumerate}
+
+\vspace{1mm}
+\centering
+\includegraphics[width=0.65\textwidth]{img/interface.png}
+    
+\end{frame}
+
+
+\begin{frame}{Сравнение базовых моделей}
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l*{20}{c}}
+\toprule
+& \multicolumn{8}{c}{\textbf{Comparative}}
+& \multicolumn{12}{c}{\textbf{G-Eval}} \\
+\cmidrule(lr){2-9}
+\cmidrule(lr){10-21}
+& \multicolumn{4}{c}{TTED $\downarrow$}
+& \multicolumn{4}{c}{STTED $\downarrow$}
+& \multicolumn{4}{c}{Consistency $\uparrow$}
+& \multicolumn{4}{c}{Coherence $\uparrow$}
+& \multicolumn{4}{c}{Relevance $\uparrow$} \\
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+\cmidrule(lr){10-13}
+\cmidrule(lr){14-17}
+\cmidrule(lr){18-21}
+\textbf{Model}
+& 2 & 3 & 4 & 5
+& 2 & 3 & 4 & 5
+& 2 & 3 & 4 & 5
+& 2 & 3 & 4 & 5
+& 2 & 3 & 4 & 5 \\
+\midrule
+Qwen4
+& 68.5 & 75.8 & \textbf{72.5} & \textbf{71.0}
+& 60.4 & 76.3 & 79.5 & \textbf{80.4}
+& \textbf{82.3} & \textbf{86.0} & \textbf{85.4} & \textbf{85.1}
+& \textbf{75.7} & \textbf{79.5} & 79.5 & 79.3
+& \textbf{80.3} & \textbf{88.5} & \textbf{86.9} & \textbf{86.8} \\
+
+Qwen3.6
+& \textbf{\textit{49.6}} & \textbf{\textit{62.2}} & \textbf{\textit{68.0}} & \textbf{72.1}
+& \textbf{\textit{37.5}} & \textbf{61.7} & \textbf{\textit{72.1}} & \textbf{\textit{76.3}}
+& \textbf{82.3} & \textbf{85.4} & \textbf{\textit{86.6}} & \textbf{\textit{86.6}}
+& \textbf{\textit{75.9}} & \textbf{\textit{82.9}} & \textbf{\textit{83.8}} & \textbf{\textit{83.8}}
+& \textbf{\textit{81.0}} & \textbf{88.6} & \textbf{\textit{89.4}} & \textbf{\textit{89.4}} \\
+
+DeepSeek V3
+& \textbf{51.2} & \textbf{64.5} & \textbf{69.1} & \textbf{72.0}
+& \textbf{38.6} & \textbf{\textit{60.8}} & \textbf{74.1} & \textbf{78.2}
+& \textbf{\textit{82.3}} & 83.1 & \textbf{85.4} & \textbf{86.3}
+& \textbf{75.8} & 75.8 & 80.2 & \textbf{81.4}
+& \textbf{79.9} & 84.1 & \textbf{88.4} & \textbf{89.0} \\
+
+Minigraph
+& 63.6 & 69.3 & \textbf{69.7} & \textbf{\textit{70.5}}
+& 55.8 & 69.2 & \textbf{74.7} & \textbf{78.5}
+& \textbf{82.1} & \textbf{\textit{86.7}} & \textbf{86.1} & \textbf{85.6}
+& \textbf{75.5} & \textbf{82.5} & \textbf{82.7} & 79.8
+& \textbf{80.9} & \textbf{\textit{89.9}} & \textbf{89.1} & \textbf{88.3} \\
+
+Mapify
+& 60.2 & 69.0 & 74.4 & 78.5
+& 61.6 & 71.0 & 80.4 & 86.3
+& \textbf{81.8} & 45.8 & 74.0 & 82.4
+& 62.5 & 24.3 & 39.7 & 66.4
+& \textbf{73.7} & 48.8 & 79.0 & 84.8 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\vspace{3mm}
+
+\includegraphics[width=\linewidth]{img/evaluation_metrics.pdf}
+    
+\end{frame}
+
+
+\begin{frame}{Результаты и дальнейшая работа}
+
+\begin{block}{Полученные результаты}
+\begin{enumerate}
+    \item Задача сформулирована формально как задача оптимизации.
+    \item Предложен корректный формальный алгоритм её решения.
+    \item Разработан инструмент разметки данных, собраны данные и проведено сравнение базовых методов.
+\end{enumerate}
+\end{block}
+
+\begin{block}{Дальнейшая работа}
+\begin{enumerate}
+    \item Предложить более оптимальный алгоритм.
+    \item Реализовать программно формальные метрики и алгоритм на их основе.
+    \item На расширенной выборке сравнить метод с базовыми.
+    \item Провести независимое сравнение результатов с привлечением экспертов.
+\end{enumerate}
+\end{block}
+    
+\end{frame}
+
+\begin{frame}{Публикации}
+\begin{enumerate}
+    \item \textit{F. Sobolevsky and K. Vorontsov}, «Text Tree Edit Distance: A Language Model-Based Metric for Text Hierarchies», 2025 IEEE XVII International Scientific and Technical Conference on Actual Problems of Electronic Instrument Engineering (APEIE), Novosibirsk, Russian Federation, 2025.
+    \item \textit{Соболевский, Ф. А.} Расстояние редактирования текстового дерева: сравнение текстовых иерархий с использованием языковых моделей / Ф. А. Соболевский, К. В. Воронцов // Знания - Онтологии - Теории (ЗОНТ-2025) : Материалы X Международной конференции, Новосибирск, 20–24 октября 2025 года. – Новосибирск: Институт математики им. С.Л. Соболева СО РАН, 2025. – С. 309-311. – EDN OYWBLG.
+    \item Подана работа «Иерархическая суммаризация научных документов» на конференцию АПСАД 2027.
+    \item Подана работа «Revisiting Hierarchical Summarization in the Era of LLMs» на EACL 2027; по результатам рецензирования статья дорабатывается и готовится к подаче на ACL 2027.
+\end{enumerate}
+    
+\end{frame}
+
+\end{document}

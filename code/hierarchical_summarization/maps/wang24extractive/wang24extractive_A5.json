@@ -1,0 +1,112 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "The paper motivates long-document extractive summarization by arguing that transformer encoders often miss hierarchical structure and local topic context in long texts.": {
+      "Longformer handles long inputs efficiently, but the Longformer encoder alone still misses local semantic cues and document hierarchy.": {
+        "Traditional extractive models for long texts often emphasize global topic information and struggle to integrate local context within topic segments.": {},
+        "By using sliding-window self-attention, the Longformer keeps the cost of long-document encoding linear and remains practical for very long inputs.": {
+          "Although the Longformer is efficient on long documents, the encoder still overlooks local semantic cues and document hierarchy, which can hurt summarization quality.": {},
+          "Recovering those missing cues requires an added local topic module, since the plain Longformer encoder alone does not capture fine-grained topic information.": {},
+          "To better represent article structure, the model also introduces a hierarchical extraction component that supplies document-level organization beyond sentence encoding.": {}
+        },
+        "Despite that efficiency, the Longformer encoder still misses local semantic information and document hierarchy, which can hurt summarization quality.": {},
+        "In the proposed method, local topic information is added to the final model to recover cues that a plain Longformer encoder overlooks.": {}
+      },
+      "Ablation experiments confirm that each module in the proposed long-document summarizer contributes to the final performance.": {
+        "Traditional extractive models for long texts struggle to integrate local context within topic segments, which explains why the added modules improve performance.": {},
+        "Although the Longformer handles long inputs efficiently, its inability to capture local semantics and hierarchy motivates the extra components tested in the ablation.": {},
+        "In the ablation study, removing the local topic information module lowers ROUGE, showing that topic cues are a distinct contributor to summarization quality.": {},
+        "The hierarchical information module also matters in ablations, because the full model performs better when document structure is explicitly encoded.": {},
+        "Combining local topic information with hierarchical structure yields the strongest final model, indicating that the two modules complement each other.": {}
+      },
+      "To overcome those gaps, the proposed long-text summarization model adds a local topic information extraction module together with a text hierarchical extraction module.": {
+        "By replacing standard self-attention with a sliding-window pattern, the Longformer reduces time complexity to linear scale and can process long inputs efficiently.": {},
+        "Although the Longformer performs well on long documents, the Longformer encoder still fails to model local semantic information and document hierarchy structure.": {},
+        "In the final method, local topic information is incorporated to strengthen the model’s representation of topic segments.": {}
+      },
+      "On the benchmark datasets PubMed, ArXiv, and CNN/DailyMail, the model is evaluated with ROUGE as the main metric.": {},
+      "Incorporating local topic information and article hierarchical structure gives the model a deeper understanding of PubMed content and reduces reliance on sentence position.": {
+        "To address the abundance of topics and the complex hierarchy in long documents, the paper proposes combining local topic information with text hierarchical structure information.": {},
+        "Comparing selected sentences with real summaries and building a comparative graph could guide the model toward more summary-like sentence choices.": {
+          "Ablation experiments confirm that each module proposed in the paper is necessary for the final system.": {},
+          "Constructing a comparative graph against real summaries is intended to steer sentence selection toward choices that resemble gold summaries.": {}
+        },
+        "Future work will place more emphasis on topic information in the text, suggesting that topic cues remain an open direction for improvement.": {
+          "For future improvements, the authors plan to emphasize topic information in the text more strongly.": {}
+        }
+      }
+    },
+    "To address those shortcomings, the proposed model combines a Longformer encoder with a local topic information extraction module and a hierarchical information embedding module.": {
+      "Because long texts contain many topics, the local topic information extraction module is meant to recover fine-grained cues inside topic segments that a global encoder can miss.": {
+        "Replacing standard self-attention with sliding-window self-attention reduces the Longformer’s time complexity to linear scale, making very long documents practical to process.": {
+          "Although the Longformer is efficient on long documents, the Longformer encoder still misses local semantic information and document hierarchy structure.": {}
+        },
+        "Although the Longformer handles long inputs efficiently, the encoder still misses local semantic information and document hierarchy structure, which limits summarization quality.": {},
+        "By incorporating local topic information, the final model strengthens its representation of topic segments and improves sentence selection for the summary.": {}
+      },
+      "The Longformer encoder provides the long-document backbone, while sliding-window self-attention keeps the encoding cost linear for very long inputs.": {
+        "On long-text benchmarks such as PubMed, ArXiv, and CNN/DailyMail, the proposed method is evaluated to verify its effectiveness for extractive summarization.": {
+          "Traditional extractive models for long texts often emphasize global topic information, which makes local contextual cues inside topic segments harder to integrate.": {},
+          "In ablation experiments, the baseline model uses article hierarchy and local topic cues as auxiliary signals during summary generation.": {}
+        },
+        "Compared with PEGASUS and other baselines on CNN/DailyMail, the model performs favorably and surpasses the remaining comparative systems.": {},
+        "In ablation experiments, the baseline model keeps the BERTSUM-style architecture but swaps in Longformer-base-4096 as the encoder.": {
+          "In ablation experiments, adding local topic information and article hierarchy together gives the baseline model auxiliary signals during summary generation.": {}
+        },
+        "When article hierarchy and local topic cues are added together, the baseline model uses both as auxiliary information during summary generation.": {},
+        "By explicitly incorporating local topic information and article hierarchy, the model learns PubMed’s internal structure more deeply and relies less on sentence position.": {}
+      },
+      "Built to complement sentence encoding, the hierarchical information embedding module captures the document's structural organization beyond local topic cues.": {},
+      "In the final model, adding local topic information strengthens the representation of topic segments and improves the model's ability to judge whether a sentence should enter the summary.": {},
+      "On PubMed, explicit topic and hierarchy cues help the model understand document content more deeply and reduce reliance on sentence position.": {
+        "The paper frames the design choice as a response to long documents that contain many topics and nested structure, which makes summarization harder for a plain encoder.": {},
+        "Ablation experiments show that removing either the topic module or the hierarchy module hurts performance, confirming that both components contribute to the final system.": {
+          "Ablation evidence in the conclusion states that each proposed module is necessary, reinforcing the claim that the topic and hierarchy components are both useful.": {},
+          "The conclusion also frames the topic module as a future improvement target, suggesting that topic cues remain an open direction for the model.": {},
+          "For future refinement, the authors propose comparing selected sentences with real summaries and using a comparative graph to steer sentence choice toward gold-like outputs.": {}
+        },
+        "For future work, the authors plan to strengthen topic modeling further and use comparisons with real summaries to guide sentence selection.": {
+          "Strengthening topic modeling remains an open direction for the model, since the authors want richer topic cues in future versions.": {},
+          "Comparing candidate sentences with real summaries could provide a comparative graph that nudges the model toward gold-like sentence choices.": {}
+        },
+        "Compared with gold summaries, a comparative graph is intended to steer the model toward sentences that resemble human-written summaries more closely.": {
+          "Future versions of the model may place greater emphasis on topic information in the text.": {},
+          "Constructing a comparative graph against real summaries is meant to guide sentence selection toward gold-like choices.": {}
+        }
+      }
+    },
+    "Experiments on PubMed, ArXiv, and CNN/DailyMail show that the full model outperforms strong extractive and abstractive baselines on ROUGE.": {
+      "On PubMed, the full model reaches 46.49 ROUGE-1, 20.52 ROUGE-2, and 42.06 ROUGE-L, edging out Longformer-Ext and other extractive baselines.": {
+        "Built on a Longformer backbone, the model adds local topic cues and document hierarchy so the encoder can capture information that plain long-document attention misses.": {},
+        "The authors conclude that the PubMed results substantiate the model’s effectiveness against existing approaches.": {
+          "Training on PubMed uses Adam with a 2e-3 learning rate, batch size 600, two Transformer layers, and 0.1 dropout.": {}
+        },
+        "Comparative experiments on PubMed further show that the proposed long-text summarizer outperforms recent extractive and abstractive models on ROUGE-1, ROUGE-2, and ROUGE-L.": {},
+        "On PubMed, the full system also beats the Longformer-Ext extractive baseline by 2.74 ROUGE-1, 3.15 ROUGE-2, and 2.35 ROUGE-L.": {}
+      },
+      "Evaluating on publicly available long-document benchmarks was meant to verify the model’s effectiveness for extractive summarization beyond a single dataset.": {},
+      "The authors note that ORACLE serves as an upper bound because its sentences are chosen greedily to maximize ROUGE on the dataset.": {},
+      "Compared with BigBird PEGASUS on PubMed, the model trades a small drop in ROUGE-2 and ROUGE-L for a slight gain in ROUGE-1.": {},
+      "Across ArXiv and CNN/DailyMail, the model also stays ahead of the listed comparative systems, with 45.84/19.03/40.36 on ArXiv and 44.37/20.89/41.06 on CNN/DM.": {}
+    },
+    "For PubMed, the method also groups section titles into eight categories so that section-level structure can guide summarization.": {
+      "When people summarize documents by hand, they usually pay attention to the main sections, which motivates using section-level cues in PubMed.": {},
+      "For PubMed, the paper collapses similar section labels such as \"Method\" and \"Methodology\" into a shared category to normalize section structure.": {},
+      "Defining eight section-title categories on PubMed gives the summarizer a coarse document layout with labels like introduction, background, result, and conclusion.": {}
+    },
+    "Within the hierarchy module, sentence-level features encode both the paragraph position and the sentence position inside each paragraph.": {
+      "Ablation results on PubMed show that the full baseline with all proposed modules achieves the best ROUGE scores, beating variants that remove either auxiliary signal.": {},
+      "Likewise, the hierarchical information module improves performance on its own, and the strongest results appear only when hierarchy and topic cues are combined.": {},
+      "In the ablation table, the baseline with all modules reaches 46.49 ROUGE-1, 20.52 ROUGE-2, and 42.06 ROUGE-L on PubMed.": {},
+      "Removing the local topic information module lowers ROUGE, indicating that topic cues contribute independently to summarization quality.": {}
+    },
+    "Ablation results on PubMed show that adding local topic information and hierarchical information each improves ROUGE, and combining both gives the best scores.": {},
+    "Sentence-position analysis suggests that explicit topic and hierarchy cues reduce the model's reliance on linear sentence order.": {
+      "The paper attributes the position effect to PubMed documents, where explicit topic and hierarchy cues help the model understand content more deeply and rely less on sentence order.": {
+        "On PubMed, the full system outperforms Longformer-Ext and other extractive baselines, showing that the added topic and hierarchy cues improve ROUGE scores.": {},
+        "Ablation evidence confirms that removing either the topic module or the hierarchy module hurts performance, so both components contribute independently to the final model.": {},
+        "The authors also frame comparative-graph guidance against real summaries as a future mechanism for steering sentence selection toward gold-like outputs.": {}
+      }
+    },
+    "The authors note one limitation: the model still has room to improve in extracting hierarchical information from text.": {}
+  }
+}

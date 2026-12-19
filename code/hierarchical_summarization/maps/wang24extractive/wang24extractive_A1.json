@@ -1,0 +1,90 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "Because transformer encoders treat documents as flat sequences, the paper argues that long-document summarization must recover hierarchical structure and local topic cues that standard models miss.": {
+      "The paper notes that transformer language models still flatten text into a linear sequence, which leaves paragraph and sentence hierarchy under-modeled.": {
+        "Ma et al. embedded topic features extracted by NTM into BERT, showing that topic-aware representations can improve summary quality.": {},
+        "Longer documents can depress summarization performance, as shown by PEGASUS scoring slightly lower on ArXiv than on PubMed because ArXiv articles are much longer on average.": {},
+        "On CNN/DM, the topic branch is described as giving a more comprehensive representation of news topics that complements the Transformer encoder.": {}
+      },
+      "By injecting topic features into BERT, prior work shows that topic-aware representations can improve summary quality.": {},
+      "To recover finer structure, the hierarchical branch encodes sentence-level positions using both the paragraph index and the sentence index within that paragraph.": {
+        "The hierarchical branch uses the paragraph index to mark which paragraph a sentence belongs to, giving the model coarse document structure beyond a flat token order.": {},
+        "Within each paragraph, the hierarchical branch also encodes the sentence’s own position, so neighboring sentences can be distinguished even when they share the same paragraph.": {},
+        "By combining paragraph-level and within-paragraph positions, the sentence-level hierarchy supplies a two-scale structural signal for long-document summarization.": {}
+      },
+      "On the CNN/DM analysis, the authors describe the topic branch as providing a more comprehensive representation of news topics that complements the Transformer encoder.": {},
+      "In long documents, different chapters often express different topics, so local topic cues help the model understand article content more deeply.": {
+        "Ablation evidence suggests that chapter-level topic cues make the article content easier to understand and lead to higher-quality summaries.": {},
+        "The conclusion frames the model as a response to long-text summarization challenges caused by many topics and complex document hierarchy.": {},
+        "Combining local topic information with hierarchical text structure is presented as the key design choice for improving summaries of long documents.": {}
+      }
+    },
+    "For PubMed, the hierarchy-aware setup also uses eight section-title categories such as introduction, background, method, result, and conclusion to align content with section semantics.": {
+      "For long-text summarization, the paper argues that a transformer-only encoder is not enough, since long inputs raise computational cost and still miss hierarchical organization.": {},
+      "After contextual encoding, the local topic module assigns topic information to each sentence segment, linking sentence representations to the segment they belong to.": {
+        "Transformer language models still flatten text into a linear sequence, so the paper motivates local topic modeling as a way to restore the hierarchy that sequence encoders overlook.": {},
+        "In long-text summarization, standard extractive models can overemphasize global topics and miss local context inside topic segments, making segment-level topic assignment useful.": {}
+      },
+      "Because long documents contain multiple topics, the hierarchy-aware design also aims to capture chapter-level topic cues that help the model understand article content more deeply.": {
+        "Because long documents often mix several themes, the local topic branch is designed to recover chapter-level cues that a flat encoder can miss.": {
+          "The local topic branch complements the Transformer encoder by building a more comprehensive representation of news topics.": {},
+          "For long documents, chapter-level topic cues are useful because different chapters often express different themes.": {},
+          "By recovering segment-level topic information, the local topic branch helps the model preserve cues that a flat encoder can overlook.": {}
+        },
+        "For long-text summarization, transformer-only encoders are described as costly and insufficient because document length is much greater than in ordinary NLP tasks.": {},
+        "Using transformer pre-training models as encoders, the method also represents documents with graph-like structures to better handle long text.": {},
+        "Traditional extractive summarization has often relied on graph-based or clustering-based unsupervised methods before newer hierarchy-aware designs.": {
+          "Traditional extractive summarization often used graph-based or clustering-based unsupervised methods before hierarchy-aware models became common.": {},
+          "Reducing the information burden on readers is a key motivation for text summarization, especially when source documents contain redundant content.": {}
+        },
+        "After contextual encoding, the local topic information extraction module assigns topic information to each sentence segment it belongs to.": {}
+      },
+      "Built on a transformer backbone, the proposed model adds a local topic extraction module and a hierarchical extraction module to recover both topic information and document structure.": {
+        "Long-document summarization is harder because standard extractive models emphasize global topics and miss local contextual cues inside topic segments.": {
+          "Once the document representation is produced by the encoder, the local topic extraction module routes it into segment-specific topic extraction.": {}
+        },
+        "Transformer-only encoders are described as insufficient for long inputs, since document length increases computational cost and still leaves hierarchical organization under-modeled.": {}
+      },
+      "The PubMed setup treats section titles as an additional structural signal, using eight labels to map sentences to section semantics such as introduction, background, method, result, and conclusion.": {}
+    },
+    "Ablation results indicate that local topic information and document hierarchy each improve summary quality, and their combination works best on long documents.": {
+      "The hierarchical branch helps by restoring document structure that transformer language models tend to flatten into a linear sequence.": {
+        "After contextual encoding, the local topic module assigns a topic label to each sentence segment so the model can preserve segment-specific content cues.": {},
+        "The encoder stacks 12 enhanced transformer layers and then predicts sentence scores for extractive selection.": {}
+      },
+      "The paper frames its design around the impact of multiple topic information and the inherent hierarchical structure of long texts on summary quality.": {}
+    },
+    "To address those gaps, the proposed extractive model combines a local topic information extraction module with a text hierarchical extraction module for long texts.": {
+      "At the same time, the hierarchical branch injects paragraph and sentence position signals so the model can distinguish where a sentence sits inside the document structure.": {
+        "The sentence-level hierarchy uses the paragraph index to indicate which paragraph contains a sentence, adding coarse document structure beyond flat token order.": {}
+      },
+      "Prior work also shows that embedding topic features into BERT can improve summary quality, supporting the use of topic information in extractive summarization.": {},
+      "In comparative analysis, combining local context with hierarchical structure is reported to improve long-text extractive summarization performance.": {},
+      "Because long documents often contain multiple topics, the local topic branch is meant to capture chapter-level topic cues that help the model understand article content more deeply.": {}
+    },
+    "Encoding sentence segments with LSTM-Minus provides distributed segment representations by subtracting hidden states, which helps the model learn sentence-level information from both external and internal cues.": {
+      "The hierarchical branch encodes sentence-level structure with two positional cues: the paragraph index and the sentence index within that paragraph.": {
+        "The authors note that hierarchical position cues help recover sentence-level information that flat Transformer encoders tend to miss.": {}
+      },
+      "By subtracting hidden states, LSTM-Minus produces distributed segment embeddings that fuse external context with internal segment information.": {
+        "The sentence-level hierarchy adds two positional cues: the paragraph index and the sentence index within that paragraph.": {},
+        "By marking both the containing paragraph and the sentence’s location inside it, the hierarchical branch gives the model coarse-to-fine structural signals beyond flat token order.": {}
+      },
+      "On long-text benchmarks, the proposed approach is reported to improve summarization quality by integrating local context with hierarchical structure information.": {},
+      "In the CNN/DM analysis, topic-aware representations are described as complementing the Transformer encoder and yielding more comprehensive news-topic coverage.": {},
+      "Combining local topic information with hierarchical text structure is presented as a way to handle the abundance of topics and complex hierarchy in long-document summarization.": {}
+    },
+    "At the method level, the local topic module assigns topic information to each sentence segment after contextual encoding, while the hierarchical branch adds paragraph and sentence position information.": {
+      "For sentence-level hierarchy, the model encodes two positional signals: the paragraph index that contains a sentence and the sentence’s own position inside that paragraph.": {
+        "The sentence-level hierarchy gives each sentence coarse document structure by marking which paragraph contains it.": {},
+        "Within a paragraph, the hierarchical branch also records a sentence’s own location so neighboring sentences remain distinguishable.": {}
+      },
+      "By complementing the Transformer encoder with topic ideas from news text, the topic module aims to build a more comprehensive representation and improve generated summary quality.": {},
+      "The local topic branch is motivated by the fact that long documents often contain different topics in different chapters, so chapter-level topic cues help the model understand article content more deeply.": {
+        "The conclusion frames the local topic branch as one part of a broader response to long-text summarization, where many topics and complex document hierarchy must be handled together.": {}
+      }
+    },
+    "In experiments, the model is evaluated with ROUGE-L, ROUGE-N, ROUGE-W, and ROUGE-S to measure overlap between generated summaries and references.": {},
+    "On PubMed and CNN/DM, the proposed approach outperforms baselines such as TextRank and benefits from combining paragraph-level topic information with hierarchical structure.": {}
+  }
+}

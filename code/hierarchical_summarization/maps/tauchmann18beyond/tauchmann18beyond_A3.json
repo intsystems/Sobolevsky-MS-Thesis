@@ -1,0 +1,79 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Such a summary would ideally present the most general issues of a given topic and allow for more in-depth information on specific aspects within said topic.": {
+      "Automatic summarization has so far focused on datasets of ten to twenty rather short documents, typically news articles.": {
+        "The most prominent document collections from the DUC and TAC conferences have, for example, only about 6,700 (DUC '04) and 17,400 (DUC '06) tokens per topic cluster.1 This evaluation setup does not cover the full potential of automatic summarization, which could easily aggregate collections of over hundred documents with more than 100,000 tokens.": {},
+        "In large heterogeneous document collections, there are important facts and arguments that appear only in few of the available documents and are therefore missed by generic summary strategies and absent from both automatic and reference summaries.": {
+          "This yields a bias in the resulting summary, as the annotators will gradually shift their notion of what is important – especially in heterogeneous low-redundancy texts where frequency of occurrence is not a good indicator for importance.": {}
+        }
+      },
+      "But automatic systems could in theory analyze hundreds of documents from a wide range of sources and provide an overview to the interested reader.": {},
+      "In this paper, we present a new approach for creating hierarchical summarization corpora from large, heterogeneous document collections.": {
+        "Methods for automatically creating such hierarchical summaries are highly relevant to complex information seeking processes that assist users in gaining an overview and diving into specific facets of a controversial topic.": {},
+        "Our corpus can be used in a variety of problem settings within the field of automatic summarization, including table-of-contents generation, information exploration, structuring argumentative information, but also generic and query-based summarization.": {}
+      },
+      "Automatically created summaries are most useful if they allow readers to save time when reading long and/or many documents from a large number of sources.": {
+        "Corpora covering only a few narrow queries also lack the general overview of the large variety of facets typically discussed in broad and large collections.": {},
+        "While all topic clusters are much larger than the commonly used DUC'06 data, we sample three large (> 125,000 tokens), four medium-sized (>50,000), and three smaller topic clusters (<50,000).": {}
+      },
+      "With increasing volume, velocity, and variety of the source documents, it gets, however, extremely difficult to construct suitable evaluation corpora.": {
+        "The most prominent document collections from the DUC and TAC conferences have, for example, only about 6,700 (DUC '04) and 17,400 (DUC '06) tokens per topic cluster.1 This evaluation setup does not cover the full potential of automatic summarization, which could easily aggregate collections of over hundred documents with more than 100,000 tokens.": {}
+      },
+      "This yields a bias in the resulting summary, as the annotators will gradually shift their notion of what is important – especially in heterogeneous low-redundancy texts where frequency of occurrence is not a good indicator for importance.": {
+        "In large heterogeneous document collections, there are important facts and arguments that appear only in few of the available documents and are therefore missed by generic summary strategies and absent from both automatic and reference summaries.": {
+          "With increasing volume, velocity, and variety of the source documents, it gets, however, extremely difficult to construct suitable evaluation corpora.": {}
+        },
+        "In this section, we describe the content selection step, including the heterogeneous sources we use as input data, our methodology to frame the selection of important information nuggets as a crowdsourcing task, and the analysis of the resulting data.": {},
+        "Each node v ∈ V contains one or more information nuggets.": {}
+      },
+      "The resulting hierarchical summaries can be viewed from two perspectives: The root nodes and main branches of each tree in the hierarchy can be considered a generic summary, while each individual tree focuses on a specific facet discussed in the document collection yielding multiple aspect-oriented summaries.": {
+        "Methods for automatically creating such hierarchical summaries are highly relevant to complex information seeking processes that assist users in gaining an overview and diving into specific facets of a controversial topic.": {},
+        "Alternatively, the user may structure nodes both vertically by descending salience and granularity and horizontally in new facet trees if they discuss a new facet of the overall topic.": {},
+        "We introduced a novel approach to construct hierarchical summarization corpora, which enables us to summarize information from large document collections in a structured way.": {}
+      },
+      "Methods for automatically creating such hierarchical summaries are highly relevant to complex information seeking processes that assist users in gaining an overview and diving into specific facets of a controversial topic.": {
+        "However, we require new hierarchical summarization corpora in or-": {},
+        "Our approach is suitable to create such corpora for large, heterogeneous datasets of over 100,000 tokens spanning multiple genres (e.g., scientific articles, blogs, forum posts).": {}
+      },
+      "This dataset consists of 49 broad educational topic clusters with about 40-100 English documents per topic cluster.": {
+        "Each node v ∈ V contains one or more information nuggets.": {},
+        "Using the T O metric, a hierarchy H1 with edges (v1, v2),(v2, v3) ∈ E1 (\"v1 over v2 over v3\") compared to a hierarchy H2 with edges (v3, v2),(v2, v1) ∈ E2 (\"v3 over v2 over v1\") would yield a score of T O(H1, H2) = 1 (a perfect match), which contradicts our notion of a hierarchy branching from general to specific information.": {},
+        "Therefore, we propose our new modification called the hierarchy overlap": {}
+      },
+      "In each HIT, we ask the crowd workers to mark all facts, opinions, hypotheses/statements and claims (called information nuggets henceforth) that they would include in a summary on the overall topic of the document collection.": {
+        "Our notion of information nugget is similar to previous definitions of nugget (Voorhees, 2004; Benikova et al., 2016) and semantic content unit (Nenkova et al., 2007).": {},
+        "Workers should select only information nuggets of at least three words and a maximum length of one sentence.": {}
+      },
+      "After collecting the information nuggets through a crowdsourcing approach, we structure them into hierarchies.": {
+        "Within our corpus repository, we provide the source documents, the original information nuggets from Amazon Mechanical Turk, and the post-processed nuggets that serve as input for the annotation tool.": {},
+        "We propose a new annotation process and a tool supporting this process.": {},
+        "We analyze the resulting hierarchies by means of a novel evaluation metric we call hierarchy overlap.": {}
+      }
+    },
+    "But automatic systems could in theory analyze hundreds of documents from a wide range of sources and provide an overview to the interested reader.": {
+      "Automatic summarization has so far focused on datasets of ten to twenty rather short documents, typically news articles.": {},
+      "Such a summary would ideally present the most general issues of a given topic and allow for more in-depth information on specific aspects within said topic.": {
+        "Automatic summarization has so far focused on datasets of ten to twenty rather short documents, typically news articles.": {}
+      },
+      "Automatically created summaries are most useful if they allow readers to save time when reading long and/or many documents from a large number of sources.": {
+        "For the first step, content selection, we use crowdsourcing, which allows us to process large document collections.": {}
+      },
+      "For the first step, content selection, we use crowdsourcing, which allows us to process large document collections.": {
+        "For the second step, we rely on expert annotators and provide them with clear guidelines and a novel opensource annotation tool enabling the hierarchical organization of the content.": {}
+      }
+    },
+    "This will save much time when creating large multi-faceted summarization corpora compared to summarizing documents for a few predefined facets, as it has been done, for example, for TAC 2010.": {
+      "By considering a tree's depth, we additionally gain control over the length and the level of detail of the resulting summaries.": {
+        "Furthermore, we provide detailed information on our crowdsourcing setup and we publish the novel annotation tool for hierarchical summarization as open-source software in order to foster the creation of new summarization corpora.2": {}
+      }
+    },
+    "In this section, we describe the content selection step, including the heterogeneous sources we use as input data, our methodology to frame the selection of important information nuggets as a crowdsourcing task, and the analysis of the resulting data.": {
+      "Furthermore, we provide detailed information on our crowdsourcing setup and we publish the novel annotation tool for hierarchical summarization as open-source software in order to foster the creation of new summarization corpora.2": {},
+      "Figure 1 shows the main steps of our corpus construction approach.": {}
+    },
+    "$+ b \\cdot SupO(H1, H2) + c \\cdot SubO(H1, H2)$": {
+      "Using the T O metric, a hierarchy H1 with edges (v1, v2),(v2, v3) ∈ E1 (\"v1 over v2 over v3\") compared to a hierarchy H2 with edges (v3, v2),(v2, v1) ∈ E2 (\"v3 over v2 over v1\") would yield a score of T O(H1, H2) = 1 (a perfect match), which contradicts our notion of a hierarchy branching from general to specific information.": {},
+      "which is the weighted sum of T O, the superset overlap SupO, and the subset overlap SubO score.": {}
+    }
+  }
+}

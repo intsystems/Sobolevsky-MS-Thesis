@@ -1,0 +1,77 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "The paper asks whether modern multi-document summarization models implicitly synthesize conflicting inputs rather than merely compressing them.": {
+      "The study presents implicit synthesis as a new question for multi-document summarization, asking how capable modern systems are at combining conflicting evidence.": {},
+      "Off-the-shelf neural multi-document summarizers are reported to be inconsistent and insensitive when asked to perform synthesis.": {
+        "The authors claim this is the first study to examine implicit synthesis in summarization and to gauge how capable modern models are at it.": {},
+        "In their experiments, off-the-shelf neural multi-document summarizers are found to be only somewhat inconsistent and insensitive when synthesis is required.": {}
+      },
+      "At inference time, the paper uses diverse candidate generation followed by selection against an expected aggregate measure derived from the inputs.": {},
+      "In standard multi-document summarization, the inputs are treated as a set of documents paired with a target summary, rather than as a single source text.": {}
+    },
+    "Framing synthesis as an aggregation problem, the paper treats summaries as approximate weighted means over latent input aspects for both sentiment and treatment-effect settings.": {
+      "The authors frame the study as a question about whether modern multi-document summarizers implicitly perform synthesis rather than simple compression.": {
+        "In the abstract, the paper asks how far modern multi-document summarizers go in performing this kind of synthesis implicitly.": {},
+        "The authors conclude that synthesis has been outlined and investigated as a distinct problem for some summarization tasks.": {}
+      },
+      "Evaluating ordering effects requires permuting the input set, generating a summary for each permutation, and estimating the synthesized aspect from the output.": {
+        "Existing models are reported to be overly reactive to ordering changes while remaining too weakly responsive to shifts in input composition.": {},
+        "The ordering test measures whether the synthesized aspect changes when the same input set is permuted before summarization.": {},
+        "Sensitivity to input order is evaluated specifically with respect to the synthesized aspect of interest, not just surface wording differences.": {}
+      },
+      "Across the reported systems, the strongest models still show two failures: excessive sensitivity to input order and insufficient sensitivity to changes in input composition.": {
+        "Across the reported systems, the strongest models still fail in two ways: they react too much to input order and too little to shifts in input composition.": {},
+        "Evaluating ordering effects requires permuting the same input set and checking whether the synthesized aspect changes across permutations.": {}
+      },
+      "On the benchmarked tasks, good summaries are expected to reflect the mean and spread of sentiment in the input critiques, not just a generic consensus.": {}
+    },
+    "For the ordering study, the authors permute inputs, generate summaries, and estimate the synthesized aspect to measure how much output changes with order.": {
+      "In the conclusion, the authors describe synthesis as a problem they have outlined and investigated for summarization tasks.": {
+        "In the abstract, the authors ask whether modern multi-document summarizers implicitly perform synthesis rather than simple compression.": {},
+        "The paper reports that strong summarizers remain only partially synthesis-capable, reacting too much to document order and too little to changes in the evidence mix.": {},
+        "Framing synthesis as a distinct summarization question, the study examines how far current models can combine conflicting inputs into a coherent summary.": {}
+      },
+      "The ordering experiment isolates permutation effects by comparing summaries produced from the same inputs in different orders.": {
+        "The ordering benchmark shows that even strong summarizers change too much when only the document sequence changes.": {},
+        "Across the reported systems, ordering effects expose imperfect synthesis: summaries are over-sensitive to order but not to the underlying evidence mix.": {},
+        "Because the same inputs are reused across permutations, the experiment measures stability of the synthesized aspect rather than content selection.": {},
+        "Evaluating permutation sensitivity requires generating one summary per input order and then estimating the synthesized aspect from each output.": {}
+      },
+      "On the ordering benchmark, the study asks whether models remain stable when only the sequence of documents changes.": {
+        "Even the strongest systems still fail in two ways: summaries change too much when documents are permuted and too little when the evidence mix changes.": {},
+        "The abstract characterizes this behavior as partial synthesis, meaning the models combine conflicting inputs only imperfectly.": {}
+      },
+      "The paper reports that even strong summarizers are overly sensitive to input order, revealing imperfect synthesis behavior.": {},
+      "Using each permuted input set, the authors generate a summary and then estimate the resulting synthesized aspect with a measurement model.": {
+        "Generating one summary per permutation lets the authors compare outputs from identical documents arranged in different orders and quantify permutation sensitivity.": {},
+        "Using a measurement model after summarization, the study estimates the synthesized aspect from each output instead of relying only on surface-form differences.": {},
+        "In the composition study, the authors progressively delete positive or negative reviews from mixed movie-review sets to test whether summaries track the shifting evidence balance.": {}
+      }
+    },
+    "To test this idea, the study evaluates transformer summarizers and GPT-4 alongside opinion-summarization baselines such as PlanSum, QT, AceSum, and REFLECT.": {
+      "The paper argues that implicit synthesis is a new summarization problem, asking how far modern multi-document models can combine conflicting evidence rather than merely compress it.": {},
+      "At inference time, the authors also test a simple candidate-selection strategy that generates diverse outputs and keeps the one most aligned with an expected aggregate measure from the inputs.": {}
+    },
+    "Motivating synthesis with movie-review meta-reviews and clinical-trial evidence, the authors argue that good summaries should reflect the balance of opinions or findings across inputs.": {
+      "The experiments show that even strong summarizers remain too sensitive to input order and too insensitive to shifts in the mix of positive versus negative evidence.": {},
+      "In the introduction, the authors state that a good summary of mixed reviews should convey both disagreement and the main positive and negative attributes.": {},
+      "To probe ordering effects, the authors permute the input set, generate a summary for each permutation, and estimate the synthesized aspect from the resulting output.": {
+        "For the ordering study, the authors generate a summary for each permuted input set and then infer the synthesized aspect from the resulting output.": {},
+        "In the composition experiments, the paper progressively removes positive reviews or negative reviews from mixed movie-review sets to test whether summaries follow the changing evidence balance.": {}
+      },
+      "For composition tests, the paper progressively deletes positive reviews or negative reviews from mixed movie-review sets to see whether summaries track the changing balance.": {}
+    },
+    "Across the benchmarked systems, off-the-shelf models only partially synthesize and remain overly sensitive to input order while reacting too weakly to changes in input composition.": {},
+    "In the composition experiments, the paper removes positive or negative reviews from mixed sets to probe whether summaries track shifts in evidence balance.": {
+      "The abstract reports that existing models are under-sensitive to composition changes, so summaries often fail to shift enough when the evidence mix changes.": {},
+      "By progressively removing either positive or negative inputs from mixed movie-review sets, the experiment checks whether summaries follow the changing sentiment balance.": {},
+      "On mixed-review examples, a good summary is expected to preserve both disagreement and the main positive and negative attributes, not just a generic average.": {},
+      "The composition test varies the ratio of positive to negative reviews by deleting 10% to 100% of one polarity while keeping the other fixed.": {}
+    },
+    "As a remedy, the authors propose an inference-time diverse-beam selection method that chooses candidate summaries aligned with a predicted aggregate measure and improves synthesis metrics.": {
+      "Because the selected summary must match a predicted aggregate measure, the method uses a measurement model to score candidate beams before choosing the output.": {},
+      "On the reported benchmarks, inference-time selection improves synthesis performance, showing that diverse candidate generation can recover better summaries without retraining the base model.": {},
+      "The authors note that the observed gains are still bounded by the underlying summarizer, so proxy-metric alignment cannot fully overcome model limitations.": {}
+    }
+  }
+}

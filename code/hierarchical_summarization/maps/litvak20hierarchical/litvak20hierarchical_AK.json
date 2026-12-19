@@ -1,0 +1,98 @@
+{
+  "Hierarchical Summarization of Financial Reports with RUNNER.": {
+    "The task is to summarize financial reports (from the FNS 2020 dataset).": {
+      "There are several differences of financial reports from other texts (news, articles, etc.).": {
+        "Reports are lengthier.": {},
+        "They also have many sections.": {},
+        "Such reports are written using special terms, numerical data and tables (financial \"language\").": {}
+      }
+    },
+    "We propose a new system for summarizing financial reports called RUNNER.": {
+      "It ultilizes two main methods: topic modeling (TM) and discourse parsing (DP) and works in eight stages.": {},
+      "1. Text preprocessing (cleaning, sentence splitting and tokenization).": {
+        "The FNS 2020 dataset's files (converted from PDFs to plain text) have a lot of noise from tables, figures and metadata.": {},
+        "Cleaning includes measuring the ratio between text and numbers and ratio between number of words and whitespaces.": {
+          "If the line's ratios are below 0.4, it is removed.": {}
+        },
+        "We find and mark entities such as URLs, phone numbers, dates, timestamps and emails using regular expressions.": {},
+        "Non-Unicode characters were filtered out.": {}
+      },
+      "2. Section segmentation.": {
+        "The section titles were extracted following hard-coded heuristics. ": {},
+        "The extracted candidates were then compared against a list of 13 manually edited titles (with Jaccard similarity above 0.4 to one of the titles).": {}
+      },
+      "3. Discourse parsing of aech section.": {
+        "We used the CODRA parser.": {},
+        "It starts by breaking text into EDUs (Elementary Discourse Units, i.e. parts of sentences).": {},
+        "The CODRA segmenter performs sentence-level and EDU-level segmentation analysis for the discourse parsing process.": {},
+        "Every EDU is marked as a nucleus (an essential part) or a satellite (a complementary part of the related nucleus), based on the relation that they are connected to (elaboration, same-unit, etc.).": {}
+      },
+      "4. Topic modelling.": {
+        "We applied Latent Dirichlet Allocation (LDA) to all files in dataset using a predefined number of topics (4, 6 or 10).": {}
+      },
+      "5. Topic-to-text assignment.": {
+        "Each sentence (or EDU) represented by a leaf node of the discourse tree is assigned to one of the topics obtained by LDA (as a maximum sum of topic probabilities p(t|w) for all sentence S words w ∈ S).": {}
+      },
+      "6. Topic distribution smoothing.": {
+        "Problem: two EDUs in one sentence or two sentences in the same paragraph may be assigned to the different topics.": {},
+        "Approach: extrapolate one dominant topic to the entire block of adjacent sentences and sentence parts connected by a direct discourse relation.": {},
+        "We denote nodes with at least one leaf node as “simple” and all leaves in its subtree are assigned to one dominant topic.": {
+          "Important information usually comes first in the sentence.": {},
+          "We calculate the final impact factor N I of node n as follows: N I(n) = 3i=1 wi × fi (n), where f1 is a relative depth feature, f2 is a position feature, f3 is a discourse label feature, w1 = 0.5, w2 = 0.3, and w3 = 0.2.": {},
+          "The final dominant topic for a “simple” subtree is calculated as follows: maxt∈T { Sum of n∈leaves N I(n) ∗ score_t,n }.": {},
+          "We experimented with a second strategy of sentence topic assignment - assigning a dominant topic to each leaf with their vectors of topic weights v~n = (w_t1 , w_t2 , . . . , w_t|T | ), where w_ti is a normalized sum of topic t_i probabilities for all sentence words.": {}
+        }
+      },
+      "7. Summarization.": {
+        "We use a greedy strategy for the entire report.": {
+          "All topics t are ranked by their importance T I(t) (normalized sum of their probabilities for all document/section words).": {},
+          "Then, summaries are created by extraction of nuclei from each topic in the topics' importance order until the maximum length limit is reached (1000 words).": {}
+        },
+        "Then, we use a greedy strategy for section summarization.": {
+          "All nuclei are ranked by their importance, calculated as N I(n) × T I(dt), where dt is a dominant topic assigned to m.": {},
+          "Then, summaries are created by extraction of nuclei in their importance order, until the maximum length limit is reached (100 words).": {}
+        }
+      },
+      "8. Hierarchical visualization.": {
+        "RUNNER creates an interactive HTML file with data from all the stages for a user to browse.": {
+          "The file contains the following sections: (1) original text; (2) processed XML text after cleaning and section segmentation; (3) discourse trees for all the sections; (4) sentences (nodes) with assigned topics after smoothing; (5) the final hierarchical tree with the section summaries, and (6) a general report summary.": {}
+        }
+      }
+    },
+    "We conduct a variety of experiments to test out RUNNER.": {
+      "The dataset is FNS 2020.": {
+        "The source files are UK annual reports (80 pages each average).": {
+          "Files length were reduced to 15000 characters to be able to process in feasible time limit (20 minutes per file at most).": {}
+        },
+        "The training set consists of 3000 files with 3-4 human-generated summaries as the golden set.": {},
+        "The evaluation set consists of 500 files.": {}
+      },
+      "We evaluate several baseline methods and RUNNER variants.": {
+        "We evaluate four variations of RUNNER_ij, which are combinations of two strategies for node importance calculation (i ∈ {1, 2}) and two strategies of summarizaion (j ∈ {1, 2}).": {},
+        "We compare the model variants with two baseline methods — MUSE and POLY. ": {
+          "MUSE is a supervised approach based on a genetic algorithm.": {},
+          "POLY is an unsupervised approach based on linear programming.": {}
+        }
+      },
+      "First, we performed extrinsic evaluation.": {
+        "It involved comparing the clustering of summaries to that of the original reports.": {},
+        "First, we preprocessed texts with TF-IDF and principal component analysis.": {},
+        "Then, we used K-means with three clusters to cluster original reports and summaries.": {},
+        "Metrics to compare between clustering results include: the Davies-Bouldin index (DBI), the Dunn index (DI), the Silhouette coefficient (SC), inter-cluster distance (inter-CD), intra-cluster distance (intra-CD), maximum radius (MR), average radius (AR), Precision, Recall, and Purity for all clusters of summaries.": {
+          "Inter-CD is calculated as the sum of the square distance between each cluster centroid.": {},
+          "Intra-CD is defined as the sum of the square distance from the items of each cluster to its centroid.": {},
+          "MR is the largest distance from an instance to its cluster centroid.": {},
+          "AR is sum of the largest distances in each cluster divided by the number of clusters.": {},
+          "We assume that clusters of reports are the ground truth.": {}
+        },
+        "RESULTS: original reports have the best scores on the most of metrics, but RUNNER produces summaries with second best scores for seven out of ten metrics.": {
+          "This means that it succeeds to keep the most representative information and filter out the redundant one in its summaries.": {}
+        }
+      },
+      "Then, we also used intrinsic evaluation.": {
+        "We applied three ROUGE metrics — ROUGE-1, ROUGE-2, and ROUGE-L — to MUSE, POLY and 4 RUNNERs": {},
+        "RESULTS: RUNNER performs better than POLY (both are unsupervised), and even outperforms MUSE (which is supervised) in one metric (ROUGE-L, Precision), meaning that its summaries are less “scattered” and more coherent.": {}
+      }
+    }
+  }
+}

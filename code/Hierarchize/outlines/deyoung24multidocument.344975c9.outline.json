@@ -1,0 +1,914 @@
+{
+  "id": "0963cfcf7e4a414f828cd5336ea4e82b",
+  "text": "Do Multi-Document Summarization Models Synthesize?",
+  "source": null,
+  "children": [
+    {
+      "id": "c039f6713cf6440088961c9485f2bbaa",
+      "text": "In this paper we ask: To what extent do modern multi-document summarization models implicitly perform synthesis in tasks with potentially conflicting inputs?",
+      "source": null,
+      "children": [
+        {
+          "id": "8502cc78ce94417ebafe40d43ec43816",
+          "text": "Multi-document summarization entails producing concise synopses of collections of inputs.",
+          "source": null,
+          "children": [
+            {
+              "id": "1cbdd3c94d9c408e86eecdeb60a94b22",
+              "text": "Examples of MDS include summarizing news articles (Dang, 2005; Fabbri et al., 2019; Gholipour Ghalandari et al., 2020; Evans et al., 2004), answering questions from multiple sources (Dang, 2006), and producing overviews of scientific literature (Liu et al., 2018; Lu et al., 2020; Molla and Santiago-Martinez, 2012; Wallace et al., 2021; DeYoung et al., 2021).",
+              "source": null,
+              "children": []
+            },
+            {
+              "id": "3bb5795e19fd487fb3160bcfc95d9cf6",
+              "text": "Multiple works have attempted gauge the difficulty of multi-document summarization.",
+              "source": null,
+              "children": [
+                {
+                  "id": "28a027cc3cdb44d9a7ab6c36f60e5700",
+                  "text": "Wolhandler et al. (2022) measures the difficulty of abstractive multi-document news summarization as a function of inputs necessary to produce a final summary; they find that two to four well-chosen documents can cover a news topic sufficiently for the summarizer.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "4b8083fb93f84391861df7625057062d",
+                  "text": "They also find systematic reviews are particularly ill-suited to this minimal covering approach.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "65a374da81be4901988fd50ef6b1b9d6",
+                  "text": "Giorgi et al. (2022) study the impact of document retrieval behaviors on multi-document summarization performance, and find that models are sensitive to missing inputs.",
+                  "source": null,
+                  "children": []
+                }
+              ],
+              "collapsed": false
+            },
+            {
+              "id": "d9d5ea4d600f4bba8bbe9dda651bdc95",
+              "text": "We have focused our analysis on modern, neural abstractive models for conditional text generation (Bahdanau et al., 2015).",
+              "source": null,
+              "children": [
+                {
+                  "id": "83bef01678da4328a63c0951ea7fdc87",
+                  "text": "In light of their empirical success, we have specifically evaluated a set of Transformer-based (Vaswani et al., 2017) models which have recently been used for multi-document summarization (Beltagy et al., 2020; Zhang et al., 2020; Xiao et al., 2022; Raffel et al., 2020).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "72eb7ec03c5d432eba099278c2f47260",
+                  "text": "There has been some work on highlighting conflicting evidence in health literature specifically (Shah et al., 2021b,a), though this focused primarily on highlighting conflicting evidence and explicitly aggregating extracted content.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "collapsed": true
+        },
+        {
+          "id": "d22e687e2d264f2fa882a6316a2e450d",
+          "text": "In some applications models must synthesize inputs — i.e., aggregate potentially conflicting information — to yield an accurate synopsis.",
+          "source": null,
+          "children": [
+            {
+              "id": "c697f1a8352b4963b42306090ffd221b",
+              "text": "For example, a synopsis of film reviews written about a particular movie should reflect the average critic consensus.",
+              "source": null,
+              "children": [
+                {
+                  "id": "5d636d74853b4fcc90298ab6b50b9a5f",
+                  "text": "Consider the meta-reviews of movies featured on Rotten Tomatoes,1 which provide a consensus view of individual critic opinions.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "0096dc8fb5da4887ae5eef0d31e30cbc",
+                  "text": "These reviews should reflect the mean and range of sentiment implicit in the input critiques: A summary of mostly negative reviews (e.g., Gigli) should communicate that the film was widely panned; a summary of mixed reviews (The Fifth Element) ought to convey that critics disagreed and discuss the main positive and negative attributes.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "21aeed47cbff4d57adb971f6afa70715",
+              "text": "As a more consequential example, narrative summaries that accompany biomedical systematic reviews of clinical trial results should accurately summarize the potentially conflicting results from individual trials.",
+              "source": null,
+              "children": [
+                {
+                  "id": "48449c49cd364086b6cd7eee3b333e5c",
+                  "text": "Individual trials will often present conflicting evidence about whether or not a particular health intervention is effective.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "6cc61859d4e241049839dba36c7f3d8c",
+                  "text": "An ideal summary would appropriately weigh the findings presented in individual studies and reflect the evidence on balance.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "e7b7efe255e04d06b95d7a551d881eb2",
+              "text": "One view on synthesis might be that is a particular kind of sentence fusion (Barzilay and McKeown, 2005).",
+              "source": null,
+              "children": [
+                {
+                  "id": "22ee1ae45d2e4a1db58395a9fab410f0",
+                  "text": "However, past work on ‘‘fusing’’ sentences has assumed that the aim is to generate an output that contains the information common to similar sentences (Thadani and McKeown 2013).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "0aecc9ccba2a4a38be77d874f3d8f8b0",
+                  "text": "This is intuitive in the context of, e.g., summarizing multiple news articles covering the same event.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0057f63aedf14ff2bfe5132f4cf547e3",
+              "text": "But here we are interested in the more challenging setting in which the output should reflect an aggregate measure of potentially conflicting evidence or opinions.",
+              "source": null,
+              "children": []
+            }
+          ],
+          "collapsed": false
+        },
+        {
+          "id": "39fd11ea37a042899137f8e128451e7a",
+          "text": "In this work we evaluate neural MDS models with respect to two desiderata of multi-document synthesis: consistency and sensitivity.",
+          "source": null,
+          "children": [
+            {
+              "id": "dd6055231069491e873aa1298cd61d28",
+              "text": "First, summaries produced by models should be consistent with the input data, with respect to the latent property of interest.",
+              "source": null,
+              "children": [
+                {
+                  "id": "810a772b48a84b1aa1bb6160c7181d21",
+                  "text": "We expect summarization models to produce outputs consistent with inputs (Kryscinski et al., 2020; Nan et al., 2021), e.g., discussing the same types of entities (Nan et al., 2021) and allowing one to answer questions similar in a way that is consistent with individual inputs (Wang et al., 2020; Scialom et al., 2021).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "6fcbe84dc5ed40ebb8d4381e2a6c5725",
+              "text": "A corollary to this is that models should be sensitive to changes in the composition of inputs, e.g., removing most of the negative reviews from a set of inputs should yield a summary with a corresponding increase in the expressed sentiment.",
+              "source": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "e9ac342ddf9f4222adccd3f54b91e9e9",
+          "text": "To the best of our knowledge, this is the first work to investigate implicit synthesis in summarization, and the degree to which modern models are capable of this.",
+          "source": null,
+          "children": [
+            {
+              "id": "f7b1f4cd7e184453914f4422468982be",
+              "text": "Review and opinion summarization considers a similar task to ours: aggregating (usually product) reviews and opinions into a single coherent text, but none of the prior works in this direction directly probe model responsiveness to changes in input composition.",
+              "source": null,
+              "children": [
+                {
+                  "id": "a38a3f0cffe644c9b2cc349e774da801",
+                  "text": "Oved and Levy (2021) developed a system with a similar generate-then-select approach, however this work was focused on generating plausible summaries rather than accurate syntheses, by selecting amongst candidates via a voting mechanism designed to mimic human preferences.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "006fc24842fa438c92d9578e498f81a3",
+                  "text": "Other related work has considered generating personalized and/or aspect-oriented summaries (He et al., 2017; Angelidis and Lapata, 2018; Amplayo and Lapata, 2020, 2021; Amplayo et al., 2021; Angelidis et al., 2021).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "79724b00199844c8b47dca3f833c7507",
+              "text": "Also related is the work of Chu and Liu (2019), which considered unsupervised approaches to multi-document summarization of Yelp! and Amazon reviews, but the synthesis aspect is not their main focus.",
+              "source": null,
+              "children": [
+                {
+                  "id": "8d8dbd69b60047af863ae48146c6d8af",
+                  "text": "They adopt an auto-encoder that ‘‘decodes’’ the mean of input representations to target summaries.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "2cfed47d654f4474bffb331bf6eb94de",
+                  "text": "They similarly note that output texts should convey mean input sentiment, and report ‘‘sentiment accuracy’’ as one of their metrics.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "bd70aa854b834779aa6ebb57c524f1c0",
+                  "text": "However, they consider only unsupervised settings (rather than the SOTA fine-tuned summarization models we have evaluated).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "c73267093aa84e55b6d2c176d440dafe",
+              "text": "This work is also related to the emerging body of work on analyzing neural NLP models, their behaviors, ‘‘knowledge’’, and ‘‘abilities’’ in general (e.g., Linzen et al., 2016; Tenney et al., 2019; Petroni et al., 2019; Niven and Kao, 2019; Meng et al., 2022).",
+              "source": null,
+              "children": [
+                {
+                  "id": "086c811bb30649b1a197231ab9c18117",
+                  "text": "There has been some work specifically on analyzing neural summarization models.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "c15a45bbf42448ee951b268453e5407b",
+                  "text": "Xu et al. (2020a) investigated when a model is likely to copy rather than generate.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "0fd77026173a4b7ea67747a8307bd719",
+                  "text": "Xu and Durrett (2021) assessed when models were relying on the local input to produce particular output tokens, and when they instead rely mostly on a background language distribution acquired in pre-training.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "d327f0ee95134b3c88d8cb49ddbf1620",
+                  "text": "In contrast to Giorgi et al. (2022) we explore beyond surface forms and explore the specific aspect of text synthesis.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9162844d09194a26aefba1a860df47cd",
+      "text": "We show that existing models are partially able to synthesize implicitly, but do so imperfectly: the aggregation they perform is sensitive to input ordering, and they are not as sensitive to perturbations in the composition of inputs as one would hope.",
+      "source": null,
+      "children": [
+        {
+          "id": "b3b4a58e3b304200bea0f05f6923dab6",
+          "text": "We run experiments over opinion and evidence synthesis datasets using a suite of summarization models, from fine-tuned transformers to GPT-4.",
+          "source": null,
+          "children": [
+            {
+              "id": "2ae037990ed64b44aa739629d9120cab",
+              "text": "We evaluate a suite of transformer (Vaswani et al., 2017) summarization models: Pegasus (Zhang et al., 2020), Longformer (Beltagy et al., 2020), PRIMERA (Xiao et al., 2022), T5 (Raffel et al., 2020) and Flan-T5 (Chung et al., 2022), and GPT-4 (OpenAI, 2023).",
+              "source": null,
+              "children": [
+                {
+                  "id": "f14316bb4d0548a797cb4ebb75cc6819",
+                  "text": "PRIMERA was designed and pre-trained specifically for multi-document summarization.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "623e5290983042af8047efcc1481f44e",
+                  "text": "Though not explicitly designed as multi-document summarization models, both Pegasus (Zhang et al., 2020) and T5 (Amplayo et al., 2021) have been used on multi-document tasks, while Longformer has been used for a related multi-document summarization task (DeYoung et al., 2021).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "7b82e673d7114866b67b0d12d0583533",
+                  "text": "For GPT-4 we use one-shot system prompts designed specifically for each dataset.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "d40116aca62b4ad8876fa3a83ea2a261",
+              "text": "We fine-tuned each trainable transformer model on each dataset and performed a hyperparameter search over learning rates and training steps (retaining most parameter defaults).",
+              "source": null,
+              "children": [
+                {
+                  "id": "b789dab2bc8c42e0a9e3f3ea8edf9e7f",
+                  "text": "Models were fine-tuned using the Adam optimizer (Kingma and Ba, 2014), except Pegasus, which was fine-tuned with Adafactor (Shazeer and Stern, 2018),9 across several learning rates (1e-4, 1e-5, 1e-6), for up to 20k training steps.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "9b7b44374d8643c19f4a7b8f5d0508a8",
+                  "text": "We train with an effective batch size of 16 and floating point 168 precision on an NVIDIA RTX-8000 GPU (due to data size we can fit only a single instance in memory at a time for some models, and must use gradient accumulation).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "a3c07410535146ea97f193532e4667e7",
+                  "text": "The best model was selected based on ROUGE-1 performance on the validation set.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "89f4eb787d5e49de88bbe9591515d64d",
+              "text": "Beyond transformers, we consider models from the opinion summarization and content aggregation literature: PlanSum (Amplayo et al., 2020), QT (Angelidis et al., 2021), AceSum (Amplayo et al., 2021), and REFLECT (Song et al., 2022).",
+              "source": null,
+              "children": [
+                {
+                  "id": "bba0804bcb7c4ab393e60407310550c8",
+                  "text": "PlanSum (Amplayo et al., 2020) learns a (disentangled) sentiment and aspect model, and augments an LSTM equipped with an attention-copy mechanism (Bahdanau et al., 2014; Vinyals et al., 2015) with this information as a decoder.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "38548502b29d428c82c90c8e5bfff667",
+                  "text": "QT (Angelidis et al., 2021) learns a quantized embedding for each model input via an auto-encoder, then finds representative input sentences (via clustering and assignment) to use as summaries.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "ae3a3c632cc64ea8b1e0ba53724579b3",
+                  "text": "AceSum (Amplayo et al., 2021) adopts a hierarchical approach, representing each input document as sentences pooled over individual inputs, and passing this representation to a transformer (T5; Raffel et al., 2020), along with specific aspect or general codeword tokens and vocabulary embeddings, controlling what type of summary to produce (we focus on the general case).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "814336f45fe54187aee9ac51195141b8",
+                  "text": "REFLECT (Song et al., 2022) takes the hierarchical approach one step further, with a sentence level extraction phase (using aggregated token representations) followed by an abstraction phase (BART; Lewis et al., 2020), trained via standard MLE and via a reinforcement learning credit aware self-critic method (Rennie et al., 2017).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "e3aa52d83ef640bb8b2cb307b0ad512d",
+                  "text": "For all models we largely retained the original hyperparameters, with modifications to increase sequence lengths and decrease aspects (these models were developed around aspect summarization).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "34b25248326d48c7b554f480096993d4",
+              "text": "We have made an effort to fine-tune several popular summarization models, but limited our analysis to models of relatively modest size (due to the GPU memory required to train long sequence summarization models).",
+              "source": null,
+              "children": [
+                {
+                  "id": "74f18d73c7674a51a2985eab3b103397",
+                  "text": "These behaviors appear to change with larger models (e.g., the small vs base-sized models, GPT-4 (OpenAI, 2023)), but building robustness to perturbations while maintaining sensitivity to input composition is a non-obvious challenge.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dc40435c6fb3416cb271d86ea7fa5be5",
+          "text": "We use a meta-reviews dataset from Rotten Tomatoes (Leone, 2020) and a dataset of systematic reviews (meta-analyses) summarizing the evidence about medical interventions (Wallace et al., 2021).",
+          "source": null,
+          "children": [
+            {
+              "id": "eb6e359ff56f4302ac2cbc72bae6bfeb",
+              "text": "The first dataset is made up of movie reviews and associated meta-reviews summarizing these from Rotten Tomatoes.",
+              "source": null,
+              "children": [
+                {
+                  "id": "931f14d87be14dca926067e2c89d05f3",
+                  "text": "These meta-reviews synthesize the input reviews, reflecting the aggregate critic reception of a film.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "cb7bdfcbe6034884a6a34cc08a87498d",
+                  "text": "Each meta-review is associated with a numerical ‘‘Tomatometer’’ score, which is an overall measure of the fraction of reviews that were positive (according to Rotten Tomatoes staffers) for the corresponding film (so here the target aggregation function G would be this fraction).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "3e01575033ef44189e85f9bf1b8b915d",
+                  "text": "The Rotten Tomatoes dataset we use comprises 9,095 movies with meta-reviews constructed from 244,000 individual reviews (Table 2).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "3c235f9042be485cb06949b619aa3a0c",
+              "text": "We measure the property of interest in texts using a measurement model.",
+              "source": null,
+              "children": [
+                {
+                  "id": "e90941f265bc446fbda450025563211f",
+                  "text": "For this we use a measurement model g—here we fine-tune a BERT model (Devlin et al., 2019) using the continuous (fine-grained) sentiment targets provided in the SST dataset (Socher et al., 2013).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "716dcb4622864255bb48ad72815b1da3",
+                  "text": "We fine-tuned this model on the SST dataset for 3 epochs with a learning rate of 5e-5 using the HuggingFace library (Wolf et al., 2020) with no hyperparameter tuning.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "6aafb2107cf84d93b6ed8df06015f7ef",
+                  "text": "When applying this fine-tuned g to the movie meta-reviews, we find a reasonably strong correlation between our sentiment estimates and the ‘‘true’’ meta-review sentiment (‘‘Tomatometer’’ score): The R2 (centered) is 0.696, mean squared error (MSE) is 0.022, and Pearson’s r is 0.836.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "57aaaa84f5544ba19838370c9f7fb76a",
+              "text": "Our second dataset is a collection of systematic reviews from the Cochrane Collaboration.",
+              "source": null,
+              "children": [
+                {
+                  "id": "d304a41ef85b415995d8f46933f5b877",
+                  "text": "This dataset comprises roughly 2,600 systematic reviews summarizing a total of 16,500 clinical trials evaluating interventions in healthcare.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "b7628ff197284125b49c42b38bf13a6b",
+                  "text": "Each review includes a natural language summary and accompanying statistical meta-analysis results.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "20264c7b31ab49379d6f1f5efb832199",
+                  "text": "The latter provides an aggregate statistical summary of the individual (study-level) data extracted from the trials included in each review.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "b7be557243e748788721a8e99171d094",
+                  "text": "The (lack of) treatment efficacy communicated in a given summary should generally agree with the direction of the corresponding meta-analytic point estimate.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0532ca109f28421ea09bfaaca98a0598",
+              "text": "For systematic reviews of clinical trials, we resort to a less granular classification model which attempts to infer whether a text reports a significant result.",
+              "source": null,
+              "children": [
+                {
+                  "id": "4166f3365aea48cd97aa785ec0303fb1",
+                  "text": "Specifically, we use RobotReviewer (Marshall et al., 2017; DeYoung et al., 2020).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "b176c805ddfd49acb04af16376994b3d",
+                  "text": "Given a narrative describing a clinical trial result (or a summary of trials), RobotReviewer predicts whether the reported result indicates a significant effect of the treatment being investigated, or not.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "a79363fe88d749d9a6ed2f16c59d887a",
+                  "text": "We can compare this prediction to the ‘‘truth’’, which here is derived from the meta-analytic result (specifically by checking whether p < 0.05).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "fec92ff9b3f44e69a2a2b45db0424e3c",
+                  "text": "Applying this off-the-shelf model to the manually composed summaries accompanying the meta-analyses in our Cochrane set, we observe a macro-average F1 score of 0.577 and 68.6% accuracy, providing a reasonable (if weak) measure for this task.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f8c2b49aa8d44e889f3b597a8144d91b",
+          "text": "We find that almost all models underperform humans in terms of correlation with reference scores.",
+          "source": null,
+          "children": [
+            {
+              "id": "c883b198ae444b34bc3aa344a498be7b",
+              "text": "Save for GPT-4, correlations between the sentiment measured in generated outputs and Tomatometer scores are considerably lower than that between the same measurement over human-composed summaries and said score.",
+              "source": null,
+              "children": [
+                {
+                  "id": "751013ca70dd4aea9425758fef54a318",
+                  "text": "This implies that human authors tend to do a better job of synthesis than models when composing summaries.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "2f2161545ca343108972f2293f25e272",
+                  "text": "GPT-4 seems performs especially well here; we are not entirely sure why, but it may owe to the differences in lengths of outputs (133 tokens on average vs. 31 for reference summaries).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1a923fb3a9c346a6b3d6865c7528599a",
+              "text": "The results are qualitatively similar to the sentiment case, in that the humans appear to do a better job of synthesis.",
+              "source": null,
+              "children": [
+                {
+                  "id": "98dfba84e243424bab0b0a07671c6105",
+                  "text": "For systematic reviews (Section 2.2), the measurement model attempts to infer whether a text reports a significant treatment effect; we compare this against the p-value from the corresponding statistical meta-analysis.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "9c8c6f13d2594b988f5c3d00fd37c552",
+                  "text": "As best we can measure, the significance reported in their summaries better aligns with the statistical results than in model generated summaries.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "dd82db663ab44baa9624503d38722264",
+                  "text": "GPT-4 is again an exception, slightly outperforming human results on this metric, which may owe to its formulaic generation featuring strong, direct, clear initial statements of treatment effectiveness.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fd394566996d4bd0bf3c1d504954b98f",
+          "text": "We also find that model synthesis is generally sensitive to ordering.",
+          "source": null,
+          "children": [
+            {
+              "id": "19ee263445fa48a587892317c18fa7bf",
+              "text": "Synthesis of inputs should be invariant to ordering.",
+              "source": null,
+              "children": [
+                {
+                  "id": "834d3929d7a94ec5ba97cf1a99e92260",
+                  "text": "For example, critic consensus on a film does not depend on the order in which one reads the reviews",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ec167dd605854e1d9adec1aca0df7b76",
+              "text": "To evaluate if models realize this invariance, we construct an empirical distribution of the resultant aspect over randomized orderings.",
+              "source": null,
+              "children": [
+                {
+                  "id": "f3b456a7b9674659acad63d88535cf55",
+                  "text": "We permute the instance inputs one hundred times, randomizing input orderings.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "6685fccef6a54c5f97540cc938ecb3df",
+                  "text": "For each such permutation, we generate a summary and estimate of the resultant aspect, using the corresponding measurement model.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "46b523520b5c495abe4acc4e08ebbda9",
+                  "text": "By repeating this process for each instance, we can construct an empirical distribution over target aspects under different random orderings.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "066360731edc4bbe9fefca26e2a3d0b1",
+              "text": "We observe a relatively wide spread in sentiment measured over outputs generated from different permutations of inputs in the movie review case, indicating a counter-intuitive sensitivity to orderings.",
+              "source": null,
+              "children": [
+                {
+                  "id": "b45eee2590a6437ab948be87a79d5d21",
+                  "text": "Were a model completely invariant to ordering, the empirical distribution over these differences would collapse to 0.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "13fd91fb5ba743e58e6285a7aa5185bf",
+              "text": "For systematic reviews, we measure significance prediction entropy on the subset of reviews that report significant effects and, again, detect sensitivity to ordering.",
+              "source": null,
+              "children": [
+                {
+                  "id": "021012d0da9646cda437a251cf703e90",
+                  "text": "For each input we have 100 order permutations and associated summaries; we infer whether these report significant results or not, and record the fraction that do.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "3739e74a58714b85ab31a75773ef74b2",
+                  "text": "Values in-between suggest the model flips the report conclusion as a result of different input orderings.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "d3a94eeabd8740a98863a8e38a233533",
+                  "text": "QT, PlanSum, and GPT-4 all have a smaller spread than the other models—QT because it is order insensisitive by construction, PlanSum similarly (but not entirely), and GPT-4 due to overall quality performance.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3ff10664b8324592a057343b33ad697e",
+          "text": "Moreover, we indicate low sensitivity of model synthesis to the distribution of the synthesized attribute in the input composition.",
+          "source": null,
+          "children": [
+            {
+              "id": "441ae51d7bb94642874247652a126a7a",
+              "text": "Synthesis models should be responsive to changes in the distribution of the attribute to be synthesized in the input composition.",
+              "source": null,
+              "children": [
+                {
+                  "id": "22ca7dc607394be6a9a8fb116df7065a",
+                  "text": "If we increase the ratio of positive to negative reviews in an input set, we would anticipate a concomitant change in the sentiment communicated in the meta-review.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "09468c5e2a834808903172902e7b2191",
+              "text": "To assess if models meet this synthesis desiderata, we manipulate model inputs in such a way to induce an expected change in the target measure; we then measure if the output yields a summary that aligns with this expected change.",
+              "source": null,
+              "children": [
+                {
+                  "id": "cb4da6ec43444ae3a9df7375a2b5f7f7",
+                  "text": "For movie reviews, we manipulate the ratio of positive to negative reviews and observe the resultant change in the property of interest latent in the corresponding output.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "eff008d9e9b24b83a029eec4820c4e87",
+                  "text": "To measure sensitivity to changes in input composition of systematic reviews, we manipulate inputs such that the meta-analysis result flips from a significant effect to no effect, or from no effect to an effect.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "deb8e0cb8c2b4974ae62c1e7085dedd5",
+              "text": "Experiments on movie reviews show that the models are generally undersensitive to changes in their input, rather than having a change in meta-review sentiment equivalent in size to changes in input sentiment.",
+              "source": null,
+              "children": [
+                {
+                  "id": "b7c24aa739cd437283fbe88a9d95947d",
+                  "text": "Models tend to have trouble changing their sentiment, and require a large change in input distribution to substantially change the sentiment communicated in the output.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "7022e88dd80f4fe981be348205befe72",
+              "text": "The surface level results on systematic reviews show little difference from earlier results, but our classification results become substantially noisier.",
+              "source": null,
+              "children": [
+                {
+                  "id": "c34501d24cf046afa8211fb53510654b",
+                  "text": "We speculate that models are picking up on some uncertainty from the change in overall meta-analysis but overall fail to capture that detail in their outputs.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "b26de513e475498bb43be083293eca95",
+                  "text": "Even if the models reflect uncertainty due to the strength of the change (desirable!) this is still incorrect as the finding has changed.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "8c9118366a47420092aaa97a0c4fd752",
+              "text": "In both the case of the Movie Reviews and the Systematic Reviews, we see a substantial drop in performance from the base review results.",
+              "source": null,
+              "children": [
+                {
+                  "id": "77f05182b243470ea38740a46ab5d8e3",
+                  "text": "Perhaps this indicates memorization of original targets in pre-training, or maybe removing strong (positive or negative) reviews hampers performance.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f8ae3a9c888247f882ce2a2e96258f92",
+      "text": "We propose a simple, general, effective method for improving model synthesis capabilities by generating an explicitly diverse set of candidate outputs, and then selecting from these the string best aligned with the expected aggregate measure for the inputs, or abstaining when the model produces no good candidate.",
+      "source": null,
+      "children": [
+        {
+          "id": "dfb2f24931da4fd5b75b9451b7026faa",
+          "text": "For generating a diverse set of output candidates, we rely on an existing technique for generating diverse outputs from input: Diverse Beam Search (DBS) (Vijayakumar et al., 2016).",
+          "source": null,
+          "children": [
+            {
+              "id": "d31c843ede454513a32f16c92be3a20f",
+              "text": "This method modifies standard beam search to maintain multiple groups of beams.",
+              "source": null,
+              "children": []
+            },
+            {
+              "id": "7ce4a37a20554d4c91715cae83555c93",
+              "text": "During decoding, a term is added to the next-token log probabilities, penalizing production of strings similar to candidates in other groups.",
+              "source": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0322e3197c7a41d09ea4c5c74ebda019",
+          "text": "To realize candidate selection, we select as final output the string that best aligns with this aggregate property (sentiment score or significance finding) using an external model to estimate the aspect of interest.",
+          "source": null,
+          "children": [
+            {
+              "id": "ed180a6a01bc49b0a30f1c9a895c9011",
+              "text": "We would like to select the output that best synthesizes the property of interest; this requires an approach to specify what we expect the synthesized property be, given the inputs.",
+              "source": null,
+              "children": [
+                {
+                  "id": "2c86ee75693b4ec7ac8dad395fe1ace8",
+                  "text": "For example, if we know the sentiment scores associated with input movie reviews, we might enforce that the output sentiment agrees with the average of these.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "bf0ae9824bf3422288da56ccf5480d40",
+              "text": "Operationally, this requires an external model to estimate the aspect of interest as latent in a given candidate output.",
+              "source": null,
+              "children": [
+                {
+                  "id": "bb889820ac3b431596f2d0505f91e4f6",
+                  "text": "This is a limitation of the approach, but in many settings it may be feasible to identify or construct a model; we were able to do so for both tasks considered here.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0885103e637040ec860d89429a629840",
+              "text": "For movie reviews, we use BERT (Devlin et al., 2019), fine-tuned on IMDB (Maas et al., 2011) to predict the sentiment inputs, using the proportion of with a positive score to approximate the target sentiment.",
+              "source": null,
+              "children": [
+                {
+                  "id": "2fb06e9893e1450cb5159cf3fc9bb54c",
+                  "text": "For each diverse prediction, we predict its sentiment via our regression model, and select the prediction closest to the estimated target sentiment.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "a4d5e386c206448687f376b92e4bdc81",
+                  "text": "We find this improves model synthesis performance.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "4585297130c8451aa0363e66abea7670",
+              "text": "For systematic reviews, we use RobotReviewer to indicate significant effect in inputs and candidates.",
+              "source": null,
+              "children": [
+                {
+                  "id": "5cbb41b4316a428e92db160a291ac17b",
+                  "text": "As a proxy for the targets, we use RobotReviewer to extract an effect for each of the model inputs, using the majority vote (i.e., do the plurality of inputs indicate that there was an effect).",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "b50e31b2223c4e7fafe861098852ef3b",
+                  "text": "We classify each output candidate again using RobotReviewer to estimate the resultant aspect.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "241d2d28eac540888326dcec347d8d6b",
+                  "text": "We then select for output the highest probability candidate which agrees with the majority vote of the inputs, and abstain where there are no viable candidates.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "196169de3aa94217847255cdda8d2a8d",
+                  "text": "When we are able to choose a summary, we find performance similar to our measure.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "9c7e0a7859a14c538e64dc6d66afb6f3",
+              "text": "In cases where that any candidate aligns well with the anticipated aggregated property, we have no means of producing an output consistent with respect to synthesis, and it may be desirable to abstain from outputting anything at all in such cases; that is, to be a cautious summarizer (Ferri et al., 2004; Hechtlinger et al., 2018).",
+              "source": null,
+              "children": [
+                {
+                  "id": "30432d68faee4d3ba0f29b4f8ccfbcb6",
+                  "text": "We consider this strategy in the case of generating narrative synopses of evidence, as this constitutes a case in which (a) one would very much prefer not to produce a misleading summary of clinical evidence (Kell et al., 2021), and, (b) we observe many cases where the diverse decoding strategy yields an output that seems to communicate (at a granular level) the aggregate findings expected.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ddba110aad444958a707e5a24775a472",
+          "text": "We demonstrate empirically that our approach offers gains in performance.",
+          "source": null,
+          "children": [
+            {
+              "id": "48763c55e35f46c9a865f49534b21e55",
+              "text": "Movie reviews show a wide range of sentiments; systematic reviews show some improvement but are biased towards no effect.",
+              "source": null,
+              "children": []
+            },
+            {
+              "id": "bf8b7fa71ab74866bfbb40fe469fd20c",
+              "text": "Both settings show improvement from the switch to diverse decoding over standard beam-search methods.",
+              "source": null,
+              "children": [
+                {
+                  "id": "def42b41b8e942a599e82748145f50ed",
+                  "text": "While the standard beam search did produce better overall scores when considering multiple candidates, the diverse generations produced higher correlations with human sentiment, and improved overall classification and abstention behaviors.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ef0cc939e7a24ab2893a9e23386158ee",
+              "text": "Both settings also have some decay in overall (crude) measures of review quality.",
+              "source": null,
+              "children": [
+                {
+                  "id": "6a6d567fd3e34e7f83c6943641cf2fce",
+                  "text": "The results show small decreases in ROUGE-1 score.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "c1deb965830544668e7d3cbbbcaf5ff1",
+                  "text": "Furthermore, the diverse beam search results produce overall higher quality results (R2, PCC), but how larger changes in ROUGE-1 compared to a standard beam search method.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "98b75cb3940040018fb769e6470618e2",
+                  "text": "Systematic Reviews behave similarly, with an increase in F1 (or accuracy) comes with higher variability in ROUGE-1 scores and a substantial amounts of abstention.",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "916306253ad34d5abf86f234b33ecf6f",
+              "text": "Our methods focus solely on improving performance at single specific task measures, potentially at a cost to other review qualities.",
+              "source": null,
+              "children": [
+                {
+                  "id": "7d86950b0d614866b65bc40e0989a00e",
+                  "text": "Users of such systems may have auxiliary goals, perhaps requiring multiple measures of synthesis quality, other measures of overall review quality, or a greater (or lesser) willingness to abstain.",
+                  "source": null,
+                  "children": []
+                },
+                {
+                  "id": "b988924812374aba8b817b68959eb9ac",
+                  "text": "Abstinence can be a feature beyond the case of systematic reviews; systems may have other specific rules for when to abstain: e.g. toxic language, challenging to verify statements, or distance from an overall objective (i.e. abstaining in the movie reviews case).",
+                  "source": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "604d82aa2e3e4a0d9f93dce03fca2d95",
+          "text": "We hope this work encourages additional research into summarization models that explicitly optimize to accurately synthesize potentially conflicting evidence.",
+          "source": null,
+          "children": [
+            {
+              "id": "ca02bc86f1ce42bb90ec841666e347cd",
+              "text": "We are particularly interested in understanding why models fail to synthesize—they clearly learn to produce synthesis-like text, but fail to yield the best option, even among their top candidates.",
+              "source": null,
+              "children": []
+            },
+            {
+              "id": "6a15e4e26dbf44d686883c4472e1b1a1",
+              "text": "We use summary reranking as a means to surface these more-appropriate summaries, but this is solely post-hoc as opposed to controlling for a more suitable generation, or ideally improving base model performance.",
+              "source": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

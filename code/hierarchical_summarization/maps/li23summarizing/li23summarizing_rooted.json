@@ -1,0 +1,105 @@
+{
+  "Summarizing Multiple Documents with Conversational Structure for Meta-Review Generation": {
+    "PEERSUM is introduced as a new multi-document summarization dataset for generating meta-reviews of scientific papers from reviews, author responses, and the paper abstract.": {
+      "Framing meta-review creation as an abstractive MDS task requires the summarizer to integrate individual reviews, author-reviewer discussions, and the paper abstract.": {},
+      "Abstractiveness is highlighted as an important dataset property because PEERSUM summaries use novel wording and paraphrases rather than copying source text.": {
+        "The paper reports that PEERSUM summaries remain grounded in the source documents despite their high abstractive level.": {},
+        "In the dataset analysis, PEERSUM includes explicit conflicting information in the source documents, forcing summaries to handle disagreement across reviews and responses.": {},
+        "The authors note that PEERSUM also provides rich metadata and explicit inter-document structure, making it more structured than earlier MDS datasets.": {}
+      },
+      "Grounded in the source documents, PEERSUM meta-reviews remain highly abstractive while still being faithful to the reviews, discussions, and paper abstract.": {
+        "The dataset also includes explicit conflicting information in the source documents, so meta-reviews must reconcile disagreement across reviews and responses.": {}
+      },
+      "In the authors' analysis, faithfulness stays strong overall, though performance drops in cases with conflicting reviews.": {}
+    },
+    "Because the source documents form a hierarchical conversational structure with cross-references, PEERSUM provides explicit inter-document relationships that earlier MDS datasets usually lack.": {
+      "PEERSUM summaries are highly abstractive, especially at the bigram and trigram levels.": {
+        "Despite the heavy abstraction, PEERSUM summaries still remain largely faithful to the source documents.": {}
+      },
+      "Despite that abstraction, the summaries still stay largely faithful to the source documents.": {
+        "Although Multi-XScience is even more abstractive, its summaries are not always reflective of the source documents' content.": {}
+      },
+      "Compared with Multi-XScience, PEERSUM is less about maximal abstraction and more about grounding summaries in the source content.": {}
+    },
+    "To model these relationships, RAMMER replaces full Transformer attention with relationship-aware sparse attention and adds a multi-task objective for predicting metadata features.": {
+      "Built on a pretrained Transformer, RAMMER’s encoder uses relationship-aware sparse attention to inject structural inductive bias from the conversational graph.": {
+        "To explicitly incorporate hierarchical relationships among source documents into the pretrained Transformer model, RAMMER uses relationship-aware sparse attention as a structural inductive bias.": {}
+      },
+      "The multi-task training objective asks RAMMER to predict metadata features such as review ratings, adding supervision beyond the summarization loss.": {
+        "The authors note that conflict resolution remains difficult for RAMMER and other models, even when the model is guided by metadata prediction.": {},
+        "Because the source documents may disagree, RAMMER is trained to predict conflict-related metadata and other review attributes as auxiliary supervision.": {},
+        "In the paper, the relationship-aware attention mechanism is motivated by the hierarchical review graph rather than by full dense Transformer attention.": {}
+      },
+      "By incorporating conversational structure and metadata, RAMMER gains a clear advantage over plain pre-trained language models in this meta-review setting.": {
+        "Because the source documents may disagree, RAMMER is still unable to reliably recognize and resolve conflicting reviewer opinions.": {},
+        "Based on the tree-like conversational structure, RAMMER extracts seven relation types and stores each one as an adjacency matrix for sparse attention.": {}
+      },
+      "Based on the tree-like conversational structure, RAMMER extracts seven relation types and encodes them as adjacency matrices for sparse attention.": {
+        "By explicitly modeling hierarchical relationships among source documents, RAMMER improves summarization performance over a plain Transformer backbone.": {},
+        "The tree-like review structure is converted into seven relation types, and RAMMER represents each type with an adjacency matrix for sparse attention.": {}
+      }
+    },
+    "On PEERSUM, RAMMER outperforms strong baselines on automatic evaluation metrics, showing the value of conversational structure and metadata.": {
+      "Built on a pretrained Transformer, RAMMER injects structural inductive bias through relationship-aware sparse attention over the conversational graph.": {
+        "RAMMER’s encoder converts the tree-like review structure into seven relation types, each represented as an adjacency matrix for sparse attention.": {}
+      },
+      "The model also uses a multi-task objective that predicts metadata features such as review ratings, adding supervision beyond the summarization loss.": {},
+      "The authors note that RAMMER still struggles to recognize and resolve conflicts in source documents, leaving disagreement handling as an open challenge.": {
+        "The authors frame conflict resolution as a harder subproblem of meta-review generation, since models still fail to reliably recognize and resolve disagreements in source documents.": {},
+        "Built on the tree-like review graph, RAMMER extracts seven relation types and stores each one as an adjacency matrix for sparse attention.": {}
+      },
+      "Because PEERSUM source documents may disagree, the dataset explicitly marks conflict relationships so meta-reviews can be evaluated on cases with opposing reviewer judgments.": {
+        "Conflict indicators let PEERSUM probe whether a meta-review model can reconcile opposing reviewer judgments about one paper.": {},
+        "Further analyses show that RAMMER still struggles to recognize and resolve conflicting source documents, so disagreement handling remains an open challenge.": {}
+      }
+    },
+    "However, conflict resolution remains difficult for RAMMER and other models, suggesting that handling disagreement in source documents is still an open challenge.": {
+      "RAMMER addresses disagreement by adding conflict-related metadata prediction as auxiliary supervision, so the model is trained to recognize conflicting reviewer judgments rather than only generate summaries.": {
+        "The multi-task training objective adds supervision by predicting metadata features such as review ratings, so RAMMER learns more than the summarization loss alone.": {},
+        "On PEERSUM, RAMMER outperforms strong baselines on automatic metrics, although conflict resolution remains weak in cases with opposing reviews.": {}
+      },
+      "On PEERSUM, RAMMER still outperforms strong baselines on automatic metrics, even though conflict resolution remains weak in conflicting-review cases.": {},
+      "The paper also notes that graph neural network approaches are promising for this task, but they add trainable parameters and make graph construction for source documents difficult.": {},
+      "Built on a pretrained Transformer, RAMMER injects structural inductive bias through relationship-aware sparse attention over the conversational graph, which is meant to capture inter-document relationships in the source documents.": {}
+    },
+    "Alongside the text, PEERSUM includes metadata such as review ratings, confidence scores, and paper acceptance outcomes for each sample.": {
+      "PEERSUM also records whether each paper was accepted or rejected, giving the dataset a direct outcome label for every sample.": {
+        "The dataset further stores a 1–10 rating and a 1–5 confidence score for each official review, adding review-level metadata beyond the acceptance label.": {
+          "The dataset includes explicit conflict indicators so meta-reviews can be evaluated on cases where reviewers disagree about the same paper.": {},
+          "For each official review, PEERSUM stores a 1–10 rating and a 1–5 confidence score as review-level metadata.": {},
+          "Because the source documents may contain opposing opinions, the dataset is designed to probe how models aggregate conflicting reviewer judgments.": {}
+        },
+        "By combining acceptance outcomes with review ratings and confidence scores, PEERSUM supports automatic evaluation of generated meta-reviews.": {},
+        "Conflict indicators are included because reviewers may disagree on the same scientific paper, so the meta-review must reconcile opposing opinions.": {
+          "The dataset also stores review-level ratings and confidence scores, adding metadata beyond the acceptance label for each paper.": {},
+          "Conflict indicators are explicitly provided so the meta-review can be evaluated on cases where reviewers disagree about the same scientific paper.": {}
+        },
+        "To compare PEERSUM with other multi-document summarization datasets, the paper reports sample-size and document-length statistics in Table 2.": {}
+      },
+      "The dataset further includes conflict indicators for source documents, reflecting cases where reviewers disagree about the same paper.": {
+        "Conflict indicators let PEERSUM probe how models reconcile opposing reviewer judgments about the same paper.": {},
+        "Because reviewers may disagree on a scientific paper, the dataset explicitly marks conflicting source documents for evaluation.": {},
+        "Review-level metadata in PEERSUM includes both 1–10 ratings and 1–5 confidence scores for official reviews.": {}
+      },
+      "By combining review-level metadata with acceptance outcomes, PEERSUM supports automatic evaluation of generated meta-reviews.": {},
+      "For each official review, PEERSUM stores both a rating on a 1–10 scale and a confidence score on a 1–5 scale.": {}
+    },
+    "Analyses of the dataset show that PEERSUM summaries are highly abstractive yet largely faithful to their source documents, even in harder conflicting-review cases.": {
+      "PEERSUM summaries are especially novel at the bigram and trigram levels, which explains their high abstractiveness.": {
+        "At the same time, PEERSUM is not maximally abstractive: Multi-XScience is even more abstractive, but its summaries are less consistently reflective of source content.": {},
+        "Because the dataset is designed around conflicting reviews, PEERSUM explicitly includes cases where source documents disagree so meta-reviews can be tested on disagreement handling.": {}
+      },
+      "Compared with Multi-XScience, PEERSUM stays more grounded in source content even though both datasets are abstractive.": {},
+      "The dataset’s source documents can contain explicit conflicting information, making disagreement handling a central challenge for generated summaries.": {
+        "The dataset’s conflict cases make disagreement handling a harder subproblem of meta-review generation, since models still fail to reliably recognize and resolve disagreements in source documents.": {}
+      },
+      "Because reviewers may disagree on the same paper, PEERSUM explicitly includes conflict cases to test whether meta-reviews can reconcile opposing judgments.": {}
+    },
+    "For evaluation, the paper introduces an ACC metric based on metadata and a human study focused on whether meta-reviews recognize conflicting viewpoints.": {
+      "To evaluate disagreement handling directly, the paper recruits 10 volunteers to annotate 60 samples and judge whether meta-reviews identify conflicting viewpoints.": {},
+      "In addition to automatic scoring, the human study checks whether meta-reviews explicitly recognize opposing reviewer judgments in the source documents.": {},
+      "Because PEERSUM contains conflicting source documents, the evaluation protocol is designed to test conflict recognition rather than only overall summary quality.": {},
+      "The ACC metric uses metadata to score whether a generated meta-review matches the expected conflict-related outcome for each sample.": {}
+    }
+  }
+}

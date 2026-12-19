@@ -1,0 +1,43 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "Multi-document summarization is framed here as producing concise synopses that should also synthesize a key aggregate property of the inputs, such as average critic sentiment or trial outcomes.": {
+      "For movie reviews and biomedical reviews, the authors use sentiment agreement and intervention-effect agreement as concrete proxy targets for the aggregate property a summary should convey.": {
+        "For movie-review synthesis, the paper uses sentiment agreement as the proxy target for whether a summary captures the average critic consensus.": {},
+        "Standard multi-document summarization is modeled as a set of input documents paired with a target summary, written as $X_i=\\{x_{i1},\\dots,x_{i|X_i|}\\}$ and $y_i$.": {},
+        "In biomedical systematic reviews, the authors use intervention-effect agreement to check whether a summary reflects the underlying trial outcome signal.": {}
+      },
+      "Because the task is not just compression, the paper treats synthesis as a separate capability that can be probed independently of ordinary summarization quality.": {
+        "The paper frames multi-document summarization as a broader family of tasks, including news aggregation, multi-source question answering, and scientific literature overviews.": {
+          "To motivate the study, the paper asks whether modern multi-document summarization models implicitly perform synthesis rather than only compressing multiple inputs.": {},
+          "Examples of multi-document summarization include news aggregation, answering questions from multiple sources, and writing overviews of scientific literature.": {}
+        },
+        "Motivated by this framing, the authors ask whether modern summarization systems implicitly recover the underlying synthesis signal rather than only compressing text.": {
+          "Examples of multi-document summarization span news aggregation, multi-source question answering, and scientific literature overviews.": {}
+        }
+      },
+      "At inference time, the proposed method generates multiple candidate summaries and selects the ones that best match a predicted aggregate measure from the inputs.": {
+        "On the evaluation side, the paper checks whether meta-review summaries preserve sentiment agreement and whether biomedical summaries convey the intervention-effect signal.": {},
+        "The method’s core inference step is reranking a diverse candidate set, keeping summaries whose predicted aggregate score best matches the input-derived target.": {
+          "Generating a diverse candidate set is the first stage of the inference pipeline, before any reranking against the aggregate target occurs.": {},
+          "Agreement with an expected aggregate measure serves as the selection criterion, so candidate summaries are kept when their predicted score aligns with the input-derived signal.": {},
+          "The authors describe the procedure as simple and general, suggesting that the reranking strategy is meant to transfer across different multi-document synthesis settings.": {},
+          "Promising results are reported for this candidate-generation-and-selection approach, indicating that the inference-time reranker can improve synthesis-oriented summarization.": {}
+        },
+        "For the synthesis formulation, a summary is expected to implicitly compress the set of input-level signals into one aggregated property.": {}
+      },
+      "Some synthesis-oriented architectures are less brittle under perturbations, yet the paper reports that they still trail an equivalently sized transformer in overall performance.": {
+        "A central question in the study is whether the aggregate property communicated by a generated summary is calibrated against the expected input-level signal.": {},
+        "Extending the analysis beyond transformers, the authors ask whether the same synthesis behavior appears in other multi-document summarization architectures.": {},
+        "The paper evaluates synthesis robustness by perturbing the inputs and checking whether specialized models remain less sensitive than standard baselines.": {},
+        "Despite that robustness advantage, the synthesis-oriented models still do not match an equivalently sized transformer in overall performance.": {}
+      }
+    },
+    "In this study, the authors ask whether modern summarization models implicitly perform that kind of synthesis and whether the effect extends beyond transformer-based systems.": {},
+    "To test synthesis, the paper evaluates generated summaries against predicted aggregate measures on movie reviews and biomedical systematic reviews, using sentiment and outcome agreement as proxy targets.": {},
+    "To improve synthesis at inference time, the authors generate diverse candidate summaries and rerank them by agreement with an externally predicted aggregate measure.": {},
+    "Across these benchmarks, off-the-shelf models show only moderate synthesis ability, with the movie-review sentiment probe correlating reasonably well and the Cochrane meta-analysis probe yielding weaker accuracy.": {},
+    "The paper concludes that synthesis is a real but limited capability in multi-document summarization, and that the proposed method mainly improves single-task proxy scores rather than all aspects of summary quality.": {},
+    "Comparative results suggest that specialized synthesis-oriented models can be less sensitive to perturbations yet still underperform a similarly sized transformer, while pretraining choices and GPT-4 materially affect outcomes.": {},
+    "Empirically, the reranking approach improves performance, but the gains remain constrained by the base model and depend on the quality of the proxy metric.": {}
+  }
+}

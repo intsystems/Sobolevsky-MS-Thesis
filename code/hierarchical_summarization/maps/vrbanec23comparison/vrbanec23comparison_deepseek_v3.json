@@ -1,0 +1,86 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning—The key for semantic similarity detection": {
+    "Automatic detection of concealed plagiarism in the form of paraphrases is a difficult task, and finding a successful unsupervised approach for paraphrase detection is necessary as a precondition to change that.": {
+      "This comparative study identified the most efficient methods for unsupervised paraphrased document detection using similarity measures alone or combined with Deep Learning (DL) models.": {
+        "It proved the hypothesis that some DL models are more successful than the best statistically-based methods in that task.": {
+          "Many experiments were carried out, and their results were compared.": {
+            "The text similarities between documents are obtained from 60 different methods using five paraphrase corpora, including the new one made by authors, as an important original contribution.": {},
+            "Some DL models achieved significantly better results than those obtained by the best statistical methods, especially pre-trained transformer-based language models with average values of Accuracy and F1 of 85.8% and 88.3%, respectively, with top values of 99.9% and 98.4% for Accuracy and F1 on some corpora.": {}
+          }
+        },
+        "These results are even better than those of supervised and combined approaches.": {
+          "Therefore, here presented results prove that detecting concealed plagiarism becomes an attainable goal.": {},
+          "This study highlighted those language models with the best overall results for paraphrase detection as best suited for further research.": {}
+        }
+      },
+      "The study also discussed the choice of similarity/distance measure paired with embeddings produced by DL models and some advantages of using cosine similarity as the fastest measure.": {
+        "For 60 different methods, complexity has been defined in O notation.": {},
+        "Times needed for their implementation have also been presented.": {}
+      },
+      "The article's results and conclusions are a firm base for future semantic similarity, paraphrasing, and plagiarism detection studies, clearly marking state-of-the-art tools and methods.": {}
+    },
+    "Plagiarism is an unacceptable phenomenon, especially in the academic community, against which it is necessary to fight constantly, even though it sometimes looks like a Sisyphean task.": {
+      "Generally, it is an act of taking someone else's intellectual or artistic work without clearly indicating actual authorship.": {
+        "In the academic community, plagiarism is the act of using someone else's words, concepts, or structure without giving credit to the original author, and it is considered one of the most significant violations of academic honesty.": {},
+        "Academic plagiarism detection is crucial for journal editors, reviewers, mentors, and professors, and it has been a steadily growing problem at all academic levels for decades.": {}
+      },
+      "Open access to scientific publications facilitates the struggle for improved availability of published articles with which similarity detection or antiplagiarism software could compare.": {
+        "Plagiarists are aware that their documents could be checked for plagiarism, and they become more cautious, plagiarizing in a concealed manner and using different paraphrasing techniques.": {
+          "Paraphrasing plagiarisms could be made using synonyms, similar words, phrases with the same meanings, multiple translations, inserting or deleting, word reordering, or in recent years, by using online re-writing systems equipped with artificial intelligence (AI) where it is unlikely that paraphrases are to be detected by any software.": {},
+          "The problem is that the existing software is designed to detect mainly word co-occurrences and slight modifications or, if advanced, use query expansion on lexical resources such as WordNet and therefore cannot detect most concealed plagiarism.": {}
+        }
+      },
+      "Human experts are still able to detect paraphrasing, but the task has become increasingly complex because paraphrasing methods are ever more sophisticated.": {
+        "According to the annual competition results on plagiarism detection organized by Pan, their Accuracy is statistically about one-third of the correct detection of simulated paraphrases.": {}
+      }
+    },
+    "Deep Learning (DL) models are language representation models in the form of vectors or so-called embeddings, representing words or whole texts made by training neural networks with large documents corpora.": {
+      "Those embeddings implicitly contain the semantics of texts from which they were created, and this semantic meaning potentially allows us to overcome the restrictions of existing software.": {
+        "Although it has been shown that DL models have a strong potential for detecting concealed plagiarism, one of the goals of this research was to confirm the hypothesis that some DL models perform better paraphrase detection than any statistical, and therefore, DL models are the future of paraphrase detection.": {}
+      },
+      "The study results presented in this article are the penultimate stage of author's many years of effort and struggle with plagiarism, specifically the effective detection of paraphrasing forms of plagiarism.": {
+        "Previous studies attempted to respond to some vital research issues concerning detecting concealed plagiaries in the form of paraphrases.": {
+          "Initially, all kinds of approaches against plagiarism need to be determined.": {},
+          "Then the complete taxonomy of academic plagiarism and plagiarism methods was done.": {},
+          "After that, the hypothesis was confirmed that DL models could effectively detect text semantic similarity.": {},
+          "It was logical to presume that any similarity/distance measure paired with DL model embeddings would gain similar semantic similarity detection effectiveness.": {}
+        }
+      },
+      "Experiments presented in this article used many DL models and five paraphrased corpora have proved in the first run that one family of DL models named BERT – Bidirectional Encoder Representations from Transformers gives the best results in paraphrase detection.": {
+        "Since BERT is just one of the pre-trained transformer-based language models, 145 more trained for paraphrase detection were found, downloaded and used in the second series of experiments, which gave even better results.": {}
+      }
+    },
+    "This article presents the results of experiments designed to measure similarities between paraphrased documents/texts.": {
+      "In addition to using statistical models as the basis of comparison and baseline for performance, DL models paired with similarity/distance measures were used.": {
+        "The efficient detection of similarities between documents is the foundation for further and final research on detecting paraphrased parts of documents.": {},
+        "The results of previous studies have shown that several DL models perform better than the best statistical methods in determining paraphrases.": {}
+      },
+      "The article answers the primary question of which DL models should be further used in the context of the achieved results and confirmation of usage of cosine similarity as a measure to be paired with DL embeddings.": {
+        "The answer to the first question is essential because, in future research, it should be used only the most successful method(s) for finding similarities, especially concealed ones in the form of paraphrasing.": {},
+        "Results given by methods used in experiments are evaluated by standard measures of Accuracy, Precision, Recall, and F1, confirmed with t-test and Matthews Correlation Coefficient (MMC).": {}
+      },
+      "Although given excellent results, the presented study did not aim to improve state-of-the-art paraphrase detection results, but to compare the unsupervised approaches and measures (methods) using the same methodology for all of them, to detect the relatively best method for paraphrase detection.": {
+        "That information should be used to formalize the methodology of unsupervised paraphrase identification.": {}
+      }
+    },
+    "We summarize the main contributions of this study as follows:": {
+      "We conduct an extensive set of experiments for measuring the semantic similarity of texts and compare the performance of 60 methods/ models on five paraphrase corpora ranking them according to the standard evaluation measures.": {
+        "The experimental results demonstrate that DL models outperform statistical methods and that the model from the BERT family (named 'distilroberta-base-paraphrase-v1') performed best.": {}
+      },
+      "We perform a detailed analysis of four DL models (Word2Vec, Doc2Vec, FastText, and GloVe) and their submodels (nine in total) trained on five corpora, 149 pre-trained language models; four in the first phase (USE, ELMo, BERT and Laser) and (146 in the second) in paraphrase detection on five corpora, identify that 'jfarray_Model_paraphrase-multilingual-mpnet-base-v2_50_Epochs' has the best overall performance.": {},
+      "We analyse five similarity/distance measures (Cosine and Soft Cosine Similarities, Euclidean, Manhattan, and Word Mover's Distances) for measuring text similarity in combination with different DL models to compare various similarity/distance measures and identify the best measure for text similarity.": {},
+      "We defined the complexities of all 60 methods from phase one in O notation and presented the times needed for implementation.": {},
+      "We designed a new paraphrase corpora VMEN consisting of 100 pairs of article abstracts and manually created paraphrased text based on original abstracts.": {
+        "We make this VMEN corpus publicly available online for further use.": {}
+      }
+    },
+    "The structure of this article is as follows.": {
+      "The first section presents the motivation for research, the basic concepts, the context of the struggle against plagiarism and the need to fight against it at the semantic level.": {},
+      "The second section shows the articles and results of research and efforts of other scientists and researchers, their approaches to discovering semantic similarities of texts, and numerical indicators of the results they have reached.": {},
+      "The third section contains lists and descriptions of methods and tools used in experiments: software and hardware, methods, models, paraphrased corpora, experiments phases, similarities and distance measures, natural language processing (NLP), language models and their embeddings, dynamical dimensions of models, division of datasets to subsets, the sources of the downloaded language models, and metrics used to evaluate and compare results.": {},
+      "The results are shown in descriptive and numerical form in the fourth chapter.": {},
+      "The final discussion and conclusions were presented in the fifth section.": {},
+      "The appendixes in Supplementary Material contains (A) tables of results with complete and original data used for the tables in the main part of the article and (B) legend explaining abbreviations.": {}
+    }
+  }
+}

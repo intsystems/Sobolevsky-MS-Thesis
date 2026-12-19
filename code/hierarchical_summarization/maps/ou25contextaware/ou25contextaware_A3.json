@@ -1,0 +1,66 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization": {
+    "We propose three methods for selecting context from the source document: 1) extractive summarization identifies key sentences from the input to produce a coherent abstractive summary; 2) retrieval uses initial summaries as queries to retrieve relevant input passages, and 3) attribution generates summaries with references to input passages.": {
+      "Hierarchical Merging is a technique commonly used to summarize very long texts (>100K tokens) by breaking down the input into smaller sections, summarizing those sections individually, and then merging or combining those summaries into a final coherent summary.": {
+        "Best results for each metric are highlighted in bold, whereas the second best results for each metric are underlined.": {},
+        "Specifically, we extend the maximum merging context length from 8K to 16K and 32K tokens.": {}
+      },
+      "In this paper, we seek to mitigate hallucinations by enriching hierarchical merging with context from the source document.": {
+        "In this paper, we seek to mitigate hallucinations and enhance summary faithfulness by enriching hierarchical merging with relevant context from the source document.": {}
+      },
+      "Models Correct Incorrect Not Present Extract-Support 72.7% 18.2% 9.1% Cite-HMerge 60.0% 20.0% 20.0% Zero-shot 60.0% 20.0% 20.0% HMerge 59.1% 27.3% 13.6% Extract-Replace 48.8% 23.3% 27.9%": {
+        "In subsequent stages, consecutive chunklevel summaries are concatenated and merged until they reach a pre-defined length limit, after which a new summary is generated from the merged text.": {},
+        "When comparing claims from Extract-Support and the original HMerge, we find that while the summaries maintain overall similar structure, there are notable differences in the selection of key events.": {}
+      },
+      "Once relevant context is identified, it can either replace the abstractive summary or serve as supporting evidence for subsequent merging steps.": {
+        "Previous work has attempted to reduce this cost by architectural modifications such as introducing sparse attention (Child et al., 2019; Beltagy et al., 2020) , linearized attention (Katharopoulos et al., 2020) , changes to positional encoding (Peng et al., 2023; Chen et al., 2023) , and special-purpose fine-tuning methods which directly modify the attention mechanism (Chen et al., 2024) or incorporate discourse-level information.": {
+          "Wu et al. (2021) propose a dive-and-conquer approach for long document summarization in which an LLM is fine-tuned via reinforcement learning to summarize each chunk and then hierarchically merge chunk-level summaries into a final summary.": {}
+        },
+        "Future research could explore more efficient ways of incorporating contextual information into the summarization process, by selectively including context, e.g., based on positional information or knowledge about the structure of the input.": {}
+      },
+      "In this paper, we examined how input contexts can be integrated into hierarchical merging so as to produce more faithful summaries for very long source documents (>100K tokens).": {
+        "As we identify salient sentences within each chunk, we expect extractive methods to be able to isolate supporting evidence for ultimately generating more factual abstractive summaries.": {
+          "Below are several summaries of different parts of a document: ---{} ---Below are the supporting contexts of the previously shown summaries:": {
+            "However, these methods were primarily evaluated on datasets with relatively short inputs, such as arXiv (Cohan et al. 2018 ; 5K tokens) and GovReport (Huang et al. 2021 ; 10K tokens), making their effectiveness on inputs exceeding 100K tokens uncertain.": {}
+          }
+        }
+      },
+      "We proposed different approaches to contextual augmentation ranging from replacing intermediate summaries with relevant input context, to refining them while using the context as supporting evidence, and implicitly aligning summary sentences (via citations) to input passages.": {
+        "There should be no explicit mention of words like \"document\" or \"summary\" in the summary.": {}
+      }
+    },
+    "Hierarchical Merging is a technique commonly used to summarize very long texts (>100K tokens) by breaking down the input into smaller sections, summarizing those sections individually, and then merging or combining those summaries into a final coherent summary.": {
+      "As described in Section 3, the proposed hierarchical merging pipeline of- fers two approaches for incorporating context beyond the first level: either via replacing abstractive summaries with corresponding input contexts (Replace) or via using input contexts as supporting evidence (Support).": {
+        "In this paper, we seek to mitigate hallucinations by enriching hierarchical merging with context from the source document.": {
+          "Experimental results on datasets representing legal and narrative domains show that contextual augmentation consistently outperforms zero-shot and hierarchical merging baselines for the Llama 3.1 model family.": {
+            "Although it helps address the limitations of large language models (LLMs) with fixed input length constraints, the recursive merging process can amplify LLM hallucinations, increasing the risk of factual inaccuracies.": {},
+            "Our findings indicate that contextual augmentation leads to more factual summaries.": {
+              "We proposed different approaches to contextual augmentation ranging from replacing intermediate summaries with relevant input context, to refining them while using the context as supporting evidence, and implicitly aligning summary sentences (via citations) to input passages.": {}
+            }
+          }
+        },
+        "Previous work has attempted to reduce this cost by architectural modifications such as introducing sparse attention (Child et al., 2019; Beltagy et al., 2020) , linearized attention (Katharopoulos et al., 2020) , changes to positional encoding (Peng et al., 2023; Chen et al., 2023) , and special-purpose fine-tuning methods which directly modify the attention mechanism (Chen et al., 2024) or incorporate discourse-level information.": {}
+      },
+      "Although it helps address the limitations of large language models (LLMs) with fixed input length constraints, the recursive merging process can amplify LLM hallucinations, increasing the risk of factual inaccuracies.": {
+        "In this paper, we seek to mitigate hallucinations by enriching hierarchical merging with context from the source document.": {}
+      },
+      "Large language models (LLMs) have made significant strides in processing longer contexts, with models like Gemini (Team, 2024a) reportedly being able to handle up to 2 million tokens.": {
+        "com/Leonard907/CAHM of very long documents in domains such as law and narrative which typically exceed input size limitations of most current models (>100K tokens).": {}
+      },
+      "Previous studies have introduced specialized techniques for summarizing very long texts, with hierarchical merging (Wu et al., 2021; Chang et al., 2024) being one of the most popular methods.": {
+        "Despite promising potential for complex realworld applications such as long-document questionanswering and repository-level code understanding, most LLMs, especially open-source ones, struggle with tasks operating over long input sequences (Andryushchenko et al., 2024) .": {},
+        "It was Knox Morgan, Nash's brother, who was there to talk to Nash about something.": {}
+      },
+      "It has been months since Nash Morgan, Police Chief of Knockemout, Virginia, was shot attempting to break up a stolen car ring run by Duncan Hugo, the son of an underworld kingpin in nearby Washington.": {
+        "Below is a document with each paragraph assigned to a label at the end ([n]) and separated by line breaks:": {},
+        "Although they are immediately attracted to each other, Lina sees the hunky Nash more as a fling given her nomadic lifestyle.": {},
+        "At work, Nash deals with Officer Tate Dilton, a rookie cop who has earned a string of harassment complaints.": {},
+        "Hugo planned to use Lina to lure Nash to the barn, where he would be killed.": {}
+      },
+      "However, their intimacy was interrupted by Lina's parents, who had arrived unexpectedly.": {
+        "Although they are immediately attracted to each other, Lina sees the hunky Nash more as a fling given her nomadic lifestyle.": {}
+      }
+    },
+    "Nash gives Lina an engagement ring, and the two talk happily about the future they will have together.": {}
+  }
+}

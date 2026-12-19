@@ -1,0 +1,59 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "Each non-leaf summary is associated with a set of child summaries where each gives details of an element (e.g. sentence) in the parent summary.": {
+      "Multi-document summarization (MDS) systems have been designed for short, unstructured summaries of 10-15 documents, and are inadequate for larger document collections.": {
+        "specific information about various aspects.": {}
+      },
+      "We propose a new approach to scaling up summarization called hierarchical summarization, and present the first implemented system, SUMMA.": {
+        "Our experiments are designed to evaluate how effective hierarchical summarization is in summarizing a large, complex topic and how well this helps users learn about the topic.": {},
+        "We chose topics containing a set of related events that unfolded over several months and were prominent enough to be reported in at least 300 articles.": {}
+      },
+      "The explosion in the number of documents on the Web necessitates automated approaches that organize and summarize large document collections on a complex topic.": {
+        "MDS systems do not scale to data sets ten times larger and proportionately longer summaries: they either cannot run on large input or produce a disorganized summary that is difficult to understand.": {},
+        "We conducted an Amazon Mechanical Turk (AMT) evaluation where AMT workers compared the output of SUMMA to that of timelines and flat summaries.": {}
+      },
+      "We present SUMMA, an implemented hierarchical news summarization system,7 and demonstrate its effectiveness in a user study that compares SUMMA with a timeline system and a flat MDS system.": {
+        "We then describe our methodology to implement the SUMMA hierarchical summarization system: hierarchical clustering in Section 3 and creating summaries based on that clustering in Section 4.": {}
+      },
+      "We have introduced a new paradigm for largescale summarization called hierarchical summarization, which allows a user to navigate a hierarchy of relatively short summaries.": {
+        "In this first implementation, we have opted for temporal organization, since this is generally the most appropriate for news events.": {},
+        "A hierarchical clustering is a tree in which if a cluster $gp$ is the parent of cluster $gc$ , then each sentence in $gc$ is also in $gp$ .": {}
+      }
+    },
+    "In an Amazon Mechanical Turk evaluation, users prefered SUMMA ten times as often as flat MDS and three times as often as timelines.": {
+      "SUMMA produces a hierarchy of relatively short summaries, in which the top level provides a general overview and users can navigate the hierarchy to drill down for more details on topics of interest.": {
+        "Multi-document summarization (MDS) systems have been designed for short, unstructured summaries of 10-15 documents, and are inadequate for larger document collections.": {
+          "We propose a new approach to scaling up summarization called hierarchical summarization, and present the first implemented system, SUMMA.": {}
+        },
+        "We have introduced a new paradigm for largescale summarization called hierarchical summarization, which allows a user to navigate a hierarchy of relatively short summaries.": {}
+      },
+      "Multi-document summarization (MDS) systems have been designed for short, unstructured summaries of 10-15 documents, and are inadequate for larger document collections.": {},
+      "The explosion in the number of documents on the Web necessitates automated approaches that organize and summarize large document collections on a complex topic.": {
+        "Existing methods for multi-document summarization (MDS) are designed to produce short summaries of 10-15 documents.": {},
+        "We present a novel MDS paradigm, hierarchical summarization, which operates on large document collections, creating summaries that organize the information coherently.": {}
+      },
+      "We have introduced a new paradigm for largescale summarization called hierarchical summarization, which allows a user to navigate a hierarchy of relatively short summaries.": {
+        "In our first experiment, we simply wished to evaluate which system users most prefer.": {
+          "Even though there is scope for improvement, we find these coherence scores encouraging for a first algorithm for the task.": {}
+        }
+      }
+    },
+    "where $xc^p$ is the parent sentence for cluster c and $w{G+}(xc^p, x{c,i})$ is the sum of the positive edge weights from $xc^p$ to $x{c,i}$ in the ADG G.": {
+      "The summary is hierarchically organized along one or more organizational principles such as time, location, entities, or events.": {
+        "Our measure of intra-cluster coherence minimizes the number of missing references.": {}
+      },
+      "We require two types of coherence: coherence between the parent and child summaries and coherence within each summary $X_i$ .": {
+        "Each summary should maximize coverage of salient information; it should minimize redundancy; and it should have intra-cluster coherence as well as parent-to-child coherence.": {},
+        "Each node in the ADG is a sentence from the dataset.": {}
+      },
+      "The parent sentence must have positive evidence of coherence with the sentences in its child summary.": {
+        "At each level, we cluster the sentences by the method described above and choose the number of clusters k according to the gap statistic (Tibshirani et al., 2000).": {},
+        "We performed an additional manual evaluation that assesses the recall of important events for each system.": {}
+      },
+      "Intra-cluster Coherence: In traditional MDS, the documents are usually quite focused, allowing for highly focused summaries.": {
+        "We require two types of coherence: coherence between the parent and child summaries and coherence within each summary $X_i$ .": {},
+        "Each node in the ADG is a sentence from the dataset.": {}
+      }
+    }
+  }
+}

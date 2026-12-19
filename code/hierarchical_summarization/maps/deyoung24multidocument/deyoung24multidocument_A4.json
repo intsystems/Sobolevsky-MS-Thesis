@@ -1,0 +1,80 @@
+{
+  "Do Multi-Document Summarization Models Synthesize?": {
+    "Multi-document summarization aims to distill collections of inputs into concise synopses that preserve key content.": {
+      "For movie-review summaries, the synthesized output should convey both the central tendency and the spread of sentiment in the source critiques.": {},
+      "Permutation-based evaluation generates a summary for each reordered input set and then estimates the resulting synthesized aspect with a measurement model.": {},
+      "The authors conclude that synthesis has been outlined and investigated as a problem relevant to several summarization tasks.": {}
+    },
+    "Because some applications require aggregating conflicting evidence, the paper frames synthesis as a desirable property of multi-document summaries.": {
+      "For clinical evidence, an ideal multi-document summary should weigh findings from individual studies and reflect the balance of evidence rather than any single trial result.": {
+        "Concise synopses of multiple inputs are the basic output target for multi-document summarization systems.": {},
+        "Multi-document summarization models are designed to compress a set of documents into a short synopsis that keeps the main content intact.": {},
+        "When source documents disagree, the model must combine conflicting claims into one accurate summary rather than echoing a single report.": {}
+      },
+      "Movie meta-reviews illustrate synthesis as a consensus view over critic opinions, showing how multi-document summaries can merge divergent judgments into one synopsis.": {
+        "On Rotten Tomatoes, movie meta-reviews act as a consensus signal by pooling critic opinions into a single judgment about a film.": {},
+        "Clinical-trial summaries need to reconcile contradictory findings, because individual studies can report both positive and negative effects for the same intervention.": {}
+      },
+      "In the paper's framing, conflicting trial reports make synthesis necessary because health interventions can appear effective in some studies and ineffective in others.": {},
+      "The authors pose synthesis as a desideratum for multi-document summarization, asking what properties a good synthesized summary should satisfy.": {
+        "Conflicting clinical trials motivate synthesis because individual studies can report opposite conclusions about the same health intervention.": {},
+        "For clinical evidence, an ideal summary should weigh each study's findings and present the overall balance of evidence rather than echoing one trial.": {},
+        "Framing synthesis as a desideratum, the paper asks what properties a good multi-document summary should satisfy.": {}
+      }
+    },
+    "To probe that question, the authors test whether modern multi-document summarization models implicitly synthesize information across opinion and evidence datasets.": {
+      "Existing models only partially synthesize inputs, and even the strongest systems remain brittle to input order while missing shifts in input composition such as the positive-to-negative review ratio.": {
+        "The abstract reports that even the strongest systems are over-sensitive to document order, showing brittle behavior when the same inputs are rearranged.": {},
+        "Across the benchmarked models, synthesis remains incomplete because summaries do not reliably track shifts in the positive-to-negative review ratio.": {}
+      },
+      "For movie-review summaries, the synthesized output should capture both the average sentiment and the spread of opinions in the critiques.": {},
+      "GPT-4 performs especially well in the synthesis setting, although the authors suspect that longer outputs may partly explain the advantage.": {
+        "On the synthesis benchmark, GPT-4 appears to benefit from producing much longer outputs than the reference summaries.": {},
+        "For each reordered input set, the experiments generate a summary and then estimate the synthesized aspect with a measurement model.": {}
+      },
+      "Evaluating sensitivity to input ordering, the experiments permute each source set and measure how the synthesized aspect changes in the generated summary.": {
+        "Permutation-based evaluation generates a summary for each reordered source set and then compares the synthesized aspect across those outputs.": {}
+      }
+    },
+    "Using movie meta-reviews and clinical-trial evidence as case studies, the paper argues that good summaries should reflect the average sentiment or treatment effect while still capturing disagreement when inputs conflict.": {
+      "The experiments span opinion summarization and evidence synthesis datasets, using models ranging from fine-tuned transformers to GPT-4.": {
+        "Summarization models are expected to stay consistent with their source documents by discussing the same kinds of entities and supporting answers that remain faithful to individual inputs.": {}
+      },
+      "Consistency with the source documents is treated as a core expectation for summarization models, including matching entity types and supporting answers that remain faithful to individual inputs.": {
+        "The paper also expects summarization models to discuss the same kinds of entities found in the source documents, rather than introducing mismatched entity types.": {},
+        "Supporting answers that stay faithful to each individual input is another consistency requirement, so a summary should remain compatible with questions about any source document.": {}
+      },
+      "Clinical-trial evidence is highlighted as a particularly important setting because summaries there must reconcile findings across studies.": {},
+      "For movie critiques and clinical-trial reports, the paper models the ideal summary as a weighted mean that should approximate average sentiment or average treatment effect.": {
+        "For systematic reviews, the experiments switch to a specialized system prompt that frames the model as a reviewing expert.": {}
+      },
+      "The authors call for summarization systems that explicitly optimize to synthesize potentially conflicting evidence more accurately.": {}
+    },
+    "Across experiments, existing models only partially synthesize inputs and remain brittle to input order while being too insensitive to changes in input composition.": {},
+    "Among the tested systems, GPT-4 performs especially well, and larger models or stronger pretraining generally improve synthesis behavior.": {
+      "Existing models still synthesize only partially, because even the best systems remain over-sensitive to document order and under-sensitive to shifts in input composition.": {
+        "In the sensitivity experiment, the authors test whether a model's synthesized aspect changes when the source documents are reordered.": {},
+        "Permutation-based evaluation generates one summary per reordered input set and then measures the synthesized aspect with a separate measurement model.": {}
+      },
+      "GPT-4 appears to benefit from producing much longer outputs than the reference summaries, which may partly explain its strong synthesis performance.": {}
+    },
+    "Evaluating Pegasus, Longformer, PRIMERA, T5, Flan-T5, GPT-4, and several task-specific baselines, the study compares general-purpose transformers with models designed for opinion or content aggregation.": {
+      "Some task-specific systems such as AceSum, QT, and REFLECT are less sensitive to perturbations, but they still trail an equivalently sized transformer in overall performance.": {
+        "PlanSum, QT, AceSum, and REFLECT come from the opinion summarization and content aggregation literature rather than the general-purpose transformer family.": {},
+        "Built around a disentangled sentiment-and-aspect module, PlanSum feeds that signal into an LSTM decoder with attention-copy.": {},
+        "Among the non-transformer baselines, the task-specific systems are still less robust to perturbations than the strongest transformer models.": {}
+      },
+      "For speed, the larger Flan-T5 variants run in BF16 precision.": {},
+      "Because pretraining matters, T5 and Flan-T5 behave differently despite sharing the same architecture and similar scale.": {
+        "Pretraining methods can change synthesis behavior even when the underlying architecture and parameter count stay the same, as shown by the gap between T5 and Flan-T5.": {},
+        "On the benchmarked synthesis tasks, GPT-4 outperforms every other system, including the task-specific baselines.": {},
+        "Because long-sequence summarization is memory-intensive, the study restricts fine-tuning to relatively modest-sized models.": {}
+      },
+      "Constrained by GPU memory, the authors limit fine-tuning to relatively modest-sized summarization models.": {}
+    },
+    "As a practical improvement, the paper proposes an inference-time candidate selection method that favors summaries matching a predicted aggregate measure, but the authors note that the gains are limited by the underlying model and may trade off against other review qualities.": {
+      "Because the method depends on the base generator, the authors say its gains are capped by the underlying model's behavior.": {},
+      "For single, task-specific metrics, the candidate-selection strategy can sometimes push results close to human performance when the model already produces proxy-aligned outputs.": {}
+    }
+  }
+}

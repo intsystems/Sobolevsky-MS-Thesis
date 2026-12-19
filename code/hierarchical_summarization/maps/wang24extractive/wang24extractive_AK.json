@@ -1,0 +1,40 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information.": {
+    "1. Extractive summarization (ES) of long documents - current state.": {
+      "In ES, more important sentences are extracted from the original text into the summary (using sentence sorting or binary sequence labelling tasks).": {},
+      "Current approaches have a number of shortcomings.": {
+        "They don't understand logical relationships between sentences and the hierarchical structure of documents.": {},
+        "For long documents in particular, models concentrate on the overall topic information of the entire document, neglecting local topic information of individual sections.": {}
+      }
+    },
+    "2. The authors' method.": {
+      "The proposed model integrates local contextual information and document-level hierarchical information.": {
+        "For a document D = {sent_1, ... , setn_n}, the task is classification of sentences to choose m ones for the summary (where m<<n).": {}
+      },
+      "The proposed model comprises three modules.": {
+        "A pre-trained transformer (Longformer) encoder produces fixed length vector representations of each sentence.": {
+          "Given the input, it constructs token embeddings, segment embeddings and position embeddings.": {},
+          "It outputs contextual embeddings.": {},
+          "Longformer improves the self-attention mechanism of the traditional transformer with sliding window self-attention, which makes it easier to handle documents with thousands of tokens.": {}
+        },
+        "The local topic information extraction module is based on the LSTM-Minus architecture.": {
+          "It takes context representations of each sentence from the encoder as input.": {},
+          "It uses information about topic segments of the document and outputs topic segment representations by running an LSTM on each topic's sentence.": {}
+        },
+        "The final module is the text hierarchical information embedding module.": {
+          "It uses a pre-defined hierarchy: Section-Paragraph-Sentence.": {},
+          "Positional embeddings are two-dimension vectors (vsent) that use positions of paragraphs and positions of sentences in paragraphs.": {},
+          "Sentence hierarchical position embeddings (SHE) are vsent encoded by BERT.": {},
+          "The module also adds section title embeddings.": {},
+          "A two-layer transformer learns hierarchical information at sentence and document levels.": {},
+          "A sigmoid layer is used to predict the most relevant sentences for the summary.": {}
+        }
+      }
+    },
+    "3. Experiments.": {
+      "The model is evaluated on three datasets: a short news article dataset, CNN/Daily Mail, and two long text datasets, PubMed and ArXiv.": {},
+      "The metrics are ROUGE-1, -2 and -L.": {},
+      "The model was compared to PEGASUS, BERTSUM, ExtSum, Sent-PTR and others.": {}
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "Boosting multi-document summarization with hierarchical graph convolutional networks": {
+    "This paper proposes a hierarchical approach to leveraging the relation between words, sentences, and documents for abstractive multi-document summarization.": {
+      "There remains a need for a new methodology to help machines comprehend cross-document relationships in all directions.": {
+        "MDS poses a great challenge to the seq2seq architecture because it requires efficient semantic representation of multiple input documents.": {
+          "The input of the multi-document summarization task is usually long and has high redundancy.": {}
+        },
+        "Previously, few deep learning models were exploited for multi-document summarization due to the lack of available datasets.": {
+          "Liu et al. introduced a decoder-only architecture that integrates multiple source documents into an extended text, accommodating longer sequences compared to traditional encoder–decoder models.": {},
+          "Subramanian et al. appended the summary to the original document for abstractive summarization.": {},
+          "However, concatenating multiple documents into a sequence ignores the relation between documents.": {},
+          "Moreover, the lengthy input makes it difficult for the model to capture critical information, causing the model to generate a low-quality summary.": {}
+        },
+        "Attention-based Seq2Seq architectures have slightly improved the cross-document relation modeling for multi-document summarization but these methods ignore the relation between sentences, and there is little improvement that can be achieved through the attention mechanism alone.": {}
+      },
+      "The authors develop a hierarchical GCN summarization model based on the Transformer architecture called HierGCNSum, which aims to capture sentence and document relations in the summarization process.": {
+        "The proposed model employs the Graph Convolutional Networks (GCN) for capturing the cross-document and cross-sentence relations.": {
+          "The hierarchical GCN module gathers the neighborhood information and generates high-level features while propagating the semantic information.": {},
+          "This hierarchical approach enables the model to extract meaningful features, understand context dependencies, and generate better summaries in MDS tasks.": {}
+        },
+        "HierGCNSum consists of a hierarchical GCN encoder and a decoder.": {
+          "Given a cluster of documents, the hierarchical GCN encoder establishes and updates the representations of the tokens, sentences, and documents.": {},
+          "Then the decoder generates the abstractive summary based on the output representations of the encoder.": {}
+        },
+        "To cogitate more fine-grained relationships, we incorporate not only cross-document relation graph, but also the cross sentence relation graph.": {},
+        "The model can also integrate with most popular pre-trained language models such as BERT.": {}
+      }
+    },
+    "Experimental results demonstrate that the proposed method brings substantial improvements over several strong baselines.": {
+      "Experimental evaluation shows that HierGCNSum, the proposed model, achieves higher scores on standard MDS datasets than a variety of baselines.": {
+        "The authors perform the experiments with the large datasets: Multi-News and WikiSum.": {},
+        "For evaluation, the authors use ROUGE F-1 as metrics.": {
+          "ROUGE-1 and ROUGE-2 aim to assess the informativeness of the summary.": {},
+          "ROUGE-L evaluates the fluency.": {}
+        },
+        "The authors compare HierGCNSum with a variety of state-of-the-art MDS methods:": {
+          "Lead": {},
+          "LexRank": {},
+          "TextRank": {},
+          "HiMAP": {},
+          "PG-BRNN": {},
+          "FT": {},
+          "HT": {},
+          "GraphSum": {},
+          "MGSum-abs": {},
+          "Highlight": {}
+        },
+        "HierGCNSum exceeds all baselines on three ROUGE metrics.": {
+          "The model achieves significant improvement over the attention-based baseline, beating the Hierarchical Transformer by 3.4/1.64, 1.92/1.44 ROUGE-1/2 F1 points on the Multi-News and WikiSum datasets, respectively.": {},
+          "HierGCNSum is able to construct semantic representation vectors better with only one layer of GCN structure, obtaining slightly higher ROUGE scores than GraphSum and MGSum.": {},
+          "The authors attribute the improvement to the hierarchical GCN, because the GCN has more advantages in the aggregation of information between feature vectors than attention mechanism, and the hierarchical structure greatly facilitates the exchange of information between semantic units.": {},
+          "The results confirm that the proposed method brings substantial improvements to MDS.": {}
+        },
+        "The results show that HierGCNSum+BERT further improves the summarization performance for all metrics, demonstrating that the proposed graph modeling can be effectively combined with pre-trained language models.": {},
+        "The generation speed of HierGCNSum is low because it takes a lot of time to construct the text relation graph. ": {}
+      },
+      "The authors perform several studies on modifications of HierGCNSum to determine its optimal configuration.": {
+        "The combination of discourse graph (document) + similarity graph (sentence) achieves the best performance on the ROUGE metrics.": {},
+        "The model’s performance deteriorates as the number of GCN layers increases. ": {
+          "The authors argue that the optimal number of GCN layers is relevant to the sparsity of the adjacency matrix.": {}
+        },
+        "Normalizing by the inverse of the degree matrix gets slightly better performance than symmetric normalization.": {},
+        "An ablation study shows incorporating both sentence-level and document-level relation graphs into the encoding process by the hierarchical GCN architecture provides better results.": {
+          "ROUGE-1 and ROUGE-2 F1 scores drop by 1.25 and 0.53 after the document-level GCN is removed, respectively.": {},
+          "ROUGE-1 F1 score drops by 1.44 and ROUGE-2 F1 score drops by 1.18 when training the model only with document-level GCN.": {}
+        }
+      },
+      "A human evaluation confirms that HierGCNSum produces better summaries than baselines.": {
+        "The evaluation mainly focuses on 3 aspects of the summaries: informativeness, conciseness and fluency.": {
+          "The informativeness criteria is used to measure whether it delivers the most necessary information of the gold summary.": {},
+          "The conciseness assessment aims to indicate the information redundancy of the summary.": {},
+          "The fluency evaluation focuses on grammatical correctness and denotes whether the summary is well-formed.": {}
+        },
+        "The authors randomly select 100 samples from the generated summaries by 3 models (HT, GraphSum, and HierGCNSum) on the Multi-News dataset, and invite 3 graduate students to rank the samples from 3 aspects.": {},
+        "HierGCNSum summaries lead in all three aspects.": {}
+      },
+      "A case study suggests that HierGCNSum produces highly relevant and consice summaries with high overlap with the gold standard summary.": {}
+    }
+  }
+}

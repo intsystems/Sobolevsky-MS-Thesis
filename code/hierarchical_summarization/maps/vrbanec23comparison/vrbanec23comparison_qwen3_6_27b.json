@@ -1,0 +1,25 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning—The key for semantic similarity detection": {
+    "Automatic detection of concealed academic plagiarism through paraphrasing requires moving beyond lexical matching to semantic similarity analysis.": {
+      "Existing software primarily detects word co-occurrences and minor modifications, failing against sophisticated paraphrasing techniques like synonym substitution, structural reordering, and AI-driven rewriting.": {},
+      "This research evaluates whether deep learning models can outperform traditional statistical methods in unsupervised paraphrase detection.": {}
+    },
+    "The study conducts a comprehensive experimental comparison across multiple text corpora and algorithmic approaches.": {
+      "Five paraphrase corpora are utilized, including publicly available datasets and a newly created VMEN corpus containing manually paraphrased scientific abstracts.": {},
+      "Text preprocessing preserves numbers and stop words while converting text to lowercase, and outlier documents are truncated to manage computational memory constraints.": {},
+      "Phase one experiments test sixty distinct methods combining statistical baselines, deep learning embeddings, and various similarity or distance metrics.": {},
+      "Phase two experiments expand the evaluation to over one hundred forty-five pre-trained transformer-based language models to identify optimal architectures.": {}
+    },
+    "Pre-trained transformer-based language models consistently achieve superior performance in identifying semantic similarities compared to statistical baselines.": {
+      "The distilroberta-base-paraphrase-v1 model paired with cosine similarity achieves the highest initial performance with an F1 score of 0.867.": {},
+      "Further testing reveals that the jfarray_Model_paraphrase-multilingual-mpnet-base-v2_50_Epochs model delivers the best overall results with an average F1 score of 0.883.": {},
+      "Cosine similarity proves to be the most efficient and effective metric for comparing deep learning embeddings due to its computational speed and straightforward implementation.": {},
+      "Distance-based measures like Word Mover's Distance and string-based methods like Greedy Word Tiling demonstrate prohibitive computational complexity and execution times.": {}
+    },
+    "Deep learning establishes itself as the foundational technology for future semantic similarity and plagiarism detection systems.": {
+      "The identified top-performing transformer models and cosine similarity metric provide a standardized, state-of-the-art methodology for unsupervised paraphrase identification.": {},
+      "Future research will transition from whole-document comparison to granular analysis of sentences and paragraphs to pinpoint exact paraphrased segments.": {},
+      "As paraphrasing techniques grow increasingly sophisticated, statistical models will become obsolete, cementing deep learning as the indispensable tool for academic integrity verification.": {}
+    }
+  }
+}

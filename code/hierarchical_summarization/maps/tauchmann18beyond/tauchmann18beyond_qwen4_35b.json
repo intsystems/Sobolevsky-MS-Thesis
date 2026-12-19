@@ -1,0 +1,144 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Automatic summarization is still evaluated on small, homogeneous document clusters, which fails to exploit the potential of summarizing large heterogeneous collections.": {
+      "State-of-the-art multi-document summarization is typically evaluated on clusters of ten to twenty short articles, with the prominent DUC and TAC collections containing only about 6,700 tokens per topic cluster in DUC '04 and about 17,400 tokens in DUC '06.": {
+        "This evaluation setup does not cover the full potential of automatic systems that could easily aggregate collections of over a hundred documents with more than 100,000 tokens.": {}
+      },
+      "Most available datasets cover only newswire text about a single event or entity, and their high redundancy lets a human reader skim one or two documents and still obtain a good overview.": {
+        "Even more recent work on social media and real-time summarization is likewise based on high-redundancy text.": {},
+        "In large heterogeneous document collections, important facts and arguments often appear in only a few documents and are therefore missed by generic summary strategies, remaining absent from both automatic and reference summaries.": {}
+      },
+      "Increasing volume, velocity and variety of source documents makes the construction of suitable evaluation corpora extremely difficult.": {
+        "Assuming a reading speed of 228 ± 30 words per minute for English, reading a collection of 100,000 words already takes more than seven hours excluding breaks, which no individual annotator can stay equally concentrated for.": {},
+        "Annotators gradually shift their notion of what is important, biasing the resulting summary, especially in heterogeneous low-redundancy texts where frequency of occurrence is not a good indicator of importance.": {},
+        "Query-focused and aspect-oriented summaries do provide a frequency-agnostic notion of importance, but their corpora cover only a small fraction of a collection's content, which makes annotation less cost-efficient.": {},
+        "Corpora built around a few narrow queries also lack the general overview of the large variety of facets typically discussed in broad and large collections.": {}
+      }
+    },
+    "Structuring the important information of a large collection hierarchically yields summaries that present the most general issues of a topic while allowing in-depth information on specific facets.": {
+      "The running example of controversial topics from the educational domain, such as alternative ADHD treatments, illustrates the need for such a structure.": {
+        "The topic can be viewed from many facets, including ADHD prevalence, risk groups, diagnosis, nutrition treatment, herbal treatment, hypnosis and music therapy.": {},
+        "A hierarchical structure would cover general information about the topic while each facet branches off into details, for instance the most important symptoms for affirming or excluding a diagnosis in one branch and different procedures with their advantages, disadvantages and evidence of effectiveness in treatment-specific branches.": {},
+        "Methods for automatically creating such hierarchical summaries are highly relevant to complex information seeking processes that help users gain an overview and dive into specific facets of a controversial topic.": {}
+      },
+      "The key idea is to first collect the most relevant information independently of the actual use of the summary and then identify redundancy, granularity and facets by organizing the collected information bottom-up into a hierarchy.": {
+        "Each tree of the hierarchy covers a different facet discussed in the collection, including general definitions, specific facts and opinions.": {},
+        "More general information resides near the root of a tree, while more specific facts and opinions branch off to deeper levels grouped by topical or argumentative strand.": {},
+        "Redundant information is marked within the same hierarchy by combining two information nuggets in a single tree node.": {}
+      },
+      "Corpus construction proceeds in two steps: content selection through crowdsourcing, which allows large document collections to be processed, and hierarchical organization by expert annotators supported by clear guidelines and a novel open-source annotation tool.": {},
+      "The resulting resource benefits the community in several ways.": {
+        "The corpus of hierarchical summaries serves as a benchmark for automatic hierarchical summarization and information structuring methods, such as the works by Christensen et al. (2014) and Erbs et al. (2013), where almost no data is available so far.": {},
+        "Beyond the hierarchy itself, the data allows textual summaries to be generated from different parts of the hierarchy.": {},
+        "Summarizing each tree individually makes it possible to cover all facets discussed in a collection, saving much time compared to summarizing documents for a few predefined facets as done for TAC 2010.": {},
+        "Considering a tree's depth gives control over the length and level of detail of the resulting summaries.": {}
+      },
+      "Detailed information on the crowdsourcing setup is provided and the novel annotation tool for hierarchical summarization is published as open-source software to foster the creation of new summarization corpora.": {}
+    },
+    "Existing approaches to hierarchical, structured or facet-aware summarization leave a clear gap that this corpus is designed to fill.": {
+      "Christensen et al. (2014) propose automatic hierarchical summarization but evaluate on an existing news dataset without hierarchical structure and focus mostly on temporal clustering of news events, which underlines the demand for corpora that explicitly contain hierarchical organization and cover text types beyond news and bridge summarization research with text structuring work such as Erbs et al. (2013) and Pembe and Gungör (2010).": {},
+      "Zhang et al. (2017) discuss recursive summarization for online forums in which parts of a discussion are iteratively replaced by summaries, yielding a hierarchy of summaries, whereas the presented approach is holistic rather than incremental and can therefore group information from discussion strands covering related topics.": {},
+      "Nakano et al. (2010) focus on information credibility by asking expert annotators to highlight important information in crawled web documents and describe its relation to a given topic, but although they also work with large collections their data is not publicly available.": {},
+      "Falke and Gurevych (2017) propose conceptmap-based summarization whose concept map yields a generic summary conflating all facets into a single structure of about 25 related concepts, while organizing a collection according to multiple facets in a strict hierarchy enables multiple aspect-oriented summaries at varying levels of detail.": {},
+      "Working with verbatim segments of the source texts rather than open information extraction avoids losing much context and abstracting away from complex discourse structures such as argumentation.": {},
+      "Li et al. (2017) observe that multi-document summarization falls short of including varying facets, since information items from news reports and reader comments are not included unless they are salient even when interesting to readers, and they discuss comments expressing sentiments that contradict the source documents; a hierarchy contains both salient information typical of generic reports and opinionated, controversial statements from user comments.": {},
+      "Query-focused summarization (Allan et al., 2008; Baumel et al., 2016) and real-time summarization (Lin et al., 2016) are similar tasks, and the hierarchical corpus provides evaluation data for them because query-focused systems can be trained towards multiple facets at the same time while real-time systems must judge importance without access to all source documents yet.": {},
+      "Zopf et al. (2016) and Benikova et al. (2016) argue that focusing on homogeneous news datasets severely limits the spectrum of possible applications and propose heterogeneous summarization corpora of generic, text-based summaries, which differ from hierarchical summaries but share the property of incorporating heterogeneous text types.": {}
+    },
+    "Content selection identifies the relevant information nuggets of each large heterogeneous document collection through a carefully designed crowdsourcing campaign.": {
+      "The basis of the experiment is the ClueWeb12-based focused retrieval dataset by Habernal et al. (2016).": {
+        "It consists of 49 broad educational topic clusters with about 40 to 100 English documents each, drawn from highly heterogeneous sources such as scientific articles, blogs, forums and personal ads, and accordingly contains both objective facts and opinionated or controversial content.": {},
+        "Duplicate sentences and documents are removed and only sentences marked relevant for a given topic are used, reducing the corpus from 4,820 documents with 628,026 sentences to 3,984 documents with 171,976 sentences.": {}
+      },
+      "Ten of those broad topic clusters are selected, comprising three large clusters with more than 125,000 tokens, four medium-sized ones with more than 50,000 tokens and three smaller ones with fewer than 50,000 tokens, so that the scalability of the construction approach can be analyzed.": {
+        "The selected clusters total 786 documents, 38,304 sentences and 820,577 tokens, all of them much larger than the commonly used DUC'06 data.": {},
+        "The largest cluster, concerns about religious classes, contains 87 documents, 7,654 sentences and 210,211 tokens, followed by school punishment policy with 89 documents and 149,268 tokens and parents of kids doing drugs with 78 documents and 125,584 tokens.": {},
+        "Further clusters are children's obesity (90 documents, 90,963 tokens), sleep problems in preschools (86 documents, 65,216 tokens), student loans (95 documents, 54,434 tokens), discipline in elementary school (83 documents, 53,592 tokens), alternative ADHD treatments (57 documents, 28,281 tokens), kids with depressions (39 documents, 21,644 tokens) and cellphone use in schools (61 documents, 21,384 tokens).": {}
+      },
+      "Crowdsourcing allows the large document collections to be processed by breaking the complex task into many small microtasks, so-called human intelligence tasks, following Cheng et al. (2015).": {
+        "Since Lloret et al. (2013) report unsatisfactory results when crowdsourcing extractive summarization, the summarization task is further broken down by asking workers to collect what they consider relevant for a summary rather than to assess or rank the importance of each item at the same time.": {}
+      },
+      "Each HIT presents seven consecutive sentences from the input data and asks workers to mark all facts, opinions, hypotheses/statements and claims that they would include in a summary of the overall topic.": {
+        "The notion of an information nugget is similar to previous definitions of nugget (Voorhees, 2004; Benikova et al., 2016) and semantic content unit (Nenkova et al., 2007).": {},
+        "Workers should select only nuggets of at least three words and at most one sentence, each containing a verb and understandable without further context, and may identify multiple nuggets within a single HIT.": {},
+        "If no relevant nugget can be found, workers are asked to describe the document's content in two to three keywords, which enforces involvement and prevents spammers from submitting HITs without reading them.": {}
+      },
+      "The HIT interface places the task description at the top of the page and offers an examples button that shows or hides annotated examples so workers can understand the task.": {
+        "Recurring workers doing multiple HITs typically skip the examples and start annotating immediately.": {},
+        "A nugget is created by clicking its first and last word, after which the spanned words are highlighted in yellow and the nugget is listed as a relevant text segment.": {},
+        "A HIT template and all collected data are provided along with the full paper.": {}
+      },
+      "Task length, payment and the number of annotators were determined in a preliminary study.": {
+        "Short paragraphs of seven sentences per HIT were found to be a good tradeoff between the number of HITs and the amount of work.": {},
+        "Each completed HIT is paid US$ 0.07, considered reasonable for a task of 60 to 90 seconds and high enough to attract reliable workers while discouraging spammers.": {},
+        "Because quality is hard to control in crowdsourcing (Bigham et al., 2015), each HIT is assigned to seven workers, only workers with an acceptance rate of at least 98 % are selected, and annotations are manually checked, with substandard work rejected and workers blocked where necessary.": {}
+      },
+      "The crowd workers marked 68,220 information nuggets in total, and their agreement was measured with percentage agreement AO, Fleiss' κ and Krippendorff's αU as implemented in DKPro Agreement (Meyer et al., 2014).": {
+        "AO and κ measure agreement at the token level while αU considers agreement between spans of selected tokens, i.e. the entire information nuggets, and both κ and αU are chance-corrected (Artstein and Poesio, 2008).": {},
+        "Agreement between all seven workers is AO 0.664, κ 0.149 and αU 0.201, which is similar to previous work in summarization (Zechner, 2002; Benikova et al., 2016).": {},
+        "Reporting agreement separately for large (AO 0.691, κ 0.152, αU 0.222), medium (AO 0.634, κ 0.127, αU 0.189) and small (AO 0.666, κ 0.170, αU 0.186) topic clusters reveals no clear drop in annotation quality, confirming that the crowdsourcing setup scales to large document collections.": {}
+      },
+      "Validation against a single expert annotator, who selected nuggets from 322 sentences, compares favourably with the best annotations of the seven workers according to MACE (Hovy et al., 2013).": {
+        "The agreement of AO 0.688 with κ and αU both around 0.31 indicates that the crowd workers selected reliable information nuggets.": {}
+      },
+      "Since most of the 68,220 nuggets were annotated by only a single worker, the gold standard for content selection keeps only nuggets selected by at least three annotators.": {
+        "Nuggets shorter than three tokens are removed and overlapping ones are merged, leaving 4,983 information nuggets, which is 7.3 % of the original set and a manageable size for expert annotation.": {},
+        "The repository provides the source documents, the original nuggets from Amazon Mechanical Turk and the post-processed nuggets that serve as input for the annotation tool, with annotations licensed under CC-BY 4.0.": {}
+      }
+    },
+    "The collected nuggets are then ordered hierarchically by expert annotators using a purpose-built tool, and the resulting structures are analyzed with a novel comparison metric.": {
+      "A hierarchy H(V, E) is a forest, i.e. a directed and acyclic graph with a set of nodes V and hierarchical relations E ⊆ V × V.": {
+        "Each node contains one or more information nuggets, so V forms a partition of the set of all nuggets N.": {},
+        "An edge (v1, v2) connects more general nuggets in v1 with more specific nuggets in v2 that discuss the same facet.": {},
+        "There is no shared root node, so a hierarchy typically consists of multiple facet trees, each containing all nuggets of one facet of the overarching topic and branching from general to more specific information, as with the prevalence of ADHD from overall average prevalence down to prevalence among certain age groups or regions.": {}
+      },
+      "Building such a hierarchy requires finding the globally best position within the current facet trees or starting a new one, a task that Lloret et al. (2013) suggest cannot be delegated to crowdsourcing without quality problems.": {
+        "Three expert annotators from the field of computational linguistics were therefore hired, which is reasonable because the amount of data remaining after content selection is manageable.": {}
+      },
+      "A novel open-source hierarchy annotation tool with a graphical user interface supports efficient annotation.": {
+        "Its input is a list of information nuggets with unique IDs plus additional context from the source text, in this case the preceding and succeeding sentence.": {},
+        "The interface presents a list of nuggets that still have to be included in the hierarchy alongside a working space displaying the current state of the hierarchy.": {},
+        "Nuggets can be added as new nodes or inserted into existing nodes to indicate redundant information, and nodes can be structured vertically by descending salience and granularity or horizontally in new facet trees when they discuss a new facet of the overall topic.": {},
+        "The tool outputs the hierarchical structure in a simple XML file format.": {},
+        "In the user interface, area 1 is the main working space with two annotated facet trees, area 2 shows the full text of the hovered nugget together with preceding and succeeding sentences as context, and area 3 lists the remaining nuggets.": {}
+      },
+      "For the three largest topic clusters the annotators created hierarchies containing 10 to 30 facet trees with an average depth of five levels, requiring about six hours per topic cluster.": {
+        "A beneficial characteristic of the structures is that different facets of controversial topics are naturally organized, with the parent node representing a specific facet and the leaf nodes representing different viewpoints.": {},
+        "In the alternative ADHD treatments cluster, for example, the annotators distinguished different kinds of treatments and collected claims and evidence that confirm or refute their effectiveness.": {},
+        "The per-topic statistics of input nuggets, nodes, facet trees and average depth for the three annotators range from 88 nuggets for cellphone use in schools, where the three annotators produced 86, 88 and 88 nodes with 3, 25 and 8 facet trees and depths of 8.00, 1.76 and 4.38, to 1,221 nuggets for parents of kids doing drugs, where they produced 1,033, 1,214 and 1,132 nodes with 31, 139 and 10 facet trees and depths of 5.35, 2.06 and 7.50.": {},
+        "The qualitative analysis shows that annotators are able to structure the facets of a topic in different parts of a hierarchy, which motivates quantifying their agreement.": {}
+      },
+      "Comparing two hierarchies for the same topic cluster and nugget set starts from taxonomy overlap (Maedche and Staab, 2002), which computes for a nugget the ratio of the intersection to the union of the semantic cotopies, i.e. the sets of all nuggets contained in sub- or supernodes of the node containing that nugget, and averages this over all nuggets.": {
+        "Taxonomy overlap was originally developed to compare taxonomies and ontologies and has been used and adapted for a variety of tasks (Euzenat and Shvaiko, 2007).": {},
+        "However, the order of nodes is unimportant in that metric because it should also compare ontologies with symmetric relations such as similar-to, so a hierarchy with edges v1 over v2 over v3 would be rated a perfect match against a hierarchy with edges v3 over v2 over v1, contradicting the notion of a hierarchy branching from general to specific information.": {}
+      },
+      "The proposed modification, hierarchy overlap, is the weighted sum HO = a·TO + b·SupO + c·SubO of taxonomy overlap, superset overlap and subset overlap.": {
+        "SupO and SubO are computed from taxonomy overlap variants that replace the full semantic cotopy with the nugget set of sub- or supernodes respectively.": {},
+        "Choosing the parameters sets a trade-off between overall facet tree content and correct ordering, and since partitioning nuggets into facet trees is the biggest priority, a = 0.8 and b = c = 0.1 were chosen after exploring values on a small test case and evaluating them manually.": {},
+        "With these weights SupO and SubO have no major impact but act as tie breakers ensuring correct information nugget order, and the final HO score still lies between 0 and 1.": {}
+      },
+      "A worked example illustrates the computation for a nugget X whose semantic cotopy in both hierarchies is the identical set {A, B, C, D, E}.": {
+        "The taxonomy overlap of X is therefore 1, since the intersection and the union of the two identical sets both contain five nuggets.": {},
+        "The intersection of the respective supersets consists of only the nugget {A} while the union has four nuggets {A, B, D, E}, giving a superset overlap of 1/4.": {},
+        "Similarly, the intersection of the subsets consists of only {C} while the union has four nuggets {B, C, D, E}, giving a subset overlap of 1/4.": {},
+        "With a = 0.8 and b = c = 0.1, the hierarchy overlap of X equals 0.8 · 1 + 0.1 · 0.25 + 0.1 · 0.25 = 0.85.": {}
+      },
+      "As a simple baseline, hierarchy overlap was computed on randomly generated hierarchies for every topic cluster and lies between 0.09 and 0.15 depending on topic size.": {
+        "In comparison, the pairwise hierarchy overlap of the three manually annotated hierarchies is between 0.16 and 0.28, indicating that the expert annotators did agree on substantial parts of the hierarchies.": {}
+      },
+      "The metric enables the automatic construction of a gold standard hierarchy HG from the three manually annotated hierarchies H1, H2 and H3 for a given topic cluster.": {
+        "Each information nugget is consecutively added to an empty hierarchy with a greedy strategy in order to maximize the mean hierarchy overlap with the three reference hierarchies.": {},
+        "The resulting hierarchy is then improved by a local optimization method that successively removes each nugget and reinserts it at the best possible position, again maximizing the mean overlap, repeating until there are no further changes.": {},
+        "Because local optimization can run into bad local optima, the effects of different random seeds were analyzed: for one topic cluster, ten differently shuffled nugget insertion orders yielded a normalized hierarchical overlap to the three manual hierarchies varying from 0.464 to 0.496 with a mean of 0.481 and a standard deviation of 0.010.": {},
+        "The initial position within the result space therefore influences the optimization result, but the effects are small, so each optimization is run with ten different random seeds and the result with the highest mean overlap is used as the gold standard.": {}
+      },
+      "The corpus repository provides the Java source code of the hierarchy annotation tool, a runnable jar-file, all manually annotated hierarchies by the three annotators and the gold standard hierarchies per topic in XML format, with the software licensed under the GNU General Public License v3.0.": {}
+    },
+    "The introduced approach enables information from large document collections to be summarized in a structured way and yields a reusable, freely available resource.": {
+      "The resulting hierarchical summaries can be viewed from two perspectives: the root nodes and main branches of each tree constitute a generic summary, while each individual tree focuses on a specific facet discussed in the collection, yielding multiple aspect-oriented summaries.": {},
+      "The corpus can be used in a variety of problem settings within automatic summarization, including table-of-contents generation, information exploration, structuring argumentative information, and generic and query-based summarization.": {},
+      "The logical next step is to use the corpus to train and evaluate automatic hierarchical summarization systems, and no other known dataset can be used to evaluate all steps of such a system.": {},
+      "Based on the annotation tool and the HIT design, the approach can be easily reused by other researchers working on similar corpora for other domains or languages.": {}
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "Hierarchical Summarization: Scaling Up Multi-Document Summarization": {
+    "The paper introduces hierarchical summarization as a novel approach to scaling up multi-document summarization (MDS) for large document collections.": {
+      "Traditional MDS systems are inadequate for large document collections, as they are designed for short summaries of 10-15 documents.": {},
+      "Hierarchical summarization organizes information into a hierarchy of summaries, allowing users to navigate from general overviews to detailed information.": {
+        "The hierarchy is organized along principles such as time, location, entities, or events.": {},
+        "Each non-leaf summary contains elements that link to child summaries providing more detail.": {},
+        "Users can navigate the hierarchy by clicking on elements to explore topics of interest.": {}
+      }
+    },
+    "SUMMA is the first implemented hierarchical summarization system, designed for news corpora.": {
+      "SUMMA hierarchically clusters sentences by time and summarizes clusters using an objective function optimizing salience and coherence.": {
+        "The system processes an order of magnitude more documents than traditional MDS systems.": {},
+        "It produces summaries an order of magnitude larger, organized hierarchically.": {}
+      },
+      "SUMMA's methodology involves two main steps: hierarchical clustering and summarizing within the hierarchy.": {
+        "Hierarchical clustering organizes sentences into semantically related sections, inducing a hierarchical structure.": {
+          "The clustering algorithm identifies bursts of activity in news coverage to determine optimal splits.": {
+            "Burstiness and evenness of clusters are balanced to determine splits.": {},
+            "The number of clusters is determined using the gap statistic to maximize coherence.": {}
+          }
+        },
+        "Summarizing within the hierarchy involves optimizing for salience, redundancy, and coherence.": {
+          "Salience is measured using a classifier trained on ROUGE scores, focusing on main clauses.": {},
+          "Redundancy is minimized using features like shared noun counts and TF*IDF similarity.": {},
+          "Coherence is ensured both within summaries and between parent and child summaries using an approximate discourse graph.": {}
+        }
+      }
+    },
+    "An Amazon Mechanical Turk evaluation demonstrates the effectiveness of hierarchical summarization.": {
+      "Users preferred SUMMA over flat MDS summaries 92% of the time and over timelines 76% of the time.": {
+        "Hierarchical summaries were praised for providing an overview and allowing detailed exploration.": {},
+        "Flat summaries were criticized for being disjointed and confusing.": {}
+      },
+      "Users learned more from SUMMA than from timelines in twice as many cases and as much as from flat MDS summaries.": {
+        "Descriptions written after using SUMMA were preferred over those from timelines, indicating better knowledge acquisition.": {},
+        "SUMMA's hierarchical organization helped users retain and understand information more effectively.": {}
+      },
+      "SUMMA achieved higher recall of important events compared to timelines and flat MDS summaries.": {
+        "Primary events were recalled 96% of the time by SUMMA, compared to 74% by timelines and 93% by flat MDS.": {},
+        "Secondary events were recalled 76% of the time by SUMMA, compared to 53% by timelines and 64% by flat MDS.": {},
+        "Important events were often mentioned at higher levels in the hierarchy, aiding user comprehension.": {}
+      },
+      "Parent-to-child coherence in SUMMA was rated moderately high, with room for improvement.": {
+        "Top-level summaries scored 3.8 out of 5 for coherence, while second-level summaries scored 3.4.": {},
+        "Challenges included finding summarizing sentences and ensuring thematic focus in child summaries.": {}
+      }
+    },
+    "The paper concludes by outlining future work and acknowledging contributions.": {
+      "Future work includes dynamically selecting organizing principles, scaling to larger collections, and exploring joint clustering and summarization.": {},
+      "The research was supported by various grants and collaborations, with acknowledgments to contributors and funding agencies.": {}
+    }
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "Comparison study of unsupervised paraphrase detection: Deep learning—The key for semantic similarity detection.": {
+    "Introduction.": {
+      "Plagiarism as a persistent academic problem.": {
+        "Plagiarism is presented as an unacceptable act, especially in academia, where it violates academic honesty and requires constant counteraction.": {
+          "The term is linked to Latin roots meaning to steal or kidnap.": {},
+          "In the academic context, it means using someone else’s words, concepts, or structure without proper credit.": {}
+        },
+        "Academic plagiarism detection is important for editors, reviewers, mentors, and professors.": {
+          "The article describes the problem as steadily growing across all academic levels for decades.": {},
+          "Open access to scientific publications improves the availability of comparison material for antiplagiarism systems.": {}
+        },
+        "Editors increasingly rely on specialized desktop or online systems to check submitted manuscripts.": {
+          "This creates pressure on plagiarists to adopt more concealed strategies.": {},
+          "The concealment problem is central to the paper’s motivation.": {}
+        }
+      },
+      "Concealed plagiarism and paraphrasing as the core challenge.": {
+        "Plagiarists often paraphrase rather than copy directly.": {
+          "The article lists techniques such as synonym replacement, semantically similar phrases, multiple translations, insertions, deletions, and word reordering.": {},
+          "More recently, AI-based online rewriting systems have increased the difficulty of detection.": {}
+        },
+        "Existing plagiarism software is described as inadequate for most concealed plagiarism.": {
+          "Many systems mainly detect word co-occurrences and minor textual modifications.": {},
+          "More advanced systems may expand queries with lexical resources such as WordNet, but still fail on many paraphrases.": {}
+        },
+        "Human experts can still recognize paraphrasing, but the task has become more complex.": {
+          "Paraphrasing methods are becoming increasingly sophisticated.": {},
+          "Results from PAN competitions are cited to show that detection accuracy on simulated paraphrases is only about one-third correct.": {}
+        }
+      },
+      "Why deep learning is investigated.": {
+        "Deep Learning models are described as language representation models producing vector embeddings for words or whole texts.": {
+          "These embeddings are learned from large corpora through neural network training.": {},
+          "They are assumed to contain implicit semantic information.": {}
+        },
+        "The semantic content of embeddings is the reason they may overcome limitations of traditional plagiarism systems.": {
+          "Prior work by the authors had already shown strong potential of DL models for concealed plagiarism detection.": {},
+          "This study aims to confirm that some DL models perform better than any statistical method for paraphrase detection.": {}
+        },
+        "The article frames this work as part of a long-term research program on plagiarism.": {
+          "Previous work covered approaches against plagiarism.": {},
+          "The authors also created a taxonomy of academic plagiarism methods.": {},
+          "Another earlier step confirmed that DL models can effectively detect semantic similarity.": {},
+          "A further hypothesis, that similarity or distance measures paired with DL embeddings may behave similarly, also needed testing.": {}
+        }
+      },
+      "Aim, scope, and contributions of the study.": {
+        "The study compares unsupervised methods for measuring similarity between paraphrased documents or texts.": {
+          "It uses statistical methods as baselines.": {},
+          "It also evaluates DL models combined with similarity or distance measures.": {}
+        },
+        "Detecting similar whole documents is treated as the foundation for later work on detecting plagiarized parts within documents.": {
+          "The paper explicitly focuses on document-level or text-level similarity in the unsupervised setting.": {}
+        },
+        "Evaluation relies on standard classification metrics.": {
+          "Accuracy, Precision, Recall, and F1 are used.": {},
+          "Results are additionally confirmed with t-test and Matthews Correlation Coefficient.": {}
+        },
+        "The article emphasizes that its goal is comparison rather than direct state-of-the-art improvement.": {
+          "The purpose is to identify the relatively best unsupervised method under a unified methodology.": {},
+          "This is intended to support a formal methodology for unsupervised paraphrase identification.": {}
+        }
+      }
+    },
+    "Related Work.": {
+      "Non-deep-learning approaches to semantic plagiarism detection.": {
+        "Prior work explored semantic plagiarism using ontologies and lexical resources.": {
+          "WordNet appears repeatedly as a major knowledge base.": {},
+          "Some studies combined WordNet with fuzzy similarity measures, morphology, syntax, or machine learning.": {}
+        },
+        "Semantic approaches have also used broader knowledge resources.": {
+          "One method combined WordNet and Wikipedia to address synonymy and hyponymy/hypernymy.": {},
+          "Ontology learning and ontology mapping with OWL were proposed for automatic semantic plagiarism detection.": {}
+        },
+        "Other methods targeted alternative signals beyond lexical overlap.": {
+          "Intrinsic plagiarism detection used stylometry.": {
+            "Features included character statistics, sentence syntax, part-of-speech behavior, closed-class word usage, and structure.": {}
+          },
+          "Citation-based plagiarism detection used citation patterns in scientific texts.": {},
+          "Graph-based representations and NLP structure analysis were also proposed.": {}
+        },
+        "Several studies attempted multi-feature or hybrid approaches.": {
+          "Some integrated lexical, syntactic, semantic, and structural features.": {},
+          "Others relied on corpus-based and knowledge-based similarity measures.": {}
+        }
+      },
+      "Deep learning and embeddings in paraphrase detection.": {
+        "Although DL has long been used for semantic tasks, the article notes relatively few documented studies applying it to plagiarism detection.": {},
+        "Word embeddings and sentence embeddings became an important direction.": {
+          "Word2Vec combined with Soft Cosine was used for text similarity.": {},
+          "Corpus-based DL models paired with cosine similarity were explored in previous work by the authors.": {}
+        },
+        "Some studies used supervised or fine-tuned DL methods for paraphrase identification.": {
+          "One supervised approach on the MSRP corpus reached 86.2% Accuracy and 90.1% F1.": {},
+          "Another unsupervised BERT-based study reported 89.81% F1 on its own dataset.": {},
+          "Other work with BERT models and XLNet on MSRP achieved 85.8%–91.5% F1.": {}
+        },
+        "Embedding-based studies also examined particular paraphrase phenomena.": {
+          "ConceptNet Numberbatch embeddings were reported for word reorderings and synonymous substitutions.": {},
+          "Word2Vec with WEKA Toolkit classifiers achieved 94.8% F1 in one cited study.": {}
+        },
+        "Cross-language detection is relevant because translation is a common obfuscation tactic.": {
+          "Laser Embeddings are highlighted for multilingual support across 93 languages.": {},
+          "They produce equal or similar vectors for the same word across languages.": {},
+          "In cited cross-language plagiarism work, BERT still outperformed Laser for paraphrase detection.": {}
+        }
+      },
+      "Transformer-based language models relevant to the study.": {
+        "BERT is described as a bidirectional transformer model trained with masked language modeling and next sentence prediction.": {
+          "It captures both left and right context.": {},
+          "This makes it more suitable than standard unidirectional language models for sentence-level tasks.": {}
+        },
+        "The article distinguishes major transformer families.": {
+          "RoBERTa modifies BERT’s training procedure.": {
+            "It uses larger batch sizes, longer training, removes next sentence prediction, and applies dynamic masking.": {}
+          },
+          "DistilBERT compresses BERT.": {
+            "It has fewer layers and smaller hidden states.": {},
+            "It is faster and more memory-efficient while retaining similar performance.": {}
+          },
+          "GPT differs substantially.": {
+            "It is trained as a next-word predictor.": {},
+            "It uses a decoder-only, unidirectional architecture.": {},
+            "The article concludes it is not useful for paraphrase detection like the BERT family.": {}
+          }
+        },
+        "This background motivates the paper’s later emphasis on pre-trained transformer-based models.": {
+          "Especially BERT derivatives and related sentence-transformer variants.": {},
+          "The study positions them as likely leaders in semantic similarity detection.": {}
+        }
+      }
+    },
+    "Materials and Methods.": {
+      "Paraphrase corpora.": {
+        "The experiments used six corpora in total.": {
+          "Publicly available annotated corpora included Clough & Stevenson (CS), Microsoft Research Paraphrase Corpus (MSRP), Webis-11, and P4PIN.": {},
+          "The authors also created VMEN.": {},
+          "A small corpus called “10 docs” was built for hyperparameter tuning and programming support.": {}
+        },
+        "The corpora differ strongly in size and text characteristics.": {
+          "They vary in number of texts, total word count, words per text, variance, and outliers.": {},
+          "The corpora are highly unbalanced, so random baselines are much lower than 50%.": {}
+        },
+        "VMEN is a new original contribution.": {
+          "It contains 100 short English scientific article abstracts and 100 manually paraphrased versions.": {},
+          "The source abstracts were downloaded from the Hrčak Croatian scientific portal.": {},
+          "The resulting corpus contains 200 texts.": {}
+        },
+        "The “10 docs” corpus served a limited methodological role.": {
+          "It contains 10 news documents.": {},
+          "It was used only for tuning and speeding development, not as a main evaluation corpus.": {}
+        },
+        "Both new corpora are publicly available online.": {
+          "The article explicitly presents VMEN as a reusable resource for further research.": {}
+        }
+      },
+      "Corpus statistics and outlier reduction.": {
+        "Table 1 summarizes key numerical features.": {
+          "10 docs contains 10 texts and 10,465 words, with maximum length 1,611 and mean 1,046.5.": {},
+          "CS contains 100 texts and 21,440 words, with maximum 529 and mean 214.4.": {},
+          "MSRP contains 10,948 texts and 211,206 words, with maximum 34 and mean 19.29.": {},
+          "P4PIN contains 6,708 texts and 299,050 words, with maximum 90 and mean 44.58.": {},
+          "VMEN contains 200 texts and 55,201 words, with maximum 2,632 and mean 276.": {},
+          "Webis contains 15,718 files and 4,928,055 words, with maximum 4,993 and mean 320.34.": {}
+        },
+        "Outliers were a major practical issue.": {
+          "Webis contained a significant number of outliers.": {},
+          "CS and VMEN also had more outliers than MSRP and P4PIN.": {},
+          "Webis additionally included 335 empty files.": {}
+        },
+        "Outliers increased memory usage and experiment duration.": {
+          "High RAM demand led to virtual memory usage.": {},
+          "This caused excessive running times.": {}
+        },
+        "To address this, the authors reduced oversized documents.": {
+          "Endings of outlier texts were cut.": {},
+          "Two hyperparameters controlled cutting, based on mean and standard deviation.": {},
+          "Outlier size was limited to two sigma above the arithmetic mean, with the condition that the text had more than 1,000 words.": {}
+        },
+        "Reduced corpora were used instead of originals when needed.": {
+          "VMEN (reduced) had 52,296 words, maximum 1,000, mean 261.48.": {},
+          "Webis (reduced) had 4,893,147 words, maximum 1,000, mean 318.09.": {},
+          "The maximum cutoff was defined by the equation using the larger of an activator parameter and mean plus two sigma minus one.": {}
+        }
+      },
+      "Experiment design and compared methods.": {
+        "Experiments were conducted in two phases.": {
+          "Phase one compared 60 methods.": {},
+          "Phase two added 145 more pre-trained transformer-based language models.": {}
+        },
+        "Phase one compared two broad groups.": {
+          "Statistical or string-based baselines.": {},
+          "DL-based methods paired with similarity or distance measures.": {}
+        },
+        "Baseline and classical methods included.": {
+          "Tf-Idf.": {},
+          "LSI.": {},
+          "LDA.": {},
+          "HDP.": {},
+          "Random Projections.": {},
+          "LogEntropy.": {},
+          "Jaccard.": {},
+          "Levenshtein.": {},
+          "Greedy Word Tiling, a renamed use of modified or scored Greedy String Tiling.": {}
+        },
+        "DL methods in the first phase included.": {
+          "Word2Vec with two variants.": {},
+          "Doc2Vec with four variants.": {},
+          "FastText.": {},
+          "GloVe with two variants.": {},
+          "USE.": {},
+          "ELMo.": {},
+          "Laser.": {},
+          "BERT.": {},
+          "RoBERTa.": {}
+        },
+        "Similarity and distance measures included.": {
+          "Cosine similarity.": {},
+          "Soft Cosine similarity.": {},
+          "Manhattan distance.": {},
+          "Euclidean distance.": {},
+          "Word Mover’s Distance.": {}
+        }
+      },
+      "Text preprocessing and representation choices.": {
+        "The first step of both phases was text preprocessing.": {
+          "Texts were extracted from multiple file formats.": {},
+          "Processing followed the authors’ prior methodology.": {}
+        },
+        "The preprocessing intentionally diverged from common NLP practice.": {
+          "Numbers were kept.": {},
+          "Stop words were also kept.": {},
+          "The authors report better results with that choice.": {}
+        },
+        "Text normalization included.": {
+          "Conversion to lowercase.": {},
+          "Tokenization with nltk.": {},
+          "Keeping one-character words because this improved results.": {}
+        },
+        "Some models performed best with raw plain text.": {
+          "For USE, ELMo, BERT, and Laser, unmodified text was used.": {},
+          "Even punctuation was preserved for these models.": {}
+        },
+        "Hyperparameters were chosen empirically.": {
+          "Preliminary experiments on the “10 docs” corpus were used.": {},
+          "F1 was the main criterion.": {},
+          "MCC was used as confirmation.": {}
+        },
+        "Representation strategy depended on the model.": {
+          "Word2Vec, Doc2Vec, GloVe, and FastText were trained on input corpora to produce embeddings.": {},
+          "USE, ELMo, BERT, and Laser were downloaded as pre-trained models.": {},
+          "Models were not fine-tuned because the target use case is domain-independent paraphrase detection.": {}
+        },
+        "For word-level models, document vectors had to be constructed.": {
+          "Several combination methods were tried.": {},
+          "The best-performing method was a normalized mean of non-normalized word vectors.": {},
+          "Some models offered both word and document vector outputs, while others offered only one.": {}
+        }
+      },
+      "Dataset division and evaluation protocol.": {
+        "Dataset splitting followed standard procedures.": {
+          "80% of each dataset was selected for training.": {},
+          "20% was used for testing.": {}
+        },
+        "Small corpora required cross-validation.": {
+          "For CS and VMEN, the authors ran five train-test cycles.": {},
+          "In each cycle, 20% not previously used became the test set.": {},
+          "Arithmetic means across the five cycles were reported.": {}
+        },
+        "Threshold selection was part of the method.": {
+          "Thresholds were learned from the best train results.": {},
+          "These thresholds were then used as fixed values in testing.": {}
+        },
+        "Non-binary annotations in CS were transformed into binary labels.": {
+          "This was done to ensure methodological uniformity with other corpora.": {}
+        },
+        "Similarities were computed for each document pair.": {
+          "Decimal similarity values lay in the interval [0, 1].": {},
+          "Distance outputs were converted to similarity with the complementary transformation S = 1 − D.": {},
+          "Other transformations were tested but gave the same results, so the cheapest computational option was kept.": {}
+        },
+        "Dimensionality for DL models was calculated with a formula.": {
+          "Dim = log2(NW) × log2(ND).": {},
+          "NW is the number of unique words.": {},
+          "ND is the number of non-empty documents or texts.": {}
+        }
+      },
+      "Metrics.": {
+        "The study used several standard metrics for binary classification evaluation.": {
+          "Specificity measures true negatives among actual negatives.": {},
+          "Accuracy measures overall correct predictions.": {},
+          "Precision measures true positives among predicted positives.": {},
+          "Recall measures true positives among actual positives.": {},
+          "F-measure balances precision and recall.": {}
+        },
+        "The paper emphasizes the importance of precision, recall, and F-measure.": {
+          "It cites Powers to justify these metrics.": {},
+          "F0.5 and F2 are mentioned as alternatives with different weighting, though the main focus is F1.": {}
+        },
+        "Statistical confirmation was also included.": {
+          "T-test was used to compare means.": {},
+          "MCC was used as a correlation-style summary of binary classification quality.": {}
+        },
+        "MCC is highlighted as especially informative.": {
+          "It incorporates true positives, false positives, true negatives, and false negatives.": {},
+          "Its range is from −1 to +1.": {},
+          "+1 indicates perfect agreement, 0 random agreement, and −1 perfect disagreement.": {}
+        }
+      }
+    },
+    "Discussion and Conclusions.": {
+      "Main findings of the comparative study.": {
+        "The study concludes that DL models are central to semantic similarity detection and therefore to paraphrase detection.": {
+          "This supports the paper’s main hypothesis.": {},
+          "Concealed plagiarism is framed as increasingly detectable with appropriate DL methods.": {}
+        },
+        "Across many experiments, pre-trained transformer-based language models emerged as the most successful family.": {
+          "They outperformed statistical methods overall.": {},
+          "They also outperformed string-based methods more decisively.": {}
+        },
+        "The authors stress that the methodology itself matters.": {
+          "Their preprocessing pipeline differs slightly from common NLP practice.": {},
+          "That methodological choice is presented as one reason for good results.": {}
+        },
+        "The research also confirms that the similarity or distance measure usually does not strongly improve a strong DL model’s intrinsic capability.": {
+          "However, the choice of measure can greatly affect speed.": {},
+          "A poor pairing can also degrade results.": {}
+        }
+      },
+      "Why cosine similarity is preferred.": {
+        "Cosine similarity is identified as the best accompanying measure for DL embeddings.": {
+          "It is fast.": {},
+          "It is straightforward to implement.": {},
+          "It is already a de facto standard.": {}
+        },
+        "Cosine also avoids conversion overhead.": {
+          "Unlike distance measures, it does not require transforming outputs into similarity scores.": {}
+        },
+        "The article emphasizes that cosine paired with strong transformer embeddings offers the best practical balance.": {
+          "Strong predictive performance.": {},
+          "Low implementation complexity.": {},
+          "Good runtime on large corpora.": {}
+        }
+      },
+      "Improvement from phase one to phase two.": {
+        "The second phase produced better models than the already strong DistilBERT result from phase one.": {},
+        "Reported top F1 improvements by corpus were.": {
+          "CS improved from 95.9% to 97.9%.": {},
+          "MSRP improved from 82.3% to 84.4%.": {},
+          "P4PIN improved from 93.7% to 97.8%.": {},
+          "VMEN improved from 95.8% to 98.4%.": {},
+          "Webis improved from 69.7% to 69.9%.": {}
+        },
+        "The best overall models identified for future use included.": {
+          "jfarray_Model_paraphrase-multilingual-mpnet-base-v2 and its variants with 50, 30, 10, and 1 epochs.": {},
+          "AIDA-UPM_mstsb-paraphrase-multilingual-mpnet-base-v2.": {},
+          "paraphrase-multilingual-mpnet-base-v2.": {},
+          "paraphrase-mpnet-base-v2.": {}
+        },
+        "These results are described as even better than supervised and combined approaches mentioned in the abstract.": {
+          "This supports the paper’s claim that effective unsupervised concealed plagiarism detection is attainable.": {}
+        }
+      },
+      "Interpretation of statistical versus DL performance.": {
+        "Top statistical methods performed slightly better than authors expected.": {
+          "They still remained below the best DL methods.": {},
+          "String-based methods were substantially weaker overall.": {}
+        },
+        "The article offers an interpretation for statistical methods’ residual success.": {
+          "Even heavily paraphrased texts must often retain some exact domain-specific words and phrases.": {},
+          "These shared terms may still trigger suspicions of plagiarism.": {}
+        },
+        "However, the paper argues that this advantage will shrink.": {
+          "As paraphrasers use more advanced techniques, statistical models will become less effective.": {},
+          "DL models will become increasingly irreplaceable for semantic.": {}
+        }
+      },
+      "Implications for future research.": {
+        "The present study is positioned as a prerequisite for the next stage of the authors’ research.": {
+          "Instead of comparing whole documents, future work will compare smaller text units.": {},
+          "These units include chapters, paragraphs, windows of sentences, and individual sentences.": {}
+        },
+        "The planned pipeline is described clearly.": {
+          "First, whole documents will be flagged as sufficiently similar using threshold-based detection with a strong language model and cosine similarity.": {},
+          "Then smaller units within those documents will be compared semantically.": {},
+          "Units exceeding the threshold will be marked as potential paraphrases.": {},
+          "A final phase will decide True or False for paraphrasing.": {}
+        },
+        "Results on short-text corpora are especially important for this next step.": {
+          "MSRP is singled out because it contains the shortest texts.": {},
+          "BERT-family models are described as dominant in short-text detection.": {}
+        },
+        "The study’s outputs are presented as foundational resources.": {
+          "It identifies state-of-the-art tools and methods.": {},
+          "It contributes the publicly available VMEN corpus.": {},
+          "It offers complexity and runtime evidence to guide implementation decisions.": {}
+        }
+      }
+    }
+  }
+}

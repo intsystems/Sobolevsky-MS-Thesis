@@ -1,0 +1,115 @@
+{
+  "Revealing Semantic Structures of Texts: Multi-grained Framework for Automatic Mind-map Generation": {
+    "Mind-map generation is framed as a hierarchical representation problem in which ideas branch from a central concept and semantic skeletons must be recovered from text.": {
+      "Pruning the salient-sentence hierarchy yields the key-snippet-based mind-map by extracting key phrases from salient sentence nodes and removing the least salient nodes.": {
+        "Automatically constructing the human-like mind-map relies on key phrases extracted from the salient sentences rather than on full sentence nodes.": {},
+        "The key-snippet mind-map is intended to be more compact than the salient-sentence version while still highlighting the article’s critical points.": {},
+        "With graph \\(\\mathbf{G}\\), SSM generator first arranges article sentences into a hierarchical mind-map before that structure is later pruned.": {
+          "In the architecture, the pruning stage operates after the salient-sentence hierarchy has already been built from graph \\(\\mathbf{G}\\).": {},
+          "Discarding the least salient nodes makes the key-snippet-based mind-map more compact while preserving the article’s critical points.": {},
+          "By turning sentence nodes into shorter key snippets, the compression step produces a more human-like summary structure.": {}
+        },
+        "In the architecture, KSM generator performs the compression step by pruning the salient-sentence-based mind-map into a key-snippet-based one.": {
+          "The key-snippet generator extracts key phrases from salient sentence nodes while discarding the least salient nodes to make the mind-map more compact.": {},
+          "Starting from the salient-sentence hierarchy, the compression stage preserves the article’s critical points in a shorter key-snippet representation.": {},
+          "By pruning sentence nodes rather than rebuilding the structure from scratch, KSM generator turns the readable hierarchy into a compressed mind-map.": {}
+        }
+      },
+      "The salient-sentence-based generator arranges sentences into a hierarchy by recursively selecting the most salient sentence as the ancestor of the others.": {
+        "In the salient-sentence-based mind-map, each child sentence inherits semantic perspectives from its precursor and then expands into more specific ideas.": {},
+        "Recursively identifying the most salient sentence as an ancestor lets the generator organize article sentences into a branching hierarchy.": {}
+      },
+      "The paper focuses on mining mind-maps from news articles.": {
+        "The paper distinguishes two output granularities: a readable mind-map made of salient sentences and a more compressed mind-map made of key phrases.": {},
+        "The salient-sentence generator uses the graph \\(\\mathbf{G}\\) to arrange article sentences into a hierarchical mind-map.": {},
+        "Building on the salient-sentence hierarchy, the key-snippet generator prunes sentence nodes into a more compact mind-map of key snippets.": {}
+      },
+      "Two output styles are described: a salient-sentence mind-map that is easier to read and a key-phrase mind-map that highlights the article’s critical points.": {
+        "Starting from the salient-sentence hierarchy, the key-snippet generator compresses sentence nodes into a shorter mind-map of key phrases.": {}
+      },
+      "Because hierarchical mind-maps are easier to read, major ideas are attached directly to the central concept and then branch into finer points.": {}
+    },
+    "From the salient-sentence hierarchy, the system generates a human-like mind-map by extracting the highest-scoring key phrases to replace sentence nodes.": {
+      "Mind-maps are presented as diagrams that organize ideas around a central concept, making text easier to inspect visually.": {
+        "Research suggests that learning with mind-maps can better reflect cognitive knowledge structures than reading plain text.": {}
+      },
+      "Hierarchical mind-maps connect major ideas directly to the central concept, while lower-level ideas branch outward from those nodes.": {
+        "Mind-maps are valued because converting text into a visual hierarchy makes knowledge and ideas easier to inspect.": {},
+        "Learning with mind-maps can better reflect cognitive knowledge structures than reading plain text, according to prior studies.": {}
+      },
+      "In the experiments, the generated mind-map is truncated to match the size of the manual reference by removing the least salient nodes.": {
+        "Mind-maps are used to make knowledge and ideas easier to inspect visually, which motivates converting text into a diagrammatic hierarchy.": {},
+        "Hierarchical mind-maps place major ideas near a central concept and let lower-level ideas branch outward from them.": {},
+        "In the experimental setup, the generated mind-map is reduced to the same size as the manual reference by deleting the least salient nodes.": {}
+      },
+      "By placing key concepts in upper nodes, mind-maps support studying, information organization, decision-making, and writing.": {},
+      "Automatic mind-map generation is motivated by the goal of removing manual effort from reading, comprehension, and writing.": {}
+    },
+    "Because simple sentence-level links are insufficient, the paper targets semantic relations across sentences rather than intra-sentence connections alone.": {
+      "Highlighting an article’s semantic skeleton remains difficult even when sentence-level links are available.": {},
+      "Detecting relations among concepts beyond a single sentence is the key issue the paper identifies.": {}
+    },
+    "The proposed framework performs multi-grained mind-map generation by first detecting pairwise semantic linkages, then building a salient-sentence hierarchy, and finally compressing that hierarchy into key snippets.": {
+      "The paper presents the multi-grained framework as a direct proposal for automatic mind-map generation.": {
+        "The authors evaluate the framework together with MRDMF rather than in isolation, indicating that the detector is part of the tested system.": {}
+      },
+      "A typical automatic mind-map pipeline combines morphological analysis, syntactic parsing, discourse analysis, and co-reference resolution before any hierarchy is built.": {},
+      "In the experiments, the proposed Multi-grained Framework is evaluated together with the Multi-perspective Recurrence Detector (MRDMF).": {
+        "On the experimental setup, the proposed Multi-grained Framework is paired with the Multi-perspective Recurrence Detector (MRDMF).": {},
+        "The authors report that MRDMF serves as the companion detector used when evaluating the framework.": {}
+      }
+    },
+    "To detect governing relations, the model uses a novel neural network with multi-hop self-attention and gated recurrence to expose directed semantic evidence between sentences.": {
+      "In the conclusion, the authors emphasize that governing-relation detection is essential for mind-map generation.": {
+        "The proposed relation detector combines multi-hop self-attention with gated recurrence to capture semantic association evidence between sentences.": {
+          "For pairwise relation scoring, the detector compares two sentence representations and maps the matching vector into one of two classes with a linear layer and softmax.": {}
+        }
+      },
+      "Built as a core layer in the relation detector, the matching module feeds a linear classifier and softmax to assign the pair to one of two classes.": {
+        "For pairwise relation scoring, the detector uses a linear layer and softmax to map the matching vector into two classes.": {},
+        "During governed-sentence generation, MRDMF folds each governor perspective into the governed sentence through a gated recurrence module.": {
+          "For pairwise relation scoring, the matching module feeds a linear layer and softmax to assign the sentence pair to one of two classes.": {},
+          "During governed-sentence generation, the gated recurrence module encodes semantic association evidence in the governed sentence by incorporating each perspective of the governor sentence.": {}
+        },
+        "Compared with DLMG, multi-perspective extraction in MAMG and MRDMF captures richer semantic perspectives inside a sentence.": {},
+        "Governing-relation detection is presented as an essential step for mind-map generation.": {}
+      },
+      "The detector compares two sentence representations and returns a relation factor matrix for the pair.": {
+        "For pairwise relation scoring, the detector compares two sentence representations and outputs a factor matrix that encodes their relation.": {}
+      },
+      "MAMG extends the detector by considering multiple perspectives of a sentence during relation encoding.": {},
+      "During governed-sentence generation, MRDMF uses gated recurrence to fold each governor perspective into the governed sentence’s semantic evidence.": {
+        "The conclusion stresses that governing-relation detection is a necessary step for building mind maps.": {},
+        "Using multi-hop attention encoding, the framework captures directed sentence relations before recurrence folds them into the final evidence representation.": {}
+      }
+    },
+    "A recursive selection procedure then chooses the most salient sentences as ancestors, normalizes salience by governed sentences, and controls hierarchy depth through a threshold.": {
+      "Normalizing each sentence’s salience by the number of governed sentences keeps the hierarchy from overvaluing nodes with many descendants.": {
+        "A recursive algorithm selects the most salient sentences to form the hierarchy.": {
+          "Because the sentence graph can contain cycles, the hierarchy builder removes an edge when its forward score is lower than the reverse score and drops the weakest edge in a cycle.": {},
+          "The recursive hierarchy construction is driven by overall sentence properties, so the algorithm repeatedly decides governing relations instead of making a single ranking pass.": {}
+        }
+      },
+      "Because the governing relation depends on overall sentence properties, the selection step is implemented as a recursive algorithm rather than a one-pass ranking.": {
+        "When cycles appear in the sentence graph, the hierarchy builder removes the weaker directed edge to keep the structure valid.": {
+          "When a candidate edge is weaker than its reverse counterpart, the selection step discards that edge before the hierarchy is finalized.": {},
+          "The recursive hierarchy construction repeatedly revisits candidate relations, since governing decisions depend on overall sentence properties rather than a single ranking pass.": {}
+        },
+        "Because overall sentence properties drive the governing decision, the algorithm repeatedly revisits candidate relations instead of fixing a single ranking order.": {
+          "When a candidate edge is weaker than its reverse counterpart, the hierarchy builder discards that edge before finalizing the structure.": {},
+          "If the sentence graph contains a cycle, the algorithm removes the weakest edge to preserve a valid hierarchy.": {},
+          "Algorithm 1 formalizes the recursive selection procedure that determines governing relationships among sentences.": {}
+        },
+        "The recursive selection step is explicitly presented as Algorithm 1 for determining governing relationships among sentences.": {}
+      },
+      "When cycles appear in the sentence graph, the weakest edge is discarded to preserve a valid hierarchy.": {
+        "Because the governing decision depends on overall sentence properties, the hierarchy construction revisits candidate relations instead of making a single ranking pass.": {}
+      },
+      "A governor sentence is selected by comparing its governing probabilities against all successor sentences in the hierarchy.": {
+        "Comparing a candidate governor against all successor sentences lets the hierarchy choose the most salient ancestor for each branch.": {}
+      }
+    },
+    "In experiments on news articles, the proposed framework is evaluated against baselines and shows promising agreement with manual mind-maps.": {},
+    "Case studies indicate that the generated mind-maps reveal the underlying semantic structures of articles.": {}
+  }
+}

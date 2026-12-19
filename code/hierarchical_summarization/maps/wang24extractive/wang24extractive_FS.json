@@ -1,0 +1,58 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "The paper proposes a long text extractive summarization model that incorporates local topic information and hierarchical structure information.": {
+      "Mainstream summarization methods have their shortcomings, struggling with local topic information and structure recognition.": {
+        "They fail to recognize explicit hierarchical structure within long documents.": {},
+        "They focus on overall topic information, neglecting local topic information of individual sections.": {}
+      },
+      "The proposed model comprises three main modules: an LLM-based encoder, a local topic information extraction module and a hierarchical structure embedding module.": {
+        "The proposed model uses the Longformer model as the contextual information encoder.": {
+          "Longformer performs relatively well on long documents.": {},
+          "It fails to model local semantic information and document structure, thus they are incorporated additionally into the embeddings.": {}
+        },
+        "The paper utilizes LSTM-Minus to obtain distributed representations of local information.": {
+          "LSTM-Minus is an approach to learning embeddings of text segments that allows to efficiently model both local and external information.": {},
+          "The method uses subtraction of LSTM hidden representations to learn the distributed representation of sentence segments.": {},
+          "The study utilizes a Bi-LSTM to encode sentence context representations.": {}
+        },
+        "The hierarchical structure embedding module encodes information about sentence position in the document and its respective paragraph, as well as title information.": {
+          "The paper uses paragraphs as a unit of hierarchical division of an article.": {},
+          "The hierarchical structure information vector for each is expressed as the position of its paragraph and of the sentence in the document.": {},
+          "The study uses the BERT position encoding method to encode the hierarchical structure information vector.": {},
+          "Section titles are incorporated as additional hierarchical information into sentence encodings.": {}
+        }
+      }
+    },
+    "The proposed model achieves superior performance compared to mainstream summarization models.": {
+      "A systematic comparison was performed between the proposed model and different mainstream summarization methods.": {
+        "The proposed method was compared to several extractive and abstractive summarization methods.": {
+          "Extractive baseline methods include BERTSUM, Sent-CLF, Sent-PTR, Longformer-Ext, Reformer-Ext, ExtSum-LG with RdLoss and MMR.": {},
+          "Abstractive baseline methods include PEGASUS and T5.": {},
+          "Metric baseline methods include LEAD-N and ORACLE.": {},
+          "ORACLE performance is often considered to be the upper limit of model performance on a given dataset.": {}
+        },
+        "The methods are evaluated on three summarization datasets with various document lengths.": {
+          "The CNN/Daily Mail (CNN/DM) dataset is used to evaluate the methods on short news texts.": {},
+          "The PubMed and ArXiv datasets are used to evaluate the methods on long scientific documents.": {}
+        },
+        "The methods are compared using ROUGE similarity metrics.": {
+          "The authors specifically measure ROUGE-L, ROUGE-N, ROUGE-W and ROUGE-S.": {},
+          "The idea is to calculate the co-occurrence information score between generated and reference summaries to assess similarity between them.": {}
+        }
+      },
+      "Experimental results show that the proposed method achieves state-of-the-art scores when compared to baselines.": {
+        "The proposed method achieves higher R-1, R-2 and R-L scores on the PubMed dataset than the other models.": {},
+        "It compares favorably with PEGASUS and surpasses other methods on the CNN/DM dataset.": {},
+        "The proposed model achieves state-of the art performance on the ArXiv dataset.": {}
+      },
+      "The effectiveness of incorporating local topic information and text hierarchical structure information in the proposed method was validated by an ablation study.": {
+        "Both methods improved the performance of the base model in terms of R-1, R-2 and R-L scores.": {},
+        "The highest scores were achieved when incorporating both techniques.": {}
+      },
+      "Sentence position analysis also revealed that the proposed method was effective for long document summarization.": {
+        "The base model mostly pays attention to the initial sentences of the document.": {},
+        "The sentence position distribution for Oracle and the proposed method is more uniform, indicating that the model pay attention to all sentences in the document.": {}
+      }
+    }
+  }
+}

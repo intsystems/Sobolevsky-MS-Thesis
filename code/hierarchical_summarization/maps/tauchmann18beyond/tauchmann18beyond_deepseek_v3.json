@@ -1,0 +1,33 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Automatic summarization has traditionally focused on small datasets of short documents, but could theoretically analyze large, heterogeneous collections to provide comprehensive overviews.": {
+      "Current multi-document summarization (MDS) approaches are evaluated on small clusters of 10-20 short articles, limiting their potential.": {},
+      "Existing datasets often cover high-redundancy newswire text, missing important low-redundancy information in heterogeneous collections.": {}
+    },
+    "The paper presents a novel approach for creating hierarchical summarization corpora from large, heterogeneous document collections.": {
+      "The approach first extracts relevant content using crowdsourcing, then organizes it hierarchically via expert annotators.": {
+        "Crowdsourcing is used to collect information nuggets (facts, opinions, claims) from document collections.": {
+          "Workers mark relevant nuggets in batches of 7 sentences, with quality controls like high-accuracy workers and multiple annotations per HIT.": {},
+          "Inter-annotator agreement metrics (Fleiss' κ=0.149, Krippendorff's α=0.201) show reliable nugget selection.": {}
+        },
+        "Expert annotators structure the nuggets into hierarchical facet trees using a custom annotation tool.": {
+          "Hierarchies contain 10-30 facet trees with average depth of 5 levels, separating general and specific information.": {},
+          "A new hierarchy overlap metric (HO) evaluates structural agreement between annotators (scores 0.16-0.28 vs. random baseline 0.09-0.15).": {}
+        }
+      },
+      "The resulting corpus provides multi-faceted summaries, enabling both generic overviews and aspect-specific details.": {
+        "Root nodes and main branches serve as generic summaries, while subtrees focus on specific facets (e.g., ADHD treatment types).": {},
+        "The corpus supports diverse applications like table-of-contents generation, argument structuring, and query-based summarization.": {}
+      }
+    },
+    "The method addresses key challenges in summarizing large collections: scalability, low redundancy, and facet coverage.": {
+      "Crowdsourcing scales to large collections (e.g., 100,000+ tokens), while expert annotation ensures quality hierarchies.": {},
+      "Hierarchical organization naturally separates facets and viewpoints in controversial topics (e.g., alternative ADHD treatments).": {},
+      "The approach is validated on 10 educational topic clusters (786 documents, 820k tokens), showing consistent quality across sizes.": {}
+    },
+    "The corpus and annotation tools are released openly to support hierarchical summarization research.": {
+      "Data includes source documents, crowdsourced nuggets, expert hierarchies, and gold-standard merged hierarchies (CC-BY 4.0).": {},
+      "The annotation tool and HIT designs are provided as open-source to enable replication for other domains/languages.": {}
+    }
+  }
+}

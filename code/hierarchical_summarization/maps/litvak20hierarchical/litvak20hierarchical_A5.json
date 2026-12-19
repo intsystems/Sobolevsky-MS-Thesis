@@ -1,0 +1,95 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "For visualization and interactive navigation, RUNNER constructs a tree in which the document root links to sections, sections split into major topics, and topics link to focused summaries.": {
+      "The paper frames hierarchical summarization as a response to the growing need for automatic summarization of large volumes of written information.": {},
+      "The hierarchy is meant to give users a broad overview first and then let them drill down into topics of interest.": {},
+      "Because financial annual reports are long and split into many sections, RUNNER is designed to handle documents with a strong internal structure.": {
+        "RUNNER applies a custom cleaning step before splitting report text into sentences and tokens.": {},
+        "On the FNS 2020 annual-report dataset, RUNNER is evaluated against the unsupervised POLY baseline and the supervised MUSE baseline.": {},
+        "Intrinsic evaluation shows that RUNNER achieves higher ROUGE-L precision than POLY and even MUSE, indicating less scattered and more coherent summaries.": {}
+      },
+      "Before segmentation, RUNNER applies a custom cleaning step to the report text.": {},
+      "On financial text data, RUNNER is evaluated against POLY and MUSE, and the intrinsic results favor RUNNER on ROUGE-L precision.": {}
+    },
+    "Financial annual reports pose a harder summarization problem because they are long, sectioned, and filled with domain-specific language, numbers, and tables.": {
+      "Compared with news articles, financial earnings reports require a different summarization strategy.": {},
+      "For users, the hierarchy starts with a general overview and then allows drilling down to topics of interest.": {
+        "Growing interest in automatic and computer-aided methods reflects the need to extract, summarise, and analyse both qualitative and quantitative financial data.": {},
+        "Workshop activity around FNP and related venues illustrates that financial text mining has become an active research area.": {}
+      },
+      "The paper notes growing interest in automatic and computer-aided methods for extracting, summarising, and analysing financial data.": {
+        "Financial annual reports in FNS 2020 are especially challenging because they are long, split into many sections, and packed with financial jargon, numbers, and tables.": {},
+        "Before sentence and token segmentation, RUNNER uses a custom preprocessing tool to clean the report text.": {},
+        "In intrinsic evaluation, RUNNER outperforms POLY and also beats the supervised MUSE on ROUGE-L precision, indicating summaries that are less scattered and more coherent.": {}
+      },
+      "Cleaning the text before sentence and token segmentation was handled by a custom preprocessing tool.": {}
+    },
+    "Motivated by the limits of generic summarizers on long financial documents, RUNNER targets hierarchical structure, document length, and special financial terminology.": {
+      "Because financial reports use a special domain language, RUNNER is designed to cope with terminology that generic summarizers often miss.": {},
+      "Only a few summarizers explicitly model the hierarchical structure of input documents, their key concepts, or their topics when building summaries.": {}
+    },
+    "On intrinsic evaluation, RUNNER beats POLY and even surpasses MUSE on ROUGE-L precision, suggesting more coherent and readable summaries.": {},
+    "Summaries are generated greedily by extracting nucleuses in importance order until the length limit is reached, with separate strategies for whole-report and section-level summaries.": {
+      "RUNNER first marks each elementary discourse unit as a nucleus or a satellite according to the discourse relation that links it to other units.": {
+        "RUNNER combines topic modeling with discourse parsing to capture both topical salience and rhetorical structure in financial reports.": {
+          "Marking each elementary discourse unit as a nucleus or a satellite lets RUNNER exploit rhetorical relations when building the discourse tree.": {},
+          "RUNNER uses topic modeling to assign topic probabilities over sentence words, and those probabilities become the importance scores used for ranking content.": {},
+          "To keep topic assignments from jumping across the report, RUNNER smooths topic distributions over adjacent sentences and over sentence parts linked by discourse relations.": {}
+        },
+        "By integrating these two signals, RUNNER builds a hierarchical view of the summarized report rather than relying on a flat sentence ranking.": {
+          "RUNNER utilizes topic modeling and discourse parsing as its two main signals for hierarchical summarization.": {},
+          "Because topic probabilities over sentence words serve as importance scores, RUNNER can rank content using topical salience rather than only discourse structure.": {},
+          "To prevent abrupt topic shifts, RUNNER smooths topic assignments across adjacent sentences and discourse-linked sentence parts.": {}
+        },
+        "The authors describe RUNNER as a hierarchical summarization method that explicitly models the internal organization of each report.": {
+          "By assigning topic probabilities to sentence words, RUNNER turns topical salience into the importance scores used for ranking content.": {},
+          "Intrinsic evaluation shows that RUNNER produces summaries that are less scattered and more coherent than those from POLY and MUSE.": {}
+        },
+        "On the FNS 2020 annual-report dataset, RUNNER is evaluated against POLY and MUSE, with intrinsic results favoring RUNNER on ROUGE-L precision.": {
+          "The authors interpret the ROUGE-L precision gain as evidence that RUNNER's summaries are less scattered and therefore easier to read.": {}
+        },
+        "Intrinsic evaluation suggests that RUNNER's summaries are less scattered and more coherent than those produced by the baselines.": {}
+      },
+      "To avoid incoherent topic shifts, RUNNER smooths topic assignments across adjacent sentences and sentence parts that share a direct discourse relation.": {
+        "RUNNER relies on topic modeling to turn topic probabilities over sentence words into importance scores for ranking content.": {
+          "On ROUGE-L precision, RUNNER even edges past the supervised MUSE baseline, not just the unsupervised POLY system.": {}
+        },
+        "Using discourse parsing, RUNNER marks each elementary discourse unit as a nucleus or a satellite so rhetorical relations can shape the hierarchy.": {
+          "On intrinsic evaluation, RUNNER outperforms the unsupervised POLY baseline and even the supervised MUSE baseline on ROUGE-L precision.": {},
+          "The authors interpret the ROUGE-L precision gain as evidence that RUNNER produces summaries that are less scattered and more coherent.": {}
+        }
+      },
+      "The authors describe RUNNER as a new hierarchical summarization method for financial reports that integrates discourse structure with topic modeling.": {
+        "The method combines topic modeling and discourse parsing as its two main signals for hierarchical summarization.": {},
+        "RUNNER relies on topic modeling to convert word-level topic probabilities into importance scores for ranking content.": {}
+      },
+      "Topic probabilities over the words in a sentence serve as topic-related importance scores for ranking content inside RUNNER.": {
+        "Section boundaries are defined by the text body between two consecutive titles, which lets RUNNER parse each section separately.": {},
+        "Because adjacent sentence parts can receive conflicting topics, RUNNER smooths topic assignments across discourse-linked blocks to keep topic transitions coherent.": {},
+        "The discourse tree preserves the source text order by arranging leaf nodes in the natural sequential sequence of the report.": {
+          "Leaf nodes in RUNNER's discourse tree follow the source text order in a top-down traversal, so the hierarchy stays aligned with the original report sequence.": {}
+        }
+      },
+      "Leaf nodes in RUNNER's discourse tree follow the natural sequential order of the source text from right to left in a top-down traversal.": {}
+    },
+    "Built around discourse parsing and topic modeling, the method combines two main signals to represent the internal organization of each report.": {
+      "Experiments were run on an Intel Pentium Gold G5400 server with 16GB of memory and a 40GB swap file.": {},
+      "The paper positions RUNNER as a new hierarchical summarization method for financial reports.": {},
+      "In future work, the authors plan to adapt the same method to educational materials with similarly hierarchical discourse and evolving topics.": {},
+      "RUNNER's implementation is available in Python, and the source code can be run using the provided instructions.": {}
+    },
+    "To rank content inside the hierarchy, the system assigns topic-related importance scores to sentence words and smooths topic distributions across coherent discourse blocks.": {
+      "In future work, the authors plan to adapt RUNNER to educational materials, where hierarchical discourse and topic flow are also prominent.": {},
+      "RUNNER's source code is publicly available and can be executed with the provided instructions.": {}
+    },
+    "Because RUNNER is unsupervised, the experiments compare four RUNNER variants against the supervised MUSE baseline and the unsupervised POLY baseline on the FNS 2020 annual-report dataset.": {
+      "RUNNER is evaluated in four variants, formed by combining two node-importance strategies with two summarization strategies.": {},
+      "As a supervised baseline, MUSE uses a genetic algorithm and was trained on 30 randomly selected gold summaries from FNS-2020.": {},
+      "Intrinsic evaluation reports that RUNNER beats the unsupervised POLY baseline and even exceeds MUSE on ROUGE-L precision.": {},
+      "Only one RUNNER configuration was actually submitted to the task evaluation, and that submitted system was closest to RUNNER11.": {
+        "For the LDA component, the experiments used the Python gensim4 package.": {},
+        "The submitted RUNNER system was the configuration closest to RUNNER11, rather than a different variant.": {}
+      }
+    }
+  }
+}

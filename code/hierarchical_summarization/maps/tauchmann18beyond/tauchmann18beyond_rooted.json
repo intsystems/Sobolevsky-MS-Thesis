@@ -1,0 +1,103 @@
+{
+  "Beyond Generic Summarization: A Multi-faceted Hierarchical Summarization Corpus of Large Heterogeneous Data": {
+    "Automatic summarization has mostly been evaluated on small news-style collections, leaving large heterogeneous document sets poorly covered.": {
+      "Crowdsourcing lets the content-selection stage scale to large document collections that would be difficult to process manually.": {
+        "After relevant content is extracted, trained annotators arrange the selected information hierarchically to form the summary structure.": {},
+        "Using crowdsourcing for content selection lets the corpus pipeline handle document collections that would be impractical to screen manually.": {},
+        "For the first stage of corpus construction, crowdsourcing provides the scalability needed for large and heterogeneous document sets.": {}
+      },
+      "Hierarchical ordering is then assigned by trained annotators, who arrange the selected information into a structured summary tree.": {},
+      "In large heterogeneous collections, rare facts and arguments can appear in only a few documents, so generic summaries often omit them.": {
+        "The corpus is designed to support aspect-oriented summarization, where different facets of a topic are summarized separately.": {
+          "The corpus also serves as a benchmark for researching and evaluating automatic summarization systems.": {}
+        },
+        "Rare facts and arguments that occur in only a few documents are a central motivation for the hierarchy, since generic summaries tend to miss them.": {
+          "Aspect-oriented summarization is a key use case, with separate facets used to organize different kinds of information about the same topic.": {},
+          "The corpus is intended to support research and evaluation of automatic summarization systems on heterogeneous sources.": {}
+        },
+        "The paper frames the dataset as a resource for evaluating automatic summarization systems on heterogeneous sources.": {},
+        "Constructing hierarchical summarization corpora gives researchers a structured way to capture information from large document collections.": {}
+      },
+      "The paper focuses on controversial educational topics, including alternative ADHD treatments, to build the corpus.": {
+        "The content-selection stage groups documents into topic clusters before annotators build the hierarchy.": {},
+        "Within the alternative ADHD treatments cluster, annotators separate treatment types and gather claims plus evidence about whether each treatment works.": {
+          "Within the alternative ADHD treatments cluster, the hierarchy also distinguishes symptoms from procedures and evidence about effectiveness.": {},
+          "For the alternative ADHD treatments topic, annotators collect claims together with supporting or refuting evidence, not just treatment labels.": {}
+        }
+      },
+      "Publishing the annotation tool as open-source software is intended to encourage the creation of additional hierarchical summarization corpora.": {}
+    },
+    "Because generic summaries miss rare but important facts in low-redundancy collections, the paper argues for hierarchical summaries that preserve both overview and facet-level detail.": {
+      "For the largest topic clusters, the resulting hierarchies become fairly deep and broad, with 10 to 30 facet trees and an average depth of five levels.": {
+        "Crowdsourcing is used first because a single annotator cannot stay equally concentrated for the many hours needed to process such large collections.": {},
+        "After the nuggets are collected, the annotation workflow organizes them into hierarchies rather than leaving them as an unordered pool of facts.": {},
+        "For the largest topic clusters, the annotators build hierarchies with 10 to 30 facet trees and an average depth of five levels.": {}
+      },
+      "Because the hierarchy itself is already a useful summary, the same structure can also support textual summaries by summarizing individual trees separately.": {
+        "For the running example topic, the paper shows that one topic can be decomposed into many facets such as prevalence, diagnosis, and treatment variants.": {},
+        "The paper notes that the hierarchy can be reused as a basis for textual summaries by generating a separate summary for each tree.": {},
+        "At the same time, the hierarchy remains a useful summary on its own, so the textual-summary use case builds directly on the existing structure.": {},
+        "Summarizing each facet tree individually lets the corpus cover all viewpoints discussed in a document collection, not just the main one.": {}
+      },
+      "The hierarchy is organized as multiple facet trees rather than a single shared root, so each tree captures one viewpoint on the topic collection.": {
+        "Each facet tree in the hierarchy corresponds to a different facet of the document collection, such as general definitions, specific facts, or opinions.": {},
+        "Without a shared root node, the annotation scheme naturally yields multiple separate trees instead of one unified hierarchy.": {},
+        "During annotation, information nuggets can either become new nodes or be attached to existing nodes when they express redundant information.": {}
+      },
+      "After crowdsourcing collects the nuggets, expert annotators use guidelines and an annotation tool to place each nugget into the globally best position or start a new facet tree.": {
+        "The crowd workers marked 68,220 information nuggets in total, showing that the content-selection stage produced a large pool of candidate facts.": {},
+        "The authors report that the crowd workers selected reliable information nuggets, suggesting that the initial selection step was of good quality.": {},
+        "During hierarchical ordering, redundant information nuggets may be attached to existing nodes instead of being promoted as new nodes.": {}
+      },
+      "Redundant nuggets are not discarded in the hierarchy; instead, annotators can attach them to existing nodes to mark overlap between pieces of information.": {}
+    },
+    "In the proposed corpus-building pipeline, crowdsourcing first selects relevant information nuggets and expert annotators then organize those nuggets into facet trees.": {
+      "Within the alternative ADHD treatments cluster, annotators separate treatment types and collect claims together with supporting or refuting evidence.": {}
+    },
+    "Built for large multi-genre collections, the annotation workflow targets heterogeneous datasets with more than 100,000 tokens and aims to reduce the cost of creating multi-faceted corpora.": {
+      "After the nuggets are collected, trained annotators arrange the selected information hierarchically rather than leaving it as an unordered pool of facts.": {}
+    },
+    "At the structural level, the annotation tool supports multiple facet trees, vertical salience ordering, and redundancy marking within the hierarchy.": {
+      "Reading a 100,000-word document collection already takes more than seven hours at an average English reading speed, underscoring the need for automatic summaries.": {
+        "Automatically created summaries are most valuable when they help readers save time on long or multi-source document collections.": {},
+        "Because large heterogeneous collections contain facts and arguments that occur in only a few documents, generic summary strategies often miss them.": {}
+      },
+      "Constructing suitable evaluation corpora becomes increasingly difficult as source documents grow in volume, velocity, and variety.": {},
+      "Publishing the crowdsourcing setup and the hierarchical summarization tool as open-source software is meant to encourage new corpus creation efforts.": {
+        "The corpus repository includes the source documents, the original Amazon Mechanical Turk nuggets, and the post-processed nuggets used as annotation input.": {}
+      },
+      "Within the corpus repository, the authors release the source documents together with the original and post-processed information nuggets used by the annotation tool.": {
+        "The repository also exposes the original Amazon Mechanical Turk nuggets alongside the post-processed nuggets, making the annotation inputs directly reusable.": {},
+        "By releasing the source documents together with the nuggets, the corpus lets researchers inspect how raw extracted facts are transformed before annotation.": {},
+        "Because no other dataset is known to evaluate every stage of the pipeline, the corpus is positioned as a rare end-to-end benchmark for hierarchical summarization research.": {}
+      },
+      "Because no other dataset is known to evaluate all stages of such a system, the paper positions the corpus as a rare end-to-end benchmark.": {
+        "By exposing the raw and cleaned nuggets side by side, the repository makes the annotation inputs directly reusable for later hierarchical summarization work.": {},
+        "Publishing the corpus materials in this form also lets researchers inspect how extracted facts are transformed before they enter the annotation tool.": {}
+      }
+    },
+    "For controversial educational topics such as alternative ADHD treatments, the hierarchy separates general definitions from symptoms, procedures, and evidence about effectiveness.": {
+      "Redundant information is preserved in the hierarchy by attaching nuggets to existing nodes rather than always creating new ones.": {
+        "For the running example topic, the hierarchy spans many facets such as ADHD prevalence, risk groups, diagnosis, and treatment variants.": {},
+        "The hierarchy can be reused for textual summarization by generating a separate summary for each facet tree.": {},
+        "The paper notes that the hierarchical structure is useful as a summary on its own, even before any textual summary is produced.": {},
+        "Because the structure already captures multiple viewpoints, summarizing each tree individually covers all facets discussed in a document collection.": {}
+      },
+      "The same hierarchical structure can also support textual summaries by summarizing each tree separately.": {
+        "Because the hierarchy already captures multiple viewpoints, the paper reuses each facet tree as a separate unit for textual summarization.": {},
+        "The hierarchy remains useful as a summary on its own, so textual summaries build directly on the existing tree structure.": {}
+      },
+      "Because the hierarchy has no shared root, annotators organize the content as multiple facet trees instead of a single tree.": {}
+    },
+    "Finally, the paper releases the source documents, nuggets, annotated hierarchies, and open-source tooling so other researchers can reuse the corpus-building setup.": {},
+    "To evaluate and consolidate annotations, the authors introduce hierarchy overlap and use it to derive gold-standard hierarchies from multiple manual trees.": {
+      "Computing hierarchy overlap requires averaging taxonomy overlap across all nuggets and normalizing by the nugget count.": {
+        "The authors introduce hierarchy overlap as a novel metric for analyzing the resulting hierarchies.": {}
+      },
+      "Because the metric ignores node order, hierarchy overlap can compare ontologies that contain symmetric relations such as similar-to links.": {},
+      "The semantic cotopy of a nugget is defined by the nuggets found in its subnodes and supernodes, which provides the basis for comparing two hierarchies.": {},
+      "Using the proposed comparison metric, the authors derive a gold-standard hierarchy from the three manually annotated hierarchies for each topic cluster.": {},
+      "In the corpus repository, the authors release the annotation tool, the manually annotated hierarchies, and the gold-standard hierarchies in XML format.": {}
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization": {
+    "Hierarchical Merging is a technique for summarizing very long texts by breaking them into sections, summarizing each, and merging the summaries recursively.": {
+      "This method addresses input length constraints of large language models (LLMs) but can amplify hallucinations and factual inaccuracies.": {},
+      "The paper proposes enriching hierarchical merging with context from the source document to mitigate hallucinations.": {}
+    },
+    "The authors propose three approaches to contextual augmentation:": {
+      "Replacing intermediate summaries with relevant input context": {},
+      "Refining intermediate summaries while using context as supporting evidence": {},
+      "Implicitly aligning summaries to input via citations": {}
+    },
+    "Experiments were conducted on legal (Multi-LexSum) and narrative (SuperSummary) datasets using Llama 3.1 models.": {
+      "Contextual augmentation consistently outperformed zero-shot and hierarchical merging baselines.": {},
+      "Extract-Support (using extractive summarization for context) performed best overall.": {},
+      "Replace methods improved input-based metrics but performed poorly on reference-based metrics.": {},
+      "Support methods maintained better coverage and performed well on reference-based metrics.": {}
+    },
+    "Key findings include:": {
+      "Abstractive summaries are crucial for comprehensive coverage in hierarchical merging.": {},
+      "Input contexts enhance faithfulness but work best as supporting evidence rather than replacements.": {},
+      "Increasing context length improved Replace method performance but still fell short of Support methods.": {},
+      "Manual analysis confirmed Extract-Support generated the most faithful summaries (72.7% correct claims).": {}
+    },
+    "The paper identifies limitations and future directions:": {
+      "Need for larger-scale human evaluation of very long document summaries": {},
+      "Exploring more efficient ways to incorporate contextual information": {},
+      "Limited availability of very long document summarization datasets (>100K tokens)": {},
+      "Need for fine-grained analysis of how contexts improve intermediate summaries": {}
+    },
+    "The work contributes:": {
+      "A novel pipeline incorporating input context into hierarchical merging": {},
+      "Three methods for selecting contexts (extractive summarization, retrieval, citations)": {},
+      "Analysis of how contextual augmentation affects summary faithfulness": {}
+    }
+  }
+}

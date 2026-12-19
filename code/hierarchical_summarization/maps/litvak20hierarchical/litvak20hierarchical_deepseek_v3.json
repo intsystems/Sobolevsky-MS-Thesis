@@ -1,0 +1,40 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "Financial reports require specialized summarization due to their unique length, structure, and format.": {
+      "RUNNER addresses these challenges by integrating discourse structure and topic modeling.": {
+        "The approach builds a hierarchical summary visualized as a tree with summaries under different discourse topics.": {}
+      }
+    },
+    "RUNNER's methodology involves text preprocessing, section segmentation, discourse parsing, and topic modeling.": {
+      "Text preprocessing includes cleaning, sentence splitting, and tokenization to handle noise in financial reports.": {},
+      "Section segmentation identifies headers and segments documents into sections based on heuristic rules.": {},
+      "Discourse parsing uses the CODRA parser to analyze rhetorical structure and identify relations between text parts.": {},
+      "Topic modeling applies Latent Dirichlet Allocation (LDA) to identify key topics in the financial reports.": {}
+    },
+    "Topic-to-text assignment and smoothing ensure coherent topic distribution across the document.": {
+      "Each sentence or part is assigned a dominant topic based on word probabilities.": {},
+      "Topic distribution smoothing extrapolates dominant topics to adjacent text blocks for coherence.": {}
+    },
+    "RUNNER employs two summarization strategies based on topic importance or nucleus importance.": {
+      "Strategy 1 ranks topics by importance and extracts nucleuses until the length limit is reached.": {},
+      "Strategy 2 ranks nucleuses by their importance and extracts them until the length limit is reached.": {}
+    },
+    "The system provides hierarchical visualization for interactive navigation through summaries.": {
+      "Users can browse original text, processed text, discourse trees, topic assignments, and summaries.": {}
+    },
+    "Evaluation of RUNNER includes extrinsic and intrinsic methods.": {
+      "Extrinsic evaluation uses clustering to compare summaries with original reports.": {
+        "Clustering metrics show RUNNER preserves representative information while filtering redundancy.": {}
+      },
+      "Intrinsic evaluation uses ROUGE metrics to compare summaries with human-generated references.": {
+        "RUNNER outperforms unsupervised baselines and matches some supervised methods in coherence.": {}
+      }
+    },
+    "RUNNER's performance is validated on the FNS 2020 dataset, demonstrating efficiency and effectiveness.": {
+      "The system processes long financial reports and generates summaries within feasible time limits.": {}
+    },
+    "Future work includes applying RUNNER to educational materials and further improving hierarchical summarization.": {
+      "The method's adaptability to other hierarchical and topic-rich documents is highlighted.": {}
+    }
+  }
+}

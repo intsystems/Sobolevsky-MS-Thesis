@@ -1,0 +1,108 @@
+{
+  "From Local to Global: A GraphRAG Approach to Query-Focused Summarization": {
+    "To address that gap, GraphRAG combines knowledge-graph construction with query-focused summarization so that large private text corpora can support global sensemaking.": {
+      "On million-token datasets, GraphRAG improves the comprehensiveness and diversity of answers relative to conventional vector RAG.": {},
+      "GraphRAG first builds a knowledge graph by having an LLM extract key entities from the corpus and the relationships among them.": {},
+      "Large-section summaries act as a form of self-memory that GraphRAG later reuses when answering queries.": {},
+      "Recursive community summaries give GraphRAG a way to create increasingly global summaries across the hierarchy.": {
+        "Using the LLM at each level, GraphRAG generates summaries that span the community hierarchy rather than only local neighborhoods.": {},
+        "Compared with vector RAG, GraphRAG's hierarchical summaries are meant to reduce the risk of retrieving isolated facts and presenting them as if they were global answers.": {}
+      },
+      "Tuning the element-extraction prompts can help GraphRAG retain more details in the index.": {
+        "Compared with the default extraction prompts, tuned prompts make the graph index preserve more corpus details.": {
+          "For questions about broad themes, GraphRAG is presented as a safer alternative because it can mitigate downstream errors that arise when retrieved snippets are mistaken for corpus-wide summaries.": {}
+        },
+        "By extracting more elements from source documents, GraphRAG can build a denser knowledge graph for later summarization.": {
+          "Compared with vector RAG, GraphRAG is described as reducing the risk that a few retrieved facts will be mistaken for a corpus-wide summary on global questions.": {},
+          "For broad thematic queries, the paper frames GraphRAG as a safer alternative because its graph-based summaries can mitigate downstream errors in global sensemaking.": {}
+        },
+        "In the conclusion, GraphRAG is framed as a combination of knowledge-graph generation and query-focused summarization for corpus-level sensemaking.": {
+          "Compared with vector RAG, GraphRAG is presented as a safer option for global questions because retrieved snippets are less likely to be mistaken for corpus-wide summaries.": {},
+          "For broad thematic queries, the paper argues that GraphRAG can reduce downstream errors that arise when isolated facts are overgeneralized into a global answer.": {},
+          "On questions about an entire corpus, GraphRAG is described as mitigating the risk of false global summaries that can come from sampled retrieval results.": {}
+        }
+      }
+    },
+    "Building the graph index begins with an LLM that extracts entities and relationships from source documents, then organizes related entities into hierarchical communities.": {
+      "For broad thematic questions, root-level GraphRAG remains efficient while still retaining a clear advantage over vector RAG.": {
+        "Recursive community summaries let GraphRAG build increasingly global representations as the hierarchy moves upward.": {},
+        "At each community level, GraphRAG generates a local response first and then merges those partial responses into the final answer.": {},
+        "On broad thematic queries, root-level GraphRAG stays efficient while still outperforming vector RAG.": {}
+      },
+      "At each community level, GraphRAG generates a global answer by first producing community-level responses and then merging them into a final reply.": {
+        "The workflow first turns each community summary into a partial response for the user question.": {},
+        "After the partial responses are produced, GraphRAG summarizes them again to form the final global reply.": {},
+        "For a given community level, the method applies the same answer-generation procedure across the hierarchy.": {}
+      },
+      "In the reported experiments, global approaches beat vector RAG on comprehensiveness and diversity for both podcast transcripts and news articles.": {
+        "Across podcast transcripts and news articles, global search conditions produced strong comprehensiveness win rates, with gains reaching 72-83% on comprehensiveness and 62-82% on diversity.": {
+          "For million-token corpora, GraphRAG is reported to deliver substantial gains over conventional RAG on global sensemaking questions.": {},
+          "On podcast transcripts, root-level GraphRAG stays efficient for iterative question answering while still beating vector RAG on comprehensiveness and diversity.": {},
+          "Across the two datasets, the reported experiment found no statistically significant differences among the global search conditions or between global search and TS.": {}
+        },
+        "For million-token datasets, GraphRAG substantially improves the comprehensiveness and diversity of answers relative to conventional RAG on global sensemaking questions.": {},
+        "Root-level GraphRAG remains efficient for iterative question answering, even though its performance is slightly below other global methods.": {
+          "For both comprehensiveness and diversity, the reported experiment found no statistically significant differences among the global search conditions or between global search and TS.": {}
+        }
+      },
+      "The method is designed for global sensemaking over an entire corpus, rather than for narrow fact retrieval.": {
+        "GraphRAG is contrasted with vector RAG because GraphRAG can answer queries that require global sensemaking across the full corpus, not just isolated facts.": {},
+        "The paper argues that conventional benchmarks are a poor fit for GraphRAG evaluation because they mainly measure explicit fact retrieval rather than corpus-level understanding.": {
+          "GraphRAG is positioned as a better fit for questions that require global sensemaking across an entire corpus rather than isolated snippets.": {},
+          "On broad thematic queries, the paper treats graph-based summaries as safer than vector retrieval because retrieved facts are less likely to be overgeneralized into a false global answer.": {},
+          "Conventional RAG benchmarks are criticized for tracking explicit fact retrieval, which leaves corpus-level understanding undermeasured.": {}
+        }
+      },
+      "Using graph-based community detection, GraphRAG turns the extracted entity graph into a thematic partitioning of the source data.": {}
+    },
+    "Given a user question, community summaries are mapped into partial answers and then reduced into a final global response.": {
+      "The workflow begins by turning each community summary into a partial response for the user question.": {},
+      "Using high-level community summaries, GraphRAG is designed to answer queries that require global understanding rather than isolated fact retrieval.": {
+        "By relying on high-level community summaries, GraphRAG can answer broad thematic questions without depending on isolated retrieved facts.": {},
+        "The paper judges sample quotes and citations to be important for helping users reach an informed understanding of podcast transcripts.": {}
+      },
+      "At each community level, GraphRAG applies the same answer-generation procedure across the hierarchy.": {}
+    },
+    "Across two real-world datasets, GraphRAG outperforms vector RAG on comprehensiveness and diversity, with global approaches winning by large margins on both podcast transcripts and news articles.": {
+      "The evaluation protocol uses an LLM-as-a-judge because broad thematic questions often have no ground-truth answer.": {},
+      "Designing criteria for global sensemaking questions, the authors compare RAG-generated answers with a comparative scoring approach.": {
+        "To handle broad thematic questions without reference answers, the paper uses an LLM-as-a-judge protocol for evaluation.": {},
+        "A second LLM proposes diverse global sensemaking questions so the evaluation can be tailored to corpus-specific use cases.": {},
+        "Scoring the outputs of two RAG systems with predefined criteria enables judge-based comparison when no ground-truth answer exists.": {}
+      },
+      "Prior work is cited as proposing criteria for LLM-based quality judgments, which motivates the paper's evaluation design.": {}
+    },
+    "Compared with a graph-free map-reduce summarization baseline, GraphRAG remains competitive and often favorable, especially on global answer quality.": {
+      "Across podcast transcripts and news articles, the reported experiment finds strong win rates for global search on comprehensiveness and diversity.": {}
+    },
+    "RAG is useful when a corpus is too large for a single prompt, but conventional vector RAG breaks down on sensemaking questions that require global understanding of the entire dataset.": {
+      "For broad thematic questions with no ground-truth answer, the paper introduces an LLM-as-a-judge evaluation setup to demonstrate GraphRAG's global-sensemaking capability.": {
+        "Because broad thematic questions often lack ground-truth answers, the authors adopt an LLM-as-a-judge protocol to score GraphRAG outputs.": {}
+      },
+      "In the evaluation section, the authors define criteria for judging RAG-generated answers to global sensemaking questions and apply a comparative scoring approach.": {
+        "To support the judge, the authors introduce a novel LLM-as-a-judge setup for broad thematic questions that lack ground-truth answers.": {},
+        "The evaluation design targets questions about broad issues and themes, where exact reference answers are unavailable and scoring must rely on comparative judgment.": {}
+      },
+      "Some prior work is cited as proposing criteria for using LLMs to quantify answer quality, providing background for the paper's evaluation design.": {}
+    },
+    "For evaluation, the authors generate corpus-specific global sensemaking questions and use an LLM-as-a-judge protocol because broad thematic questions often lack ground-truth answers.": {
+      "A second LLM then scores the answers from two RAG systems with predefined criteria, enabling judge-based comparison when no reference answer exists.": {},
+      "Using one LLM to propose diverse global sensemaking questions, the protocol tailors evaluation to corpus-specific use cases.": {},
+      "The evaluation compares GraphRAG against vector RAG on two real-world text datasets.": {
+        "On two representative real-world text datasets, the reported experiment compares GraphRAG with vector RAG.": {}
+      }
+    },
+    "In discussion, the paper notes that richer graph indices, annotations, and community structure leave room for hybrid retrieval schemes and further refinement.": {
+      "Other graph-enhanced retrieval methods traverse nodes for passages or tables and follow edges that encode lexical, semantic, or structural similarity.": {},
+      "The graph index, rich text annotations, and hierarchical community structure are described as a basis for further refinement and adaptation.": {
+        "The authors frame the graph index, rich text annotations, and hierarchical community structure as infrastructure that can support later refinement and adaptation.": {},
+        "Local retrieval over graph annotations is presented as a narrower alternative, using embedding-based matching of user queries and annotations instead of the full global pipeline.": {}
+      },
+      "Hybrid RAG schemes could combine embedding-based matching with just-in-time community report generation before map-reduce summarization.": {
+        "Future hybrid RAG pipelines may use embedding-based matching for local retrieval and then trigger just-in-time community report generation before map-reduce summarization.": {},
+        "Local graph-annotation retrieval is another proposed direction, with embedding-based matching of user queries and annotations narrowing the search scope.": {}
+      },
+      "Local retrieval over graph annotations is another future direction, using embedding-based matching of user queries and annotations to operate more narrowly than the current global pipeline.": {}
+    }
+  }
+}

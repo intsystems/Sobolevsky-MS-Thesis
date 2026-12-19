@@ -1,0 +1,35 @@
+{
+  "A study of extractive summarization of long documents incorporating local topic and hierarchical information": {
+    "Transformer-based language models have achieved success in extractive text summarization but face limitations in handling hierarchical structure and local topic information in long texts.": {
+      "Traditional transformer models treat text as a linear sequence, ignoring inherent hierarchical structures.": {},
+      "Existing models focus on global topic information, struggling to capture local contextual details within topic segments.": {}
+    },
+    "The proposed model addresses these limitations by incorporating local topic information and hierarchical structure information.": {
+      "The model includes a local topic information extraction module and a text hierarchical extraction module.": {
+        "The local topic module uses LSTM-Minus to dynamically segment text and compute topic information.": {},
+        "The hierarchical module captures document-level and sentence-level structural information.": {}
+      },
+      "The model enhances sentence selection for summaries by integrating these features.": {}
+    },
+    "Experimental validation shows the model's superior performance on large public datasets.": {
+      "ROUGE scores (ROUGE-1, ROUGE-2, ROUGE-L) are used as evaluation metrics.": {},
+      "The model outperforms mainstream summarization models on PubMed, ArXiv, and CNN/DM datasets.": {
+        "On PubMed, improvements of 5.4% (R-1), 5.01% (R-2), and 5.21% (R-L) over BERTSUM are observed.": {},
+        "On ArXiv, the model achieves higher scores due to better handling of hierarchical structures.": {},
+        "On CNN/DM, the model competes favorably with abstractive models like PEGASUS.": {}
+      }
+    },
+    "Ablation studies confirm the necessity of each proposed module.": {
+      "Adding hierarchical information improves ROUGE scores by 4.84% (R-1), 4.36% (R-2), and 4.57% (R-L).": {},
+      "Adding local topic information improves scores by 4.38% (R-1), 3.86% (R-2), and 4.15% (R-L).": {},
+      "Combining both modules yields the best performance, confirming their complementary roles.": {}
+    },
+    "The model reduces reliance on linear sentence positions, aligning summary distribution with human-like (Oracle) patterns.": {
+      "Analysis shows the baseline model biases toward early sentences, while the proposed model distributes selections more evenly.": {}
+    },
+    "Limitations and future work are discussed.": {
+      "The model's hierarchical enhancements are less impactful for short texts (e.g., CNN/DM) lacking clear structure.": {},
+      "Future work will focus on topic-aware comparison graphs to further improve summary quality.": {}
+    }
+  }
+}

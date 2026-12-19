@@ -1,0 +1,145 @@
+{
+  "Context-Aware Hierarchical Merging for Long Document Summarization": {
+    "Hierarchical merging summarizes very long documents by chunking the input, generating chunk-level summaries, and repeatedly merging them into a single final output.": {
+      "At the intermediate stage, hierarchical merging can either keep the previous summaries as guidance or swap them out for the retrieved source passages.": {
+        "The paper frames contextual augmentation as a way to reduce hallucinations and improve faithfulness during hierarchical merging.": {},
+        "When forming intermediate summaries, the model can either treat the previous summaries plus retrieved context as support or fully replace those summaries with the matched source passages.": {},
+        "In the conclusion, the authors describe a spectrum of augmentation methods that ranges from replacing summaries with context to refining summaries with context as evidence and aligning summary sentences to input passages via citations.": {}
+      },
+      "The authors also study extractive selection over concatenated passages so that later-level context still comes directly from the original document.": {
+        "Mitigating hallucinations is the main motivation for adding source-document context during hierarchical merging.": {
+          "Using intermediate summaries as queries, the system also retrieves source passages through a query-based selection step.": {},
+          "Extractive summarization provides another selection path by ranking source-document sentences that best represent the document’s content.": {}
+        },
+        "The paper also describes a broader context-selection setup with three options: extractive sentence selection, query-based retrieval, and attribution to input passages.": {},
+        "At the intermediate summary stage, the proposal changes hierarchical merging so that evidence from the original document can influence the next summary draft.": {},
+        "Extractive summarization serves as one context-selection strategy by choosing and ranking source sentences that best represent the document.": {}
+      },
+      "Augmenting intermediate summaries with source context is presented as a mechanism for improving comprehensiveness while preserving faithfulness.": {
+        "Using relevant context as supporting evidence is presented as a way to improve faithfulness without abandoning abstractive summarization.": {},
+        "At the current merging level, the model can either keep previous summaries as support or swap them out for the matched source context.": {},
+        "Replacing intermediate summaries with their corresponding contexts is one alternative the authors explore for contextual augmentation.": {},
+        "The conclusion describes a broader augmentation spectrum that includes refining summaries with context as evidence and aligning summary sentences to input passages via citations.": {}
+      },
+      "In the conclusion, the paper describes contextual augmentation as a way to make hierarchical merging more faithful for very long documents.": {}
+    },
+    "Because recursive merging can amplify hallucinations, the paper targets factual errors by enriching the merging process with source-document context.": {
+      "At the intermediate summary stage, hierarchical merging can either keep previous summaries as support or replace them with the matched source context.": {
+        "Mitigating hallucinations is the central motivation for enriching hierarchical merging with relevant source-document context.": {},
+        "The paper presents two contextual-augmentation modes for intermediate merging: Support keeps the previous summaries while adding source context as evidence, and Replace swaps the summaries for their matched contexts.": {}
+      },
+      "A key design choice is how the source-document context is identified and fed into the merging process.": {},
+      "The paper introduces three context-selection routes: extractive sentence selection, query-based retrieval, and attribution to input passages.": {
+        "Attribution adds citations to input passages, giving the merged summary explicit links back to the source document.": {
+          "Extractive summarization provides another selection path by ranking source-document sentences so later merging stages can draw on the most representative evidence.": {}
+        },
+        "The extractive route ranks source-document sentences so later merging stages can draw on the most representative evidence.": {},
+        "Using intermediate summaries as queries, the retrieval route fetches relevant source passages for contextual augmentation.": {}
+      },
+      "The authors argue that abstractive summaries preserve comprehensiveness, while added context improves faithfulness.": {},
+      "Subsequent merging levels operate on concatenated summaries together with concatenated passages drawn from the source document.": {
+        "At the second level, the paper contrasts Support, which keeps passages as evidence, with Replace, which discards the intermediate summaries entirely.": {},
+        "In subsequent merging levels, the model combines abstractive summaries with their corresponding source passages rather than merging summaries alone.": {},
+        "When the Replace setting is used, hierarchical merging substitutes summary chunks with concatenated passages and then repeats the first-level process.": {
+          "Because the Replace setting discards intermediate summaries, hierarchical merging reruns the first-level procedure on concatenated source passages instead of on summary chunks.": {},
+          "The extractive route ranks source-document sentences, giving the next merging stage representative evidence to draw from.": {},
+          "Using concatenated passages as the operating context keeps later-stage evidence anchored in the source document rather than in generated summaries.": {}
+        },
+        "At later levels, extraction is restricted to concatenated passages from the previous stage so that every selected context still comes from the original document.": {
+          "Repeating the first-level process with source passages lets the Replace variant discard intermediate summaries entirely.": {},
+          "At later levels, extraction is limited to concatenated passages from the previous stage, which keeps every selected context anchored in the original document.": {},
+          "Using concatenated passages as the operating context prevents later-stage selection from drifting away from source-document evidence.": {}
+        }
+      }
+    },
+    "At later merging stages, the pipeline either replaces intermediate summaries with their contexts or uses those contexts as supporting evidence for new summaries.": {
+      "The paper frames contextual augmentation as a way to reduce hallucinations by injecting source-document context into hierarchical merging.": {
+        "The authors explore a retrieval-based context-selection route that uses intermediate summaries as queries to fetch relevant source passages for the next merge.": {},
+        "A broader design space is described in which contextual augmentation can either replace intermediate summaries, keep them as support, or align summary sentences to source passages through citations.": {}
+      },
+      "Three augmentation modes are explored for later merging stages: replacing intermediate summaries, refining them with context as evidence, or aligning summary sentences to input passages via citations.": {
+        "Mitigating hallucinations is the main reason the authors enrich hierarchical merging with source-document context.": {},
+        "The paper also adds a retrieval-based selection route, using intermediate summaries as queries to fetch relevant input passages for the next merge.": {},
+        "At the conclusion, contextual augmentation is described as a broader design space that includes replacing summaries, supporting them with evidence, and aligning summary sentences to passages through citations.": {}
+      },
+      "Extractive selection offers another context source by ranking source-document sentences that best represent the document’s content.": {
+        "Because hierarchical merging can drift away from the source, the paper adds context-selection routes that keep later summaries anchored in document evidence.": {},
+        "At the design level, contextual augmentation is presented as a spectrum that includes replacing summaries, supporting them with evidence, or aligning them to source passages through citations.": {},
+        "Using intermediate summaries as queries, the retrieval route fetches relevant source passages for the next merge.": {}
+      },
+      "Contextual augmentation is reported to improve summary faithfulness and overall quality on legal and narrative benchmarks with the Llama-3.1 family.": {},
+      "Using intermediate summaries as queries, the retrieval step fetches relevant input contexts for the next merge.": {
+        "The paper explores a broader context-integration design space that can replace intermediate summaries, keep them as support, or align summary sentences to source passages through citations.": {}
+      }
+    },
+    "The authors note that context should complement abstractive summaries rather than fully substitute them, because raw context can distract from salient information.": {
+      "On legal and narrative benchmarks, contextual augmentation consistently improves faithfulness and quality for the Llama 3.1 family.": {
+        "The paper proposes three contextual-augmentation modes for later merging stages: replacing intermediate summaries, refining them with supporting context, or aligning summary sentences to source passages through citations.": {},
+        "Across legal and narrative datasets, contextual augmentation beats zero-shot and hierarchical-merging baselines for the Llama 3.1 family.": {},
+        "The authors also describe a retrieval-based route in which intermediate summaries serve as queries for fetching relevant source passages for the next merge.": {},
+        "More factual summaries are the reported outcome of contextual augmentation, according to the paper’s conclusion.": {}
+      },
+      "The authors also explore extractive selection, which ranks source-document sentences so the merging stage can draw on the most representative evidence.": {
+        "The paper also explores a retrieval-based context-selection route that turns intermediate summaries into queries for source-document passages.": {}
+      },
+      "Future work aims to decide when context augmentation should be triggered from intermediate-summary quality and to study the trade-off between context length and summary quality.": {}
+    },
+    "To identify useful context, the authors propose three selection strategies: extract key sentences, retrieve relevant passages with summaries as queries, or generate citations to input passages.": {
+      "Contextual augmentation is reported to make summaries more factual, with consistent gains in faithfulness and quality over zero-shot and original hierarchical merging baselines.": {
+        "On legal and narrative benchmarks, contextual augmentation is reported to beat both zero-shot and hierarchical-merging baselines for the Llama 3.1 family.": {},
+        "The paper’s conclusion says contextual augmentation can be implemented by replacing intermediate summaries with source context, refining summaries with that context as evidence, or aligning summary sentences to passages through citations.": {},
+        "The authors conclude that contextual augmentation produces summaries that are more factual.": {}
+      },
+      "The authors frame contextual augmentation as a broader design space that can replace summaries, support them with evidence, or align them implicitly to source passages.": {
+        "In addition to query-based retrieval, the authors use extractive summarization to rank source-document sentences that best represent the document’s content.": {}
+      }
+    },
+    "On long-document benchmarks from legal and narrative domains, contextual augmentation consistently improves faithfulness and overall summary quality over zero-shot and original hierarchical-merging baselines.": {
+      "For the Cite variant, the authors fix each passage to 100 tokens, matching the Retrieve setup.": {
+        "Compared with Extract, Retrieve relies on recent LLMs to compress the input into concise, salient information.": {},
+        "For the Cite variant, each cited passage is truncated to 100 tokens, the same length used in Retrieve.": {}
+      },
+      "Support and Replace are the two ways the hierarchical merging pipeline injects context beyond the first level, either by keeping source passages as evidence or by swapping them in for abstractive summaries.": {
+        "Across both model scales, Replace variants perform significantly worse than Support variants, indicating that keeping source passages as evidence is the stronger contextual-augmentation choice.": {}
+      },
+      "Input-passage replacement also lifts faithfulness metrics, with SummaC and AlignScore improving when passages are incorporated via Replace.": {
+        "Examining input-based metrics more closely, SummaC and AlignScore both rise when input passages are incorporated through Replace.": {
+          "On SuperSummary, the 8B model’s Retrieve-Replace and Cite-Replace variants improve AlignScore by roughly 10 points over other methods.": {},
+          "Across both model scales, Replace variants perform worse than Support variants, suggesting that discarding intermediate summaries is a weaker contextual-augmentation choice.": {}
+        },
+        "For the 8B model, Retrieve-Replace and Cite-Replace deliver roughly 10-point gains in AlignScore on SuperSummary relative to other methods.": {
+          "Context length matters for Retrieve-Replace: PRISMA improves as the maximum merging context grows from 8K to 32K on SuperSummary and Multi-LexSum.": {}
+        }
+      },
+      "On SuperSummary, Replace methods lag Support methods by roughly 20 points in the 70B setting, showing that discarding intermediate summaries hurts performance.": {
+        "On SuperSummary, the 70B model shows the sharpest gap, with Replace trailing Support by about 20 points across all three context-selection methods.": {}
+      }
+    },
+    "A practical limitation of the study is the narrow availability of datasets for full-text summarization beyond 100K tokens, which restricts domain coverage and sample size.": {
+      "The authors note that full-text summarization beyond 100K tokens is still supported by only a narrow set of datasets, which limits both domain diversity and training sample size.": {},
+      "Because the available benchmarks are concentrated in law and narrative, the study’s evaluation coverage does not extend broadly across other document domains.": {},
+      "On the experimental side, the paper’s long-document setting is constrained by the scarcity of suitable full-text datasets rather than by model architecture alone.": {},
+      "In practice, the limited benchmark pool makes it difficult to test whether hierarchical merging generalizes reliably across more domains and larger samples.": {},
+      "Future work is needed to expand dataset availability for very long documents, since the current corpus is too small to study long-context summarization at scale.": {}
+    },
+    "In the results, Extract-Support is the strongest factual variant, while Replace-based methods can improve input-based metrics but often trail Support on overall performance.": {
+      "For the 8B model, Retrieve-Replace and Cite-Replace achieve roughly 10-point AlignScore gains on SuperSummary, indicating that replacement can help in smaller-scale settings.": {
+        "The experimental setup evaluates three context-selection routes: Extract, Retrieve, and Cite.": {},
+        "For Cite, each passage is fixed at 100 tokens, matching the Retrieve setup.": {}
+      },
+      "Retrieve-Support remains competitive in the detailed fact analysis, with multiple highest and second-highest appearances.": {
+        "For the Cite route, each passage is truncated to 100 tokens, matching the Retrieve configuration.": {}
+      },
+      "The paper reports that Replace can boost faithfulness-oriented metrics such as SummaC and AlignScore when input passages are injected directly into the merge.": {},
+      "On SuperSummary, the 70B setting shows the clearest downside of Replace, with Replace variants falling about 20 points behind Support across all three context-selection routes.": {
+        "On SuperSummary, the 8B model’s Retrieve-Replace and Cite-Replace variants improve AlignScore by roughly 10 points over other methods, indicating that replacement can help in smaller-scale settings.": {}
+      },
+      "Manual annotations also favor Extract-Support, which has the highest share of correct facts and the lowest share of unsupported content among the compared models.": {
+        "Manual annotation shows that Extract-Support contains the largest proportion of correct facts and the smallest proportion of unsupported content among the compared systems.": {},
+        "Across the comparison, Extract-Support is the clearest winner on factual precision, while the other variants leave more room for incorrect or missing content.": {},
+        "In the fact-precision study, the authors use manual labels to separate correct, incorrect, and not-present content for each model variant.": {},
+        "Retrieve-Support remains a strong factual baseline in the detailed analysis, with several metrics landing at either the top or second-best level.": {}
+      }
+    }
+  }
+}

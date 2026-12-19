@@ -1,0 +1,56 @@
+{
+  "Hierarchical summarization of financial reports with RUNNER": {
+    "The paper describes a novel approach for hierarchical summarization of financial reports called RUNNER.": {
+      "Automatic structured financial data summarization methods are becoming increasingly relevant.": {
+        "There is a growing interest in automatic approaches for extracting, summarizing and analysing financial data.": {},
+        "However, summarization in the financial domain is usually limited to financial news, and few attempts were made to summarize financial reports.": {},
+        "Only few state-of-the-art summarization methods consider hierarchical structure of documents and their key concepts and topics or build a hierarchical summary.": {},
+        "Hierarchical summarization can help organize financial materials and enable hierarchical navigation to the topics of interest.": {}
+      },
+      "The proposed system for hierarchical summarization of financial reports, RUNNER, considers discourse and topic hierarchical structure of the source document.": {
+        "The authors first use their own tool to clean the input text before segmenting it into sentences and tokens.": {},
+        "The document is then segmented into sections with identified section titles.": {},
+        "Discourse parsing is performed using the CODRA parser.": {
+          "First, the discourse segmenter performs segmentation analysis on sentence level and Elementary Discourse Unit (EDU) level.  ": {},
+          "Then, the discourse parser parses the text on sentence level and document level to identify relations between parts of sentences and sentences in the document.": {}
+        },
+        "Topic hierarchical structure of the document is captured using topic modelling.": {
+          "For topic modelling the authors applied Latent Dirichlet Allocation (LDA).": {},
+          "For each sentence, the dominant topic is selected as the topic with the maximum normalized sum of topic probabilities for all sentence words.": {},
+          "The topic distribution is then smoothed by extrapolating one dominant topic on the entire block of adjacent sentences and sentence parts connected by a direct discourse relation.": {}
+        }
+      },
+      "RUNNER builds a hierarchical summary with an interactive user interface.": {
+        "Summarization of the entire report and of each section is performed by two different greedy strategies.": {
+          "Topic and nucleus importance is defined as the normalized sum of their probabilities for all document/section words.": {},
+          "In the first strategy, summaries are created by extraction of nuclei from each topic in topic importance order.": {},
+          "In the second strategy, summaries are created by extracting nuclei in their importance order.": {}
+        },
+        "RUNNER creates an interactive HTML file with the data from all summarization stages for the user to browse.": {
+          "The file contains sections corresponding to all six summarization stages.": {},
+          "For visualization and interactive navigation, a tree of the document is built and presented to the user.": {}
+        }
+      }
+    },
+    "The proposed approach was shown to be effective using extrinsic and intrinsic automated evaluations.": {
+      "Evaluation was performed on the Financial Narrative Summarization (FNS 2020) shared task.": {
+        "FNS 2020 aims to demonstrate the value and challenges of applying automatic text summarization methods to financial texts.": {}
+      },
+      "The authors evaluated four variations of their approach and compared them with two baseline methods, POLY and MUSE.": {
+        "The four variations of RUNNER are combinations of two strategies for node importance calculation and two strategies of summarization.": {},
+        "MUSE is a supervised approach based on the genetic algorithm.": {},
+        "POLY is an unsupervised approach based on linear programming.": {}
+      },
+      "Extrinsic evaluation in the form of a clustering task showed that RUNNER successfully keeps the most representative information and filters out redundant one in its summaries.": {
+        "K-means was applied on the original reports and then on their summaries.": {},
+        "A total of ten clustering metrics was used to compare the clustering results.": {},
+        "For 7 out of 10 metrics, RUNNER produces summaries with the second best scores after clustering of the original reports.": {},
+        "The clustering of the summaries took much less time (16 times faster) than clustering of entire reports.": {}
+      },
+      "Intrinsic evaluation in the form of comparison with reference summaries showed that RUNNER achieves results comparable with, if not better than, the baseline methods.": {
+        "Automatically generated summaries were compared with reference ones using ROUGE similarity metrics.": {},
+        "RUNNER performs better than the unsupervised POLY method and even outperforms MUSE (which is supervised) in one metric.": {}
+      }
+    }
+  }
+}
